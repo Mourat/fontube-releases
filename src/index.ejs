@@ -20,7 +20,8 @@
     <% if (process.env.IS_ELECTRON) { %>
     <iframe
       id="sigFrame"
-      src="<%= sigFrameSrc %>"
+      <% if (process.env.IS_ANDROID) { %>srcdoc="<%= sigFrameSrcdoc %>"<% /* WebView does not run the scripts of a data: address in a frame */ %>
+      <% } else { %>src="<%= sigFrameSrc %>"<% } %>
       csp="default-src 'none'; script-src '<%= sigFrameCspHash %>' 'unsafe-eval'"
       sandbox="allow-scripts"
       height="1"
