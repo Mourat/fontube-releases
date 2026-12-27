@@ -7,6 +7,9 @@ const queue = []
 const PLACE = 'shortsContinuation'
 let continuation = null
 
+/** The shorts that YouTube has sent but the user has not seen yet: the next start shows one without a request */
+const UNSEEN = 'shortsUnseen'
+
 /** @returns {Promise<string[]>} */
 async function loadMore() {
   continuation ??= localStorage.getItem(PLACE)
@@ -48,6 +51,10 @@ async function loadMore() {
  */
 export async function getNearShort(current, step, watched) {
   if (current && !queue.includes(current)) { queue.push(current) }
+  if (!current && queue.length === 0) {
+    queue.push(...JSON.parse(localStorage.getItem(UNSEEN) ?? '[]').filter(id => !watched[id]))
+    if (queue.length > 0) { return queue[0] }
+  }
 
   const index = (current ? queue.indexOf(current) : queue.length - 1) + step
   const seen = []
@@ -58,6 +65,7 @@ export async function getNearShort(current, step, watched) {
   // A watched one is better than nothing
   if (index >= queue.length) { queue.push(...seen) }
 
+  if (step === 1) { localStorage.setItem(UNSEEN, JSON.stringify(queue.slice(index))) }
   return queue[index]
 }
 
@@ -103,6 +111,23 @@ export async function preloadShort(id, load) {
     failed = true
   }
   if (failed && preloaded.get(id) === short) { preloaded.delete(id) }
+}
+
+/**
+ * Connects to the server of a short that is asked for already, while the page still moves. Sends no request
+ * @param {string} id
+ */
+export async function connectToShort(id) {
+  const { info } = await getPreloadedShort(id) ?? {}
+  const address = info?.streaming_data?.server_abr_streaming_url
+  if (!address) { return }
+
+  const link = document.createElement('link')
+  link.rel = 'preconnect'
+  link.crossOrigin = 'anonymous'
+  link.href = new URL(address).origin
+  document.head.append(link)
+  setTimeout(() => link.remove(), 10_000)
 }
 
 /**

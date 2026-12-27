@@ -26,12 +26,16 @@ beforeEach(() => {
   }
 })
 
-test('the next start goes on from the last place', async () => {
+test('the next start shows what is not seen yet, then goes on from the last place', async () => {
   const first = await startApp()
   assert.equal(await first.getNearShort(undefined, 1, {}), 'a')
   assert.equal(await first.getNearShort('a', 1, {}), 'b')
   assert.equal(await first.getNearShort('b', -1, {}), 'a')
-  assert.equal(await (await startApp()).getNearShort(undefined, 1, {}), 'd')
+
+  const second = await startApp()
+  assert.equal(await second.getNearShort(undefined, 1, { b: {} }), 'c')
+  assert.deepEqual(asked, ['new', 'one'])
+  assert.equal(await second.getNearShort('c', 1, {}), 'd')
   assert.deepEqual(asked, ['new', 'one', 'two'])
 })
 

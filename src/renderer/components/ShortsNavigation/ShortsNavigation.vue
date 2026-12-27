@@ -39,7 +39,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, wa
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
-import { getNearShort, getShortPicture, replaceGreyPicture } from '../../helpers/api/shorts'
+import { connectToShort, getNearShort, getShortPicture, replaceGreyPicture } from '../../helpers/api/shorts'
 import { showToast } from '../../helpers/utils'
 import store from '../../store/index'
 
@@ -154,6 +154,7 @@ async function move(step, from) {
       return
     }
 
+    connectToShort(id).catch(console.error)
     const place = step === 1 ? next : previous
     place.value = id
     await nextTick()
