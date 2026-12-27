@@ -2,6 +2,7 @@ import { ClientType, Constants, Innertube, Misc, Mixins, Parser, Platform, Playe
 import Autolinker from 'autolinker'
 import { parseLooseJSON } from 'bgutils-js/utils'
 
+import { forgetSession, getKeptSession, keepSession } from './kept-session'
 import { SEARCH_CHAR_LIMIT } from '../../../constants'
 import { PlayerCache } from './PlayerCache'
 import {
@@ -630,6 +631,26 @@ function createWatchNextRequestBody(videoId) {
  * }>}
  */
 export async function getLocalVideoInfo(id) {
+  const kept = process.env.IS_ANDROID && getKeptSession()
+  if (kept) {
+    try {
+      const video = await requestVideoInfo(id, kept)
+      if (video.info.playability_status.status === 'LOGIN_REQUIRED') { forgetSession() }
+      return video
+    } catch (error) {
+      console.warn('The kept session does not work any more', error)
+      forgetSession()
+    }
+  }
+  return await requestVideoInfo(id)
+}
+
+/**
+ * @param {string} id
+ * @param {ReturnType<typeof getKeptSession>} [session]
+ * @returns {ReturnType<typeof getLocalVideoInfo>}
+ */
+async function requestVideoInfo(id, session) {
   let responseTime
   let totalAdTimeMilliseconds = 0
 
@@ -655,7 +676,9 @@ export async function getLocalVideoInfo(id) {
     })
   }
 
-  const htmlExtracts = await getWatchHTMLWatchPage(id, fetchFunc, false)
+  const htmlExtracts = session
+    ? { session: buildSessionFromYtConfig(session.ytConfig, fetchFunc), playerId: session.playerId }
+    : await getWatchHTMLWatchPage(id, fetchFunc, false)
   responseTime = Date.now()
 
   const player = await Player.create(
@@ -669,7 +692,9 @@ export async function getLocalVideoInfo(id) {
   // based on the videoId
   let contentPoToken
 
-  if (process.env.IS_ELECTRON) {
+  if (session) {
+    player.po_token = contentPoToken = await window.ftElectron.mintPoToken(id)
+  } else if (process.env.IS_ELECTRON) {
     try {
       contentPoToken = await window.ftElectron.generatePoToken(
         id,
@@ -683,6 +708,10 @@ export async function getLocalVideoInfo(id) {
       console.error('Local API, poToken generation failed', error)
       throw error
     }
+  }
+
+  if (process.env.IS_ANDROID && !session) {
+    keepSession({ ytConfig: htmlExtracts.ytConfig, playerId: htmlExtracts.playerId })
   }
 
   let playerResponse
@@ -700,6 +729,8 @@ export async function getLocalVideoInfo(id) {
         return response.responseType === 'STREAMING_WATCH_RESPONSE_TYPE_PLAYER_RESPONSE'
       }).playerResponse
     }
+    responseTime = Date.now()
+    totalAdTimeMilliseconds = extractTotalAdTimeMilliseconds(playerResponse.data)
 
     nextResponse = {
       data: combinedResponse.data.find(response => {

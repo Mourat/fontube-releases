@@ -319,7 +319,7 @@
         @pause-player="pausePlayer"
       />
       <watch-video-recommendations
-        v-if="!isLoading && !thumbnailOnly && !hideRecommendedVideos"
+        v-if="!isLoading && !thumbnailOnly && !hideRecommendedVideos && (!isAndroid || videoPlayerLoaded || isUpcoming || errorMessage)"
         :data="recommendedVideos"
         class="watchVideoSideBar watchVideoRecommendations"
         :class="{

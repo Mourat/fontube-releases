@@ -10,7 +10,7 @@ import androidx.webkit.WebViewFeature
 import org.json.JSONObject
 
 /**
- * Runs YouTube's script that proves a real browser. It gets a web view of its own, that is new for each token,
+ * Runs YouTube's script that proves a real browser. It gets a web view of its own, that is new for each proof,
  * because the script looks at the whole page: it must not see the pages and the data of the app.
  */
 class TokenMaker(private val context: Context) {
@@ -20,9 +20,15 @@ class TokenMaker(private val context: Context) {
     /** Made before it is needed, so that a video does not wait for it */
     private var spare: Page? = null
 
+    /** The page of the last proof. It gives tokens for the next videos without a request */
+    private var minter: Page? = null
+
     fun prepare() {
-        spare = spare ?: Page()
+        if (minter == null) spare = spare ?: Page()
     }
+
+    fun mint(video: String, onDone: (Result<String>) -> Unit) =
+        minter?.mint(video, onDone) ?: onDone(Result.failure(Exception("There is no proof yet")))
 
     fun make(script: String, onDone: (Result<String>) -> Unit) {
         waiting.addLast(script to onDone)
@@ -38,6 +44,10 @@ class TokenMaker(private val context: Context) {
         spare = null
         page.run(script) { result ->
             running = false
+            if (result.isSuccess) {
+                minter?.destroy()
+                minter = page
+            } else page.destroy()
             onDone(result)
             prepare()
             next()
@@ -50,6 +60,8 @@ class TokenMaker(private val context: Context) {
         private var isLoaded = false
         private var script: String? = null
         private var onDone: ((Result<String>) -> Unit)? = null
+        private val minting = HashMap<Int, (Result<String>) -> Unit>()
+        private var lastMint = 0
 
         init {
             // The same address as the app's pages: without a profile of its own the script could read their storage
@@ -61,7 +73,8 @@ class TokenMaker(private val context: Context) {
             WebViewCompat.addWebMessageListener(view, "phonetubeToken", setOf(YOUTUBE)) { _, message, _: Uri, isMainFrame, _ ->
                 if (isMainFrame) {
                     val answer = JSONObject(message.data!!)
-                    finish(if (answer.has("token")) Result.success(answer.getString("token")) else Result.failure(Exception(answer.optString("error"))))
+                    val result = if (answer.has("token")) Result.success(answer.getString("token")) else Result.failure(Exception(answer.optString("error")))
+                    if (answer.has("mint")) minting.remove(answer.getInt("mint"))?.invoke(result) else finish(result)
                 }
             }
             view.webViewClient = object : PageClient(context) {
@@ -80,6 +93,18 @@ class TokenMaker(private val context: Context) {
             view.postDelayed({ finish(Result.failure(Exception("The token script did not answer"))) }, 25_000)
         }
 
+        fun mint(video: String, onDone: (Result<String>) -> Unit) {
+            val number = ++lastMint
+            minting[number] = onDone
+            view.evaluateJavascript(
+                "(async()=>{const answer=(data)=>phonetubeToken.postMessage(JSON.stringify({mint:$number,...data}));" +
+                    "try{answer({token:await mintToken(${JSONObject.quote(video)})})}catch(error){answer({error:String(error)})}})()", null
+            )
+            view.postDelayed({ minting.remove(number)?.invoke(Result.failure(Exception("The proof does not answer"))) }, 3_000)
+        }
+
+        fun destroy() = view.destroy()
+
         private fun start() {
             script?.let { view.evaluateJavascript(it, null) }
             script = null
@@ -88,7 +113,6 @@ class TokenMaker(private val context: Context) {
         private fun finish(result: Result<String>) {
             val onDone = onDone ?: return
             this.onDone = null
-            view.destroy()
             onDone(result)
         }
     }

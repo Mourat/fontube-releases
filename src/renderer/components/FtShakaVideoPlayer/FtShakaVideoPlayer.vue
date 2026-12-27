@@ -3098,7 +3098,7 @@ async function handleLoaded() {
 
   if (process.env.SUPPORTS_LOCAL_API && props.format !== 'legacy' && props.manifestMimeType === MANIFEST_TYPE_SABR) {
     sabrManifest = player.getManifest()
-    if (props.isShort && props.format === 'dash') { rememberFormats(player.getVariantTracks().find(track => track.active)) }
+    if (process.env.IS_ANDROID && props.format === 'dash') { rememberFormats(player.getVariantTracks().find(track => track.active)) }
   }
 
   // For SABR we include the thumbnails, chapters and subtitles in the manifest

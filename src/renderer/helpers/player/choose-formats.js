@@ -1,7 +1,8 @@
 /** @param {string} codec */
 const familyOf = (codec) => codec.split('.', 1)[0].replace('vp09', 'vp9')
 
-const sideOf = ({ width, height }) => Math.min(width, height)
+/** The quality as the player limits it, see getPlayerConfig(). A wide film of 1920x818 is 1080 too */
+const qualityOf = ({ width, height }) => Math.max(Math.min(width, height), Math.round(Math.max(width, height) * 9 / 16))
 
 /**
  * What the player has chosen: the format of the sound, and the codec for each size of the picture.
@@ -15,7 +16,7 @@ const sideOf = ({ width, height }) => Math.min(width, height)
  * @returns {Choice}
  */
 export function addChoice(choice, track) {
-  return { audio: parseInt(track.originalAudioId), codecs: { ...choice?.codecs, [sideOf(track)]: familyOf(track.videoCodec) } }
+  return { audio: parseInt(track.originalAudioId), codecs: { ...choice?.codecs, [qualityOf(track)]: familyOf(track.videoCodec) } }
 }
 
 /**
@@ -29,10 +30,10 @@ export function chooseFormats(formats, quality, choice) {
   const sounds = formats.filter(({ itag, isDrc, isVoiceBoost }) => itag === choice?.audio && !isDrc && !isVoiceBoost)
   const audio = sounds.find(({ isOriginal }) => isOriginal) ?? sounds[0]
 
-  const pictures = formats.filter(format => format.width && sideOf(format) <= quality)
-  const side = Math.max(...pictures.map(sideOf))
+  const pictures = formats.filter(format => format.width && qualityOf(format) <= quality)
+  const best = Math.max(...pictures.map(qualityOf))
   const [video] = pictures
-    .filter(format => sideOf(format) === side && familyOf(format.mimeType.match(/codecs="([^",]+)/)[1]) === choice?.codecs?.[side])
+    .filter(format => qualityOf(format) === best && familyOf(format.mimeType.match(/codecs="([^",]+)/)[1]) === choice?.codecs?.[best])
     .sort((a, b) => b.bitrate - a.bitrate)
 
   return audio && video ? [audio, video] : null

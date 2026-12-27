@@ -25,6 +25,12 @@ test('each size has a codec of its own', () => {
   assert.equal(chooseFormats(formats, 1080, both)[1].itag, 299)
 })
 
+test('a wide film has the quality of its width', () => {
+  const film = [formats[1], picture(136, 1280, 544, 'avc1.4d401f', 1500), picture(299, 1920, 818, 'avc1.64002A', 4000)]
+  assert.equal(chooseFormats(film, 1080, played)[1].itag, 299)
+  assert.equal(chooseFormats(film, 720, played), null)
+})
+
 test('knows nothing before the first video', () => {
   assert.equal(chooseFormats(formats, 1080, null), null)
   assert.equal(chooseFormats([], 1080, played), null)

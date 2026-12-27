@@ -45,6 +45,9 @@ window.ftElectron = {
     })
   },
 
+  /** Fails when there was no generatePoToken() before */
+  mintPoToken: (video) => ask('mint', { video }),
+
   getAccount: async () => account.getAccountState(),
   startSignIn: account.startSignIn,
   cancelSignIn: account.cancelSignIn,

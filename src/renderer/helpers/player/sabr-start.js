@@ -7,7 +7,7 @@ import { buildFormatId, createMediaSegmentIndex } from './SabrManifestParser'
 import { createSabrSession, requestEarly } from './SabrSchemePlugin'
 
 /** @see import('./choose-formats').Choice */
-const CHOICE = 'shortsChoice'
+const CHOICE = 'formatChoice'
 const getChoice = () => JSON.parse(localStorage.getItem(CHOICE))
 
 /** @type {WeakMap<object, import('../../views/Watch/Watch').SabrData>} */
@@ -84,12 +84,12 @@ export function rememberFormats(track) {
 }
 
 /**
- * Loads the first seconds of a short that the user has not turned to yet. The player then sends these requests no more.
+ * Loads the first seconds before there is a player. The player then sends these requests no more.
  * Does nothing when it is not clear what the player will choose.
  * @param {{ info: import('youtubei.js').IParsedResponse, poToken: string, clientInfo: object }} video
  */
 export async function loadSabrStart({ info, poToken, clientInfo }) {
-  if (!poToken || info.playability_status.status !== 'OK' || info.basic_info.is_live || !hasSabr(info)) { return }
+  if (started.has(info) || !poToken || info.playability_status.status !== 'OK' || info.basic_info.is_live || !hasSabr(info)) { return }
 
   const { duration, formats } = getSabrFormats(info)
   const quality = store.getters.getDefaultQuality

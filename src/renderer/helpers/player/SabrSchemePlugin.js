@@ -15,6 +15,7 @@ import {
 } from 'googlevideo/protos'
 import shaka from 'shaka-player'
 
+import { forgetSession } from '../api/kept-session'
 import { deepCopy } from '../utils'
 
 const AbortableOperation = shaka.util.AbortableOperation
@@ -398,6 +399,7 @@ async function doRequest(
           case UMPPartId.STREAM_PROTECTION_STATUS: {
             const streamProtectionStatus = decodePart(data, StreamProtectionStatus)
             if (!streamProtectionStatus) break
+            if (streamProtectionStatus.status > 1) { forgetSession() }
 
             if (streamProtectionStatus.status === 2) {
               logDebugMessage('STREAM_PROTECTION_STATUS', `STREAM_PROTECTION_STATUS, status: ATTESTATION_PENDING, maxRetries: ${streamProtectionStatus.maxRetries}`)

@@ -98,5 +98,8 @@ export default async function (videoId, context, initialAttestationData, ytConfi
 
   const integrityTokenBasedMinter = await WebPoMinter.create({ integrityToken: response[0] }, webPoSignalOutput)
 
-  return await integrityTokenBasedMinter.mintAsWebsafeString(videoId)
+  // As on the site: the proof is made once, and every next video only needs its own token
+  window.mintToken = (id) => integrityTokenBasedMinter.mintAsWebsafeString(id)
+
+  return await window.mintToken(videoId)
 }

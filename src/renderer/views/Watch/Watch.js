@@ -38,7 +38,7 @@ import {
 } from '../../helpers/api/local'
 import { preloadShort, takePreloadedShort } from '../../helpers/api/shorts'
 import { loadShort } from '../../helpers/api/load-short'
-import { getSabrData, getSabrFormats, hasSabr } from '../../helpers/player/sabr-start'
+import { getSabrData, getSabrFormats, hasSabr, loadSabrStart } from '../../helpers/player/sabr-start'
 import {
   convertInvidiousToLocalFormat,
   generateInvidiousDashManifestLocally,
@@ -1855,6 +1855,13 @@ export default defineComponent({
      * @param {import('../../helpers/player/SabrManifestParser').SabrManifest['storyboards']} storyboards
      */
     createLocalSabrManifest: function (videoInfo, poToken, clientInfo, storyboards) {
+      const startsAtZero = this.oneTimeTimestamp === null && this.timestamp === null &&
+        !(this.watchedProgressSavingEnabled && this.historyEntry?.watchProgress > 0)
+      if (process.env.IS_ANDROID && this.activeFormat === 'dash' && startsAtZero) {
+        // The page and the player take a while to appear
+        loadSabrStart({ info: videoInfo, poToken, clientInfo })
+          .catch(error => console.warn('The start of the video did not load', error))
+      }
       this.sabrData = getSabrData(videoInfo, poToken, clientInfo)
 
       /** @type {import('../../helpers/player/SabrManifestParser').SabrManifest} */

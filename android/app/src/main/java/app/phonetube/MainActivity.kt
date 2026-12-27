@@ -125,6 +125,7 @@ class MainActivity : Activity() {
                 JSONObject().put("status", answer.status).put("type", answer.type).put("body", Base64.encodeToString(answer.body, Base64.NO_WRAP))
             }
             "token" -> tokens.make(message.getString("script")) { answer(id, it) }
+            "mint" -> tokens.mint(message.getString("video")) { answer(id, it) }
             "open" -> openOutside(Uri.parse(message.getString("url")))
             "share" -> startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, message.getString("text")), null))
             "awake" -> if (message.getBoolean("on")) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
