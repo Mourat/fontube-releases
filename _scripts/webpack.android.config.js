@@ -11,6 +11,8 @@ const version = readFileSync(path.join(__dirname, '../android/gradle.properties'
 config.name = 'android'
 config.entry = { renderer: [android('ftElectron.js'), path.join(__dirname, '../src/renderer/main.js')] }
 config.output.path = path.join(__dirname, '../dist/android/phonetube')
+// Else the old styles stay in the package
+config.output.clean = true
 config.output.copy = [
   ...config.output.copy ?? [],
   {
