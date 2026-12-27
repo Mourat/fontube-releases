@@ -1209,6 +1209,21 @@ body {
   margin: 0;
 }
 
+/* Half of the round handle is below the edge of the picture */
+#app .ftVideoPlayer:not(.short) {
+  overflow: clip;
+  overflow-clip-margin: 10px;
+}
+
+/* There is nothing below the edge of the screen */
+#app .ftVideoPlayer:not(.short):fullscreen .shaka-bottom-controls {
+  padding-block-end: 16px;
+}
+
+/* White on the white page below it would look cut in half */
+#app .ftVideoPlayer:not(.short) .shaka-seek-bar::-webkit-slider-thumb {
+  background: var(--primary-color);
+}
 
 #app :is(.shaka-overflow-menu, .shaka-settings-menu) button {
   color: inherit;
