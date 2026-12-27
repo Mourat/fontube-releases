@@ -490,11 +490,12 @@ async function getClip(clipId) {
 
 onMounted(() => {
   previousWindowWidth = window.innerWidth
-  if (window.innerWidth <= MOBILE_WIDTH_THRESHOLD) {
+  if (process.env.IS_ANDROID || window.innerWidth <= MOBILE_WIDTH_THRESHOLD) {
     showSearchContainer.value = false
   }
 
-  window.addEventListener('resize', handleWindowResize)
+  // On a phone only its button opens the search
+  if (!process.env.IS_ANDROID) { window.addEventListener('resize', handleWindowResize) }
 
   if (process.env.IS_ELECTRON) {
     window.addEventListener('keydown', handleKeyboardShortcuts)

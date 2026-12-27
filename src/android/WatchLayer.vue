@@ -47,6 +47,8 @@ import { routeLocationKey, useRouter } from 'vue-router'
 
 import Watch from '../renderer/views/Watch/Watch.vue'
 
+import store from '../renderer/store/index'
+import { send } from './bridge'
 import { followDrag } from './drag'
 import { hasVideo, isVideoOpen, shrinkVideo, videoRoute } from './navigation'
 
@@ -101,6 +103,13 @@ watchChange(isVideoOpen, (isOpen) => {
   )
 }, { flush: 'post' })
 
+/** Only an open video turns with the phone, and then it takes the whole screen */
+watchChange(
+  () => isVideoOpen.value && store.getters.getEnterFullscreenOnDisplayRotate,
+  (on) => send('turn', { on }),
+  { immediate: true }
+)
+
 /** Pulled down by its picture, the video goes into the corner */
 watchChange(layer, (element) => {
   if (!element) { return }
@@ -133,12 +142,16 @@ function handleMedia(event) {
   if (layer.value?.contains(event.target)) { events[event.type](event) }
 }
 
+function handleArrow() {
+  if (document.fullscreenElement) { document.exitFullscreen() } else { shrinkVideo() }
+}
+
 onMounted(() => {
   Object.keys(events).forEach(name => document.addEventListener(name, handleMedia, true))
-  window.addEventListener('shrink-video', shrinkVideo)
+  window.addEventListener('shrink-video', handleArrow)
 })
 onBeforeUnmount(() => {
   Object.keys(events).forEach(name => document.removeEventListener(name, handleMedia, true))
-  window.removeEventListener('shrink-video', shrinkVideo)
+  window.removeEventListener('shrink-video', handleArrow)
 })
 </script>

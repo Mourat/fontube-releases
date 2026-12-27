@@ -5,7 +5,6 @@ import android.app.Activity
 import android.app.PictureInPictureParams
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.net.Uri
 import android.os.Build
@@ -41,6 +40,7 @@ class MainActivity : Activity() {
     private var address: String? = null
     private var playing = false
     private var shape = Rational(16, 9)
+    private lateinit var turning: Turning
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -51,6 +51,7 @@ class MainActivity : Activity() {
         page = PageView(this)
         tokens = TokenMaker(this)
         updater = Updater(this)
+        turning = Turning(this)
         root.addView(page)
         setContentView(root)
 
@@ -97,6 +98,7 @@ class MainActivity : Activity() {
     override fun onDestroy() {
         PlaybackService.onAction = null
         PlaybackService.show(this, null)
+        turning.disable()
         page.destroy()
         requests.shutdownNow()
         super.onDestroy()
@@ -129,6 +131,7 @@ class MainActivity : Activity() {
             "bars" -> showBarIcons(dark = message.getBoolean("darkIcons"))
             "playback" -> showPlayback(message.optJSONObject("state"))
             "pip" -> startPip()
+            "turn" -> turning.videoOpen = message.getBoolean("on")
             "update" -> inBackground(id) { updater.install(message.getString("url")) }
         }
     }
@@ -198,14 +201,14 @@ class MainActivity : Activity() {
             if (fullscreen != null) return callback.onCustomViewHidden()
             fullscreen = view to callback
             root.addView(view)
-            requestedOrientation = if (shape.toFloat() > 1) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
+            turning.onFullscreen(true)
             showBars(false)
         }
 
         override fun onHideCustomView() {
             fullscreen?.let { root.removeView(it.first) } ?: return
             fullscreen = null
-            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            turning.onFullscreen(false)
             showBars(true)
         }
     }
@@ -239,6 +242,7 @@ class MainActivity : Activity() {
         val height = state?.optInt("height") ?: 0
         // Android takes only shapes between these two
         if (width > 0 && height > 0) shape = (width.toFloat() / height).let { if (it > 2.39f) Rational(239, 100) else if (it < 0.42f) Rational(42, 100) else Rational(width, height) }
+        turning.wide = width > height
 
         if (Build.VERSION.SDK_INT >= 31) setPictureInPictureParams(pipParams().setAutoEnterEnabled(playing).build())
         if (playing && Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {

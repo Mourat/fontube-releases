@@ -182,7 +182,7 @@ const state = {
   displayVideoPlayButton: false,
   enableSearchSuggestions: true,
   enableSubtitlesByDefault: false,
-  enterFullscreenOnDisplayRotate: false,
+  enterFullscreenOnDisplayRotate: !!process.env.IS_ANDROID,
   externalLinkHandling: '',
   externalPlayer: '',
   externalPlayerExecutable: '',
