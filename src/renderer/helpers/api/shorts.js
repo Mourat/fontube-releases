@@ -1,0 +1,126 @@
+const API = 'https://www.youtube.com/youtubei/v1/reel/reel_watch_sequence?prettyPrint=false'
+
+/** Ids of the shorts of this tab, in the order the user goes through them */
+const queue = []
+
+/** A new feed always starts with the same popular shorts, so the next start of the app goes on from the last place */
+const PLACE = 'shortsContinuation'
+let continuation = null
+
+/** @returns {Promise<string[]>} */
+async function loadMore() {
+  continuation ??= localStorage.getItem(PLACE)
+  const response = await fetch(API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    // The user cannot turn to another short while this waits
+    signal: AbortSignal.timeout(10_000),
+    body: JSON.stringify({
+      context: { client: { clientName: 'WEB', clientVersion: '2.20260901.00.00' } },
+      // "CA8=" asks for a new feed that does not start from a certain short
+      ...continuation ? { continuation } : { sequenceParams: 'CA8%3D' }
+    })
+  })
+  if (!response.ok) {
+    // The place can be too old. The next request asks for a new feed
+    const wasNewFeed = !continuation
+    continuation = null
+    localStorage.removeItem(PLACE)
+    if (wasNewFeed) { throw new Error(`Shorts: ${response.status}`) }
+    return []
+  }
+
+  const { entries = [], continuationEndpoint } = await response.json()
+  const ids = entries
+    .map(entry => entry.command?.reelWatchEndpoint?.videoId)
+    .filter(id => id && !queue.includes(id))
+
+  continuation = continuationEndpoint?.continuationCommand?.token ?? null
+  if (continuation) { localStorage.setItem(PLACE, continuation) } else { localStorage.removeItem(PLACE) }
+  return ids
+}
+
+/**
+ * @param {string} [current] without it: the first short to show
+ * @param {1 | -1} step
+ * @param {Record<string, object>} watched the history by id: these are left out while there are others
+ * @returns {Promise<string | undefined>}
+ */
+export async function getNearShort(current, step, watched) {
+  if (current && !queue.includes(current)) { queue.push(current) }
+
+  const index = (current ? queue.indexOf(current) : queue.length - 1) + step
+  const seen = []
+  // The first answers hold a single short, and all of an answer can be watched, so one request can be too little
+  for (let i = 0; index >= queue.length && i < 5; i++) {
+    for (const id of await loadMore()) { (watched[id] ? seen : queue).push(id) }
+  }
+  // A watched one is better than nothing
+  if (index >= queue.length) { queue.push(...seen) }
+
+  return queue[index]
+}
+
+/** @param {string} videoId */
+export function getShortPicture(videoId) {
+  return `https://i.ytimg.com/vi/${videoId}/oardefault.jpg`
+}
+
+/**
+ * For the `load` event of a picture. Not every short has an upright one:
+ * YouTube answers with a grey one, 120 pixels wide, that loads without an error
+ * @param {Event} event
+ */
+export function replaceGreyPicture({ target }) {
+  const url = target.src.replace('oardefault', 'hqdefault')
+  if (target.naturalWidth <= 120 && target.src !== url) { target.src = url }
+}
+
+/** After this time the addresses of a video can be too old */
+const PRELOAD_LIFETIME = 60 * 60 * 1000
+
+/** @type {Map<string, { time: number, info: Promise<object> }>} */
+const preloaded = new Map()
+
+/**
+ * Asks for the next short while the current one plays. Only one: many requests make YouTube block the address
+ * @param {string} id
+ * @param {(id: string) => Promise<object>} load
+ */
+export async function preloadShort(id, load) {
+  if (preloaded.has(id)) { return }
+
+  // More than one is kept, so that a step back does not ask for the same one again
+  if (preloaded.size >= 4) { preloaded.delete(preloaded.keys().next().value) }
+  const short = { time: Date.now(), info: load(id) }
+  preloaded.set(id, short)
+
+  let failed
+  try {
+    // A refusal is an answer, not an error. Kept, it would still be shown when the block is gone
+    failed = (await short.info).info?.playability_status?.status === 'LOGIN_REQUIRED'
+  } catch {
+    failed = true
+  }
+  if (failed && preloaded.get(id) === short) { preloaded.delete(id) }
+}
+
+/**
+ * @param {string} id
+ * @returns {Promise<object> | undefined}
+ */
+export function getPreloadedShort(id) {
+  const short = preloaded.get(id)
+  if (short && Date.now() - short.time < PRELOAD_LIFETIME) { return short.info }
+  preloaded.delete(id)
+}
+
+/**
+ * @param {string} id
+ * @returns {Promise<object> | undefined}
+ */
+export function takePreloadedShort(id) {
+  const info = getPreloadedShort(id)
+  preloaded.delete(id)
+  return info
+}

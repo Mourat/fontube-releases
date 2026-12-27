@@ -1,0 +1,281 @@
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { basename } from 'node:path'
+
+const PAGE = 30
+/** The form of the real one: id, time, country */
+const VISITOR_DATA = encodeURIComponent(Buffer.from('\n\x0babcdefghijk(\x012\x0a\n\x02FR\x12\x04\x1a\x00 \x20').toString('base64url'))
+const TITLES = [
+  'A short title',
+  'A title of a usual length that takes two lines on a card',
+  'A very long title that goes on and on, does not fit into two lines on any card and has to be cut with three dots somewhere here',
+  'Название на русском языке с длинными словами: достопримечательности'
+]
+const AUTHORS = ['Test Channel', 'A channel with quite a long name', 'Тестовый канал']
+const channelId = number => `UCtesttesttesttesttest${String(number % 12).padStart(2, '0')}`
+const TEXTS = ['Nice!', 'A comment that is long enough to take a second line in the panel of a short.', 'First line<br>Second line<br><br>After an empty line', 'Комментарий на русском']
+
+const files = Object.fromEntries(['wide.mp4', 'upright.mp4', 'sound.m4a'].map(name => {
+  return [name, readFileSync(new URL(`media/${name}`, import.meta.url))]
+}))
+
+/**
+ * @param {URL} url
+ * @param {string} [body]
+ * @param {string} [range] the header
+ * @returns {{status?: number, headers?: Record<string, string>, body?: string | Buffer}}
+ */
+export function answer(url, body, range) {
+  const { hostname, pathname, searchParams } = url
+  const [, , , resource, id] = pathname.split('/')
+
+  // With Invidious the app asks its server for the pictures too
+  if (/^(?:i\d?\.ytimg|yt3\.ggpht)\.com$/.test(hostname) || /^\/(?:vi|ggpht)\//.test(pathname)) { return picture(pathname) }
+  if (hostname === 'media.test') { return media(files[pathname.slice(1)], range) }
+
+  if (hostname === 'www.youtube.com') {
+    if (pathname.endsWith('/reel_watch_sequence')) { return json(sequence(JSON.parse(body).continuation)) }
+    if (pathname.endsWith('/browse')) {
+      const request = JSON.parse(body)
+      if (request.browseId?.startsWith('UC')) {
+        return json({ metadata: { channelMetadataRenderer: { avatar: { thumbnails: [{ url: `https://yt3.ggpht.com/${request.browseId}=s48` }] } } } })
+      }
+      return json(tvPage(request))
+    }
+    if (pathname.endsWith('/next')) { return json(tvPage({})) }
+    if (pathname.includes('/comment/')) { return json(writtenComment(pathname, JSON.parse(body))) }
+  }
+
+  if (hostname === 'api.github.com') { return json(release()) }
+  if (hostname === 'github.com' && updateFile) { return { body: readFileSync(updateFile) } }
+
+  if (hostname === 'offline.test') {
+    if (resource === 'videos') { return json(videoPage(id)) }
+    if (resource === 'comments') { return json(comments(searchParams.get('continuation'))) }
+    if (resource === 'search' && id !== 'suggestions') { return json(numbers(Number(searchParams.get('page')) || 1).map(video)) }
+  }
+
+  return { status: 404 }
+}
+
+const updateFile = process.env.OFFLINE_UPDATE
+
+function release() {
+  if (!updateFile) { return { tag_name: 'v0.0.0', assets: [] } }
+
+  const digest = `sha256:${createHash('sha256').update(readFileSync(updateFile)).digest('hex')}`
+  return { tag_name: 'v99.0.0', assets: [{ name: basename(updateFile), digest, browser_download_url: 'https://github.com/update' }] }
+}
+
+function json(data) {
+  return { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }
+}
+
+/** @param {number} page from 1 */
+function numbers(page) {
+  return Array.from({ length: PAGE }, (_, index) => (page - 1) * PAGE + index + 1)
+}
+
+/** Ids of YouTube have 11 characters, these end with the number of the video */
+const videoId = number => `testvid${String(number).padStart(4, '0')}`
+const shortId = number => `testsho${String(number).padStart(4, '0')}`
+
+const pick = (list, number) => list[number % list.length]
+
+// --- YouTube's TV app: Home and the topics
+
+function tvPage({ browseId = '', continuation = `${browseId}:1` }) {
+  const [topic, page] = continuation.split(':')
+  // Every topic has videos of its own
+  const first = 1000 * ([...topic].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % 9)
+
+  return {
+    responseContext: { visitorData: VISITOR_DATA },
+    items: numbers(Number(page)).map(number => tile(first + number, number % 5 === 0)),
+    tabs: browseId === 'FEsubscriptions' ? numbers(1).slice(0, 12).map(channelTab) : [],
+    continuations: [{ nextContinuationData: { continuation: `${topic}:${Number(page) + 1}` } }]
+  }
+}
+
+function channelTab(number) {
+  return {
+    tabRenderer: {
+      title: pick(AUTHORS, number),
+      endpoint: { browseEndpoint: { browseId: channelId(number) } },
+      thumbnail: { thumbnails: [{ url: `https://yt3.ggpht.com/${channelId(number)}=s88` }] }
+    }
+  }
+}
+
+function tile(number, isShort) {
+  const line = (...texts) => ({ lineRenderer: { items: texts.map(text => ({ lineItemRenderer: { text: { simpleText: text } } })) } })
+
+  return {
+    tileRenderer: {
+      onLongPressCommand: { browseEndpoint: { browseId: channelId(number) } },
+      onSelectCommand: isShort
+        ? { reelWatchEndpoint: { videoId: shortId(number) } }
+        : { watchEndpoint: { videoId: videoId(number) } },
+      metadata: {
+        tileMetadataRenderer: {
+          title: { simpleText: `${number}. ${pick(TITLES, number)}` },
+          lines: isShort ? [line('1.2M views')] : [line(pick(AUTHORS, number)), line('35K views', '3 days ago')]
+        }
+      },
+      header: {
+        tileHeaderRenderer: {
+          thumbnailOverlays: isShort
+            ? []
+            : [{ thumbnailOverlayTimeStatusRenderer: number % 11 === 0 ? { style: 'LIVE' } : { style: 'DEFAULT', text: { simpleText: '1:00' } } }]
+        }
+      }
+    }
+  }
+}
+
+function sequence(continuation = '1') {
+  const page = Number(continuation)
+  return {
+    entries: numbers(page).map(number => ({ command: { reelWatchEndpoint: { videoId: shortId(number) } } })),
+    continuationEndpoint: { continuationCommand: { token: String(page + 1) } }
+  }
+}
+
+// --- Invidious: the video, its comments and the search
+
+function video(number) {
+  const id = videoId(number)
+  return {
+    type: 'video',
+    videoId: id,
+    title: `${number}. ${pick(TITLES, number)}`,
+    author: pick(AUTHORS, number),
+    authorId: 'UCtesttesttesttesttest00',
+    authorUrl: '/channel/UCtesttesttesttesttest00',
+    videoThumbnails: [{ quality: 'maxres', url: `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`, width: 1280, height: 720 }],
+    description: 'A description',
+    descriptionHtml: 'A description',
+    viewCount: number * 1234,
+    lengthSeconds: 60,
+    published: Math.floor(Date.now() / 1000) - number * 86400,
+    liveNow: false,
+    isUpcoming: false
+  }
+}
+
+function videoPage(id) {
+  const isShort = id.startsWith(shortId('').slice(0, 7))
+  const paragraphs = Array.from({ length: 12 }, (_, index) => `Line ${index + 1} of the description.`)
+
+  return {
+    ...video(Number(id.slice(7))),
+    videoId: id,
+    description: ['0:00 Beginning', '0:20 Middle', '0:40 End', ...paragraphs].join('\n'),
+    descriptionHtml: paragraphs.join('<br>'),
+    likeCount: 78_000,
+    dislikeCount: 0,
+    genre: 'Education',
+    subCountText: '1.2M',
+    authorThumbnails: [32, 48].map(width => ({ url: `https://yt3.ggpht.com/${id}`, width, height: width })),
+    // Only here the time is a text
+    recommendedVideos: numbers(2).map(video).map(item => ({ ...item, published: new Date(item.published * 1000).toISOString() })),
+    isFamilyFriendly: true,
+    isListed: true,
+    captions: [],
+    // Without sound, unlike the real one
+    formatStreams: [{ itag: '18', type: 'video/mp4; codecs="avc1.42001E, mp4a.40.2"', size: '640x360', qualityLabel: '360p', bitrate: '60000', fps: 12, url: source(isShort ? 'upright.mp4' : 'wide.mp4').url }],
+    adaptiveFormats: [
+      { itag: 136, type: 'video/mp4; codecs="avc1.64001f"', bitrate: '60000', size: isShort ? '720x1280' : '1280x720', fps: 12, qualityLabel: '720p', ...source(isShort ? 'upright.mp4' : 'wide.mp4') },
+      { itag: 140, type: 'audio/mp4; codecs="mp4a.40.2"', bitrate: '32000', audioQuality: 'AUDIO_QUALITY_MEDIUM', audioSampleRate: 44100, audioChannels: 2, ...source('sound.m4a') }
+    ]
+  }
+}
+
+/** The player asks for the parts of a file by the places of its `moov` and `sidx` boxes */
+export function source(name) {
+  const file = files[name]
+  const places = {}
+  for (let start = 0; !places.sidx; start += file.readUInt32BE(start)) {
+    places[file.toString('latin1', start + 4, start + 8)] = [start, start + file.readUInt32BE(start) - 1]
+  }
+
+  return {
+    url: `https://media.test/${name}?dur=60&expire=${Math.floor(Date.now() / 1000) + 21600}`,
+    init: `0-${places.moov[1]}`,
+    index: places.sidx.join('-')
+  }
+}
+
+function comments(continuation) {
+  const isReply = continuation?.startsWith('reply')
+  const page = Number(continuation) || 1
+
+  return {
+    commentCount: 506,
+    continuation: isReply ? undefined : String(page + 1),
+    comments: numbers(page).slice(0, isReply ? 3 : 20).map(number => ({
+      commentId: `${continuation}-${number}`,
+      author: `@user-${number}`,
+      authorId: `UCuser${number}`,
+      authorThumbnail: `https://yt3.ggpht.com/user${number}`,
+      authorIsChannelOwner: number === 3,
+      isPinned: number === 1,
+      isSponsor: false,
+      creatorHeart: number === 2 ? {} : undefined,
+      likeCount: number * 7,
+      contentHtml: pick(TEXTS, number),
+      published: Math.floor(Date.now() / 1000) - number * 86400,
+      replies: !isReply && number % 2 ? { replyCount: 3, continuation: `reply${number}` } : undefined
+    }))
+  }
+}
+
+let written = 0
+
+/** A text with "refuse" is not taken */
+function writtenComment(path, { commentText = '' }) {
+  const actionResult = commentText.includes('refuse')
+    ? { status: 'STATUS_FAILED', feedbackText: { runs: [{ text: 'Comment failed to post' }] } }
+    : { status: 'STATUS_SUCCEEDED' }
+  if (path.endsWith('/perform_comment_action')) { return { actions: [{ removeCommentAction: { actionResult } }] } }
+
+  const isReply = path.endsWith('/create_comment_reply')
+  return {
+    actionResult,
+    actions: [{
+      commentRenderer: {
+        commentId: `written${++written}${isReply ? '.reply' : ''}`,
+        authorText: { simpleText: '@owner' },
+        authorThumbnail: { thumbnails: [{ url: 'https://yt3.ggpht.com/owner' }] }
+      }
+    }]
+  }
+}
+
+// --- Files
+
+function picture(pathname) {
+  const number = Number(pathname.match(/test(?:vid|sho)(\d{4})/)?.[1]) || 0
+  const isUpright = pathname.includes('oardefault')
+  // As YouTube: a small grey picture where a short has no upright one
+  const isMissing = isUpright && number % 3 === 0
+  const [width, height] = isMissing ? [120, 90] : isUpright ? [405, 720] : pathname.startsWith('/vi') ? [480, 270] : [88, 88]
+  const color = isMissing ? '#ccc' : `hsl(${number * 47 % 360} 45% 45%)`
+
+  return {
+    headers: { 'Content-Type': 'image/svg+xml' },
+    body: `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="${color}"/><text x="50%" y="50%" fill="#fff" font-size="40" text-anchor="middle">${number || ''}</text></svg>`
+  }
+}
+
+function media(file, range) {
+  if (!file) { return { status: 404 } }
+
+  const [start, end] = range?.match(/(\d+)-(\d*)/)?.slice(1).map(Number) ?? [0]
+  const last = Math.min(end || file.length - 1, file.length - 1)
+  return {
+    status: range ? 206 : 200,
+    headers: { 'Content-Type': 'video/mp4', 'Content-Range': `bytes ${start}-${last}/${file.length}`, 'Access-Control-Expose-Headers': '*' },
+    body: file.subarray(start, last + 1)
+  }
+}

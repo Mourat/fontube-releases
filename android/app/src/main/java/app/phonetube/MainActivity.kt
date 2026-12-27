@@ -1,0 +1,294 @@
+package app.phonetube
+
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.app.PictureInPictureParams
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.content.res.Configuration
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.util.Base64
+import android.util.Rational
+import android.view.View
+import android.view.WindowInsets
+import android.view.WindowInsetsController
+import android.view.WindowManager
+import android.webkit.CookieManager
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebView
+import android.widget.FrameLayout
+import android.window.OnBackInvokedDispatcher
+import androidx.webkit.JavaScriptReplyProxy
+import androidx.webkit.WebViewCompat
+import org.json.JSONObject
+import java.util.concurrent.Executors
+
+/** The one screen: the pages of PhoneTube, and what they need from Android. The other side of the messages is src/android/bridge.js. */
+class MainActivity : Activity() {
+    private lateinit var root: FrameLayout
+    private lateinit var page: PageView
+    private lateinit var tokens: TokenMaker
+    private lateinit var updater: Updater
+    private val requests = Executors.newFixedThreadPool(6)
+
+    private var toPage: JavaScriptReplyProxy? = null
+    private var fullscreen: Pair<View, WebChromeClient.CustomViewCallback>? = null
+    private var insets = JSONObject()
+    private var address: String? = null
+    private var playing = false
+    private var shape = Rational(16, 9)
+
+    override fun onCreate(state: Bundle?) {
+        super.onCreate(state)
+        CookieManager.getInstance().setAcceptCookie(false)
+        WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG)
+
+        root = FrameLayout(this)
+        page = PageView(this)
+        tokens = TokenMaker(this)
+        updater = Updater(this)
+        root.addView(page)
+        setContentView(root)
+
+        if (Build.VERSION.SDK_INT >= 30) window.setDecorFitsSystemWindows(false)
+        else @Suppress("DEPRECATION") {
+            window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+        }
+        root.setOnApplyWindowInsetsListener { _, all -> applyInsets(all); all }
+
+        page.setBackgroundColor(getColor(R.color.background))
+        page.webViewClient = object : PageClient(this) {
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                if (request.url.toString().startsWith(PAGES)) return false
+                if (request.isForMainFrame) openOutside(request.url)
+                return true
+            }
+        }
+        page.webChromeClient = Chrome()
+        WebViewCompat.addWebMessageListener(page, "phonetubeAndroid", setOf(YOUTUBE)) { _, message, _, isMainFrame, reply ->
+            if (isMainFrame) {
+                toPage = reply
+                receive(JSONObject(message.data!!))
+            }
+        }
+
+        if (Build.VERSION.SDK_INT >= 33) onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, ::goBack)
+
+        address = addressOf(intent)
+        page.loadUrl("${PAGES}index.html")
+        PlaybackService.onAction = { name, seconds -> tell("media", JSONObject().put("action", name).put("seconds", seconds)) }
+    }
+
+    // The page itself always counts as visible, see PageView
+    override fun onStart() {
+        super.onStart()
+        tell("shown", true)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        tell("shown", false)
+    }
+
+    override fun onDestroy() {
+        PlaybackService.onAction = null
+        PlaybackService.show(this, null)
+        page.destroy()
+        requests.shutdownNow()
+        super.onDestroy()
+    }
+
+    // #region Messages
+
+    private fun receive(message: JSONObject) {
+        val id = message.optInt("id")
+        when (message.getString("name")) {
+            "ready" -> {
+                tell("insets", insets)
+                tellTheme(resources.configuration)
+                address?.let { tell("address", it) }
+                address = null
+            }
+            "fetch" -> inBackground(id) {
+                val headers = message.getJSONObject("headers")
+                val answer = Net.fetch(
+                    message.getString("method"), message.getString("url"), headers.keys().asSequence().associateWith(headers::getString),
+                    if (message.has("body")) Base64.decode(message.getString("body"), Base64.NO_WRAP) else null
+                )
+                JSONObject().put("status", answer.status).put("type", answer.type).put("body", Base64.encodeToString(answer.body, Base64.NO_WRAP))
+            }
+            "token" -> tokens.make(message.getString("script")) { answer(id, it) }
+            "open" -> openOutside(Uri.parse(message.getString("url")))
+            "share" -> startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, message.getString("text")), null))
+            "awake" -> if (message.getBoolean("on")) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            "bars" -> showBarIcons(dark = message.getBoolean("darkIcons"))
+            "playback" -> showPlayback(message.optJSONObject("state"))
+            "pip" -> startPip()
+            "update" -> inBackground(id) { updater.install(message.getString("url")) }
+        }
+    }
+
+    private fun inBackground(id: Int, work: () -> Any?) = requests.execute {
+        val result = runCatching(work)
+        runOnUiThread { answer(id, result) }
+    }
+
+    private fun answer(id: Int, result: Result<Any?>) {
+        val message = JSONObject().put("id", id)
+        result.fold({ message.put("result", it ?: JSONObject.NULL) }, { message.put("error", it.message ?: it.javaClass.simpleName) })
+        toPage?.postMessage(message.toString())
+    }
+
+    private fun tell(event: String, data: Any) {
+        toPage?.postMessage(JSONObject().put("event", event).put("data", data).toString())
+    }
+
+    // #endregion
+    // #region Screen
+
+    private fun applyInsets(all: WindowInsets) {
+        val scale = resources.displayMetrics.density
+        val sides: List<Int>
+        val keyboard: Int
+        if (Build.VERSION.SDK_INT >= 30) {
+            val bars = all.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+            sides = listOf(bars.top, bars.right, bars.bottom, bars.left)
+            keyboard = all.getInsets(WindowInsets.Type.ime()).bottom
+        } else @Suppress("DEPRECATION") {
+            sides = listOf(all.systemWindowInsetTop, all.systemWindowInsetRight, all.stableInsetBottom, all.systemWindowInsetLeft)
+            keyboard = all.systemWindowInsetBottom.takeIf { it > all.stableInsetBottom } ?: 0
+        }
+
+        // The page ends above the keyboard, so that the field in it stays visible
+        (page.layoutParams as FrameLayout.LayoutParams).let {
+            if (it.bottomMargin != keyboard) { it.bottomMargin = keyboard; page.requestLayout() }
+        }
+        insets = JSONObject()
+            .put("top", sides[0] / scale).put("right", sides[1] / scale)
+            .put("bottom", if (keyboard > 0) 0 else sides[2] / scale).put("left", sides[3] / scale)
+            .put("keyboard", keyboard > 0)
+        tell("insets", insets)
+    }
+
+    private fun tellTheme(configuration: Configuration) =
+        tell("theme", if (configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES) "dark" else "light")
+
+    private fun showBarIcons(dark: Boolean) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            val both = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+            window.insetsController?.setSystemBarsAppearance(if (dark) both else 0, both)
+        } else @Suppress("DEPRECATION") {
+            val both = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+            window.decorView.systemUiVisibility = window.decorView.systemUiVisibility.let { if (dark) it or both else it and both.inv() }
+        }
+    }
+
+    override fun onConfigurationChanged(configuration: Configuration) {
+        super.onConfigurationChanged(configuration)
+        tellTheme(configuration)
+    }
+
+    private inner class Chrome : WebChromeClient() {
+        override fun onShowCustomView(view: View, callback: CustomViewCallback) {
+            if (fullscreen != null) return callback.onCustomViewHidden()
+            fullscreen = view to callback
+            root.addView(view)
+            requestedOrientation = if (shape.toFloat() > 1) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
+            showBars(false)
+        }
+
+        override fun onHideCustomView() {
+            fullscreen?.let { root.removeView(it.first) } ?: return
+            fullscreen = null
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            showBars(true)
+        }
+    }
+
+    private fun showBars(shown: Boolean) {
+        if (Build.VERSION.SDK_INT >= 30) window.insetsController?.run {
+            systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            if (shown) show(WindowInsets.Type.systemBars()) else hide(WindowInsets.Type.systemBars())
+        } else @Suppress("DEPRECATION") {
+            val hidden = View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+            window.decorView.systemUiVisibility = window.decorView.systemUiVisibility.let { if (shown) it and hidden.inv() else it or hidden }
+        }
+    }
+
+    /** The page closes what is open or goes back. Without anything left there the app goes to the background, where the sound goes on. */
+    private fun goBack() {
+        fullscreen?.let { return it.second.onCustomViewHidden() }
+        page.evaluateJavascript("window.phonetubeBack?.() ?? false") { if (it != "true") moveTaskToBack(true) }
+    }
+
+    @Deprecated("Used before Android 13")
+    @SuppressLint("GestureBackNavigation", "MissingSuperCall")
+    override fun onBackPressed() = goBack()
+
+    // #endregion
+    // #region Playback
+
+    private fun showPlayback(state: JSONObject?) {
+        playing = state?.optBoolean("playing") == true
+        val width = state?.optInt("width") ?: 0
+        val height = state?.optInt("height") ?: 0
+        // Android takes only shapes between these two
+        if (width > 0 && height > 0) shape = (width.toFloat() / height).let { if (it > 2.39f) Rational(239, 100) else if (it < 0.42f) Rational(42, 100) else Rational(width, height) }
+
+        if (Build.VERSION.SDK_INT >= 31) setPictureInPictureParams(pipParams().setAutoEnterEnabled(playing).build())
+        if (playing && Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            val asked = getPreferences(MODE_PRIVATE)
+            if (!asked.getBoolean("askedNotifications", false)) {
+                asked.edit().putBoolean("askedNotifications", true).apply()
+                requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1)
+            }
+        }
+        PlaybackService.show(this, state)
+    }
+
+    private fun pipParams() = PictureInPictureParams.Builder().setAspectRatio(shape)
+
+    private fun startPip() = runCatching { enterPictureInPictureMode(pipParams().build()) }
+
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        if (playing && Build.VERSION.SDK_INT < 31) startPip()
+    }
+
+    override fun onPictureInPictureModeChanged(active: Boolean, configuration: Configuration) {
+        super.onPictureInPictureModeChanged(active, configuration)
+        tell("pip", active)
+    }
+
+    // #endregion
+    // #region Addresses
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        addressOf(intent)?.let { tell("address", it) }
+    }
+
+    /** A link that was opened with this app, or a shared text with a link in it */
+    private fun addressOf(intent: Intent): String? = when (intent.action) {
+        Intent.ACTION_VIEW -> intent.dataString
+        Intent.ACTION_SEND -> intent.getStringExtra(Intent.EXTRA_TEXT)?.let { Regex("""https://\S+""").find(it)?.value }
+        else -> null
+    }
+
+    private fun openOutside(url: Uri) {
+        if (url.scheme !in listOf("https", "http", "mailto")) return
+        val intent = Intent(Intent.ACTION_VIEW, url)
+        // A link to YouTube would come back to this app
+        if (Build.VERSION.SDK_INT >= 24 && url.host?.endsWith("youtube.com") == true) {
+            startActivity(Intent.createChooser(intent, null).putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(componentName)))
+            return
+        }
+        try { startActivity(intent) } catch (_: ActivityNotFoundException) { }
+    }
+
+    // #endregion
+}

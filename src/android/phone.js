@@ -1,0 +1,29 @@
+/** What the pages need on a phone, for App.vue */
+
+import { watchEffect } from 'vue'
+import { send } from './bridge'
+import { isVideoOpen, pageRoute } from './navigation'
+import './phone.css'
+import './sheets'
+
+export { pageLocation, pageRoute } from './navigation'
+export { default as WatchLayer } from './WatchLayer.vue'
+
+// A tall short fills the screen. The size of a video is not known to CSS
+document.addEventListener('loadedmetadata', ({ target }) => {
+  target.classList.toggle('tall', target.videoHeight > target.videoWidth * 1.5)
+}, true)
+
+const isDark = (element) => getComputedStyle(element).getPropertyValue('--menu-color').trim() !== '#fff'
+
+// The icons of the status bar are white above a video
+watchEffect(() => {
+  const isAboveVideo = isVideoOpen.value || pageRoute.path.startsWith('/shorts')
+  document.documentElement.classList.toggle('aboveVideo', isAboveVideo)
+  document.documentElement.classList.toggle('shortsPage', !isVideoOpen.value && pageRoute.path.startsWith('/shorts'))
+  send('bars', { darkIcons: !isAboveVideo && !isDark(document.body) })
+}, { flush: 'post' })
+
+// After a change of the theme
+new MutationObserver(() => send('bars', { darkIcons: !document.documentElement.classList.contains('aboveVideo') && !isDark(document.body) }))
+  .observe(document.body, { attributeFilter: ['class', 'data-system-theme'] })

@@ -1,0 +1,52 @@
+/**
+ * Messages between the page and the Android part of the app (MainActivity.kt).
+ * `phonetubeAndroid` is there only for the page itself, not for the frame that runs YouTube's script.
+ */
+
+const native = window.phonetubeAndroid
+/** @type {Map<number, {resolve: (result: any) => void, reject: (error: Error) => void}>} */
+const waiting = new Map()
+/** @type {Record<string, (data: any) => void>} */
+const listeners = {}
+let lastId = 0
+
+native.onmessage = ({ data }) => {
+  const { id, event, data: eventData, result, error } = JSON.parse(data)
+  if (event) {
+    listeners[event]?.(eventData)
+    return
+  }
+
+  const { resolve, reject } = waiting.get(id)
+  waiting.delete(id)
+  if (error === undefined) { resolve(result) } else { reject(new Error(error)) }
+}
+
+/**
+ * @param {string} name
+ * @param {object} [parameters]
+ */
+export function send(name, parameters) {
+  native.postMessage(JSON.stringify({ name, ...parameters }))
+}
+
+/**
+ * @param {string} name
+ * @param {object} [parameters]
+ * @returns {Promise<any>}
+ */
+export function ask(name, parameters) {
+  return new Promise((resolve, reject) => {
+    const id = ++lastId
+    waiting.set(id, { resolve, reject })
+    send(name, { id, ...parameters })
+  })
+}
+
+/**
+ * @param {'insets' | 'theme' | 'address' | 'pip' | 'media' | 'shown'} event
+ * @param {(data: any) => void} listener
+ */
+export function listen(event, listener) {
+  listeners[event] = listener
+}

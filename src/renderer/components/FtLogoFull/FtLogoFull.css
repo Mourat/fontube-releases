@@ -1,0 +1,4 @@
+.logoFull {
+  aspect-ratio: 105 / 20;
+  background: var(--logo-image) center / contain no-repeat;
+}

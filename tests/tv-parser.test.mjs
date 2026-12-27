@@ -1,0 +1,87 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { test } from 'node:test'
+
+import { parseAddToPlaylist, parseLikeStatus, parseTvPage } from '../src/renderer/helpers/api/tv-parser.js'
+
+const tile = (onSelectCommand, title, lines, extra = {}) => ({
+  tileRenderer: {
+    onSelectCommand,
+    metadata: {
+      tileMetadataRenderer: {
+        title: { simpleText: title },
+        lines: lines.map(items => ({ lineRenderer: { items: items.map(simpleText => ({ lineItemRenderer: { text: { simpleText } } })) } }))
+      }
+    },
+    ...extra
+  }
+})
+const badge = (style, simpleText) => ({
+  header: { tileHeaderRenderer: { thumbnailOverlays: [{ thumbnailOverlayTimeStatusRenderer: { style, text: { simpleText } } }] } }
+})
+
+test('reads a video', () => {
+  const [video] = parseTvPage(tile({ watchEndpoint: { videoId: 'a' } }, 'Title', [['24 Hours', ' \u00A0 ', '1.2M', '3 years ago']], {
+    ...badge('DEFAULT', '1:02:03'),
+    onLongPressCommand: { showMenuCommand: { menu: { navigationEndpoint: { browseEndpoint: { browseId: 'UC1' } } } } }
+  })).videos
+
+  assert.deepEqual(video, {
+    type: 'video',
+    isShort: false,
+    videoId: 'a',
+    title: 'Title',
+    author: '24 Hours',
+    authorId: 'UC1',
+    viewCount: 1200000,
+    publishedText: '3 years ago',
+    lengthSeconds: 3723,
+    liveNow: false,
+    isUpcoming: false,
+    percentWatched: undefined
+  })
+})
+
+test('tells shorts, playlists and channels apart', () => {
+  const page = parseTvPage([
+    tile({ reelWatchEndpoint: { videoId: 's' } }, 'Short', [['5K views']]),
+    tile({ browseEndpoint: { browseId: 'VLPL1' } }, 'List', [['Someone', '12 videos']], { contentType: 'TILE_CONTENT_TYPE_PLAYLIST' }),
+    { tabRenderer: { title: 'All', endpoint: { browseEndpoint: { browseId: 'FEsubscriptions' } } } },
+    { tabRenderer: { title: 'Channel', endpoint: { browseEndpoint: { browseId: 'UC2' } }, thumbnail: { thumbnails: [{ url: 'x' }] } } }
+  ])
+
+  assert.equal(page.videos.length, 1)
+  assert.equal(page.videos[0].isShort, true)
+  assert.equal(page.videos[0].author, '')
+  assert.equal(page.videos[0].viewCount, 5000)
+  assert.deepEqual(page.playlists, [{ type: 'playlist', playlistId: 'PL1', title: 'List', thumbnail: '', channelName: 'Someone', videoCount: 12 }])
+  assert.deepEqual(page.channels, [{ id: 'UC2', name: 'Channel', thumbnail: 'x' }])
+})
+
+test('prefers the next part of the page to that of a shelf', () => {
+  const next = continuation => ({ continuations: [{ nextContinuationData: { continuation } }] })
+
+  assert.equal(parseTvPage({ list: { contents: [{ shelfRenderer: next('row') }], deep: { deeper: next('page') } } }).continuation, 'page')
+  assert.equal(parseTvPage({ list: { contents: [{ shelfRenderer: next('row') }] } }).continuation, 'row')
+  assert.equal(parseTvPage({}).continuation, null)
+})
+
+test('reads a page as YouTube sends it', () => {
+  const { videos, continuation } = parseTvPage(JSON.parse(readFileSync(new URL('data/tv-live.json', import.meta.url), 'utf-8')))
+
+  assert.ok(videos.length >= 6)
+  assert.ok(videos.some(video => video.liveNow) && videos.some(video => video.isUpcoming))
+  assert.ok(videos.every(video => video.title && video.author && video.authorId))
+  assert.ok(continuation)
+})
+
+test('reads the like', () => {
+  assert.equal(parseLikeStatus({ a: [{ likeButtonRenderer: { likeStatus: 'LIKE' } }] }), 'LIKE')
+})
+
+test('reads which playlists have the video', () => {
+  const option = (playlistId, containsSelectedVideos) => ({ playlistAddToOptionRenderer: { playlistId, title: { simpleText: playlistId }, containsSelectedVideos } })
+  const data = { contents: [{ addToPlaylistRenderer: { playlists: [option('WL', 'ALL'), option('PL1', 'NONE')] } }] }
+
+  assert.deepEqual(parseAddToPlaylist(data), [{ playlistId: 'WL', title: 'WL', added: true }, { playlistId: 'PL1', title: 'PL1', added: false }])
+})
