@@ -1,5 +1,6 @@
 /** The same functions as src/preload/interface.js gives the pages on a computer. This file runs before the pages. */
 
+import './decoders'
 import './media'
 import { ask, listen, send } from './bridge'
 import { findRelease } from './update'

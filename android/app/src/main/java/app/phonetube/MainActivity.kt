@@ -112,6 +112,7 @@ class MainActivity : Activity() {
                 tellTheme(resources.configuration)
                 address?.let { tell("address", it) }
                 address = null
+                tokens.prepare()
             }
             "fetch" -> inBackground(id) {
                 val headers = message.getJSONObject("headers")
