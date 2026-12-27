@@ -110,7 +110,7 @@ watchChange(layer, (element) => {
       target.closest('.videoArea') !== null && target.closest('.shaka-seek-bar-container, .shaka-overflow-menu, .shaka-settings-menu') === null,
     onMove: (distance) => { element.style.transform = `translateY(${Math.max(distance, 0)}px)` },
     onEnd: (distance, speed) => {
-      if (distance > 120 || speed > 0.5) {
+      if (distance > 60 || speed > 0.3) {
         shrinkVideo()
         // The way back through the history takes a moment
         setTimeout(() => { element.style.transform = '' }, 60)
