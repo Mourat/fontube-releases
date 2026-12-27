@@ -780,8 +780,21 @@ function getPlayerConfig(format, useAutoQuality = false) {
       enabled: useAutoQuality,
 
       // This only affects the "auto" quality, users can still manually select whatever quality they want.
-      restrictToElementSize: true
+      restrictToElementSize: useAutoQuality,
+
+      // The first piece of the video is asked for before `setDashQuality` can select anything.
+      // In another quality it would be thrown away, and the video would start later
+      ...useAutoQuality || format !== 'dash'
+        ? {}
+        : {
+            useNetworkInformation: false,
+            defaultBandwidthEstimate: 1e12,
+            restrictions: { maxHeight: defaultQuality.value, maxWidth: Math.ceil(defaultQuality.value * 16 / 9) }
+          }
     },
+
+    // The sound of the author, not "Stable Volume" or a dubbed one
+    preferredAudio: [{ role: 'main' }],
 
     // Prioritise variants that are predicted to play:
     // - `smooth`: without dropping frames
@@ -1559,7 +1572,8 @@ function setDashQuality(quality, audioBandwidth, label) {
 
     chosenVariant = findMostSimilarAudioBandwidth(matches, audioBandwidth)
   } else {
-    chosenVariant = matches[0]
+    // The one that plays already can differ from the first one only in the sound
+    chosenVariant = matches.find(({ active, height }) => active && height === matches[0].height) ?? matches[0]
   }
 
   player.selectVariantTrack(chosenVariant)
@@ -3072,6 +3086,8 @@ async function performFirstLoad() {
  */
 async function handleLoaded() {
   hasLoaded.value = true
+  // The limits of the start would hold back the "auto" quality later
+  player.configure({ abr: { restrictToElementSize: true, restrictions: { maxHeight: Infinity, maxWidth: Infinity } } })
   emit('loaded')
 
   // ideally we would set this in the `streaming` event handler, but for HLS this is only set to true after the loaded event fires.
