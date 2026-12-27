@@ -171,6 +171,7 @@ onMounted(async () => {
     }
 
     dataReady.value = true
+    if (process.env.IS_ANDROID) { require('../android/phone').prepareShorts() }
   })
 
   if (route.path === '/') {

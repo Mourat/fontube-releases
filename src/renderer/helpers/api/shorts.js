@@ -10,6 +10,12 @@ let continuation = null
 /** The shorts that YouTube has sent but the user has not seen yet: the next start shows one without a request */
 const UNSEEN = 'shortsUnseen'
 
+/** The last short that the user has seen: the page without an address goes on after it */
+let last
+
+/** @type {Promise<string | undefined> | null} the short that waits for the user, see prepareFirstShort() */
+let first = null
+
 /** @returns {Promise<string[]>} */
 async function loadMore() {
   continuation ??= localStorage.getItem(PLACE)
@@ -50,13 +56,25 @@ async function loadMore() {
  * @returns {Promise<string | undefined>}
  */
 export async function getNearShort(current, step, watched) {
-  if (current && !queue.includes(current)) { queue.push(current) }
+  if (!current && first) {
+    const ready = first
+    first = null
+    try { return await ready } catch { /* the usual way then */ }
+  }
+
+  // A short from another page comes before the one that is ready
+  if (current && !queue.includes(current)) { first ? queue.unshift(current) : queue.push(current) }
+  if (current) {
+    first = null
+    last = current
+  }
+
   if (!current && queue.length === 0) {
     queue.push(...JSON.parse(localStorage.getItem(UNSEEN) ?? '[]').filter(id => !watched[id]))
     if (queue.length > 0) { return queue[0] }
   }
 
-  const index = (current ? queue.indexOf(current) : queue.length - 1) + step
+  const index = queue.indexOf(current ?? last) + step
   const seen = []
   // The first answers hold a single short, and all of an answer can be watched, so one request can be too little
   for (let i = 0; index >= queue.length && i < 5; i++) {
@@ -67,6 +85,17 @@ export async function getNearShort(current, step, watched) {
 
   if (step === 1) { localStorage.setItem(UNSEEN, JSON.stringify(queue.slice(index))) }
   return queue[index]
+}
+
+/**
+ * Gets the first short ready while the user looks at another page
+ * @param {Record<string, object>} watched
+ * @param {(id: string) => Promise<object>} load
+ */
+export function prepareFirstShort(watched, load) {
+  if (first || queue.length > 0) { return }
+  first = getNearShort(undefined, 1, watched)
+  first.then(id => { if (id) { preloadShort(id, load) } }, () => { first = null })
 }
 
 /** @param {string} videoId */

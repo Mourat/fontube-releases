@@ -1,4 +1,3 @@
-import { buildSabrFormat } from 'googlevideo/utils'
 import { defineComponent, shallowRef } from 'vue'
 import { isNavigationFailure, NavigationFailureType, useRoute } from 'vue-router'
 import { mapActions, mapMutations } from 'vuex'
@@ -38,6 +37,8 @@ import {
   parseLocalWatchNextVideo
 } from '../../helpers/api/local'
 import { preloadShort, takePreloadedShort } from '../../helpers/api/shorts'
+import { loadShort } from '../../helpers/api/load-short'
+import { getSabrData, getSabrFormats, hasSabr } from '../../helpers/player/sabr-start'
 import {
   convertInvidiousToLocalFormat,
   generateInvidiousDashManifestLocally,
@@ -61,7 +62,8 @@ import { useI18n } from 'vue-i18n'
  *     osName: string,
  *     osVersion: string
  *   },
- *   formats: import('googlevideo/shared-types').SabrFormat[]
+ *   formats: import('googlevideo/shared-types').SabrFormat[],
+ *   session?: import('../../helpers/player/SabrSchemePlugin').SabrSession the start of the video, loaded in advance
  * }} SabrData
  */
 
@@ -997,10 +999,7 @@ export default defineComponent({
               })
               ?.projection_type ?? null
 
-            if (
-              videoInfo.info.streaming_data?.server_abr_streaming_url &&
-              videoInfo.info.player_config.media_common_config.media_ustreamer_request_config
-            ) {
+            if (hasSabr(result)) {
               const storyboards = storyboard
                 ? [{
                     templateUrl: storyboard.template_url,
@@ -1602,7 +1601,7 @@ export default defineComponent({
 
     /** @param {string} id */
     preloadShort: function (id) {
-      if (process.env.SUPPORTS_LOCAL_API && this.backendPreference === 'local') { preloadShort(id, getLocalVideoInfo) }
+      if (process.env.SUPPORTS_LOCAL_API && this.backendPreference === 'local') { preloadShort(id, loadShort) }
     },
 
     /** One more request to YouTube, so only for a short that the user really watches */
@@ -1856,50 +1855,11 @@ export default defineComponent({
      * @param {import('../../helpers/player/SabrManifestParser').SabrManifest['storyboards']} storyboards
      */
     createLocalSabrManifest: function (videoInfo, poToken, clientInfo, storyboards) {
-      const url = new URL(videoInfo.streaming_data.server_abr_streaming_url)
-      url.searchParams.set('alr', 'yes')
-      url.searchParams.set('cpn', videoInfo.cpn)
-
-      this.sabrData = {
-        url: url.toString(),
-        poToken,
-        ustreamerConfig: videoInfo.player_config.media_common_config.media_ustreamer_request_config.video_playback_ustreamer_config,
-        clientInfo,
-        formats: videoInfo.streaming_data.adaptive_formats.map(buildSabrFormat)
-      }
+      this.sabrData = getSabrData(videoInfo, poToken, clientInfo)
 
       /** @type {import('../../helpers/player/SabrManifestParser').SabrManifest} */
       const sabrManifest = {
-        // Different formats have different durations and
-        // use of slightly longer duration in PresentationTimeline causes player to stuck at the end
-        duration: Math.min(...videoInfo.streaming_data.adaptive_formats.map(f => f.approx_duration_ms)) / 1000,
-        formats: videoInfo.streaming_data.adaptive_formats.map((format) => ({
-          itag: format.itag,
-          lastModified: format.last_modified_ms,
-          mimeType: format.mime_type,
-          xtags: format.xtags,
-          bitrate: format.bitrate,
-          initRange: format.init_range,
-          indexRange: format.index_range,
-          width: format.width,
-          height: format.height,
-          frameRate: format.fps,
-          quality: format.quality,
-          language: format.language,
-          audioSampleRate: format.audio_sample_rate,
-          audioChannels: format.audio_channels,
-          isDrc: format.is_drc,
-          isVoiceBoost: format.is_vb,
-          isOriginal: format.is_original,
-          isDubbed: format.is_dubbed,
-          isAutoDubbed: format.is_auto_dubbed,
-          isDescriptive: format.is_descriptive,
-          isSecondary: format.is_secondary,
-          spatialAudio: !!format.spatial_audio_type,
-          label: format.audio_track?.display_name,
-          colorTransferCharacteristics: format.color_info?.transfer_characteristics,
-          colorPrimaries: format.color_info?.primaries
-        })),
+        ...getSabrFormats(videoInfo),
         captions: this.captions,
         chapters: this.videoChapters,
         storyboards

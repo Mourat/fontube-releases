@@ -1,6 +1,9 @@
 /** What the pages need on a phone, for App.vue */
 
 import { watchEffect } from 'vue'
+import { loadShort } from '../renderer/helpers/api/load-short'
+import { prepareFirstShort } from '../renderer/helpers/api/shorts'
+import store from '../renderer/store/index'
 import { send } from './bridge'
 import { isVideoOpen, pageRoute } from './navigation'
 import './phone.css'
@@ -8,6 +11,17 @@ import './sheets'
 
 export { pageLocation, pageRoute } from './navigation'
 export { default as WatchLayer } from './WatchLayer.vue'
+
+/** The first page comes first */
+const SHORTS_DELAY = 3000
+
+/** One request more at each start, and the Shorts open at once */
+export function prepareShorts() {
+  setTimeout(() => {
+    const isBusy = isVideoOpen.value || pageRoute.path.startsWith('/shorts')
+    if (!isBusy && store.getters.getBackendPreference === 'local') { prepareFirstShort(store.getters.getHistoryCacheById, loadShort) }
+  }, SHORTS_DELAY)
+}
 
 // A tall short fills the screen. The size of a video is not known to CSS
 document.addEventListener('loadedmetadata', ({ target }) => {

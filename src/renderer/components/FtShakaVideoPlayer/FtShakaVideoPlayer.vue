@@ -171,6 +171,7 @@ import {
   copyToClipboard,
 } from '../../helpers/utils.js'
 import { MANIFEST_TYPE_SABR } from '../../helpers/player/SabrManifestParser.js'
+import { rememberFormats } from '../../helpers/player/sabr-start'
 import { setupSabrScheme } from '../../helpers/player/SabrSchemePlugin.js'
 
 const props = defineProps({
@@ -3097,6 +3098,7 @@ async function handleLoaded() {
 
   if (process.env.SUPPORTS_LOCAL_API && props.format !== 'legacy' && props.manifestMimeType === MANIFEST_TYPE_SABR) {
     sabrManifest = player.getManifest()
+    if (props.isShort && props.format === 'dash') { rememberFormats(player.getVariantTracks().find(track => track.active)) }
   }
 
   // For SABR we include the thumbnails, chapters and subtitles in the manifest

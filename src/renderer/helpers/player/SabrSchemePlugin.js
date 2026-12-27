@@ -670,6 +670,246 @@ async function doRequest(
 }
 
 /**
+ * What the server and the player know about each other during one video
+ * @typedef {ReturnType<typeof createSabrSession>} SabrSession
+ */
+
+/** @param {import('../../views/Watch/Watch').SabrData} sabrData */
+export function createSabrSession(sabrData) {
+  return {
+    isUsed: false,
+    poToken: base64ToU8(sabrData.poToken),
+    videoPlaybackUstreamerConfig: base64ToU8(sabrData.ustreamerConfig),
+    clientInfo: deepCopy(sabrData.clientInfo),
+    eventEmitter: new EventEmitterLike(),
+
+    /**
+     * Caches the init data until the video ends
+     * that way changing qualities and between audio and DASH
+     * doesn't have to fetch the init data and segment index again
+     * @type {Map<string, Uint8Array>}
+     */
+    initDataCache: new Map(),
+
+    /**
+     * Pieces that were asked for before the player exists, by their address
+     * @type {Map<string, Promise<shaka.extern.Response>>}
+     */
+    early: new Map(),
+
+    /** @type {SabrStreamState} */
+    sabrStreamState: {
+      sabrUrl: sabrData.url,
+      activeSabrContextTypes: new Set(),
+      sabrContexts: new Map(),
+      nextRequestPolicy: undefined,
+      playerReloadRequested: false,
+      requestNumber: 0,
+    }
+  }
+}
+
+/**
+ * @param {SabrSession} session
+ * @param {string} uri
+ * @param {shaka.extern.Request} request
+ * @param {shaka.net.NetworkingEngine.RequestType} requestType
+ * @param {shaka.extern.HeadersReceived} headersReceived
+ * @param {{
+ *   audioFormatId: import('googlevideo/protos').FormatId,
+ *   videoFormatId: import('googlevideo/protos').FormatId,
+ *   bufferedRanges: import('googlevideo/protos').BufferedRange[],
+ *   bandwidthEstimate: number,
+ *   playbackRate: number,
+ *   width: number,
+ *   height: number,
+ *   drcEnabled: boolean,
+ *   enableVoiceBoost: boolean
+ * }} choice
+ * @param {Promise<shaka.extern.Response>} [early]
+ */
+function startRequest(session, uri, request, requestType, headersReceived, choice, early) {
+  const { sabrStreamState, initDataCache, eventEmitter, poToken, clientInfo, videoPlaybackUstreamerConfig } = session
+  const url = new URL(uri)
+  const isInit = url.searchParams.has('init')
+  const streamIsAudio = url.pathname === 'audio'
+  const streamIsVideo = url.pathname === 'video'
+
+  let playerTimeMs = '0'
+
+  if (url.searchParams.has('startTimeMs')) {
+    playerTimeMs = url.searchParams.get('startTimeMs')
+  }
+
+  const { audioFormatId, videoFormatId, bufferedRanges, drcEnabled, enableVoiceBoost } = choice
+  const resolution = streamIsVideo ? parseInt(url.searchParams.get('resolution')) : undefined
+
+  const { sabrContexts, unsentSabrContexts } = prepareSabrContexts(sabrStreamState)
+
+  /** @type {VideoPlaybackAbrRequest} */
+  const requestData = {
+    clientAbrState: {
+      bandwidthEstimate: String(Math.round(choice.bandwidthEstimate)),
+      timeSinceLastManualFormatSelectionMs: streamIsVideo ? '0' : undefined,
+      stickyResolution: resolution,
+      lastManualSelectedResolution: resolution,
+      playbackRate: choice.playbackRate,
+      enabledTrackTypesBitfield: streamIsAudio ? 1 : 0,
+      drcEnabled,
+      enableVoiceBoost,
+      playerTimeMs,
+      clientViewportWidth: choice.width,
+      clientViewportHeight: choice.height,
+      clientViewportIsFlexible: false
+    },
+    selectedAudioFormatIds: [audioFormatId],
+    selectedVideoFormatIds: [videoFormatId],
+    selectedCaptionFormatIds: [],
+    initializationFormatIds: isInit ? [] : [audioFormatId, videoFormatId],
+    bufferedRanges,
+    streamerContext: {
+      poToken,
+      clientInfo,
+      sabrContexts,
+      unsentSabrContexts,
+      playbackCookie: sabrStreamState.nextRequestPolicy?.playbackCookie,
+    },
+    ssapPlaybackInfos: [],
+    field1000: [],
+    videoPlaybackUstreamerConfig,
+    partialSegments: [],
+  }
+
+  let body
+
+  try {
+    body = VideoPlaybackAbrRequest.encode(requestData).finish()
+  } catch (error) {
+    console.error('Invalid VideoPlaybackAbrRequest data', requestData)
+    throw error
+  }
+
+  const sequenceNumber = parseInt(url.searchParams.get('sq'))
+
+  /**
+   * Stores whatever state that should be updated across the whole "session"
+   * @type {OperationInputs}
+   */
+  const opInputs = {
+    uri,
+    request,
+    requestType,
+    headersReceived,
+
+    formatIdString: url.searchParams.get('formatId'),
+    isInit,
+    sequenceNumber,
+  }
+
+  const abortController = new AbortController()
+
+  /** @type {RequestInit} */
+  const init = {
+    body,
+    method: 'POST',
+    headers: {
+      ...CONTENT_TYPE,
+      'accept-encoding': 'identity',
+      accept: 'application/vnd.yt-ump',
+    },
+    signal: abortController.signal,
+  }
+
+  /**
+   * Stores whatever state that should be updated across the whole "session"
+   * @type {AbortStatus}
+   */
+  const abortStatus = {
+    cancelled: false,
+    timedOut: false,
+    finished: false,
+  }
+
+  const timeoutMs = request.retryParameters.timeout
+  let timeoutController = null
+  if (timeoutMs) {
+    timeoutController = createTimeoutController(() => {
+      abortStatus.timedOut = true
+      abortController.abort()
+    }, timeoutMs)
+  }
+
+  /**
+   * Stores whatever state that should be updated across the whole "session"
+   * @type {CurrentState}
+   */
+  const currentState = {
+    initDataCache,
+    abrRequest: requestData,
+    requestInit: init,
+    abortStatus: abortStatus,
+    abortController,
+    sabrStreamState,
+    timeoutController,
+    eventEmitter,
+    cumulativeBackOffTimeMs: 0,
+    cumulativeBackOffRequested: 0,
+    cumulativeRetryDueToNextRequestPolicy: 0,
+  }
+
+  const send = () => doRequest(opInputs, currentState)
+  const pendingRequest = early
+    ? early.then(({ data }) => ({ uri, originalUri: uri, data, status: 200, headers: {}, fromCache: true, originalRequest: request }), send)
+    : send()
+
+  const op = new AbortableOperation(pendingRequest, () => {
+    abortStatus.cancelled = true
+    abortController.abort()
+    return Promise.resolve()
+  })
+
+  if (timeoutController) {
+    op.finally(() => {
+      timeoutController.clearTimeout()
+    })
+  }
+  return op
+}
+
+const EARLY_TIMEOUT = 30_000
+
+/**
+ * The same request that the player would send, before there is a player
+ * @param {SabrSession} session
+ * @param {string} uri
+ * @param {[string, string]} formatIds of the sound and of the picture
+ * @returns {Promise<shaka.extern.Response>}
+ */
+export function requestEarly(session, uri, [audioFormatId, videoFormatId]) {
+  const { promise } = startRequest(
+    session,
+    uri,
+    { uris: [uri], retryParameters: { timeout: EARLY_TIMEOUT } },
+    shaka.net.NetworkingEngine.RequestType.SEGMENT,
+    () => {},
+    {
+      audioFormatId: formatIdFromString(audioFormatId),
+      videoFormatId: formatIdFromString(videoFormatId),
+      bufferedRanges: [],
+      // As the player says before it has measured anything, see getPlayerConfig()
+      bandwidthEstimate: 1e12,
+      playbackRate: 1,
+      width: Math.round(window.innerWidth * devicePixelRatio),
+      height: Math.round(window.innerHeight * devicePixelRatio),
+      drcEnabled: false,
+      enableVoiceBoost: false
+    }
+  )
+  session.early.set(uri, promise)
+  return promise
+}
+
+/**
  * @param {import('../../views/Watch/Watch').SabrData} sabrData
  * @param {() => shaka.Player} getPlayer
  * @param {() => shaka.extern.Manifest} getManifest
@@ -678,29 +918,12 @@ async function doRequest(
  * @return SabrStream
  */
 export function setupSabrScheme(sabrData, getPlayer, getManifest, playerWidth, playerHeight) {
-  const eventEmitter = new EventEmitterLike()
-
-  /**
-   * Caches the init data until the video ends
-   * that way changing qualities and between audio and DASH
-   * doesn't have to fetch the init data and segment index again
-   * @type {Map<string, Uint8Array>}
-   */
-  const initDataCache = new Map()
-
-  const poToken = base64ToU8(sabrData.poToken)
-  const videoPlaybackUstreamerConfig = base64ToU8(sabrData.ustreamerConfig)
-  const clientInfo = deepCopy(sabrData.clientInfo)
-
-  /** @type {SabrStreamState} */
-  const sabrStreamState = {
-    sabrUrl: sabrData.url,
-    activeSabrContextTypes: new Set(),
-    sabrContexts: new Map(),
-    nextRequestPolicy: undefined,
-    playerReloadRequested: false,
-    requestNumber: 0,
-  }
+  // The one that has got the start of the video already serves the first player only
+  const session = sabrData.session && !sabrData.session.isUsed ? sabrData.session : createSabrSession(sabrData)
+  session.isUsed = true
+  // Asked for again, the server says it again, and then somebody listens
+  session.sabrStreamState.playerReloadRequested = false
+  const { initDataCache, eventEmitter } = session
 
   shaka.net.NetworkingEngine.registerScheme('sabr', (uri, request, requestType, _progressUpdated, headersReceived, _config) => {
     // lazily fetch it as the variable is only set after setupSabrScheme is called
@@ -769,150 +992,26 @@ export function setupSabrScheme(sabrData, getPlayer, getManifest, playerWidth, p
       /** @__NOINLINE__ */ fillBufferedRanges(player, getManifest(), isAudioOnly, streamIsVideo, streamIsAudio, bufferedRanges, activeVariant)
     }
 
-    let playerTimeMs = '0'
+    const early = session.early.get(uri)
+    session.early.delete(uri)
 
-    if (url.searchParams.has('startTimeMs')) {
-      playerTimeMs = url.searchParams.get('startTimeMs')
-    }
-
-    const drcEnabled = url.searchParams.has('drc') || !!(activeVariant && activeVariant.audioRoles.includes('drc'))
-    const enableVoiceBoost = url.searchParams.has('vb') || !!(activeVariant && activeVariant.audioRoles.includes('vb'))
-
-    const resolution = streamIsVideo ? parseInt(url.searchParams.get('resolution')) : undefined
-
-    const { sabrContexts, unsentSabrContexts } = prepareSabrContexts(sabrStreamState)
-
-    /** @type {VideoPlaybackAbrRequest} */
-    const requestData = {
-      clientAbrState: {
-        bandwidthEstimate: String(Math.round(player.getStats().estimatedBandwidth)),
-        timeSinceLastManualFormatSelectionMs: streamIsVideo ? '0' : undefined,
-        stickyResolution: resolution,
-        lastManualSelectedResolution: resolution,
-        playbackRate: player.getPlaybackRate(),
-        enabledTrackTypesBitfield: streamIsAudio ? 1 : 0,
-        drcEnabled,
-        enableVoiceBoost,
-        playerTimeMs,
-        clientViewportWidth: playerWidth.value,
-        clientViewportHeight: playerHeight.value,
-        clientViewportIsFlexible: false
-      },
-      selectedAudioFormatIds: [audioFormatId],
-      selectedVideoFormatIds: [videoFormatId],
-      selectedCaptionFormatIds: [],
-      initializationFormatIds: isInit ? [] : [audioFormatId, videoFormatId],
+    return /** @__NOINLINE__ */ startRequest(session, uri, request, requestType, headersReceived, {
+      audioFormatId,
+      videoFormatId,
       bufferedRanges,
-      streamerContext: {
-        poToken,
-        clientInfo,
-        sabrContexts,
-        unsentSabrContexts,
-        playbackCookie: sabrStreamState.nextRequestPolicy?.playbackCookie,
-      },
-      ssapPlaybackInfos: [],
-      field1000: [],
-      videoPlaybackUstreamerConfig,
-      partialSegments: [],
-    }
-
-    let body
-
-    try {
-      body = VideoPlaybackAbrRequest.encode(requestData).finish()
-    } catch (error) {
-      console.error('Invalid VideoPlaybackAbrRequest data', requestData)
-      throw error
-    }
-
-    const sequenceNumber = parseInt(url.searchParams.get('sq'))
-
-    /**
-     * Stores whatever state that should be updated across the whole "session"
-     * @type {OperationInputs}
-     */
-    const opInputs = {
-      uri,
-      request,
-      requestType,
-      headersReceived,
-
-      formatIdString,
-      isInit,
-      sequenceNumber,
-    }
-
-    const abortController = new AbortController()
-
-    /** @type {RequestInit} */
-    const init = {
-      body,
-      method: 'POST',
-      headers: {
-        ...CONTENT_TYPE,
-        'accept-encoding': 'identity',
-        accept: 'application/vnd.yt-ump',
-      },
-      signal: abortController.signal,
-    }
-
-    /**
-     * Stores whatever state that should be updated across the whole "session"
-     * @type {AbortStatus}
-     */
-    const abortStatus = {
-      cancelled: false,
-      timedOut: false,
-      finished: false,
-    }
-
-    const timeoutMs = request.retryParameters.timeout
-    let timeoutController = null
-    if (timeoutMs) {
-      timeoutController = createTimeoutController(() => {
-        abortStatus.timedOut = true
-        abortController.abort()
-      }, timeoutMs)
-    }
-
-    /**
-     * Stores whatever state that should be updated across the whole "session"
-     * @type {CurrentState}
-     */
-    const currentState = {
-      initDataCache,
-      abrRequest: requestData,
-      requestInit: init,
-      abortStatus: abortStatus,
-      abortController,
-      sabrStreamState,
-      timeoutController,
-      eventEmitter,
-      cumulativeBackOffTimeMs: 0,
-      cumulativeBackOffRequested: 0,
-      cumulativeRetryDueToNextRequestPolicy: 0,
-    }
-
-    const pendingRequest = doRequest(opInputs, currentState)
-
-    const op = new AbortableOperation(pendingRequest, () => {
-      abortStatus.cancelled = true
-      abortController.abort()
-      return Promise.resolve()
-    })
-
-    if (timeoutController) {
-      op.finally(() => {
-        timeoutController.clearTimeout()
-      })
-    }
-
-    return op
+      bandwidthEstimate: player.getStats().estimatedBandwidth,
+      playbackRate: player.getPlaybackRate(),
+      width: playerWidth.value,
+      height: playerHeight.value,
+      drcEnabled: url.searchParams.has('drc') || !!(activeVariant && activeVariant.audioRoles.includes('drc')),
+      enableVoiceBoost: url.searchParams.has('vb') || !!(activeVariant && activeVariant.audioRoles.includes('vb'))
+    }, early)
   })
 
   const cleanup = () => {
     shaka.net.NetworkingEngine.unregisterScheme('sabr')
     initDataCache.clear()
+    session.early.clear()
   }
 
   return {
