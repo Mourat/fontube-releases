@@ -709,6 +709,7 @@ body {
   inset-block-start: 0;
   min-block-size: 56.25vi;
   position: sticky;
+
   /* The page scrolls with a finger that goes up. Down belongs to followDrag(), else Android takes it for a scroll and cancels it */
   touch-action: pan-down;
   z-index: 3;
@@ -1209,6 +1210,11 @@ body {
 
 /* #region Shorts */
 
+/* The picture of the short is there at once, and the bar would lie under the status bar */
+.shortsPage #app .pageLoadingBar {
+  display: none;
+}
+
 .shortsPage #app .app > .routerView {
   background-color: #000;
   margin-block: 0;
@@ -1219,6 +1225,7 @@ body {
 #app .videoLayout.shorts,
 #app .videoLayout.shorts.panelOpen {
   --short-block-size: calc(100vb - var(--inset-top) - var(--nav-size) - var(--inset-bottom));
+
   /* With a unit: calc() cannot add a bare 0 to 100%, and the next picture would cover the video */
   --short-gap: 0%;
 
