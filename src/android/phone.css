@@ -712,7 +712,33 @@ body {
 
   /* The page scrolls with a finger that goes up. Down belongs to followDrag(), else Android takes it for a scroll and cancels it */
   touch-action: pan-down;
+  transform-origin: 0 0;
   z-index: 3;
+}
+
+#app .flying .videoArea {
+  overflow: clip;
+}
+
+.watchLayer.flying {
+  --scrim-color: #f2f2f2;
+
+  overflow: hidden;
+}
+
+:is(.dark, .black, .system[data-system-theme*='dark']) .watchLayer.flying {
+  --scrim-color: #202020;
+}
+
+/* The background of the page below the picture. Always here: an animation cannot begin on what is not here yet */
+.watchLayer::after {
+  background-color: var(--bg-color);
+  content: '';
+  inset-block: var(--content-top, 100%) 0;
+  inset-inline: 0;
+  opacity: 0;
+  position: fixed;
+  z-index: -1;
 }
 
 #app .watchLayer .videoAreaMargin {
@@ -1002,15 +1028,26 @@ body {
 
 .watchLayer.mini {
   background-color: #000;
-  block-size: 116px;
-  border-radius: 12px;
+  block-size: 108px;
+  border-radius: 8px;
   box-shadow: 0 2px 12px rgb(0 0 0 / 40%);
   inline-size: 192px;
-  inset-block: auto calc(var(--nav-size) + var(--inset-bottom) + 8px);
+  inset-block: auto calc(var(--nav-size) + var(--inset-bottom) + 56px);
   inset-inline: auto calc(8px + var(--inset-right));
   overflow: hidden;
   padding: 0;
+
+  /* The finger moves it */
+  touch-action: none;
   z-index: 5;
+}
+
+.watchLayer.mini.atTop {
+  inset-block: calc(var(--inset-top) + 16px) auto;
+}
+
+.watchLayer.mini.atStart {
+  inset-inline: calc(8px + var(--inset-left)) auto;
 }
 
 .watchLayer.mini::before,
@@ -1024,7 +1061,7 @@ body {
 }
 
 #app .mini .videoArea {
-  block-size: 116px;
+  block-size: 108px;
   min-block-size: 0;
 }
 
@@ -1041,7 +1078,22 @@ body {
 }
 
 .miniControls {
+  animation: mini-controls 150ms;
   z-index: 5;
+}
+
+@keyframes mini-controls {
+  from { opacity: 0; }
+}
+
+/* The rest of the time */
+.miniControls::before {
+  background-color: rgb(255 255 255 / 40%);
+  block-size: 2px;
+  content: '';
+  inset-block: auto 0;
+  inset-inline: 0;
+  position: absolute;
 }
 
 .miniControls button {
@@ -1054,11 +1106,20 @@ body {
 .miniPlay,
 .miniClose {
   block-size: 48px;
-  filter: drop-shadow(0 0 3px rgb(0 0 0 / 80%));
   inline-size: 48px;
   inset-block-start: 0;
   padding: 0;
   position: absolute;
+}
+
+.miniPlay::before,
+.miniClose::before {
+  background-color: rgb(0 0 0 / 60%);
+  border-radius: 50%;
+  content: '';
+  inset: 6px;
+  position: absolute;
+  z-index: -1;
 }
 
 .miniPlay {

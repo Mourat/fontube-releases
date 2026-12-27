@@ -68,7 +68,8 @@ window.phonetubeBack = () => {
   } else if (closers.length > 0) {
     closers.at(-1)()
   } else if (isVideoOpen.value) {
-    shrinkVideo()
+    // To WatchLayer.vue
+    window.dispatchEvent(new Event('shrink-video'))
   } else if ((history.state?.position ?? 0) > 0) {
     router.back()
   } else {

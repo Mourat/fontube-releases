@@ -3,7 +3,7 @@
     v-if="isShown"
     ref="layer"
     class="watchLayer"
-    :class="{ mini: !isVideoOpen }"
+    :class="{ mini: !isVideoOpen, flying: isFlying, atTop: isAtTop, atStart: isAtStart }"
   >
     <Watch ref="watch" />
     <div
@@ -81,6 +81,134 @@ function togglePlay() {
   if (video?.paused) { video.play() } else { video?.pause() }
 }
 
+const FLIGHT = 250
+/** The part of the way where the page of the video fades. Measured in the YouTube app */
+const PAGE_GONE = 0.2
+/** Then the picture is in the corner, and the page below comes out of the plain background */
+const REVEAL = 180
+
+/** The corner of the small video. It opens from there, and comes back to the one at the bottom */
+const isAtTop = ref(false)
+const isAtStart = ref(false)
+
+const isRightToLeft = () => document.body.dir === 'rtl'
+
+/** @param {string} name of a length in phone.css */
+const lengthOf = (name) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || 0
+
+/** The same as .watchLayer.mini */
+function getCorner() {
+  const width = 192
+  const height = 108
+  return {
+    left: isRightToLeft() ? 8 + lengthOf('--inset-right') : innerWidth - 8 - lengthOf('--inset-right') - width,
+    top: innerHeight - 56 - lengthOf('--nav-size') - lengthOf('--inset-bottom') - height,
+    width,
+    height
+  }
+}
+
+/** The way of the picture between its place on the page and the corner. Null: nothing moves */
+let flight = null
+const isFlying = ref(false)
+
+/** @param {{ left: number, top: number, width: number, height: number }} corner */
+function startFlight(corner) {
+  const element = layer.value
+  const area = element?.querySelector('.videoArea')
+  if (!area) { return null }
+
+  const { left, top, width, height, bottom } = area.getBoundingClientRect()
+  element.style.setProperty('--content-top', `${bottom}px`)
+  const scale = Math.min(corner.width / width, corner.height / height)
+  const x = corner.left + (corner.width - width * scale) / 2 - left
+  const y = corner.top + (corner.height - height * scale) / 2 - top
+  const parts = [
+    [area, [
+      { transform: 'none', borderRadius: '0px' },
+      { borderRadius: '8px', offset: 0.05 },
+      { transform: `translate(${x}px, ${y}px) scale(${scale})`, borderRadius: `${8 / scale}px` }
+    ]],
+    [element, [{ opacity: 1 }, { opacity: 0, offset: 0.05 }, { opacity: 0 }], '::before'],
+    // The page below the picture leaves as a block of its own, with its background. What was scrolled under the picture stays hidden
+    ...[[element, '::after'], ...[...element.querySelectorAll('.infoArea, .sidebarArea')].map(part => [part])].flatMap(([part, pseudo]) => {
+      const hidden = pseudo ? 0 : Math.max(0, bottom - part.getBoundingClientRect().top)
+      return [
+        [part, [{ opacity: 1 }, { opacity: 0, offset: PAGE_GONE }, { opacity: 0 }], pseudo],
+        [part, { transform: ['none', `translateY(${y}px)`], clipPath: Array(2).fill(`inset(${hidden}px 0 0)`) }, pseudo]
+      ]
+    }),
+    ...[...element.querySelectorAll('.shaka-controls-container')].map(part => [part, [{ opacity: 0, offset: 0.05 }, { opacity: 0 }]])
+  ]
+  const animations = parts.map(([part, frames, pseudoElement]) => {
+    const animation = part.animate(frames, { duration: FLIGHT, fill: 'both', pseudoElement })
+    animation.pause()
+    return animation
+  })
+  const reveal = element.animate(
+    { backgroundColor: ['var(--scrim-color)', 'transparent'] },
+    { duration: REVEAL, fill: 'both' }
+  )
+  reveal.pause()
+  let progress = 0
+  const moveTo = (value) => {
+    progress = Math.min(Math.max(value, 0), 1)
+    animations.forEach(animation => { animation.currentTime = progress * FLIGHT })
+  }
+
+  const fly = async (end) => {
+    // play() would begin again from the other side
+    if (progress === end) { return }
+    progress = end
+    animations.forEach(animation => {
+      animation.playbackRate = end === 1 ? 1 : -1
+      animation.play()
+    })
+    await animations[0].finished
+  }
+
+  isFlying.value = true
+  return {
+    /** In pixels of the finger: the picture stays below it */
+    moveBy: (distance) => moveTo(distance / y),
+    /** From the corner to the page */
+    open: async () => {
+      moveTo(1)
+      reveal.currentTime = REVEAL
+      reveal.reverse()
+      await fly(0)
+    },
+    /** @param {0 | 1} end 1 is the corner */
+    finish: async (end) => {
+      await fly(end)
+      if (end === 1) {
+        reveal.play()
+        await reveal.finished
+      }
+    },
+    cancel: () => {
+      [...animations, reveal].forEach(animation => animation.cancel())
+      flight = null
+      isFlying.value = false
+    }
+  }
+}
+
+const hasNoMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** @param {0 | 1 | 'open'} end */
+async function finishFlight(end) {
+  const current = flight
+  try {
+    await (end === 'open' ? current.open() : current.finish(end))
+  } catch {
+    // Cancelled: the address has changed on the way
+    return
+  }
+  // In the corner it waits for the new address: the way back through the history takes a moment
+  if (end === 1) { shrinkVideo() } else { current.cancel() }
+}
+
 /** The place of the picture before the video changes its size */
 let oldPlace = null
 watchChange(isVideoOpen, () => {
@@ -88,18 +216,25 @@ watchChange(isVideoOpen, () => {
 }, { flush: 'sync' })
 
 watchChange(isVideoOpen, (isOpen) => {
+  flight?.cancel()
   if (!layer.value) { return }
   layer.value.scrollTop = 0
-  const place = layer.value.querySelector('.videoArea')?.getBoundingClientRect()
-  if (!oldPlace?.width || !place?.width || matchMedia('(prefers-reduced-motion: reduce)').matches) { return }
+  if (!oldPlace?.width || hasNoMotion()) { return }
 
+  if (isOpen) {
+    flight = startFlight(oldPlace)
+    isAtTop.value = isAtStart.value = false
+    if (flight) { finishFlight('open') }
+    return
+  }
+
+  // Another page was opened from the page of the video. After a flight both places are the same
+  const place = layer.value.getBoundingClientRect()
   const scale = oldPlace.width / place.width
-  const { left, top } = layer.value.getBoundingClientRect()
-  const x = oldPlace.left - left - (place.left - left) * scale
-  const y = oldPlace.top - top - (place.top - top) * scale
+  if (Math.abs(oldPlace.top - place.top) < place.height) { return }
   layer.value.animate(
-    { transform: [`translate(${x}px, ${y}px) scale(${scale})`, 'none'], opacity: [isOpen ? 0.6 : 1, 1] },
-    { duration: 250, easing: 'cubic-bezier(0.2, 0, 0, 1)' }
+    { transform: [`translate(${oldPlace.left - place.left}px, ${oldPlace.top - place.top}px) scale(${scale})`, 'none'] },
+    { duration: FLIGHT, easing: 'cubic-bezier(0.2, 0, 0, 1)' }
   )
 }, { flush: 'post' })
 
@@ -110,22 +245,50 @@ watchChange(
   { immediate: true }
 )
 
-/** Pulled down by its picture, the video goes into the corner */
+/**
+ * The small video goes to the corner that it was thrown to
+ * @param {{ x: number, y: number }} speed
+ */
+async function dropSmallVideo(speed) {
+  const element = layer.value
+  const from = element.getBoundingClientRect()
+  isAtTop.value = from.top + from.height / 2 + speed.y * 150 < innerHeight / 2
+  isAtStart.value = (from.left + from.width / 2 + speed.x * 150 < innerWidth / 2) !== isRightToLeft()
+  await nextTick()
+  element.style.transform = ''
+  if (hasNoMotion()) { return }
+
+  const to = element.getBoundingClientRect()
+  element.animate(
+    { transform: [`translate(${from.left - to.left}px, ${from.top - to.top}px)`, 'none'] },
+    { duration: FLIGHT, easing: 'cubic-bezier(0.2, 0, 0, 1)' }
+  )
+}
+
+/** Pulled down by its picture, the video goes into the corner. There it can be moved to another one */
 watchChange(layer, (element) => {
   if (!element) { return }
 
   followDrag(element, {
-    canStart: (direction, target) => direction === 1 && isVideoOpen.value && !document.fullscreenElement &&
-      target.closest('.videoArea') !== null && target.closest('.shaka-seek-bar-container, .shaka-overflow-menu, .shaka-settings-menu') === null,
-    onMove: (distance) => { element.style.transform = `translateY(${Math.max(distance, 0)}px)` },
-    onEnd: (distance, speed) => {
-      if (distance > 60 || speed > 0.3) {
-        shrinkVideo()
-        // The way back through the history takes a moment
-        setTimeout(() => { element.style.transform = '' }, 60)
-      } else {
-        element.animate({ transform: [element.style.transform, 'none'] }, 150)
-        element.style.transform = ''
+    isFree: () => !isVideoOpen.value,
+    canStart: (direction, target) => {
+      if (!isVideoOpen.value) { return true }
+      return direction === 1 && !flight && !document.fullscreenElement && target.closest('.videoArea') !== null &&
+        target.closest('.shaka-seek-bar-container, .shaka-overflow-menu, .shaka-settings-menu') === null
+    },
+    onMove: (distance, across) => {
+      if (!isVideoOpen.value) {
+        element.style.transform = `translate(${across}px, ${distance}px)`
+        return
+      }
+      flight ??= startFlight(getCorner())
+      flight?.moveBy(distance)
+    },
+    onEnd: (distance, speed, speedAcross) => {
+      if (!isVideoOpen.value) {
+        dropSmallVideo({ x: speedAcross, y: speed })
+      } else if (flight) {
+        finishFlight(distance > 60 || speed > 0.3 ? 1 : 0)
       }
     }
   })
@@ -143,7 +306,12 @@ function handleMedia(event) {
 }
 
 function handleArrow() {
-  if (document.fullscreenElement) { document.exitFullscreen() } else { shrinkVideo() }
+  if (document.fullscreenElement) {
+    document.exitFullscreen()
+  } else if (!flight) {
+    flight = hasNoMotion() ? null : startFlight(getCorner())
+    if (flight) { finishFlight(1) } else { shrinkVideo() }
+  }
 }
 
 onMounted(() => {
