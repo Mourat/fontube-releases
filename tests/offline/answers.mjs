@@ -50,7 +50,7 @@ export function answer(url, body, range) {
   if (hostname === 'github.com' && updateFile) { return { body: readFileSync(updateFile) } }
 
   if (hostname === 'offline.test') {
-    if (resource === 'videos') { return json(videoPage(id)) }
+    if (resource === 'videos') { return json(process.env.OFFLINE_REFUSED ? { error: 'YouTube refused' } : videoPage(id)) }
     if (resource === 'comments') { return json(comments(searchParams.get('continuation'))) }
     if (resource === 'search' && id !== 'suggestions') { return json(numbers(Number(searchParams.get('page')) || 1).map(video)) }
   }

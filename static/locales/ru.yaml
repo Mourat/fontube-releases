@@ -1181,6 +1181,7 @@ YouDesk:
   Pause: "Пауза"
   Video previews in the lists: "Превью видео прямо в ленте"
   Video previews: "Превью видео под мышкой"
+  Video previews hint: "Каждое превью — отдельный запрос к YouTube. Если запросов много, YouTube может на время запретить просмотр с вашего IP-адреса."
   Turn on the sound: "Включить звук"
   Turn off the sound: "Выключить звук"
   Check for updates: "Проверить обновления"

@@ -65,6 +65,7 @@
           :label="isAndroid ? t('YouDesk.Video previews in the lists') : t('YouDesk.Video previews')"
           :compact="true"
           :default-value="videoPreviews"
+          :tooltip="t('YouDesk.Video previews hint')"
           @change="updateVideoPreviews"
         />
         <FtToggleSwitch

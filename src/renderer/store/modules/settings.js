@@ -160,7 +160,8 @@ const defaultSideEffectsTriggerId = settingId =>
 const state = {
   autoplayPlaylists: true,
   autoplayVideos: true,
-  videoPreviews: true,
+  // Off: each one is a full request, and many of them make YouTube block the address
+  videoPreviews: false,
   backendFallback: false,
   backendPreference: !process.env.SUPPORTS_LOCAL_API ? 'invidious' : 'local',
   barColor: false,
