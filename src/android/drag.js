@@ -14,6 +14,7 @@ export function followDrag(element, { canStart, onMove, onEnd }) {
   /** @type {{x: number, y: number, target: Element, isActive: boolean, last: {y: number, time: number}[]} | null} */
   let drag = null
 
+  // All of them on the way down: the areas for a double tap at both sides of the video keep the events for themselves
   element.addEventListener('touchstart', ({ touches, target }) => {
     if (touches.length > 1) {
       if (drag?.isActive) { onEnd(0, 0) }
@@ -22,7 +23,7 @@ export function followDrag(element, { canStart, onMove, onEnd }) {
     }
     const { clientX: x, clientY: y } = touches[0]
     drag = { x, y, target, isActive: false, last: [] }
-  }, { passive: true })
+  }, { passive: true, capture: true })
 
   element.addEventListener('touchmove', (event) => {
     if (!drag) { return }
@@ -44,7 +45,7 @@ export function followDrag(element, { canStart, onMove, onEnd }) {
     if (event.cancelable) { event.preventDefault() }
     drag.last = [...drag.last, { y: clientY, time: event.timeStamp }].slice(-4)
     onMove(clientY - drag.y)
-  }, { passive: false })
+  }, { passive: false, capture: true })
 
   const end = (event) => {
     if (drag?.isActive) {
