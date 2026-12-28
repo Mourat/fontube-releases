@@ -26,7 +26,7 @@ const orderKey = ({ videoId, isLive }) => `${videoId} ${isLive}`
  */
 export function useVoiceOver(getVideo, getTitle, getSabrData) {
   /**
-   * `silent`: Yandex did not answer or refused the address of the person, `refusal` has the step and the number of its answer
+   * `silent`: Yandex did not answer or refused the address of the person, `refusal` has the step and its answer
    * @type {{status: 'off' | 'loading' | 'waiting' | 'playing' | 'unavailable' | 'failed' | 'silent', isLive: boolean, needsAccount: boolean, isAccountRefused: boolean, awaitsLive: boolean, refusal: string}}
    */
   const state = reactive({ status: 'off', isLive: false, needsAccount: false, isAccountRefused: false, awaitsLive: false, refusal: '' })
@@ -117,8 +117,8 @@ export function useVoiceOver(getVideo, getTitle, getSabrData) {
         requestTimer = setTimeout(() => request(currentRun, video, { checks, mayOrder, isRetry: true }), RETRY_PAUSE)
       } else if (!voice) {
         state.status = 'silent'
-        // For example "translate 403"
-        state.refusal = error.message.match(/(\w+) answered (\d+)/)?.slice(1).join(' ') ?? ''
+        // For example "translate 403 Forbidden, with the account 403"
+        state.refusal = error.message.match(/(\w+) answered (.+)/)?.slice(1).join(' ') ?? ''
       }
       return
     }

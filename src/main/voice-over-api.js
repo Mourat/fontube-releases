@@ -87,6 +87,7 @@ function describe({ status, id, ...answer }) {
 
 async function requestTranslation(fetch, videoId, duration, isLive, { token, audio }) {
   let isAccountRefused = false
+  let refusal = ''
   const send = (headers) => postSigned(fetch, TRANSLATE_PATH, encodeRequest(videoId, duration, isLive), headers)
   const request = async () => {
     let message
@@ -97,9 +98,16 @@ async function requestTranslation(fetch, videoId, duration, isLive, { token, aud
         if (![401, 403].includes(error.status)) { throw error }
         // Ready live voices are there for everybody
         isAccountRefused = true
+        refusal = `, with the account ${error.status}`
       }
     }
-    return { ...decodeTranslation(message ?? await send({})), isAccountRefused }
+    try {
+      message ??= await send({})
+    } catch (error) {
+      error.message += refusal
+      throw error
+    }
+    return { ...decodeTranslation(message), isAccountRefused }
   }
 
   const answer = await request()
@@ -201,7 +209,11 @@ async function post(fetch, path, body, headers, { method = 'POST', timeout = 15_
     },
     body
   })
-  if (!response.ok) { throw Object.assign(new Error(`${path} answered ${response.status}`), { status: response.status }) }
+  if (!response.ok) {
+    // Yandex sometimes tells why
+    const reason = (await response.text().catch(() => '')).replaceAll(/<[^>]*>|[^ -~]+/g, ' ').trim().slice(0, 80)
+    throw Object.assign(new Error(`${path} answered ${response.status} ${reason}`.trim()), { status: response.status })
+  }
 
   return Buffer.from(await response.arrayBuffer())
 }

@@ -158,3 +158,15 @@ test('an order ends when Yandex cannot translate or did not get the sound', asyn
 
   assert.equal(await createOrders(async () => { throw new Error('No network') }, events).add(order), false)
 })
+
+// The last one: a refusal ends the session that the tests above share
+test('tells what Yandex answered when it forbids both', async () => {
+  const fetch = async (url) => url.endsWith('/session/create')
+    ? new Response(Buffer.from('0a036b657910e807', 'hex'))
+    : new Response('<b>Not here</b>', { status: 403 })
+
+  await assert.rejects(
+    translate(fetch, { videoId: 'aircAruvnKk', duration: 1120, isLive: true, token: 'secret' }),
+    { status: 403, message: '/video-translation/translate answered 403 Not here, with the account 403' }
+  )
+})
