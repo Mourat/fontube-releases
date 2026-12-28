@@ -127,7 +127,7 @@
           <span>{{ commentCountText }}</span>
         </button>
         <VoiceOver
-          v-if="canTranslate"
+          v-if="canTranslate && !isCasting"
           ref="voiceOver"
           :is-short="isShort"
           :video-id="id"
@@ -318,6 +318,11 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
+  /** A TV plays the video, so there is no sound here to lay a voice over */
+  isCasting: {
+    type: Boolean,
+    default: false
+  },
   isShort: {
     type: Boolean,
     default: false
@@ -391,7 +396,7 @@ const dropdownPosition = computed(() => ({
 
 const voiceOver = useTemplateRef('voiceOver')
 
-defineExpose({ openVoiceOver: () => voiceOver.value.open() })
+defineExpose({ openVoiceOver: () => voiceOver.value?.open() })
 
 const moreOptions = computed(() => [
   // They have no place in the column of a short

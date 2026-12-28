@@ -12,6 +12,14 @@ let playbackState = 'none'
 let position = {}
 let scheduled = false
 let last = ''
+/** While a TV plays: its volume @type {{ volume: number } | null} */
+let remote = null
+
+/** @param {{ volume: number } | null} value */
+export function setRemote(value) {
+  remote = value
+  update()
+}
 
 function update() {
   if (scheduled) { return }
@@ -19,7 +27,7 @@ function update() {
   queueMicrotask(() => {
     scheduled = false
     const video = document.querySelector('video.player')
-    const isOpen = video !== null && playbackState !== 'none'
+    const isOpen = (video !== null || remote !== null) && playbackState !== 'none'
     const state = isOpen
       ? {
           playing: playbackState === 'playing',
@@ -27,11 +35,10 @@ function update() {
           artist: metadata?.artist ?? '',
           picture: metadata?.artwork?.[0]?.src ?? '',
           actions: [...actions.keys()],
-          position: position.position ?? video.currentTime,
+          position: position.position ?? video?.currentTime ?? 0,
           duration: Number.isFinite(position.duration) ? position.duration : undefined,
-          speed: video.playbackRate,
-          width: video.videoWidth,
-          height: video.videoHeight
+          speed: remote ? 1 : video.playbackRate,
+          ...remote ?? { width: video.videoWidth, height: video.videoHeight }
         }
       : null
 

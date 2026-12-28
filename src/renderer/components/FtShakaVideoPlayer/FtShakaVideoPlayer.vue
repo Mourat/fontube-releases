@@ -131,6 +131,7 @@
 import { FontAwesomeIcon, FontAwesomeLayers } from '@fortawesome/vue-fontawesome'
 import shaka from 'shaka-player'
 import { computed, nextTick, onBeforeUnmount, onMounted, onUnmounted, reactive, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import { icon } from '@fortawesome/fontawesome-svg-core'
 import { useI18n } from 'vue-i18n'
 
 import store from '../../store/index.js'
@@ -849,6 +850,7 @@ const uiConfig = computed(() => {
       ...props.isShort ? [] : ['ft_shrink'],
       'spacer',
       ...props.autoplayPossible && !props.isShort ? ['ft_autoplay_toggle'] : [],
+      ...props.isShort ? [] : ['ft_cast'],
       'overflow_menu'
     ]
     uiConfig.bigButtons = props.isShort ? [] : ['ft_skip_previous', 'play_pause_buffering', 'ft_skip_next']
@@ -2039,6 +2041,19 @@ function registerShrinkButton() {
       button.className = 'shrinkButton'
       button.ariaLabel = t('Close')
       button.addEventListener('click', () => window.dispatchEvent(new Event('shrink-video')))
+      rootElement.append(button)
+      return element
+    }
+  })
+
+  shakaControls.registerElement('ft_cast', {
+    create(rootElement, controls) {
+      const element = new shaka.ui.Element(rootElement, controls)
+      const button = document.createElement('button')
+      button.className = 'castButton'
+      button.ariaLabel = t('YouDesk.Cast')
+      button.append(icon({ prefix: 'fas', iconName: 'yt-cast' }).node[0])
+      button.addEventListener('click', () => { require('../../../android/cast').isCastOpen.value = true })
       rootElement.append(button)
       return element
     }

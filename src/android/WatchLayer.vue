@@ -19,10 +19,10 @@
       <button
         class="miniPlay"
         type="button"
-        :aria-label="isPaused ? $t('YouDesk.Play') : $t('YouDesk.Pause')"
+        :aria-label="isSmallPaused ? $t('YouDesk.Play') : $t('YouDesk.Pause')"
         @click="togglePlay"
       >
-        <FontAwesomeIcon :icon="['fas', isPaused ? 'play' : 'pause']" />
+        <FontAwesomeIcon :icon="['fas', isSmallPaused ? 'play' : 'pause']" />
       </button>
       <button
         class="miniClose"
@@ -34,7 +34,7 @@
       </button>
       <div
         class="miniProgress"
-        :style="{ inlineSize: `${progress * 100}%` }"
+        :style="{ inlineSize: `${smallProgress * 100}%` }"
       />
     </div>
   </div>
@@ -42,13 +42,14 @@
 
 <script setup>
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { nextTick, onBeforeUnmount, onMounted, provide, ref, useTemplateRef, watch as watchChange } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, useTemplateRef, watch as watchChange } from 'vue'
 import { routeLocationKey, useRouter } from 'vue-router'
 
 import Watch from '../renderer/views/Watch/Watch.vue'
 
 import store from '../renderer/store/index'
 import { send } from './bridge'
+import { cast, togglePlayOnTv } from './cast'
 import { followDrag } from './drag'
 import { hasVideo, isVideoOpen, shrinkVideo, videoRoute } from './navigation'
 
@@ -59,6 +60,8 @@ const layer = useTemplateRef('layer')
 const watch = useTemplateRef('watch')
 const isPaused = ref(false)
 const progress = ref(0)
+const isSmallPaused = computed(() => cast.tv === null ? isPaused.value : !cast.playing)
+const smallProgress = computed(() => cast.tv === null ? progress.value : cast.duration > 0 ? cast.position / cast.duration : 0)
 
 /** The player needs time to stop before the page of the video goes */
 const isShown = ref(hasVideo.value)
@@ -77,6 +80,10 @@ watchChange(hasVideo, async (isWanted) => {
 const getVideo = () => layer.value?.querySelector('video.player')
 
 function togglePlay() {
+  if (cast.tv !== null) {
+    togglePlayOnTv()
+    return
+  }
   const video = getVideo()
   if (video?.paused) { video.play() } else { video?.pause() }
 }
@@ -138,7 +145,7 @@ function startFlight(corner) {
         [part, { transform: ['none', `translateY(${y}px)`], clipPath: Array(2).fill(`inset(${hidden}px 0 0)`) }, pseudo]
       ]
     }),
-    ...[...element.querySelectorAll('.shaka-controls-container')].map(part => [part, [{ opacity: 0, offset: 0.05 }, { opacity: 0 }]])
+    ...[...element.querySelectorAll('.shaka-controls-container, .castControls')].map(part => [part, [{ opacity: 0, offset: 0.05 }, { opacity: 0 }]])
   ]
   const animations = parts.map(([part, frames, pseudoElement]) => {
     const animation = part.animate(frames, { duration: FLIGHT, fill: 'both', pseudoElement })
@@ -274,7 +281,7 @@ watchChange(layer, (element) => {
     canStart: (direction, target) => {
       if (!isVideoOpen.value) { return true }
       return direction === 1 && !flight && !document.fullscreenElement && target.closest('.videoArea') !== null &&
-        target.closest('.shaka-seek-bar-container, .shaka-overflow-menu, .shaka-settings-menu') === null
+        target.closest('.castSeek, .shaka-seek-bar-container, .shaka-overflow-menu, .shaka-settings-menu') === null
     },
     onMove: (distance, across) => {
       if (!isVideoOpen.value) {

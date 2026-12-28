@@ -13,8 +13,10 @@ import android.content.pm.ServiceInfo
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.drawable.Icon
+import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.MediaMetadata
+import android.media.VolumeProvider
 import android.media.session.MediaSession
 import android.media.session.PlaybackState
 import android.os.Build
@@ -30,6 +32,17 @@ class PlaybackService : Service() {
         var onAction: ((String, Double) -> Unit)? = null
         private var state: JSONObject? = null
         private var running: PlaybackService? = null
+
+        /** A TV plays, and the volume in the state is that of the TV */
+        val hasRemoteVolume get() = (state?.optInt("volume", -1) ?: -1) >= 0
+
+        /** @param step 1 or -1 */
+        fun turnRemoteVolume(step: Int) {
+            val volume = ((state ?: return).optInt("volume") + step * 5).coerceIn(0, 100)
+            state?.put("volume", volume)
+            running?.update()
+            onAction?.invoke("volume", volume.toDouble())
+        }
 
         /** @param newState as src/android/media.js sends it, null when no video is open */
         fun show(context: Context, newState: JSONObject?) {
@@ -48,6 +61,7 @@ class PlaybackService : Service() {
     private lateinit var awake: PowerManager.WakeLock
     private var pictureUrl = ""
     private var picture: Bitmap? = null
+    private var remoteVolume: VolumeProvider? = null
 
     private val unplugged = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) { onAction?.invoke("pause", 0.0) }
@@ -91,8 +105,11 @@ class PlaybackService : Service() {
         val playing = s.optBoolean("playing")
         val actions = s.optJSONArray("actions")?.let { list -> List(list.length(), list::getString) } ?: emptyList()
 
-        if (playing) awake.acquire(6 * 60 * 60 * 1000L) else awake.release()
+        val onTv = s.has("volume")
+        // The TV plays without the phone
+        if (playing && !onTv) awake.acquire(6 * 60 * 60 * 1000L) else awake.release()
         loadPicture(s.optString("picture"))
+        updateVolume(if (hasRemoteVolume) s.optInt("volume") else null)
 
         session.setMetadata(MediaMetadata.Builder()
             .putString(MediaMetadata.METADATA_KEY_TITLE, s.optString("title"))
@@ -111,18 +128,33 @@ class PlaybackService : Service() {
         val buttons = listOfNotNull(
             if ("previoustrack" in actions) button("previoustrack", android.R.drawable.ic_media_previous, R.string.previous) else null,
             if (playing) button("pause", android.R.drawable.ic_media_pause, R.string.pause) else button("play", android.R.drawable.ic_media_play, R.string.play),
-            if ("nexttrack" in actions) button("nexttrack", android.R.drawable.ic_media_next, R.string.next) else null
+            if ("nexttrack" in actions) button("nexttrack", android.R.drawable.ic_media_next, R.string.next) else null,
+            if ("stopcast" in actions) button("stopcast", android.R.drawable.ic_menu_close_clear_cancel, R.string.stop_casting) else null
         )
         val notification = Notification.Builder(this, "playback")
             .setSmallIcon(R.drawable.ic_notification).setLargeIcon(picture)
             .setContentTitle(s.optString("title")).setContentText(s.optString("artist"))
             .setContentIntent(session.controller.sessionActivity).setOngoing(playing)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
-            .setStyle(Notification.MediaStyle().setMediaSession(session.sessionToken).setShowActionsInCompactView(*buttons.indices.toList().toIntArray()))
+            .setStyle(Notification.MediaStyle().setMediaSession(session.sessionToken).setShowActionsInCompactView(*buttons.indices.take(3).toIntArray()))
             .apply { buttons.forEach(::addAction) }.build()
 
         if (Build.VERSION.SDK_INT >= 29) startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
         else startForeground(1, notification)
+    }
+
+    /** @param volume of the TV, null: the sound is on the phone */
+    private fun updateVolume(volume: Int?) {
+        if (volume == null) {
+            if (remoteVolume != null) session.setPlaybackToLocal(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build())
+            remoteVolume = null
+            return
+        }
+        val provider = remoteVolume ?: object : VolumeProvider(VOLUME_CONTROL_ABSOLUTE, 100, volume) {
+            override fun onSetVolumeTo(volume: Int) = send("volume", volume.toDouble())
+            override fun onAdjustVolume(direction: Int) { if (direction != 0) turnRemoteVolume(direction) }
+        }.also { remoteVolume = it; session.setPlaybackToRemote(it) }
+        if (provider.currentVolume != volume) provider.currentVolume = volume
     }
 
     private fun button(action: String, icon: Int, label: Int) = Notification.Action.Builder(

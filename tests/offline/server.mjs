@@ -2,6 +2,7 @@ import { createServer } from 'node:https'
 import { setTimeout } from 'node:timers/promises'
 
 import { answer } from './answers.mjs'
+import { lounge } from './lounge.mjs'
 
 /**
  * Stands in for every address the app asks
@@ -11,6 +12,7 @@ export function offlineServer(certificate) {
   return createServer(certificate, async (request, response) => {
     const url = new URL(request.url, `https://${request.headers.host}`)
     const chunks = await Array.fromAsync(request)
+    if (lounge(url, Buffer.concat(chunks).toString(), response)) { return }
     const { status = 200, headers, body } = request.method === 'OPTIONS'
       ? { status: 204 }
       : answer(url, Buffer.concat(chunks).toString(), request.headers.range)

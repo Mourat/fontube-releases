@@ -39,6 +39,7 @@
       v-if="isAndroid"
       :inert="isAnyPromptOpen"
     />
+    <CastSheet v-if="isAndroid" />
     <FtPrompt
       v-if="showExternalLinkOpeningPrompt"
       :label="t('Are you sure you want to open this link?')"
@@ -99,10 +100,12 @@ const isAndroid = process.env.IS_ANDROID
 /** Undefined: the page of the address */
 const pageLocation = shallowRef()
 let WatchLayer = null
+let CastSheet = null
 
 if (process.env.IS_ANDROID) {
   const phone = require('../android/phone')
   WatchLayer = phone.WatchLayer
+  CastSheet = phone.CastSheet
   provide(routeLocationKey, phone.pageRoute)
   watch(phone.pageLocation, (value) => { pageLocation.value = value }, { immediate: true, flush: 'sync' })
 }

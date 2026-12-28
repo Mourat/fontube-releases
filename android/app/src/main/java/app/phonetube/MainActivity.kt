@@ -5,12 +5,14 @@ import android.app.Activity
 import android.app.PictureInPictureParams
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.util.Base64
 import android.util.Rational
+import android.view.KeyEvent
 import android.view.View
 import android.view.WindowInsets
 import android.view.WindowInsetsController
@@ -25,6 +27,8 @@ import androidx.webkit.JavaScriptReplyProxy
 import androidx.webkit.WebViewCompat
 import org.json.JSONObject
 import java.util.concurrent.Executors
+
+private const val LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK"
 
 /** The one screen: the pages of PhoneTube, and what they need from Android. The other side of the messages is src/android/bridge.js. */
 class MainActivity : Activity() {
@@ -41,6 +45,9 @@ class MainActivity : Activity() {
     private var playing = false
     private var shape = Rational(16, 9)
     private lateinit var turning: Turning
+    private lateinit var cast: Cast
+    /** The search for TVs that waits for the answer to Android's question */
+    private var search: Int? = null
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -52,6 +59,7 @@ class MainActivity : Activity() {
         tokens = TokenMaker(this)
         updater = Updater(this)
         turning = Turning(this)
+        cast = Cast(this) { event, data -> runOnUiThread { tell(event, data) } }
         root.addView(page)
         setContentView(root)
 
@@ -87,11 +95,13 @@ class MainActivity : Activity() {
     // The page itself always counts as visible, see PageView
     override fun onStart() {
         super.onStart()
+        cast.isShown = true
         tell("shown", true)
     }
 
     override fun onStop() {
         super.onStop()
+        cast.isShown = false
         tell("shown", false)
     }
 
@@ -138,6 +148,14 @@ class MainActivity : Activity() {
                 TranslationService.show(this, message)
             }
             "translated" -> TranslationService.tellEnd(this, message)
+            "castFind" -> findTvs(id)
+            "castLink" -> inBackground(id) { cast.link(message.getString("code")) }
+            "castConnect" -> inBackground(id) { cast.connectTo(message.getString("tv")) }
+            "castPlay" -> cast.play(message.getString("video"), message.optDouble("position", 0.0))
+            "castCommand" -> message.getJSONObject("values").let { values ->
+                cast.command(message.getString("command"), values.keys().asSequence().associateWith(values::getString))
+            }
+            "castStop" -> cast.stop()
             "turn" -> turning.videoOpen = message.getBoolean("on")
             "update" -> inBackground(id) { updater.install(message.getString("url")) }
         }
@@ -156,6 +174,19 @@ class MainActivity : Activity() {
 
     private fun tell(event: String, data: Any) {
         toPage?.postMessage(JSONObject().put("event", event).put("data", data).toString())
+    }
+
+    /** Since Android 17 an app has to ask before it may look round in the Wi-Fi */
+    private fun findTvs(id: Int) {
+        if (Build.VERSION.SDK_INT >= 37 && checkSelfPermission(LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED) {
+            search = id
+            requestPermissions(arrayOf(LOCAL_NETWORK), 2)
+        } else inBackground(id) { cast.find() }
+    }
+
+    override fun onRequestPermissionsResult(code: Int, names: Array<out String>, results: IntArray) {
+        super.onRequestPermissionsResult(code, names, results)
+        if (code == 2) search?.let { id -> inBackground(id) { cast.find() } }.also { search = null }
     }
 
     // #endregion
@@ -240,11 +271,20 @@ class MainActivity : Activity() {
     @SuppressLint("GestureBackNavigation", "MissingSuperCall")
     override fun onBackPressed() = goBack()
 
+    /** The volume buttons of the phone turn the TV up and down */
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        val step = when (event.keyCode) { KeyEvent.KEYCODE_VOLUME_UP -> 1; KeyEvent.KEYCODE_VOLUME_DOWN -> -1; else -> 0 }
+        if (step == 0 || !PlaybackService.hasRemoteVolume) return super.dispatchKeyEvent(event)
+        if (event.action == KeyEvent.ACTION_DOWN) PlaybackService.turnRemoteVolume(step)
+        return true
+    }
+
     // #endregion
     // #region Playback
 
     private fun showPlayback(state: JSONObject?) {
-        playing = state?.optBoolean("playing") == true
+        // A TV plays nothing that could go into a small window
+        playing = state?.optBoolean("playing") == true && !state.has("volume")
         val width = state?.optInt("width") ?: 0
         val height = state?.optInt("height") ?: 0
         // Android takes only shapes between these two
@@ -262,7 +302,7 @@ class MainActivity : Activity() {
 
     /** Android itself stops asking after the second refusal */
     private fun askForNotifications() {
-        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1)
         }
     }

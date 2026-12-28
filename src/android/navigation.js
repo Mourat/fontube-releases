@@ -46,6 +46,14 @@ export function shrinkVideo() {
   if (pagePosition >= 0 && steps > 0) { router.go(-steps) } else { router.replace(pageLocation.value.fullPath) }
 }
 
+/**
+ * Another video in the place of the present one, which can also be in the corner
+ * @param {import('vue-router').RouteLocationRaw} location
+ */
+export function changeVideo(location) {
+  if (isVideoOpen.value) { router.replace(location) } else { Object.assign(videoRoute, router.resolve(location)) }
+}
+
 /** What the back button closes first: the last one that was opened */
 const closers = []
 

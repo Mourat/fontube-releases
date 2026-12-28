@@ -40,6 +40,19 @@
           :icon="['fas', 'search']"
         />
       </button>
+      <button
+        v-if="isAndroid"
+        class="castButton navButton"
+        type="button"
+        :aria-label="t('YouDesk.Cast')"
+        :title="t('YouDesk.Cast')"
+        @click="tv.isCastOpen.value = true"
+      >
+        <FontAwesomeIcon
+          class="navIcon"
+          :icon="['fas', tv.cast.tv === null ? 'yt-cast' : 'yt-cast-connected']"
+        />
+      </button>
       <MenuButton />
     </div>
     <div class="middle">
@@ -90,6 +103,7 @@ import { getClipInvidious, getInvidiousSearchSuggestions } from '../../helpers/a
 const { t } = useI18n()
 
 const isAndroid = process.env.IS_ANDROID
+const tv = process.env.IS_ANDROID ? require('../../../android/cast') : null
 const route = useRoute()
 const router = useRouter()
 

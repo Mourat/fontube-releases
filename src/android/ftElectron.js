@@ -9,6 +9,8 @@ import * as yandex from '../main/yandex'
 
 const nothing = () => {}
 
+let startsPaused = false
+
 /** @type {{url: string, version: string} | null} */
 let update = null
 let openUrl = nothing
@@ -16,7 +18,13 @@ let openUrl = nothing
 let tokenScript = null
 
 window.ftElectron = {
-  takeStartPaused: () => false,
+  /** After a TV the phone waits for the person */
+  startPausedOnce: () => { startsPaused = true },
+  takeStartPaused: () => {
+    const result = startsPaused
+    startsPaused = false
+    return result
+  },
   getSystemLocale: async () => navigator.language,
   isWaylandPlatform: async () => false,
   // There is only one window

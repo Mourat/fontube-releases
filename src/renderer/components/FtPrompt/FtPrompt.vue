@@ -172,7 +172,7 @@ function focusItem(index) {
     index = 0
   }
 
-  promptButtons[index].focus()
+  promptButtons[index]?.focus()
   store.dispatch('showOutlines')
 }
 

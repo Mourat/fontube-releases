@@ -74,9 +74,12 @@ const UNAVAILABLE_VIDEO_THUMBNAILS = {
   dark: 'https://www.youtube.com/img/desktop/unavailable/unavailable_video_dark_theme.png'
 }
 
+const tv = process.env.IS_ANDROID ? require('../../../android/cast') : null
+
 export default defineComponent({
   name: 'Watch',
   components: {
+    ...process.env.IS_ANDROID ? { CastPlayer: require('../../../android/CastPlayer.vue').default } : {},
     'ft-loader': FtLoader,
     'ft-shaka-video-player': FtShakaVideoPlayer,
     'watch-video-info': WatchVideoInfo,
@@ -100,13 +103,16 @@ export default defineComponent({
     const liveChat = shallowRef(null)
 
     // On Android the video keeps its route when it shrinks into the corner of another page
-    return { t, currentLocale: locale, liveChat, pageRoute: useRoute() }
+    return { t, currentLocale: locale, liveChat, pageRoute: useRoute(), cast: tv?.cast }
   },
   data: function () {
     return {
       startNextVideoInFullscreen: false,
       startNextVideoInFullwindow: false,
       startNextVideoInPip: false,
+      /** A TV plays this video, see src/android/cast.js */
+      isCasting: false,
+      resumeAt: null,
       isLoading: true,
       firstLoad: true,
       useTheatreMode: false,
@@ -391,6 +397,9 @@ export default defineComponent({
     async 'pageRoute.fullPath'() {
       await this.reloadView()
     },
+    'cast.tv'(name) {
+      if (!this.isShort) { this.changeScreen(name !== null) }
+    },
     userPlaylistsReady() {
       this.onMountedDependOnLocalStateLoading()
     },
@@ -398,6 +407,7 @@ export default defineComponent({
   created: function () {
     this.videoId = this.pageRoute.params.id
     this.activeFormat = this.defaultVideoFormat
+    this.isCasting = process.env.IS_ANDROID && !this.isShort && this.cast.tv !== null
     // So that the value for this session remains unchanged even if setting changed
     this.autoplayNextRecommendedVideo = this.autoplayNextRecommendedVideoByDefault
     this.autoplayNextPlaylistVideo = this.autoplayNextPlaylistVideoByDefault
@@ -419,6 +429,27 @@ export default defineComponent({
       if (this.$refs.player) {
         await this.destroyPlayer()
       }
+    },
+
+    /**
+     * The video goes on where it was, on the TV or on the phone
+     * @param {boolean} isCasting
+     */
+    async changeScreen(isCasting) {
+      const position = this.getWatchedProgress()
+      if (isCasting) {
+        if (this.$refs.player) { await this.destroyPlayer() }
+        if (position > 0) { this.oneTimeTimestamp = position }
+        this.isCasting = true
+        return
+      }
+
+      this.isLoading = true
+      this.isCasting = false
+      // The addresses of the video may be too old by now
+      window.ftElectron.startPausedOnce()
+      this.resumeAt = position > 0 ? position : null
+      await this.reloadView()
     },
 
     async reloadView() {
@@ -1536,7 +1567,8 @@ export default defineComponent({
 
     checkIfTimestamp: function () {
       const oneTimeTimestamp = parseInt(this.pageRoute.query.oneTimeTimestamp)
-      this.oneTimeTimestamp = isNaN(oneTimeTimestamp) || oneTimeTimestamp < 0 ? null : oneTimeTimestamp
+      this.oneTimeTimestamp = this.resumeAt ?? (isNaN(oneTimeTimestamp) || oneTimeTimestamp < 0 ? null : oneTimeTimestamp)
+      this.resumeAt = null
 
       const timestamp = parseInt(this.pageRoute.query.timestamp)
       this.timestamp = isNaN(timestamp) || timestamp < 0 ? null : timestamp
@@ -1857,7 +1889,7 @@ export default defineComponent({
     createLocalSabrManifest: function (videoInfo, poToken, clientInfo, storyboards) {
       const startsAtZero = this.oneTimeTimestamp === null && this.timestamp === null &&
         !(this.watchedProgressSavingEnabled && this.historyEntry?.watchProgress > 0)
-      if (process.env.IS_ANDROID && this.activeFormat === 'dash' && startsAtZero) {
+      if (process.env.IS_ANDROID && this.activeFormat === 'dash' && startsAtZero && !this.isCasting) {
         // The page and the player take a while to appear
         loadSabrStart({ info: videoInfo, poToken, clientInfo })
           .catch(error => console.warn('The start of the video did not load', error))

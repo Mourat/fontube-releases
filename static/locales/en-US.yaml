@@ -1293,6 +1293,23 @@ YouDesk:
   Sound only: "Sound only"
   Based on: Built with
   Voice-over: Voice-over
+  Cast: 'Cast to a TV'
+  Choose TV: 'Choose a TV'
+  Searching TVs: 'Looking for TVs on your Wi-Fi…'
+  No TVs: 'No TV on your network. Check that the phone and the TV use the same network, or enter a code.'
+  TV code: 'Code of the TV'
+  TV code hint: 'YouTube on the TV shows the code under Settings > Link with TV code.'
+  Connect TV: 'Connect'
+  TV code wrong: 'No TV with this code'
+  TV connecting: 'Connecting…'
+  TV does not answer: 'The TV does not answer. Open YouTube on it and try again'
+  Plays on TV: 'Plays on {tv}'
+  TV gone: 'The TV is disconnected'
+  TV volume: 'Volume of the TV'
+  Previous video: 'Previous video'
+  Next video: 'Next video'
+  Stop casting: 'Stop casting'
+  Position: 'Position in the video'
   Country of the connection: Country where YouTube sees your connection
   Yandex voice-over: "Yandex voice-over"
   Russian: Russian

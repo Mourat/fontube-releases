@@ -27,8 +27,21 @@
       class="videoArea"
     >
       <div class="videoAreaMargin">
+        <CastPlayer
+          v-if="isCasting && !isLoading && !isUpcoming && !errorMessage"
+          ref="player"
+          :video-id="videoId"
+          :start-time="startTimeSeconds"
+          :thumbnail="thumbnail"
+          :watching-playlist="watchingPlaylist"
+          class="videoPlayer"
+          @loaded="handleVideoLoaded"
+          @timeupdate="updateCurrentChapter"
+          @skip-to-next="handleSkipToNext"
+          @skip-to-prev="handleSkipToPrev"
+        />
         <ft-shaka-video-player
-          v-if="!isLoading && (!isUpcoming || playabilityStatus === 'OK') && !errorMessage"
+          v-else-if="!isLoading && (!isUpcoming || playabilityStatus === 'OK') && !errorMessage"
           ref="player"
           :manifest-src="manifestSrc"
           :manifest-mime-type="manifestMimeType"
@@ -150,6 +163,7 @@
         v-if="!isLoading"
         :id="videoId"
         ref="videoInfo"
+        :is-casting="isCasting"
         :title="videoTitle"
         :channel-id="channelId"
         :channel-name="channelName"
