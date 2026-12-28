@@ -34,6 +34,13 @@ export function answer(url, body, range) {
   if (hostname === 'media.test') { return media(files[pathname.slice(1)], range) }
 
   if (hostname === 'www.youtube.com') {
+    // The sign-in: it gives a code and then waits for ever
+    if (pathname === '/tv') { return { body: '<script id="base-js" src="/tv.js"></script>' } }
+    if (pathname === '/tv.js') { return { body: 'clientId:"offline",secret:"offline"' } }
+    if (pathname === '/o/oauth2/device/code') {
+      return json({ device_code: 'offline', user_code: 'TEST-CODE', verification_url: 'https://www.google.com/device', interval: 5, expires_in: 1800 })
+    }
+    if (pathname === '/o/oauth2/token') { return json({ error: 'authorization_pending' }) }
     if (pathname.endsWith('/reel_watch_sequence')) {
       const { continuation, context } = JSON.parse(body)
       return json(context.client.clientName === 'WEB' ? sequence(continuation) : accountSequence(continuation))

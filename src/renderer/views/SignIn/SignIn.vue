@@ -12,10 +12,31 @@
         </li>
         <li>
           {{ steps[1] }}
+          <template v-if="error">
+            <p
+              class="error"
+              role="alert"
+            >
+              {{ error }}
+            </p>
+            <button
+              class="filledButton"
+              type="button"
+              @click="start"
+            >
+              {{ $t('YouDesk.New code') }}
+            </button>
+          </template>
           <strong
+            v-else
             class="code"
             aria-live="polite"
           >{{ code || '···' }}</strong>
+          <span
+            v-if="isSlow"
+            class="error"
+            role="alert"
+          >{{ $t('YouDesk.Sign in slow') }}</span>
         </li>
         <li>{{ steps[2] }}</li>
       </ol>
@@ -25,37 +46,23 @@
         :alt="url"
       >
     </div>
-    <p
-      v-if="error"
-      class="error"
-      role="alert"
+    <div
+      v-if="!error"
+      class="buttons"
     >
-      {{ error }}
-    </p>
-    <div class="buttons">
-      <button
-        v-if="error"
+      <a
         class="filledButton"
+        :href="url"
+        @click="copyCode"
+      >{{ $t('YouDesk.Open sign in page') }}</a>
+      <button
+        class="tonalButton"
         type="button"
-        @click="start"
+        :disabled="!code"
+        @click="copyCode"
       >
-        {{ $t('YouDesk.New code') }}
+        {{ $t('YouDesk.Copy code') }}
       </button>
-      <template v-else>
-        <a
-          class="filledButton"
-          :href="url"
-          @click="copyCode"
-        >{{ $t('YouDesk.Open sign in page') }}</a>
-        <button
-          class="tonalButton"
-          type="button"
-          :disabled="!code"
-          @click="copyCode"
-        >
-          {{ $t('YouDesk.Copy code') }}
-        </button>
-      </template>
     </div>
     <p class="note">
       {{ $t('YouDesk.Sign in note') }}
@@ -80,6 +87,8 @@ const router = useRouter()
 const url = 'https://www.google.com/device'
 const code = ref('')
 const error = ref('')
+/** No code for ten seconds: the connection to YouTube is bad or closed */
+const isSlow = ref(false)
 
 const steps = computed(() => tm('YouDesk.Sign in steps').map(step => rt(step)))
 const account = computed(() => store.getters.getAccount)
@@ -101,12 +110,16 @@ onBeforeUnmount(() => window.ftElectron.cancelSignIn())
 async function start() {
   error.value = ''
   code.value = ''
+  const timer = setTimeout(() => { isSlow.value = true }, 10_000)
 
   try {
     ({ code: code.value } = await window.ftElectron.startSignIn())
   } catch (reason) {
     console.error(reason)
-    error.value = t('YouDesk.Sign in failed')
+    error.value = t('YouDesk.No sign in code')
+  } finally {
+    clearTimeout(timer)
+    isSlow.value = false
   }
 }
 

@@ -23,7 +23,7 @@ async function nativeFetch(url, options = {}) {
   // Turns every kind of body into bytes and knows its type
   const request = new Request('https://body.invalid', { method: 'POST', body: options.body ?? '' })
   const type = options.body === undefined ? null : request.headers.get('Content-Type')
-  const body = options.body === undefined ? undefined : new Uint8Array(await request.arrayBuffer()).toBase64()
+  const body = options.body === undefined ? undefined : toBase64(new Uint8Array(await request.arrayBuffer()))
 
   const answer = await ask('fetch', {
     method: options.method ?? 'GET',
@@ -32,5 +32,17 @@ async function nativeFetch(url, options = {}) {
     body
   })
   const isEmpty = [204, 205, 304].includes(answer.status)
-  return new Response(isEmpty ? null : Uint8Array.fromBase64(answer.body), { status: answer.status, headers: { 'Content-Type': answer.type } })
+  return new Response(isEmpty ? null : fromBase64(answer.body), { status: answer.status, headers: { 'Content-Type': answer.type } })
+}
+
+// Uint8Array has these itself only from WebView 140, and Android 8 and 9 get no WebView after 138
+
+/** @param {Uint8Array} bytes */
+function toBase64(bytes) {
+  return btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''))
+}
+
+/** @param {string} text */
+function fromBase64(text) {
+  return Uint8Array.from(atob(text), character => character.charCodeAt(0))
 }

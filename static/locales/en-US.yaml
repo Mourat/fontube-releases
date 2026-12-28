@@ -1355,6 +1355,8 @@ YouDesk:
   Copy code: "Copy the code"
   Copied: "Copied"
   New code: "New code"
+  No sign in code: "YouTube did not send a code. Check the internet connection or the VPN and try again."
+  Sign in slow: "YouTube takes long to answer. Check the internet connection or the VPN."
   Sign in failed: "The sign-in did not work. Get a new code and try again."
   Sign in expired: "The code has expired."
   Sign in denied: "The access was not allowed."
