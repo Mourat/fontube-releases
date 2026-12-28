@@ -1,6 +1,7 @@
 /**
  * Every menu and question is a sheet from the bottom of the screen, as in Android itself:
  * it slides away when it is closed, and a finger can pull it down.
+ * The menu of a video in the lists is a popup, as in the YouTube app.
  */
 
 import { followDrag } from './drag'
@@ -10,7 +11,7 @@ const LEAVING = 'leavingSheet'
 const PLAYER_MENUS = '.shaka-overflow-menu, .shaka-settings-menu'
 
 /** @param {Element} node */
-const isSheet = (node) => node.matches?.('.prompt, .voiceOver > .menu, .videoDownload > .menu')
+const isSheet = (node) => node.matches?.('.prompt, .voiceOver > .menu, .videoDownload > .menu') && !node.querySelector('.popup')
 
 /** @param {Element} node a question lies in its own dark background */
 const getCard = (node) => node.querySelector(':scope > .promptCard') ?? node

@@ -102,7 +102,7 @@ function getCorner() {
   const height = 108
   return {
     left: isRightToLeft() ? 8 + lengthOf('--inset-right') : innerWidth - 8 - lengthOf('--inset-right') - width,
-    top: innerHeight - 56 - lengthOf('--nav-size') - lengthOf('--inset-bottom') - height,
+    top: innerHeight - lengthOf('--mini-space') - lengthOf('--nav-size') - lengthOf('--inset-bottom') - height,
     width,
     height
   }

@@ -9,6 +9,9 @@
 
 :root {
   --nav-size: 48px;
+
+  /* Below the video in the corner */
+  --mini-space: 37px;
   --bar-size: 48px;
   --inset-top: 0;
   --inset-right: 0;
@@ -660,6 +663,52 @@ body {
   font-weight: 600;
 }
 
+/* The menu of a video in the lists. Measured in the YouTube app */
+#app .prompt:has(.popup) {
+  animation: none;
+  background: none;
+}
+
+#app .prompt .promptCard:has(.popup) {
+  animation: popup-in 0.12s ease-out;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
+  inline-size: auto;
+  inset-block: var(--popup-top) auto !important;
+  inset-inline: auto 24px !important;
+  max-inline-size: calc(100vi - 48px);
+  padding-block: 8px;
+  position: fixed;
+}
+
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+#app .promptCard:has(.popup)::before {
+  display: none;
+}
+
+#app .promptCard .popup .listItem {
+  align-items: center;
+  display: flex;
+  font-weight: 500;
+  gap: 12px;
+  min-block-size: 48px;
+  box-sizing: border-box;
+  padding-block: 0;
+  padding-inline: 16px;
+}
+
+#app .popup .optionIcon {
+  block-size: 24px;
+  flex: none;
+  inline-size: 24px;
+}
+
 #app .toast-holder {
   inset-block-end: calc(var(--nav-size) + var(--inset-bottom) + 8px);
 }
@@ -1032,7 +1081,7 @@ body {
   border-radius: 8px;
   box-shadow: 0 2px 12px rgb(0 0 0 / 40%);
   inline-size: 192px;
-  inset-block: auto calc(var(--nav-size) + var(--inset-bottom) + 56px);
+  inset-block: auto calc(var(--nav-size) + var(--inset-bottom) + var(--mini-space));
   inset-inline: auto calc(8px + var(--inset-right));
   overflow: hidden;
   padding: 0;
@@ -1043,7 +1092,7 @@ body {
 }
 
 .watchLayer.mini.atTop {
-  inset-block: calc(var(--inset-top) + 16px) auto;
+  inset-block: calc(var(--inset-top) + 8px) auto;
 }
 
 .watchLayer.mini.atStart {

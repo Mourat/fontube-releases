@@ -137,9 +137,11 @@ function tile(number, isShort) {
 
   return {
     tileRenderer: {
-      onLongPressCommand: { browseEndpoint: { browseId: channelId(number) }, ...isShort && { showMenuCommand: { menu: { menuRenderer: { items: [{
-        menuServiceItemRenderer: { text: { runs: [{ text: "Don't recommend channel" }] }, command: { feedbackEndpoint: { feedbackToken: `channel-of-${shortId(number)}` } } }
-      }] } } } } },
+      onLongPressCommand: { browseEndpoint: { browseId: channelId(number) }, showMenuCommand: { menu: { menuRenderer: { items: [{
+        menuServiceItemRenderer: isShort
+          ? { text: { runs: [{ text: "Don't recommend channel" }] }, command: { feedbackEndpoint: { feedbackToken: `channel-of-${shortId(number)}` } } }
+          : { text: { runs: [{ text: 'Not interested' }] }, command: { feedbackEndpoint: { feedbackToken: `not-interested-${videoId(number)}` } } }
+      }] } } } },
       onSelectCommand: isShort
         ? { reelWatchEndpoint: { videoId: shortId(number) } }
         : { watchEndpoint: { videoId: videoId(number) } },

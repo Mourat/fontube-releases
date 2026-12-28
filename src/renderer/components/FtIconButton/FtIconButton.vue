@@ -43,6 +43,7 @@
           <ul
             v-if="dropdownOptions.length > 0"
             class="list"
+            :class="{ popup: isPopup }"
             role="listbox"
           >
             <li
@@ -61,6 +62,11 @@
               @keydown.enter="handleDropdownClick(option.value)"
               @keydown.space="handleDropdownClick(option.value)"
             >
+              <FontAwesomeIcon
+                v-if="option.icon"
+                class="optionIcon"
+                :icon="['fas', option.icon]"
+              />
               {{ option.type === 'divider' ? '' : option.label }}
             </li>
           </ul>
@@ -170,6 +176,7 @@ const props = defineProps({
     // - label: String (if type === 'labelValue')
     // - value: String (if type === 'labelValue')
     // - (OPTIONAL) active: Number (if type === 'labelValue')
+    // - (OPTIONAL) icon: String, on a phone such a menu opens beside its button
     type: Array,
     default: () => []
   },
@@ -230,6 +237,7 @@ function handleIconClick(e, isRightOrLongClick = false) {
 
   if ((!props.openOnRightOrLongClick || (props.openOnRightOrLongClick && isRightOrLongClick)) &&
     (props.forceDropdown || props.dropdownOptions.length > 0)) {
+    if (isPopup.value) { placePopup() }
     dropdownShown.value = !dropdownShown.value
     if (dropdownShown.value && !useModal.value) {
       // wait until the dropdown is visible
@@ -275,6 +283,20 @@ function preventButtonClickAfterLongPress() {
 }
 
 const ftIconButton = useTemplateRef('ftIconButton')
+
+const isPopup = computed(() => process.env.IS_ANDROID && props.dropdownOptions.some(({ icon }) => icon))
+
+/** Below the button, or above it when there is no room */
+function placePopup() {
+  const style = getComputedStyle(document.documentElement)
+  const lengthOf = (name) => parseFloat(style.getPropertyValue(name)) || 0
+  const { top, bottom } = ftIconButton.value.getBoundingClientRect()
+  // The sizes of .popup in phone.css
+  const height = props.dropdownOptions.length * 48 + 16
+  const lowest = innerHeight - lengthOf('--nav-size') - lengthOf('--inset-bottom') - 8 - height
+  const start = bottom <= lowest ? bottom : top - height
+  document.documentElement.style.setProperty('--popup-top', `${Math.max(Math.min(start, lowest), lengthOf('--inset-top') + 8)}px`)
+}
 
 function handleDropdownFocusOut() {
   if (!useModal.value && dropdownShown.value && !ftIconButton.value?.matches(':focus-within')) {

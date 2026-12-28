@@ -44,23 +44,24 @@ export function parseLikeStatus(data) {
   return findAll(data, 'likeStatus')[0]
 }
 
-/** @returns {string | undefined} for the menu of a short */
+/** @returns {string | undefined} from the menu of an open short */
 export function parseNotInterested(data) {
   const item = findAll(data, 'compactLinkRenderer').find(({ icon }) => icon?.iconType === 'NOT_INTERESTED')
   return findAll(item, 'feedbackToken')[0]
 }
 
 /**
- * The menus of the tiles, in English as the app asks for it
- * @returns {{videoId: string, token: string}[]}
+ * What the menus of the tiles offer, in English as the app asks for it
+ * @returns {{videoId: string, notInterested: string | undefined, channel: string | undefined}[]}
  */
-export function parseChannelTokens(data) {
+export function parseFeedbackTokens(data) {
   return findAll(data, 'tileRenderer').flatMap((tile) => {
-    const videoId = tile.onSelectCommand?.reelWatchEndpoint?.videoId
-    const item = findAll([tile.menu, tile.onLongPressCommand], 'menuServiceItemRenderer')
-      .find(({ text }) => getText(text) === "Don't recommend channel")
-    const token = findAll(item, 'feedbackToken')[0]
-    return videoId && token ? [{ videoId, token }] : []
+    const videoId = (tile.onSelectCommand?.reelWatchEndpoint ?? tile.onSelectCommand?.watchEndpoint)?.videoId
+    const items = findAll([tile.menu, tile.onLongPressCommand], 'menuServiceItemRenderer')
+    const getToken = (name) => findAll(items.find(({ text }) => getText(text) === name), 'feedbackToken')[0]
+    const notInterested = getToken('Not interested')
+    const channel = getToken("Don't recommend channel")
+    return videoId && (notInterested || channel) ? [{ videoId, notInterested, channel }] : []
   })
 }
 

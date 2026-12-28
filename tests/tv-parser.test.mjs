@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 
-import { parseAddToPlaylist, parseChannelTokens, parseLikeStatus, parseNotInterested, parseTvPage } from '../src/renderer/helpers/api/tv-parser.js'
+import { parseAddToPlaylist, parseFeedbackTokens, parseLikeStatus, parseNotInterested, parseTvPage } from '../src/renderer/helpers/api/tv-parser.js'
 
 const tile = (onSelectCommand, title, lines, extra = {}) => ({
   tileRenderer: {
@@ -94,9 +94,14 @@ test('finds what YouTube needs for "Not interested" and "Don\'t recommend channe
   assert.equal(parseNotInterested({ overlay: { items: [links[0]] } }), undefined)
 
   const menu = (...items) => ({ onLongPressCommand: { showMenuCommand: { menu: { menuRenderer: { items: items.map(([text, token]) => ({ menuServiceItemRenderer: { text: { runs: [{ text }] }, command: command(token) } })) } } } } })
-  assert.deepEqual(parseChannelTokens([
+  assert.deepEqual(parseFeedbackTokens([
     tile({ reelWatchEndpoint: { videoId: 'a' } }, 'A', [], menu(['Not interested', '1'], ["Don't recommend channel", '2'])),
     tile({ reelWatchEndpoint: { videoId: 'b' } }, 'B', [], menu(['Not interested', '3'])),
-    tile({ reelWatchEndpoint: { videoId: 'c' } }, 'C', [])
-  ]), [{ videoId: 'a', token: '2' }])
+    tile({ reelWatchEndpoint: { videoId: 'c' } }, 'C', []),
+    tile({ watchEndpoint: { videoId: 'd' } }, 'D', [], menu(['Not interested', '4']))
+  ]), [
+    { videoId: 'a', notInterested: '1', channel: '2' },
+    { videoId: 'b', notInterested: '3', channel: undefined },
+    { videoId: 'd', notInterested: '4', channel: undefined }
+  ])
 })

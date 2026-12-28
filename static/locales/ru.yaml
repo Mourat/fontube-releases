@@ -1284,9 +1284,9 @@ YouDesk:
   Local playlists: "Плейлисты на этом телефоне"
   Like: Нравится
   Dislike: Не нравится
-  Not interested: Не интересно
+  Not interested: Не интересует
   Not interested taken: YouTube учтёт это в рекомендациях
-  Not interested error: 'YouTube не принял отметку «Не интересно»'
+  Not interested error: 'YouTube не принял отметку «Не интересует»'
   Do not recommend channel: Не рекомендовать этот канал
   Recommend channel: Снова рекомендовать этот канал
   Channel not recommended: 'Канал «{channel}» больше не будет в рекомендациях. Нажмите, чтобы вернуть его'

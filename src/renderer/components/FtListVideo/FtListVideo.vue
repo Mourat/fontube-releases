@@ -5,7 +5,8 @@
       list: effectiveListTypeIsList,
       grid: !effectiveListTypeIsList,
       [appearance]: true,
-      watched: addWatchedStyle
+      watched: addWatchedStyle,
+      notInterested: isNotInterested
     }"
   >
     <div
@@ -284,13 +285,13 @@
       <div class="buttonStack">
         <FtIconButton
           class="optionsButton"
-          :icon="['fas', 'ellipsis-v']"
+          :icon="['fas', 'ellipsis-h']"
           :title="t('Video.More Options')"
           theme="base-no-default"
           :size="16"
           :use-shadow="false"
           dropdown-position-x="left"
-          :dropdown-options="dropdownOptions"
+          :dropdown-options="phoneOptions"
           @click="handleOptionsClick"
         />
         <button
@@ -360,7 +361,7 @@ import {
   deepCopy,
   debounce
 } from '../../helpers/utils.js'
-import { setInPlaylist } from '../../helpers/api/account'
+import { canMarkNotInterested, markNotInterested, setInPlaylist } from '../../helpers/api/account'
 import { deArrowData, deArrowThumbnail } from '../../helpers/sponsorblock.js'
 import thumbnailPlaceholder from '../../assets/img/thumbnail_placeholder.svg'
 
@@ -569,10 +570,28 @@ const showInvidiousShareOptions = computed(() => backendPreference.value === 'in
 
 const signedIn = computed(() => store.getters.getSignedIn)
 
+const PHONE_ICONS = {
+  moveVideoTop: 'arrow-up',
+  moveVideoBottom: 'arrow-down',
+  hideChannel: 'eye-slash',
+  unhideChannel: 'eye',
+  history: 'history',
+  disableSponsorBlockOnChannel: 'forward',
+  enableSponsorBlockOnChannel: 'forward'
+}
+
+/** The menu of a video in the YouTube app, then what only this app has */
+const phoneOptions = computed(() => [
+  showPlaylists.value && signedIn.value && { icon: 'yt-clock', label: t('YouDesk.Watch later'), value: 'watchLater' },
+  showPlaylists.value && { icon: 'yt-bookmark', label: t('User Playlists.Add to Playlist'), value: 'playlist' },
+  { icon: 'share-alt', label: t('YouDesk.Share'), value: 'share' },
+  signedIn.value && canMarkNotInterested(id.value) &&
+    { icon: 'yt-not-interested', label: t('YouDesk.Not interested'), value: 'notInterested' },
+  ...dropdownOptions.value.filter(({ value }) => value in PHONE_ICONS).map(option => ({ ...option, icon: PHONE_ICONS[option.value] }))
+].filter(Boolean))
+
 const dropdownOptions = computed(() => {
   const options = [
-    ...showPlaylists.value && signedIn.value ? [{ label: t('YouDesk.Watch later'), value: 'watchLater' }] : [],
-    ...showPlaylists.value ? [{ label: t('User Playlists.Add to Playlist'), value: 'playlist' }] : [],
     {
       label: historyEntryExists.value
         ? t('Video.Remove From History')
@@ -599,9 +618,7 @@ const dropdownOptions = computed(() => {
       })
     }
   }
-  if (process.env.IS_ANDROID) {
-    options.push({ label: t('Share.Share Video'), value: 'share' })
-  } else if (!hideSharingActions.value) {
+  if (!hideSharingActions.value) {
     options.push(
       {
         type: 'divider'
@@ -747,6 +764,9 @@ function handleOptionsClick(option) {
       break
     case 'playlist':
       if (signedIn.value) { isSaveOpen.value = true } else { togglePlaylistPrompt() }
+      break
+    case 'notInterested':
+      handleNotInterested()
       break
     case 'history':
       if (historyEntryExists.value) {
@@ -1288,6 +1308,21 @@ async function addToWatchLater() {
   } catch (error) {
     console.error(error)
     showToast(t('YouDesk.Account error'))
+  }
+}
+
+const isNotInterested = ref(false)
+
+async function handleNotInterested() {
+  isNotInterested.value = true
+
+  try {
+    await markNotInterested(id.value)
+    showToast(t('YouDesk.Not interested taken'))
+  } catch (error) {
+    console.error(error)
+    isNotInterested.value = false
+    showToast(t('YouDesk.Not interested error'))
   }
 }
 

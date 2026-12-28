@@ -1,5 +1,10 @@
 @use '../../scss-partials/ft-list-item';
 
+// Its place in the list goes too
+:global(:has(> .ft-list-video.notInterested)) {
+  display: none;
+}
+
 // On youtube.com the channel has a line of its own above the views
 .result .infoLine .channelName,
 .recommendation .infoLine .channelName {

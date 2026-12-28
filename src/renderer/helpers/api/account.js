@@ -1,7 +1,7 @@
 import i18n from '../../i18n/index'
 import { calculatePublishedDate, escapeHTML } from '../utils'
 import { checkDeleted, commentRequest, deleteRequest, parseCreated, replyRequest } from './comment-writing'
-import { parseAddToPlaylist, parseChannelTokens, parseLikeStatus, parseNotInterested, parseTvPage } from './tv-parser'
+import { parseAddToPlaylist, parseFeedbackTokens, parseLikeStatus, parseNotInterested, parseTvPage } from './tv-parser'
 
 /** The pages of YouTube's TV app. Those above the line need an account. */
 export const TV_PAGES = {
@@ -37,11 +37,11 @@ export async function getLikeStatus(videoId) {
   return parseLikeStatus(await window.ftElectron.accountRequest('next', { videoId })) ?? 'INDIFFERENT'
 }
 
-/** The shorts of the pages so far, by id: with these YouTube takes "Don't recommend channel" for the account */
-const channelTokens = new Map()
+/** The videos of the pages so far, by id: with these YouTube takes "Not interested" and "Don't recommend channel" for the account */
+const feedbackTokens = new Map()
 
 function convert(data) {
-  parseChannelTokens(data).forEach(({ videoId, token }) => channelTokens.set(videoId, token))
+  parseFeedbackTokens(data).forEach(tokens => feedbackTokens.set(tokens.videoId, tokens))
   const page = parseTvPage(data)
 
   page.videos.forEach(video => {
@@ -68,9 +68,12 @@ export async function getAccountShorts(continuation) {
   return await window.ftElectron.accountRequest('reel/reel_watch_sequence', continuation ? { continuation } : { sequenceParams: 'CA8%3D' })
 }
 
-/** @param {string} videoId of a short */
+/** @param {string} videoId of a video in the lists. Every short can be marked */
+export function canMarkNotInterested(videoId) { return Boolean(feedbackTokens.get(videoId)?.notInterested) }
+
+/** @param {string} videoId */
 export async function markNotInterested(videoId) {
-  const token = parseNotInterested(await window.ftElectron.accountRequest('reel/reel_item_watch', {
+  const token = feedbackTokens.get(videoId)?.notInterested ?? parseNotInterested(await window.ftElectron.accountRequest('reel/reel_item_watch', {
     disablePlayerResponse: true,
     params: 'CA8%3D',
     playerRequest: { videoId }
@@ -80,13 +83,13 @@ export async function markNotInterested(videoId) {
 }
 
 /** @param {string} videoId of a short */
-export function canBlockChannel(videoId) { return channelTokens.has(videoId) }
+export function canBlockChannel(videoId) { return Boolean(feedbackTokens.get(videoId)?.channel) }
 
 /**
  * YouTube cannot take it back for a single channel
  * @param {string} videoId of a short
  */
-export async function blockChannel(videoId) { await sendFeedback(channelTokens.get(videoId)) }
+export async function blockChannel(videoId) { await sendFeedback(feedbackTokens.get(videoId).channel) }
 
 /** @param {string} token */
 async function sendFeedback(token) {
