@@ -56,7 +56,8 @@ class TokenMaker(private val context: Context) {
 
     @SuppressLint("RequiresFeature")
     private inner class Page {
-        private val view = PageView(context)
+        // Under a name that is not its own the script gets a proof that YouTube refuses after a minute of the video
+        private val view = PageView(context, asComputer = false)
         private var isLoaded = false
         private var script: String? = null
         private var onDone: ((Result<String>) -> Unit)? = null

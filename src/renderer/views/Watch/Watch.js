@@ -2149,7 +2149,7 @@ export default defineComponent({
     }, 1000),
 
     async onSabrReloadRequested() {
-      showToast('Reloading player according to SABR request')
+      showToast(this.t('Video.Watch.Opening the video again'))
       await this.saveWatchProgressForReload()
       await this.reloadView()
     },

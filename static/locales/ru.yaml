@@ -849,6 +849,7 @@ Video:
   Watch:
     'Remaining preroll-ad time: {remindingTimeSeconds}s': 'Оставшееся время preroll-рекламы: {remindingTimeSeconds} сек'
     'Remaining SABR backoff time: {remindingTimeSeconds}s': 'YouTube просит подождать: {remindingTimeSeconds} с'
+    Opening the video again: 'YouTube прервал видео, открываем его заново'
   Popout Live Chat: Вынести чат в отдельное окно
   Private: Приватные видео нельзя смотреть в FreeTube, так как они требуют входа в Google и владения видео.
   Enable SponsorBlock on Channel: Включить SponsorBlock для канала

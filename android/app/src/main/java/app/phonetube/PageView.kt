@@ -20,9 +20,9 @@ const val YOUTUBE = "https://www.youtube.com"
 /** The pages of this app stand under YouTube's address, so their requests carry the headers of the site. The site itself is never opened. */
 const val PAGES = "$YOUTUBE/phonetube/"
 
-/** A web view that asks YouTube as a browser on a computer, and keeps playing when the app is not on the screen. */
+/** A web view that asks YouTube as a browser on a computer, for the pages of the site, and keeps playing when the app is not on the screen. */
 @SuppressLint("SetJavaScriptEnabled", "ViewConstructor")
-open class PageView(context: Context) : WebView(context) {
+open class PageView(context: Context, asComputer: Boolean = true) : WebView(context) {
     init {
         settings.javaScriptEnabled = true
         settings.domStorageEnabled = true
@@ -31,6 +31,10 @@ open class PageView(context: Context) : WebView(context) {
         settings.allowContentAccess = false
         settings.textZoom = 100
 
+        if (asComputer) nameComputer()
+    }
+
+    private fun nameComputer() {
         val version = Regex("""Chrome/(\d+)""").find(settings.userAgentString)?.groupValues?.get(1) ?: "149"
         settings.userAgentString = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/$version.0.0.0 Safari/537.36"
         if (WebViewFeature.isFeatureSupported(WebViewFeature.USER_AGENT_METADATA)) {
