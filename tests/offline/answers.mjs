@@ -34,7 +34,15 @@ export function answer(url, body, range) {
   if (hostname === 'media.test') { return media(files[pathname.slice(1)], range) }
 
   if (hostname === 'www.youtube.com') {
-    if (pathname.endsWith('/reel_watch_sequence')) { return json(sequence(JSON.parse(body).continuation)) }
+    if (pathname.endsWith('/reel_watch_sequence')) {
+      const { continuation, context } = JSON.parse(body)
+      return json(context.client.clientName === 'WEB' ? sequence(continuation) : accountSequence(continuation))
+    }
+    if (pathname.endsWith('/reel_item_watch')) { return json(shortMenu(JSON.parse(body).playerRequest.videoId)) }
+    if (pathname.endsWith('/feedback')) {
+      console.log('feedback', JSON.parse(body).feedbackTokens.join())
+      return json({ feedbackResponses: [{ isProcessed: true }] })
+    }
     if (pathname.endsWith('/browse')) {
       const request = JSON.parse(body)
       if (request.browseId?.startsWith('UC')) {
@@ -112,7 +120,9 @@ function tile(number, isShort) {
 
   return {
     tileRenderer: {
-      onLongPressCommand: { browseEndpoint: { browseId: channelId(number) } },
+      onLongPressCommand: { browseEndpoint: { browseId: channelId(number) }, ...isShort && { showMenuCommand: { menu: { menuRenderer: { items: [{
+        menuServiceItemRenderer: { text: { runs: [{ text: "Don't recommend channel" }] }, command: { feedbackEndpoint: { feedbackToken: `channel-of-${shortId(number)}` } } }
+      }] } } } } },
       onSelectCommand: isShort
         ? { reelWatchEndpoint: { videoId: shortId(number) } }
         : { watchEndpoint: { videoId: videoId(number) } },
@@ -139,6 +149,18 @@ function sequence(continuation = '1') {
     entries: numbers(page).map(number => ({ command: { reelWatchEndpoint: { videoId: shortId(number) } } })),
     continuationEndpoint: { continuationCommand: { token: String(page + 1) } }
   }
+}
+
+/** The shorts of the account have numbers from 5001, a new feed starts with a single one */
+function accountSequence(continuation = '0') {
+  const page = Number(continuation)
+  const ids = page === 0 ? [5001] : numbers(page).map(number => 5001 + number)
+  return { entries: ids.map(number => ({ command: { reelWatchEndpoint: { videoId: shortId(number) } } })), continuation: String(page + 1) }
+}
+
+function shortMenu(id) {
+  const feedbackEndpoint = { feedbackToken: `not-interested-${id}` }
+  return { overlay: { items: [{ compactLinkRenderer: { icon: { iconType: 'NOT_INTERESTED' }, serviceEndpoint: { commandExecutorCommand: { commands: [{ feedbackEndpoint }] } } } }] } }
 }
 
 // --- Invidious: the video, its comments and the search

@@ -17,15 +17,14 @@ import { useRouter } from 'vue-router'
 
 import FtLoader from '../../components/FtLoader/FtLoader.vue'
 
-import { getNearShort } from '../../helpers/api/shorts'
-import store from '../../store/index'
+import { findShort } from '../../helpers/api/shorts-feed'
 
 const router = useRouter()
 const hasFailed = ref(false)
 
 onMounted(async () => {
   try {
-    const id = await getNearShort(undefined, 1, store.getters.getHistoryCacheById, store.getters.getChannelsHiddenIdSet)
+    const id = await findShort(undefined, 1)
     if (!id) { throw new Error('Shorts: the feed is empty') }
     // Not when the user has gone to another page meanwhile
     if (router.currentRoute.value.path === '/shorts') { await router.replace(`/shorts/${id}`) }

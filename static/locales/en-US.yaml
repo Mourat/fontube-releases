@@ -1377,6 +1377,9 @@ YouDesk:
   Local playlists: "Playlists on this computer"
   Like: Like
   Dislike: Dislike
+  Not interested: Not interested
+  Not interested taken: YouTube will use this for your recommendations
+  Not interested error: 'YouTube did not take "Not interested"'
   Do not recommend channel: Don't recommend this channel
   Recommend channel: Recommend this channel again
   Channel not recommended: '{channel} will not be recommended any more. Click to undo'

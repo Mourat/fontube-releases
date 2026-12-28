@@ -39,7 +39,8 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, wa
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
-import { connectToShort, getNearShort, getPreloadedShort, getShortPicture, isOpenedByUser, replaceGreyPicture, setShortChannel } from '../../helpers/api/shorts'
+import { connectToShort, getPreloadedShort, getShortPicture, isOpenedByUser, replaceGreyPicture, setShortChannel } from '../../helpers/api/shorts'
+import { findShort } from '../../helpers/api/shorts-feed'
 import { showToast } from '../../helpers/utils'
 import store from '../../store/index'
 
@@ -81,14 +82,6 @@ const pictures = computed(() => [
   { id: props.hasMessage ? null : cover.value, place: 0 },
   { id: next.value, place: 1 }
 ].filter(({ id }) => id))
-
-/**
- * @param {string} id
- * @param {1 | -1} step
- */
-function findShort(id, step) {
-  return getNearShort(id, step, store.getters.getHistoryCacheById, store.getters.getChannelsHiddenIdSet)
-}
 
 watch(() => props.id, async (id) => {
   cover.value = id

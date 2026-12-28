@@ -44,6 +44,26 @@ export function parseLikeStatus(data) {
   return findAll(data, 'likeStatus')[0]
 }
 
+/** @returns {string | undefined} for the menu of a short */
+export function parseNotInterested(data) {
+  const item = findAll(data, 'compactLinkRenderer').find(({ icon }) => icon?.iconType === 'NOT_INTERESTED')
+  return findAll(item, 'feedbackToken')[0]
+}
+
+/**
+ * The menus of the tiles, in English as the app asks for it
+ * @returns {{videoId: string, token: string}[]}
+ */
+export function parseChannelTokens(data) {
+  return findAll(data, 'tileRenderer').flatMap((tile) => {
+    const videoId = tile.onSelectCommand?.reelWatchEndpoint?.videoId
+    const item = findAll([tile.menu, tile.onLongPressCommand], 'menuServiceItemRenderer')
+      .find(({ text }) => getText(text) === "Don't recommend channel")
+    const token = findAll(item, 'feedbackToken')[0]
+    return videoId && token ? [{ videoId, token }] : []
+  })
+}
+
 /** @returns {{playlistId: string, title: string, added: boolean}[]} */
 export function parseAddToPlaylist(data) {
   return findAll(data, 'playlistAddToOptionRenderer')

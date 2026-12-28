@@ -106,3 +106,31 @@ test('shorts of a hidden channel are left out in both directions, except those t
 
   assert.deepEqual([app.isOpenedByUser('x'), app.isOpenedByUser('a')], [true, false])
 })
+
+test('with an account the feed is its own, and a new one at each start', async () => {
+  const pages = { null: { entries: ['p'], next: '1' }, 1: { entries: ['q', 'r'], next: '2' }, 2: { entries: ['s'] } }
+  const places = []
+  const ask = async place => {
+    places.push(place)
+    const { entries, next } = pages[place]
+    return { entries: entries.map(videoId => ({ command: { reelWatchEndpoint: { videoId } } })), continuation: next }
+  }
+  const app = await startApp()
+  assert.equal(await app.getNearShort(undefined, 1, {}, undefined, ask), 'p')
+  assert.equal(await app.getNearShort('p', 1, {}, undefined, ask), 'q')
+  assert.deepEqual([asked, places], [[], [null, '1']])
+  assert.equal(saved.shortsContinuation, undefined)
+
+  // After a sign-out the ones that wait are not shown
+  assert.equal(await app.getNearShort('q', 1, {}), 'a')
+  assert.equal(await app.getNearShort('q', -1, {}), 'p')
+})
+
+test('without the feed of the account there is the general one, and YouTube is not asked again', async () => {
+  let requests = 0
+  const refuse = async () => { requests++; throw new Error('400') }
+  const app = await startApp()
+  assert.equal(await app.getNearShort(undefined, 1, {}, undefined, refuse), 'a')
+  assert.equal(await app.getNearShort('a', 1, {}, undefined, refuse), 'b')
+  assert.equal(requests, 1)
+})

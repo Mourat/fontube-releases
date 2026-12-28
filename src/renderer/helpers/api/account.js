@@ -1,7 +1,7 @@
 import i18n from '../../i18n/index'
 import { calculatePublishedDate, escapeHTML } from '../utils'
 import { checkDeleted, commentRequest, deleteRequest, parseCreated, replyRequest } from './comment-writing'
-import { parseAddToPlaylist, parseLikeStatus, parseTvPage } from './tv-parser'
+import { parseAddToPlaylist, parseChannelTokens, parseLikeStatus, parseNotInterested, parseTvPage } from './tv-parser'
 
 /** The pages of YouTube's TV app. Those above the line need an account. */
 export const TV_PAGES = {
@@ -37,7 +37,11 @@ export async function getLikeStatus(videoId) {
   return parseLikeStatus(await window.ftElectron.accountRequest('next', { videoId })) ?? 'INDIFFERENT'
 }
 
+/** The shorts of the pages so far, by id: with these YouTube takes "Don't recommend channel" for the account */
+const channelTokens = new Map()
+
 function convert(data) {
+  parseChannelTokens(data).forEach(({ videoId, token }) => channelTokens.set(videoId, token))
   const page = parseTvPage(data)
 
   page.videos.forEach(video => {
@@ -56,6 +60,38 @@ function convert(data) {
 export async function setLikeStatus(videoId, from, to) {
   const action = { LIKE: 'like', DISLIKE: 'dislike', INDIFFERENT: from === 'LIKE' ? 'removelike' : 'removedislike' }[to]
   await window.ftElectron.accountRequest(`like/${action}`, { target: { videoId } })
+}
+
+/** @param {string | null} continuation */
+export async function getAccountShorts(continuation) {
+  // "CA8=" asks for a new feed that does not start from a certain short
+  return await window.ftElectron.accountRequest('reel/reel_watch_sequence', continuation ? { continuation } : { sequenceParams: 'CA8%3D' })
+}
+
+/** @param {string} videoId of a short */
+export async function markNotInterested(videoId) {
+  const token = parseNotInterested(await window.ftElectron.accountRequest('reel/reel_item_watch', {
+    disablePlayerResponse: true,
+    params: 'CA8%3D',
+    playerRequest: { videoId }
+  }))
+  if (!token) { throw new Error('The menu of the short has no "Not interested"') }
+  await sendFeedback(token)
+}
+
+/** @param {string} videoId of a short */
+export function canBlockChannel(videoId) { return channelTokens.has(videoId) }
+
+/**
+ * YouTube cannot take it back for a single channel
+ * @param {string} videoId of a short
+ */
+export async function blockChannel(videoId) { await sendFeedback(channelTokens.get(videoId)) }
+
+/** @param {string} token */
+async function sendFeedback(token) {
+  const { feedbackResponses } = await window.ftElectron.accountRequest('feedback', { feedbackTokens: [token] })
+  if (feedbackResponses?.[0]?.isProcessed === false) { throw new Error('YouTube did not take the feedback') }
 }
 
 /**

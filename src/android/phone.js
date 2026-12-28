@@ -3,6 +3,7 @@
 import { watchEffect } from 'vue'
 import { loadShort } from '../renderer/helpers/api/load-short'
 import { prepareFirstShort } from '../renderer/helpers/api/shorts'
+import { getAccountFeed } from '../renderer/helpers/api/shorts-feed'
 import store from '../renderer/store/index'
 import { send } from './bridge'
 import { isVideoOpen, pageRoute } from './navigation'
@@ -17,9 +18,10 @@ const SHORTS_DELAY = 3000
 
 /** One request more at each start, and the Shorts open at once */
 export function prepareShorts() {
-  setTimeout(() => {
+  setTimeout(async () => {
+    const askAccount = await getAccountFeed()
     const isBusy = isVideoOpen.value || pageRoute.path.startsWith('/shorts')
-    if (!isBusy && store.getters.getBackendPreference === 'local') { prepareFirstShort(store.getters.getHistoryCacheById, loadShort, store.getters.getChannelsHiddenIdSet) }
+    if (!isBusy && store.getters.getBackendPreference === 'local') { prepareFirstShort(store.getters.getHistoryCacheById, loadShort, store.getters.getChannelsHiddenIdSet, askAccount) }
   }, SHORTS_DELAY)
 }
 

@@ -215,7 +215,7 @@ import VoiceOver from '../VoiceOver/VoiceOver.vue'
 
 import store from '../../store'
 
-import { getLikeStatus, setLikeStatus } from '../../helpers/api/account'
+import { blockChannel, canBlockChannel, getLikeStatus, markNotInterested, setLikeStatus } from '../../helpers/api/account'
 import { formatNumber, showToast } from '../../helpers/utils'
 
 const props = defineProps({
@@ -346,7 +346,7 @@ const emit = defineEmits([
   'save-watched-progress',
   'reload-player',
   'toggle-panel',
-  'channel-hidden',
+  'next-short',
 ])
 
 const { t } = useI18n()
@@ -397,6 +397,7 @@ const moreOptions = computed(() => [
     ? [
         { label: t('YouDesk.Description'), value: 'description' },
         ...hideVideoLikesAndDislikes.value ? [] : [{ label: t('YouDesk.Dislike'), value: 'dislike', active: likeStatus.value === 'DISLIKE' }],
+        ...signedIn.value ? [{ label: t('YouDesk.Not interested'), value: 'not-interested' }] : [],
         isChannelHidden.value
           ? { label: t('YouDesk.Recommend channel'), value: 'show-channel' }
           : { label: t('YouDesk.Do not recommend channel'), value: 'hide-channel' },
@@ -424,11 +425,33 @@ const moreOptions = computed(() => [
 
 const isChannelHidden = computed(() => store.getters.getChannelsHiddenIdSet.has(props.channelId))
 
+const UNDO_TIME = 5000
+
 function hideChannel() {
-  const { channelId, channelName } = props
+  const { id, channelId, channelName } = props
   store.dispatch('updateChannelsHidden', JSON.stringify([...JSON.parse(store.getters.getChannelsHidden), { name: channelId, preferredName: channelName }]))
-  showToast(t('YouDesk.Channel not recommended', { channel: channelName }), 5000, () => showChannel(channelId))
-  emit('channel-hidden')
+  showToast(t('YouDesk.Channel not recommended', { channel: channelName }), UNDO_TIME, () => showChannel(channelId))
+  emit('next-short')
+
+  // Only when the message with the way back is gone
+  if (signedIn.value && canBlockChannel(id)) {
+    setTimeout(() => {
+      if (store.getters.getChannelsHiddenIdSet.has(channelId)) { blockChannel(id).catch(console.error) }
+    }, UNDO_TIME + 1000)
+  }
+}
+
+async function handleNotInterested() {
+  const { id } = props
+  emit('next-short')
+
+  try {
+    await markNotInterested(id)
+    showToast(t('YouDesk.Not interested taken'))
+  } catch (error) {
+    console.error(error)
+    showToast(t('YouDesk.Not interested error'))
+  }
 }
 
 /** @param {string} channelId */
@@ -437,13 +460,15 @@ function showChannel(channelId) {
 }
 
 /**
- * @param {'description' | 'dislike' | 'hide-channel' | 'show-channel' | 'external' | 'reload' | 'dash' | 'legacy' | 'audio'} value
+ * @param {'description' | 'dislike' | 'not-interested' | 'hide-channel' | 'show-channel' | 'external' | 'reload' | 'dash' | 'legacy' | 'audio'} value
  */
 function handleMoreOption(value) {
   if (value === 'description') {
     emit('toggle-panel', 'description')
   } else if (value === 'dislike') {
     rate('DISLIKE')
+  } else if (value === 'not-interested') {
+    handleNotInterested()
   } else if (value === 'hide-channel') {
     hideChannel()
   } else if (value === 'show-channel') {

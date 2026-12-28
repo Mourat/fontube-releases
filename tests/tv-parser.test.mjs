@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 
-import { parseAddToPlaylist, parseLikeStatus, parseTvPage } from '../src/renderer/helpers/api/tv-parser.js'
+import { parseAddToPlaylist, parseChannelTokens, parseLikeStatus, parseNotInterested, parseTvPage } from '../src/renderer/helpers/api/tv-parser.js'
 
 const tile = (onSelectCommand, title, lines, extra = {}) => ({
   tileRenderer: {
@@ -84,4 +84,19 @@ test('reads which playlists have the video', () => {
   const data = { contents: [{ addToPlaylistRenderer: { playlists: [option('WL', 'ALL'), option('PL1', 'NONE')] } }] }
 
   assert.deepEqual(parseAddToPlaylist(data), [{ playlistId: 'WL', title: 'WL', added: true }, { playlistId: 'PL1', title: 'PL1', added: false }])
+})
+
+test('finds what YouTube needs for "Not interested" and "Don\'t recommend channel"', () => {
+  const command = token => ({ commandExecutorCommand: { commands: [{ signalAction: {} }, { feedbackEndpoint: { feedbackToken: token } }] } })
+  const links = [['CAPTIONS'], ['NOT_INTERESTED', 'x'], ['FLAG', 'y']]
+    .map(([iconType, token]) => ({ compactLinkRenderer: { icon: { iconType }, serviceEndpoint: token && command(token) } }))
+  assert.equal(parseNotInterested({ overlay: { items: links } }), 'x')
+  assert.equal(parseNotInterested({ overlay: { items: [links[0]] } }), undefined)
+
+  const menu = (...items) => ({ onLongPressCommand: { showMenuCommand: { menu: { menuRenderer: { items: items.map(([text, token]) => ({ menuServiceItemRenderer: { text: { runs: [{ text }] }, command: command(token) } })) } } } } })
+  assert.deepEqual(parseChannelTokens([
+    tile({ reelWatchEndpoint: { videoId: 'a' } }, 'A', [], menu(['Not interested', '1'], ["Don't recommend channel", '2'])),
+    tile({ reelWatchEndpoint: { videoId: 'b' } }, 'B', [], menu(['Not interested', '3'])),
+    tile({ reelWatchEndpoint: { videoId: 'c' } }, 'C', [])
+  ]), [{ videoId: 'a', token: '2' }])
 })
