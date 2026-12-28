@@ -144,6 +144,26 @@ const pick = (list, number) => list[number % list.length]
 
 function tvPage({ browseId = '', continuation = `${browseId}:1` }) {
   const [topic, page] = continuation.split(':')
+
+  if (topic === 'FEplaylist_aggregation') {
+    return { items: [...PLAYLISTS.keys()].map(id => ({ tileRenderer: {
+      contentType: 'TILE_CONTENT_TYPE_PLAYLIST',
+      onSelectCommand: { browseEndpoint: { browseId: `VL${id}` } },
+      metadata: { tileMetadataRenderer: { title: { simpleText: `Playlist ${id}` } } }
+    } })) }
+  }
+
+  if (topic.startsWith('VL')) {
+    return {
+      ...page === '1' && { entityMetadataRenderer: {
+        title: { simpleText: `Playlist ${topic.slice(2)}` },
+        bylines: [{ lineRenderer: { items: [{ lineItemRenderer: { text: { runs: [{ text: '40' }, { text: ' videos' }] } } }] } }]
+      } },
+      items: numbers(Number(page)).map(number => tile(100 + number, false)),
+      ...page === '1' && { continuations: [{ nextContinuationData: { continuation: `${topic}:2` } }] }
+    }
+  }
+
   // Every topic has videos of its own
   const first = 1000 * ([...topic].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % 9)
 

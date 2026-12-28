@@ -201,6 +201,7 @@ import {
   parseLocalPlaylistVideos,
   untilEndOfLocalPlayList,
 } from '../../helpers/api/local'
+import { getAccountPlaylist, getTvPage, PRIVATE_PLAYLISTS } from '../../helpers/api/account'
 import { invidiousGetPlaylistInfo, fetchAllInvidiousPlaylistVideos } from '../../helpers/api/invidious'
 import { getSortedPlaylistItems, SORT_BY_VALUES } from '../../helpers/playlists'
 
@@ -652,6 +653,9 @@ async function loadCachedPlaylistInformation(cachedPlaylist) {
       const remainingVideos = await fetchAllInvidiousPlaylistVideos(cachedPlaylist.id, nextIndex)
       videos.push(...remainingVideos)
     }
+  } else if (props.playlistType === 'account') {
+    await addPagesOfAccount(videos, cachedPlaylist.continuationData)
+    playlistTotalVideoCount.value = videos.length
   } else if (cachedPlaylist.continuationData !== null) {
     const continuationData = await getLocalCachedFeedContinuation('playlist', cachedPlaylist.continuationData)
     videos.push(...parseLocalPlaylistVideos(continuationData.items))
@@ -665,8 +669,49 @@ async function loadCachedPlaylistInformation(cachedPlaylist) {
   isLoading.value = false
 }
 
+/**
+ * @param {any[]} videos the next ones are added to it
+ * @param {string | null} continuation
+ */
+async function addPagesOfAccount(videos, continuation) {
+  // shortcut: 10 more pages of 15 videos, load the rest near the end of the list when somebody misses it
+  try {
+    for (let page = 0; continuation && page < 10; page++) {
+      const next = await getTvPage('', continuation)
+      videos.push(...next.videos)
+      continuation = next.videos.length > 0 ? next.continuation : null
+    }
+  } catch (error) {
+    console.error(error)
+  }
+}
+
+/** @returns {Promise<boolean>} whether the account can see the playlist */
+async function getPlaylistInformationOfAccount() {
+  if (!store.getters.getSignedIn) { return false }
+
+  try {
+    const { title, videos, continuation } = await getAccountPlaylist(props.playlistId)
+    await addPagesOfAccount(videos, continuation)
+
+    playlistTitle.value = title
+    playlistTotalVideoCount.value = videos.length
+    channelName.value = ''
+    channelId.value = ''
+    playlistItems.value = videos
+    isLoading.value = false
+    return true
+  } catch (error) {
+    console.error(error)
+    return false
+  }
+}
+
 async function getPlaylistInformationLocal() {
   isLoading.value = true
+
+  const isPrivate = props.playlistType === 'account' || props.playlistId in PRIVATE_PLAYLISTS
+  if (isPrivate && await getPlaylistInformationOfAccount()) { return }
 
   try {
     const playlist = await getLocalPlaylist(props.playlistId)
@@ -696,6 +741,8 @@ async function getPlaylistInformationLocal() {
 
     isLoading.value = false
   } catch (err) {
+    if (!isPrivate && await getPlaylistInformationOfAccount()) { return }
+
     console.error(err)
     const errorMessage = t('Local API Error (Click to copy)')
     showToast(`${errorMessage}: ${err}`, 10000, () => {

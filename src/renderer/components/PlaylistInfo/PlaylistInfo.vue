@@ -71,14 +71,16 @@
           v-if="!isUnviewable"
         >
           {{ t('Global.Counts.Video Count', { count: parsedVideoCount }, videoCount) }}
-          <template v-if="!hideViews && !isUserPlaylist">
+          <template v-if="!hideViews && !isUserPlaylist && infoSource !== 'account'">
             - {{ t('Global.Counts.View Count', { count: parsedViewCount }, viewCount) }}
           </template>
-          -
-          <template v-if="infoSource !== 'local'">
-            {{ $t("Playlist.Last Updated On") }}
+          <template v-if="infoSource !== 'account'">
+            -
+            <template v-if="infoSource !== 'local'">
+              {{ $t("Playlist.Last Updated On") }}
+            </template>
+            {{ lastUpdated }}
           </template>
-          {{ lastUpdated }}
           <template v-if="durationFormatted !== ''">
             <br>
             {{ $t('User Playlists.TotalTimePlaylist', { duration: durationFormatted }) }}
@@ -480,7 +482,7 @@ const thumbnail = computed(() => {
 })
 
 const isUserPlaylist = computed(() => props.infoSource === 'user')
-const videoPlaylistType = computed(() => isUserPlaylist.value ? 'user' : '')
+const videoPlaylistType = computed(() => ['user', 'account'].includes(props.infoSource) ? props.infoSource : '')
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const userPlaylistAnyVideoWatched = computed(() => {

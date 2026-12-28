@@ -39,6 +39,18 @@ export function parseTvPage(data) {
   }
 }
 
+/** What stands beside the videos of a playlist */
+export function parsePlaylistInfo(data) {
+  const info = findAll(data, 'entityMetadataRenderer')[0]
+  const count = findAll(info?.bylines, 'text').map(text => getText(text).match(/^([\d,]+) videos?$/)).find(Boolean)
+
+  return {
+    title: getText(info?.title),
+    thumbnail: info?.thumbnail?.thumbnails?.at(-1)?.url ?? '',
+    videoCount: count ? Number(count[1].replaceAll(',', '')) : undefined
+  }
+}
+
 /** @returns {'LIKE' | 'DISLIKE' | 'INDIFFERENT' | undefined} */
 export function parseLikeStatus(data) {
   return findAll(data, 'likeStatus')[0]

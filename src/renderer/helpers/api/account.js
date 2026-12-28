@@ -1,7 +1,7 @@
 import i18n from '../../i18n/index'
 import { calculatePublishedDate, escapeHTML } from '../utils'
 import { checkDeleted, commentRequest, deleteRequest, parseCreated, replyRequest } from './comment-writing'
-import { parseAddToPlaylist, parseFeedbackTokens, parseLikeStatus, parseNotInterested, parseTvPage } from './tv-parser'
+import { parseAddToPlaylist, parseFeedbackTokens, parseLikeStatus, parseNotInterested, parsePlaylistInfo, parseTvPage } from './tv-parser'
 
 /** The pages of YouTube's TV app. Those above the line need an account. */
 export const TV_PAGES = {
@@ -25,6 +25,24 @@ export const TV_PAGES = {
  */
 export async function getTvPage(browseId, continuation = null) {
   return convert(await window.ftElectron.accountRequest('browse', continuation ? { continuation } : { browseId }))
+}
+
+/** The playlists that every account has and nobody else can see */
+export const PRIVATE_PLAYLISTS = { WL: 'Watch later', LL: 'Liked videos' }
+
+/**
+ * The first page of a playlist as the account sees it, getTvPage() gives the next ones
+ * @param {string} playlistId
+ */
+export async function getAccountPlaylist(playlistId) {
+  const data = await window.ftElectron.accountRequest('browse', { browseId: `VL${playlistId}` })
+  const page = convert(data)
+  const info = parsePlaylistInfo(data)
+  if (!info.title && page.videos.length === 0) { throw new Error('The account has no such playlist') }
+
+  // eslint-disable-next-line @intlify/vue-i18n/no-dynamic-keys
+  const title = PRIVATE_PLAYLISTS[playlistId] ? i18n.global.t(`YouDesk.${PRIVATE_PLAYLISTS[playlistId]}`) : info.title
+  return { ...page, ...info, title }
 }
 
 /** @param {string} videoId */

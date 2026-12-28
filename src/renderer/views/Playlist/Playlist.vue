@@ -236,6 +236,7 @@ import {
   deepCopy,
   throttle,
 } from '../../helpers/utils'
+import { getAccountPlaylist, getTvPage, PRIVATE_PLAYLISTS } from '../../helpers/api/account'
 import { invidiousGetPlaylistInfo, youtubeImageUrlToInvidious } from '../../helpers/api/invidious'
 import { getSortedPlaylistItems, videoDurationPresent, videoDurationWithFallback, SORT_BY_VALUES } from '../../helpers/playlists'
 import { MOBILE_WIDTH_THRESHOLD, PLAYLIST_HEIGHT_FORCE_LIST_THRESHOLD } from '../../../constants'
@@ -268,7 +269,7 @@ const tempShownPlaylistItems = ref(null)
 /** @type {Ref<VideoData>} draggedVideo */
 const draggedVideo = ref({ videoId: null, playlistItemId: null })
 const userPlaylistVisibleLimit = ref(100)
-/** @type {import('vue').ShallowRef<import('youtubei.js').YT.Playlist | null>} */
+/** @type {import('vue').ShallowRef<import('youtubei.js').YT.Playlist | string | null>} a string for a playlist of the account */
 const continuationData = shallowRef(null)
 const nextIndex = ref(-1)
 const isLoadingMore = ref(false)
@@ -513,7 +514,33 @@ function resetState() {
   updatePageTitle()
 }
 
+/** @returns {Promise<boolean>} whether the account can see the playlist */
+async function getPlaylistOfAccount() {
+  if (!store.getters.getSignedIn) { return false }
+
+  try {
+    const result = await getAccountPlaylist(playlistId.value)
+
+    playlistTitle.value = result.title
+    firstVideoId.value = result.videos[0]?.videoId ?? ''
+    playlistThumbnail.value = result.thumbnail
+    videoCount.value = result.videoCount ?? result.videos.length
+    infoSource.value = 'account'
+    playlistItems.value = result.videos
+    continuationData.value = result.continuation
+    updatePageTitle()
+    isLoading.value = false
+    return true
+  } catch (error) {
+    console.error(error)
+    return false
+  }
+}
+
 async function getPlaylistLocal() {
+  const isPrivate = playlistId.value in PRIVATE_PLAYLISTS
+  if (isPrivate && await getPlaylistOfAccount()) { return }
+
   try {
     const result = await getLocalPlaylist(playlistId.value)
 
@@ -569,6 +596,8 @@ async function getPlaylistLocal() {
 
     isLoading.value = false
   } catch (err) {
+    if (!isPrivate && await getPlaylistOfAccount()) { return }
+
     if (err.message.includes('This playlist type is unviewable') ||
         err.message.includes('The playlist does not exist')) {
       isUnviewable.value = true
@@ -744,6 +773,8 @@ function getPlaylistItemsWithDuration() {
 function getNextPage() {
   if (process.env.SUPPORTS_LOCAL_API && infoSource.value === 'local') {
     getNextPageLocal()
+  } else if (infoSource.value === 'account') {
+    getNextPageOfAccount()
   } else if (infoSource.value === 'user') {
     // Stop users from spamming the load more button, by replacing it with a loading symbol until the newly added items are renderered
     isLoadingMore.value = true
@@ -760,6 +791,21 @@ function getNextPage() {
   } else if (infoSource.value === 'invidious') {
     getNextPageInvidious()
   }
+}
+
+async function getNextPageOfAccount() {
+  isLoadingMore.value = true
+
+  try {
+    const { videos, continuation } = await getTvPage('', continuationData.value)
+    playlistItems.value = playlistItems.value.concat(videos)
+    continuationData.value = videos.length > 0 ? continuation : null
+  } catch (error) {
+    console.error(error)
+    continuationData.value = null
+  }
+
+  isLoadingMore.value = false
 }
 
 async function getNextPageLocal() {
@@ -1185,9 +1231,9 @@ onBeforeRouteLeave((to) => {
       channelName: channelName.value,
       channelId: channelId.value,
       items: sortedPlaylistItems.value,
-      continuationData: continuationData.value
+      continuationData: continuationData.value && infoSource.value !== 'account'
         ? extractLocalCacheablePlaylistContinuation(continuationData.value)
-        : null,
+        : continuationData.value,
       nextIndex: nextIndex.value,
     })
   }

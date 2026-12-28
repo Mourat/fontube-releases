@@ -1,6 +1,6 @@
 import { h } from 'vue'
 import { createRouter, createWebHashHistory } from 'vue-router'
-import { getTvPage, TV_PAGES } from '../helpers/api/account'
+import { getTvPage, PRIVATE_PLAYLISTS, TV_PAGES } from '../helpers/api/account'
 import i18n from '../i18n/index'
 import store from '../store/index'
 import TvFeed from '../components/TvFeed/TvFeed.vue'
@@ -55,8 +55,6 @@ const PlaylistsPage = () => store.getters.getSignedIn
 SubscriptionsPage.displayName = 'SubscriptionsPage'
 HistoryPage.displayName = 'HistoryPage'
 PlaylistsPage.displayName = 'PlaylistsPage'
-
-const PRIVATE_PLAYLISTS = { WL: 'Watch later', LL: 'Liked videos' }
 
 const PrivatePlaylistPage = ({ id }) => accountPage(`VL${id}`, PRIVATE_PLAYLISTS[id])
 PrivatePlaylistPage.displayName = 'PrivatePlaylistPage'

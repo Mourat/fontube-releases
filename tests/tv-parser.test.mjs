@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 
-import { parseAddToPlaylist, parseFeedbackTokens, parseLikeStatus, parseNotInterested, parseTvPage } from '../src/renderer/helpers/api/tv-parser.js'
+import { parseAddToPlaylist, parseFeedbackTokens, parseLikeStatus, parseNotInterested, parsePlaylistInfo, parseTvPage } from '../src/renderer/helpers/api/tv-parser.js'
 
 const tile = (onSelectCommand, title, lines, extra = {}) => ({
   tileRenderer: {
@@ -40,6 +40,16 @@ test('reads a video', () => {
     isUpcoming: false,
     percentWatched: undefined
   })
+})
+
+test('reads what stands beside a playlist', () => {
+  const line = (...texts) => ({ lineRenderer: { items: texts.map(text => ({ lineItemRenderer: { text } })) } })
+  const entityMetadataRenderer = {
+    title: { simpleText: 'Songs' },
+    bylines: [line({ simpleText: 'Someone' }, { runs: [{ text: '1,182' }, { text: ' videos' }] }, { simpleText: '1B views' })]
+  }
+  assert.deepEqual(parsePlaylistInfo({ leftColumn: { entityMetadataRenderer } }), { title: 'Songs', thumbnail: '', videoCount: 1182 })
+  assert.deepEqual(parsePlaylistInfo({}), { title: '', thumbnail: '', videoCount: undefined })
 })
 
 test('tells shorts, playlists and channels apart', () => {
