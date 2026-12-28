@@ -134,3 +134,11 @@ test('without the feed of the account there is the general one, and YouTube is n
   assert.equal(await app.getNearShort('a', 1, {}, undefined, refuse), 'b')
   assert.equal(requests, 1)
 })
+
+test('ads are left out', async () => {
+  const ask = async () => ({ entries: [
+    { command: { reelWatchEndpoint: { videoId: 'ad', adClientParams: { isAd: true } } } },
+    { command: { reelWatchEndpoint: { videoId: 'p' } } }
+  ] })
+  assert.equal(await (await startApp()).getNearShort(undefined, 1, {}, undefined, ask), 'p')
+})

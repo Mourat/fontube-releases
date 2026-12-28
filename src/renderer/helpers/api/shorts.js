@@ -28,7 +28,7 @@ let isAccountFeed = false
 let isAccountRefused = false
 
 /** The shorts that YouTube has sent but the user has not seen yet: the next start shows one without a request */
-const unseenKey = () => isAccountFeed ? 'shortsUnseenAccount' : 'shortsUnseen'
+const unseenKey = () => isAccountFeed ? 'shortsUnseenOfAccount' : 'shortsUnseen'
 
 /** The last short that the user has seen: the page without an address goes on after it */
 let last
@@ -73,6 +73,7 @@ function readPage(data) {
   // The answer for an account comes from YouTube's TV app, with its own place for the next page
   continuation = data.continuation ?? data.continuationEndpoint?.continuationCommand?.token ?? null
   return (data.entries ?? [])
+    .filter(entry => !entry.command?.reelWatchEndpoint?.adClientParams?.isAd)
     .map(entry => entry.command?.reelWatchEndpoint?.videoId)
     .filter(id => id && !queue.includes(id))
 }
