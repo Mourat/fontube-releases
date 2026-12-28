@@ -5,8 +5,13 @@
     :class="{
       fullWindow: fullWindowEnabled,
       short: isShort,
-      sixteenByNine: forceAspectRatio && !fullWindowEnabled
+      sixteenByNine: forceAspectRatio && !fullWindowEnabled,
+      otherQuality: shownQuality
     }"
+    :style="shownQuality ? {
+      '--shown-quality': `'${shownQuality}'`,
+      '--shown-quality-text': `'${t('YouDesk.Quality now', { quality: shownQuality })}'`
+    } : null"
   >
     <!-- eslint-disable-next-line vuejs-accessibility/media-has-caption -->
     <video
@@ -21,6 +26,7 @@
       @pause="handlePause"
       @ended="handleEnded"
       @canplay="handleCanPlay"
+      @resize="updateShownQuality"
       @volumechange="updateVolume"
       @timeupdate="handleTimeupdate"
       @enterpictureinpicture="handleEnterPictureInPicture"
@@ -174,6 +180,7 @@ import {
 import { MANIFEST_TYPE_SABR } from '../../helpers/player/SabrManifestParser.js'
 import { rememberFormats } from '../../helpers/player/sabr-start'
 import { setupSabrScheme } from '../../helpers/player/SabrSchemePlugin.js'
+import { differentQuality } from '../../helpers/player/shown-quality.js'
 
 const props = defineProps({
   format: {
@@ -1627,6 +1634,16 @@ async function setLegacyQuality(playbackPosition = null, previousQuality = undef
   }))
 }
 
+/** Set while the picture has another quality than the menu says: at the start, after a change, or in the format of last resort */
+const shownQuality = ref('')
+
+function updateShownQuality() {
+  if (!player || !video.value) { return }
+
+  const chosen = props.format === 'legacy' ? undefined : player.getVariantTracks().find(track => track.active)
+  shownQuality.value = differentQuality(video.value, chosen)
+}
+
 // #endregion set quality
 
 // #region stats
@@ -2993,6 +3010,10 @@ onMounted(async () => {
   })
 
   player.addEventListener('loaded', handleLoaded)
+
+  for (const event of ['loaded', 'variantchanged', 'adaptation']) {
+    player.addEventListener(event, updateShownQuality)
+  }
 
   if (props.format !== 'legacy') {
     player.addEventListener('streaming', () => {

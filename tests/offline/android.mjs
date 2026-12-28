@@ -39,8 +39,10 @@ if (process.argv[2] === 'certificate') {
 
   const server = offlineServer({ key: readFileSync(`${folder}key.pem`), cert: readFileSync(`${folder}cert.pem`) })
   const proxy = createServer((_, response) => response.writeHead(404).end())
-  proxy.on('connect', (_, client) => {
-    const upstream = connect(server.address().port, '127.0.0.1', () => client.write('HTTP/1.1 200 OK\r\n\r\n'))
+  proxy.on('connect', ({ url }, client) => {
+    // OFFLINE_YANDEX=real: only the voice-over goes to its real server
+    const isReal = process.env.OFFLINE_YANDEX === 'real' && url === 'api.browser.yandex.ru:443'
+    const upstream = connect(isReal ? 443 : server.address().port, isReal ? 'api.browser.yandex.ru' : '127.0.0.1', () => client.write('HTTP/1.1 200 OK\r\n\r\n'))
     client.pipe(upstream).pipe(client)
     client.on('error', () => upstream.destroy())
     upstream.on('error', () => client.destroy())

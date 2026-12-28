@@ -1271,6 +1271,8 @@ KeyboardShortcutPrompt:
 
 # Added by YouDesk
 YouDesk:
+  Voice-over no answer: "Yandex did not answer{refusal}. The translation may be ready. Check your internet connection. If a VPN is on, try without it or choose another country."
+  Quality now: "now {quality}"
   Open video: "Open the video"
   Play: "Play"
   Pause: "Pause"

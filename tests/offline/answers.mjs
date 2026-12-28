@@ -54,6 +54,8 @@ export function answer(url, body, range) {
 
   // With Invidious the app asks its server for the pictures too
   if (/^(?:i\d?\.ytimg|yt3\.ggpht)\.com$/.test(hostname) || /^\/(?:vi|ggpht)\//.test(pathname)) { return picture(pathname) }
+  // A video with a 7 at the end is refused, as from an address that Yandex does not like
+  if (hostname === 'api.browser.yandex.ru' && /youtu\.be\/[\w-]{10}7/.test(body)) { return { status: 402 } }
   if (hostname === 'api.browser.yandex.ru') { return { body: yandex(pathname, body) } }
   if (hostname === 'media.test') { return media(files[pathname.slice(1)], range) }
 

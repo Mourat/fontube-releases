@@ -11,6 +11,7 @@ const MAX_DRIFT = 0.4
 /** The limit of the service */
 const MAX_DURATION = 4 * 60 * 60
 const MAX_CHECKS = 40
+const RETRY_PAUSE = 2000
 const VIDEO_EVENTS = ['play', 'playing', 'pause', 'waiting', 'seeking', 'ratechange', 'volumechange']
 
 /** The translations that Yandex is asked for, by video and voice. They go on when another video is opened @type {Map<string, Promise<boolean>>} */
@@ -24,8 +25,11 @@ const orderKey = ({ videoId, isLive }) => `${videoId} ${isLive}`
  * @param {() => import('../../views/Watch/Watch').SabrData | null} getSabrData the way to the sound that Yandex needs for a new translation
  */
 export function useVoiceOver(getVideo, getTitle, getSabrData) {
-  /** @type {{status: 'off' | 'loading' | 'waiting' | 'playing' | 'unavailable' | 'failed', isLive: boolean, needsAccount: boolean, awaitsLive: boolean}} */
-  const state = reactive({ status: 'off', isLive: false, needsAccount: false, awaitsLive: false })
+  /**
+   * `silent`: Yandex did not answer or refused the address of the person, `refusal` has the number of its answer
+   * @type {{status: 'off' | 'loading' | 'waiting' | 'playing' | 'unavailable' | 'failed' | 'silent', isLive: boolean, needsAccount: boolean, awaitsLive: boolean, refusal: string}}
+   */
+  const state = reactive({ status: 'off', isLive: false, needsAccount: false, awaitsLive: false, refusal: '' })
 
   /** @type {HTMLAudioElement | null} */
   let voice = null
@@ -98,36 +102,45 @@ export function useVoiceOver(getVideo, getTitle, getSabrData) {
   /**
    * @param {number} currentRun
    * @param {{videoId: string, duration: number, isLive: boolean}} video
-   * @param {{checks?: number, mayOrder?: boolean}} [options] one order for each choice of a voice
+   * @param {{checks?: number, mayOrder?: boolean, isRetry?: boolean}} [options] one order for each choice of a voice
    */
-  async function request(currentRun, video, { checks = 0, mayOrder = true } = {}) {
+  async function request(currentRun, video, { checks = 0, mayOrder = true, isRetry = false } = {}) {
     const { videoId, duration, isLive } = video
     let translation
     try {
       translation = await window.ftElectron.translateVideo(videoId, duration, isLive)
     } catch (error) {
       console.error('No voice-over', error)
+      if (currentRun !== run) { return }
+
+      if (!isRetry) {
+        requestTimer = setTimeout(() => request(currentRun, video, { checks, mayOrder, isRetry: true }), RETRY_PAUSE)
+      } else if (!voice) {
+        state.status = 'silent'
+        state.refusal = error.message.match(/answered (\d+)/)?.[1] ?? ''
+      }
+      return
     }
     if (currentRun !== run) { return }
 
-    state.needsAccount = translation?.needsAccount ?? false
-    if (translation?.url && translation.language !== 'ru') {
+    state.needsAccount = translation.needsAccount
+    if (translation.url && translation.language !== 'ru') {
       play(translation.url)
       state.isLive = translation.isLive
     }
 
-    const sabrData = translation?.canOrder && mayOrder ? getSabrData() : null
+    const sabrData = translation.canOrder && mayOrder ? getSabrData() : null
     const known = orders.get(orderKey(video))
-    state.awaitsLive = isLive && !!(known || sabrData || translation?.isLater)
+    state.awaitsLive = isLive && !!(known || sabrData || translation.isLater)
     if (known || sabrData) {
       follow(currentRun, video, known ?? order(video, sabrData))
-    } else if (!voice && translation?.isLater) {
+    } else if (!voice && translation.isLater) {
       follow(currentRun, video, waitForYandex({ ...video, title: getTitle() }))
-    } else if (translation?.isLater && checks < MAX_CHECKS) {
+    } else if (translation.isLater && checks < MAX_CHECKS) {
       const pause = Math.max(10, Math.min(translation.remaining, 60))
       requestTimer = setTimeout(() => request(currentRun, video, { checks: checks + 1, mayOrder }), pause * 1000)
     } else if (!voice) {
-      state.status = !translation || translation.hasFailed || !mayOrder ? 'failed' : 'unavailable'
+      state.status = translation.hasFailed || !mayOrder ? 'failed' : 'unavailable'
     }
   }
 
@@ -155,7 +168,7 @@ export function useVoiceOver(getVideo, getTitle, getSabrData) {
       if (audio !== voice) { return }
       console.error('The voice-over does not play', audio.error)
       stop()
-      state.status = 'unavailable'
+      state.status = 'silent'
     })
     return audio
   }
@@ -203,7 +216,7 @@ export function useVoiceOver(getVideo, getTitle, getSabrData) {
     run++
     clearTimeout(syncTimer)
     clearTimeout(requestTimer)
-    Object.assign(state, { status: 'off', isLive: false, needsAccount: false, awaitsLive: false })
+    Object.assign(state, { status: 'off', isLive: false, needsAccount: false, awaitsLive: false, refusal: '' })
     voiceFile = ''
 
     if (voice) {

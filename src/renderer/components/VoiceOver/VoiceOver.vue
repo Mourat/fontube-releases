@@ -108,6 +108,8 @@ const status = computed(() => {
       return t('YouDesk.Voice-over waiting')
     case 'failed':
       return t('YouDesk.Translation failed')
+    case 'silent':
+      return t('YouDesk.Voice-over no answer', { refusal: state.refusal && ` (${state.refusal})` })
     case 'unavailable':
       return t('YouDesk.Voice-over unavailable')
     case 'playing':

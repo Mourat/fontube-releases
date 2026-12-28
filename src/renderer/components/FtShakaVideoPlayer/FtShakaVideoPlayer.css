@@ -374,6 +374,25 @@
   padding: 0;
 }
 
+/* The mark on the gear and the row of the menu tell the quality of the picture itself */
+.otherQuality :deep(.shaka-overflow-quality-mark) {
+  display: block !important;
+  font-size: 0;
+}
+
+.otherQuality :deep(.shaka-overflow-quality-mark::after) {
+  content: var(--shown-quality);
+  font-size: var(--shaka-badge-size);
+}
+
+.otherQuality :deep(.shaka-resolution-button :is(.shaka-current-quality-mark, .shaka-current-auto-quality)) {
+  display: none !important;
+}
+
+.otherQuality :deep(.shaka-resolution-button .shaka-current-selection-span::after) {
+  content: ' · ' var(--shown-quality-text);
+}
+
 @media only screen and (width <=400px) {
   :deep(.shaka-text-container) {
     /* make subtitles take up slightly less space when a mobile phone is in portrait orientation */
