@@ -412,6 +412,10 @@ if (process.env.IS_ANDROID) {
     forgetBack?.()
     forgetBack = isOpen ? closeWithBack(() => { showSearchContainer.value = false }) : null
     if (isOpen) {
+      // The query of the page below, not the one of an earlier search
+      const query = route.params.query ?? ''
+      updateSearchInputText(query)
+      lastSuggestionQuery.value = query
       await nextTick()
       searchInput.value?.focus()
     }

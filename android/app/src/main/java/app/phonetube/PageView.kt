@@ -63,8 +63,9 @@ open class PageClient(private val context: Context) : WebViewClient() {
             }.filterKeys { !it.equals("Referer", true) && !it.equals("Origin", true) } + mapOf(
                 "Sec-Fetch-Dest" to "document", "Sec-Fetch-Mode" to "navigate", "Sec-Fetch-Site" to "none", "Sec-Fetch-User" to "?1"
             ))
-            // The script for the token: the page may read it only with this header in the answer
-            url.startsWith("https://www.google.com/js/") -> relay(url, request.requestHeaders)
+            // The script for the token and the search suggestions: the page may read them only with this header in the answer
+            url.startsWith("https://www.google.com/js/") || url.startsWith("https://suggestqueries-clients6.youtube.com/") ->
+                relay(url, request.requestHeaders)
             else -> null
         }
     }
