@@ -33,18 +33,6 @@
   margin-block: 0 12px;
 }
 
-.order {
-  inline-size: 100%;
-  justify-content: center;
-}
-
-.hint {
-  color: var(--tertiary-text-color);
-  font-size: 12px;
-  line-height: 18px;
-  margin-block: 8px 16px;
-}
-
 /* Over the video, in the place of the player's menu */
 .short {
   position: absolute;

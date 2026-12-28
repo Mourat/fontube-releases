@@ -38,7 +38,7 @@ const Status = {
  * @property {string | undefined} language of the video as the service heard it
  * @property {boolean} isLive the voices sound like the people in the video, not like a reader
  * @property {boolean} needsAccount live voices were asked for, and Yandex wants an account for them
- * @property {boolean} canOrder there is no translation, and Yandex makes one when it gets the sound
+ * @property {boolean} canOrder the asked voice does not exist yet, and Yandex makes one when it gets the sound
  * @property {boolean} hasFailed Yandex could not translate the video
  */
 
@@ -65,6 +65,7 @@ export async function translate(fetch, { videoId, duration, isLive, token, audio
   return {
     ...plain,
     ...later.isLater ? { isLater: true, remaining: later.remaining } : {},
+    canOrder: plain.canOrder || later.canOrder,
     needsAccount: live.status === Status.ACCOUNT_REQUIRED
   }
 }

@@ -33,7 +33,9 @@ export function createOrders(translate, events, sleep = (time) => new Promise(re
     let answer = await translate({ ...video, audio })
     let errors = 0
 
-    while (!answer?.url) {
+    // The ordinary voice comes first, the order is for the live ones
+    const isReady = () => answer?.url && (!video.isLive || answer.isLive || !answer.isLater)
+    while (!isReady()) {
       if ((answer && !answer.isLater) || errors > MAX_ERRORS || Date.now() > end) { return false }
 
       await sleep(Math.max(15, Math.min(answer?.remaining ?? 0, 60)) * 1000)
@@ -57,7 +59,7 @@ export function createOrders(translate, events, sleep = (time) => new Promise(re
     add(order) {
       const { videoId } = order
       const known = orders.get(videoId)
-      if (known && !known.isDone) { return known.result }
+      if (known && !known.isDone && known.order.isLive === order.isLive) { return known.result }
 
       const entry = { order: { ...order, audio: undefined }, isDone: false }
       entry.result = wait(order).catch(error => {
@@ -65,7 +67,7 @@ export function createOrders(translate, events, sleep = (time) => new Promise(re
         return false
       }).then(isReady => {
         entry.isDone = true
-        if (!isReady) { orders.delete(videoId) }
+        if (!isReady && orders.get(videoId) === entry) { orders.delete(videoId) }
         tellWaiting()
         events.onEnd(entry.order, isReady)
         return isReady

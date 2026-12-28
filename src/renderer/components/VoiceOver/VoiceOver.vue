@@ -32,18 +32,6 @@
       >
         {{ status }}
       </p>
-      <template v-if="canOrder">
-        <button
-          class="tonalButton order"
-          type="button"
-          @click="order(sabrData)"
-        >
-          {{ $t('YouDesk.Order translation') }}
-        </button>
-        <p class="hint">
-          {{ $t('YouDesk.Order translation hint') }}
-        </p>
-      </template>
       <VoiceOverSettings v-model="mode" />
     </div>
   </div>
@@ -95,7 +83,7 @@ const isOpen = usePopup(root)
 
 defineExpose({ open: () => { isOpen.value = true } })
 
-const { state, start, stop, order } = useVoiceOver(() => props.getVideo(), () => props.title)
+const { state, start, stop } = useVoiceOver(() => props.getVideo(), () => props.title, () => props.sabrData)
 
 /**
  * Only for this video: many videos are in Russian already, so the user turns it on for each one
@@ -112,8 +100,6 @@ watch(() => props.videoId, async (videoId) => {
 watch(mode, () => start(props.videoId, props.duration, mode.value))
 onBeforeUnmount(stop)
 
-const canOrder = computed(() => props.sabrData !== null && state.status === 'absent')
-
 const status = computed(() => {
   switch (state.status) {
     case 'loading':
@@ -122,11 +108,11 @@ const status = computed(() => {
       return t('YouDesk.Voice-over waiting')
     case 'failed':
       return t('YouDesk.Translation failed')
-    case 'absent':
     case 'unavailable':
       return t('YouDesk.Voice-over unavailable')
     case 'playing':
       if (state.isLive) { return t('YouDesk.Voice-over live') }
+      if (state.awaitsLive) { return t('YouDesk.Voice-over live waiting') }
       return state.needsAccount ? t('YouDesk.Voice-over needs account') : t('YouDesk.Voice-over ordinary')
     default:
       return t('YouDesk.Voice-over')

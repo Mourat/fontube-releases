@@ -13,17 +13,19 @@ const MAX_DURATION = 4 * 60 * 60
 const MAX_CHECKS = 40
 const VIDEO_EVENTS = ['play', 'playing', 'pause', 'waiting', 'seeking', 'ratechange', 'volumechange']
 
-/** The videos whose sound is on its way to Yandex, they go on when another video is opened @type {Map<string, Promise<boolean>>} */
+/** The translations that Yandex is asked for, by video and voice. They go on when another video is opened @type {Map<string, Promise<boolean>>} */
 const orders = new Map()
+const orderKey = ({ videoId, isLive }) => `${videoId} ${isLive}`
 
 /**
  * Yandex voice-over: a second player plays the translated voice along with the video, over its quieter own sound.
  * @param {() => HTMLVideoElement | undefined} getVideo the element changes when the player starts again
  * @param {() => string} getTitle
+ * @param {() => import('../../views/Watch/Watch').SabrData | null} getSabrData the way to the sound that Yandex needs for a new translation
  */
-export function useVoiceOver(getVideo, getTitle) {
-  /** @type {{status: 'off' | 'loading' | 'absent' | 'waiting' | 'playing' | 'unavailable' | 'failed', isLive: boolean, needsAccount: boolean}} */
-  const state = reactive({ status: 'off', isLive: false, needsAccount: false })
+export function useVoiceOver(getVideo, getTitle, getSabrData) {
+  /** @type {{status: 'off' | 'loading' | 'waiting' | 'playing' | 'unavailable' | 'failed', isLive: boolean, needsAccount: boolean, awaitsLive: boolean}} */
+  const state = reactive({ status: 'off', isLive: false, needsAccount: false, awaitsLive: false })
 
   /** @type {HTMLAudioElement | null} */
   let voice = null
@@ -32,8 +34,6 @@ export function useVoiceOver(getVideo, getTitle) {
   let video
   let syncTimer = null
   let requestTimer = null
-  /** @type {{videoId: string, duration: number, isLive: boolean}} */
-  let current
   /** Changed by every start and stop, so that an old answer is dropped */
   let run = 0
 
@@ -52,16 +52,15 @@ export function useVoiceOver(getVideo, getTitle) {
     }
 
     state.status = 'loading'
-    current = { videoId, duration, isLive: mode === 'live' }
-    request(run, videoId, duration, mode === 'live', 0)
+    request(run, { videoId, duration, isLive: mode === 'live' })
   }
 
   /**
    * Asks Yandex for a translation that nobody has yet
+   * @param {{videoId: string, duration: number, isLive: boolean}} video
    * @param {import('../../views/Watch/Watch').SabrData} sabrData
    */
-  function order(sabrData) {
-    const video = current
+  function order(video, sabrData) {
     const title = getTitle()
     const result = loadSound(video.videoId, sabrData)
       .then(audio => waitForYandex({ ...video, title, audio }))
@@ -70,9 +69,9 @@ export function useVoiceOver(getVideo, getTitle) {
         showToast(i18n.global.t('YouDesk.Translation failed'))
         return false
       })
-      .finally(() => orders.delete(video.videoId))
-    orders.set(video.videoId, result)
-    follow(run, video, result)
+      .finally(() => orders.delete(orderKey(video)))
+    orders.set(orderKey(video), result)
+    return result
   }
 
   /** @param {{videoId: string, duration: number, isLive: boolean, title: string, audio?: Uint8Array}} order */
@@ -89,14 +88,20 @@ export function useVoiceOver(getVideo, getTitle) {
    * @param {{videoId: string, duration: number, isLive: boolean}} video
    * @param {Promise<boolean>} result
    */
-  async function follow(currentRun, { videoId, duration, isLive }, result) {
-    state.status = 'waiting'
+  async function follow(currentRun, video, result) {
+    // The ordinary voice may play until the live ones are ready
+    if (!voice) { state.status = 'waiting' }
     await result
-    // Without a translation the answer tells whether another order makes sense
-    if (currentRun === run) { request(currentRun, videoId, duration, isLive, 0) }
+    if (currentRun === run) { request(currentRun, video, { mayOrder: false }) }
   }
 
-  async function request(currentRun, videoId, duration, isLive, checks) {
+  /**
+   * @param {number} currentRun
+   * @param {{videoId: string, duration: number, isLive: boolean}} video
+   * @param {{checks?: number, mayOrder?: boolean}} [options] one order for each choice of a voice
+   */
+  async function request(currentRun, video, { checks = 0, mayOrder = true } = {}) {
+    const { videoId, duration, isLive } = video
     let translation
     try {
       translation = await window.ftElectron.translateVideo(videoId, duration, isLive)
@@ -111,14 +116,18 @@ export function useVoiceOver(getVideo, getTitle) {
       state.isLive = translation.isLive
     }
 
-    if (!voice && !translation?.url && (orders.has(videoId) || translation?.isLater)) {
-      const video = { videoId, duration, isLive }
-      follow(currentRun, video, orders.get(videoId) ?? waitForYandex({ ...video, title: getTitle() }))
+    const sabrData = translation?.canOrder && mayOrder ? getSabrData() : null
+    const known = orders.get(orderKey(video))
+    state.awaitsLive = isLive && !!(known || sabrData || translation?.isLater)
+    if (known || sabrData) {
+      follow(currentRun, video, known ?? order(video, sabrData))
+    } else if (!voice && translation?.isLater) {
+      follow(currentRun, video, waitForYandex({ ...video, title: getTitle() }))
     } else if (translation?.isLater && checks < MAX_CHECKS) {
       const pause = Math.max(10, Math.min(translation.remaining, 60))
-      requestTimer = setTimeout(() => request(currentRun, videoId, duration, isLive, checks + 1), pause * 1000)
+      requestTimer = setTimeout(() => request(currentRun, video, { checks: checks + 1, mayOrder }), pause * 1000)
     } else if (!voice) {
-      state.status = translation?.canOrder ? 'absent' : translation?.hasFailed ? 'failed' : 'unavailable'
+      state.status = !translation || translation.hasFailed || !mayOrder ? 'failed' : 'unavailable'
     }
   }
 
@@ -194,7 +203,7 @@ export function useVoiceOver(getVideo, getTitle) {
     run++
     clearTimeout(syncTimer)
     clearTimeout(requestTimer)
-    Object.assign(state, { status: 'off', isLive: false, needsAccount: false })
+    Object.assign(state, { status: 'off', isLive: false, needsAccount: false, awaitsLive: false })
     voiceFile = ''
 
     if (voice) {
@@ -210,5 +219,5 @@ export function useVoiceOver(getVideo, getTitle) {
     }
   }
 
-  return { state, start, stop, order }
+  return { state, start, stop }
 }

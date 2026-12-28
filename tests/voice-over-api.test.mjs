@@ -79,6 +79,26 @@ test('sends the sound in pieces, once, when Yandex has no translation', async ()
   assert.deepEqual(sent, ['POST translate'])
 })
 
+test('live voices can be ordered while the ordinary one is ready', async () => {
+  const wantsAudio = Buffer.from('200628243a016c', 'hex')
+  const ordinary = Buffer.from('0a0b68747470733a2f2f612f622001', 'hex')
+  const answers = [wantsAudio, ordinary]
+
+  const result = await translate(async () => new Response(answers.shift()), { videoId: 'aircAruvnKk', duration: 1120, isLive: true })
+
+  assert.equal(result.url, 'https://a/b')
+  assert.equal(result.canOrder, true)
+})
+
+test('an order of live voices does not end with the ordinary one', async () => {
+  const answers = [{ url: 'https://a/b', isLive: false, isLater: true }, { url: 'https://a/live', isLive: true, isLater: false }]
+  let questions = 0
+  const orders = createOrders(async () => { questions++; return answers.shift() }, { onWait: () => {}, onEnd: () => {} }, async () => {})
+
+  assert.equal(await orders.add({ videoId: 'a', duration: 10, isLive: true, texts: {} }), true)
+  assert.equal(questions, 2)
+})
+
 test('only the last piece of the sound has the number of pieces', () => {
   // VideoTranslationAudioRequest in yandex.proto of vot.js
   assert.equal(encodeAudio('v', 'id', 'f', Buffer.from('ab'), 0, 2).toString('hex'), '0a0269641212' + Buffer.from('https://youtu.be/v').toString('hex') + '220b0a0412026162' + '1a0166' + '2001')

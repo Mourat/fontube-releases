@@ -1302,14 +1302,13 @@ YouDesk:
   Original volume: Original volume
   Voice volume: Voice volume
   Voice-over loading: 'Yandex: asking for a translation…'
-  Voice-over waiting: Yandex is translating this video, this usually takes a few minutes. You can close the video, a notification tells when the translation is ready.
-  Order translation: Ask for a translation
-  Order translation hint: The app sends the sound of this video to Yandex. A notification tells when the translation is ready.
+  Voice-over waiting: The translation is ordered. Yandex gets the sound of the video and translates it, this usually takes a few minutes. You can close the video, a notification tells when the translation is ready.
   Translation waiting: Yandex is translating a video
   Translation ready: The translation is ready
   Translation failed: Yandex could not translate the video, try again later
-  Voice-over unavailable: Yandex has no translation of this video yet
+  Voice-over unavailable: Yandex cannot translate this video
   Voice-over live: 'Yandex: live voices'
+  Voice-over live waiting: 'Yandex: ordinary translation. The live voices are ordered and turn on by themselves.'
   Voice-over ordinary: 'Yandex: ordinary voice'
   Voice-over needs account: 'Yandex: ordinary voice. Live voices need an account.'
   Yandex account: Yandex account
