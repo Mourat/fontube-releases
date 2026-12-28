@@ -417,6 +417,30 @@ body {
   display: none;
 }
 
+/* On Home the shorts stand together in one block as wide as the screen */
+#app .tvFeed .shortsShelf {
+  border-radius: 12px;
+  margin-block: 0 16px;
+  overflow: hidden;
+  padding: 0;
+}
+
+#app .tvFeed .shortsShelf .shorts {
+  gap: 2px;
+}
+
+#app .tvFeed .shortsShelf .short {
+  border-radius: 0;
+}
+
+#app .tvFeed .single .shorts {
+  grid-template-columns: 1fr;
+}
+
+#app .tvFeed .single .picture {
+  aspect-ratio: 4 / 5;
+}
+
 /* #endregion */
 
 /* #region You */

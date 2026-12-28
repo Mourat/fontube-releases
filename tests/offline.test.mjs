@@ -9,7 +9,7 @@ test('the made-up Home has the form that the app reads', () => {
   const second = parseTvPage(JSON.parse(answer(new URL('https://www.youtube.com/youtubei/v1/browse'), JSON.stringify({ continuation: first.continuation })).body))
 
   assert.equal(first.videos.length, 30)
-  assert.equal(first.videos.filter(({ isShort }) => isShort).length, 6)
+  assert.equal(first.videos.filter(({ isShort }) => isShort).length, 15)
   assert.equal(new Set([...first.videos, ...second.videos].map(({ videoId }) => videoId)).size, 60)
 })
 

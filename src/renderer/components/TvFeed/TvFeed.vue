@@ -9,31 +9,32 @@
     >
       {{ title }}
     </h1>
-    <template v-if="videos.length > 0 || playlists.length > 0">
+    <template v-if="blocks.length > 0 || playlists.length > 0">
       <FtElementList
         v-if="playlists.length > 0"
         :data="playlists"
         display="grid"
       />
-      <!-- Like on youtube.com, the row of shorts comes after the first videos. The next videos fill the row above it -->
       <div class="rows">
-        <FtElementList
-          :data="shownVideos.slice(0, shorts.length > 0 ? FIRST_VIDEOS : undefined)"
-          display="grid"
-          :use-channels-hidden-preference="false"
-        />
-        <ShortsShelf
-          v-if="shorts.length > 0"
-          class="shortsRow"
-          :shorts="shorts"
-          :columns="shortColumns(width, shorts.length)"
-        />
-        <FtElementList
-          v-if="shorts.length > 0"
-          :data="shownVideos.slice(FIRST_VIDEOS)"
-          display="grid"
-          :use-channels-hidden-preference="false"
-        />
+        <template
+          v-for="({ isShorts, items }, index) in blocks"
+          :key="index"
+        >
+          <ShortsShelf
+            v-if="isShorts"
+            class="shortsRow"
+            :class="{ single: items.length === 1 }"
+            :shorts="items"
+            :has-heading="false"
+            :columns="items.length === 1 ? 1 : shortColumns(width, items.length)"
+          />
+          <FtElementList
+            v-else
+            :data="items"
+            display="grid"
+            :use-channels-hidden-preference="false"
+          />
+        </template>
       </div>
     </template>
     <FtAutoLoadNextPageWrapper
@@ -43,7 +44,7 @@
     />
     <FtLoader
       v-if="isLoading"
-      :fullscreen="videos.length === 0 && playlists.length === 0"
+      :fullscreen="blocks.length === 0 && playlists.length === 0"
     />
     <div
       v-else-if="failed"
@@ -59,7 +60,7 @@
       </button>
     </div>
     <p
-      v-else-if="videos.length === 0 && playlists.length === 0 && shorts.length === 0"
+      v-else-if="blocks.length === 0 && playlists.length === 0"
       class="message"
     >
       {{ $t('YouDesk.Empty') }}
@@ -68,18 +69,18 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+import { onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 
 import FtAutoLoadNextPageWrapper from '../FtAutoLoadNextPageWrapper.vue'
 import FtElementList from '../FtElementList/FtElementList.vue'
 import FtLoader from '../FtLoader/FtLoader.vue'
 import ShortsShelf from '../ShortsShelf/ShortsShelf.vue'
 
-import { countInFullRows, feedWidth, shortColumns, videoColumns } from '../../helpers/grid-rows'
+import { arrangeFeed, FIRST_SHORTS } from '../../helpers/feed-order'
+import { feedWidth, shortColumns, videoColumns } from '../../helpers/grid-rows'
 
-const FIRST_VIDEOS = 6
-/** A wide window asks for more pages at once, but not without an end */
-const MAX_EXTRA_PAGES = 5
+/** The feed starts with shorts. When the first page has too few of them, it asks for this many more */
+const MAX_EXTRA_PAGES = 2
 
 const props = defineProps({
   /** @type {import('vue').PropType<(continuation: string | null) => Promise<import('../../helpers/api/tv-parser').TvPage>>} */
@@ -90,40 +91,21 @@ const props = defineProps({
   title: {
     type: String,
     default: ''
-  },
-  /** Leaves out the last row when it is not full. Not for lists where every video counts, as the history */
-  onlyFullRows: {
-    type: Boolean,
-    default: false
   }
 })
 
-const videos = shallowRef([])
-const shorts = shallowRef([])
+const blocks = shallowRef([])
 const playlists = shallowRef([])
 const continuation = ref(null)
 const isLoading = ref(true)
 const failed = ref(false)
 
 const width = ref(feedWidth(window.innerWidth))
-let extraPages = 0
 
-/** While there are more pages, the videos of the last row wait for them */
-const shownVideos = computed(() => {
-  return props.onlyFullRows || continuation.value
-    ? videos.value.slice(0, countInFullRows(videos.value.length, videoColumns(width.value)))
-    : videos.value
-})
-
-watch([isLoading, width], () => {
-  if (isLoading.value || failed.value || !continuation.value || extraPages >= MAX_EXTRA_PAGES) { return }
-
-  const needsShorts = shorts.value.length > 0 && shorts.value.length < shortColumns(width.value, Infinity)
-  if (needsShorts || videos.value.length < videoColumns(width.value) * 2) {
-    extraPages++
-    loadMore()
-  }
-})
+const known = new Set()
+/** Loaded, but their place in the feed has not come yet */
+const waiting = { videos: [], shorts: [] }
+let step = 0
 
 onMounted(() => {
   window.addEventListener('resize', updateWidth)
@@ -140,21 +122,32 @@ async function loadMore() {
   failed.value = false
 
   try {
-    const page = await props.load(continuation.value)
-    const known = new Set([...videos.value, ...shorts.value].map(({ videoId }) => videoId))
-    const newVideos = page.videos.filter(({ videoId }) => !known.has(videoId))
-
-    videos.value = [...videos.value, ...newVideos.filter(({ isShort }) => !isShort)]
-    shorts.value = [...shorts.value, ...newVideos.filter(({ isShort }) => isShort)]
-    playlists.value = [...playlists.value, ...page.playlists]
-    // A page without anything new would be asked for again and again
-    continuation.value = newVideos.length > 0 || page.playlists.length > 0 ? page.continuation : null
+    let extraPages = blocks.value.length === 0 ? MAX_EXTRA_PAGES : 0
+    do {
+      await loadPage()
+    } while (waiting.shorts.length < FIRST_SHORTS && continuation.value && extraPages-- > 0)
   } catch (error) {
     console.error(error)
     failed.value = true
   }
 
+  const next = arrangeFeed(waiting, step)
+  step = next.step
+  blocks.value = [...blocks.value, ...next.blocks]
   isLoading.value = false
+}
+
+async function loadPage() {
+  const page = await props.load(continuation.value)
+  const newVideos = page.videos.filter(({ videoId }) => !known.has(videoId))
+
+  for (const video of newVideos) {
+    known.add(video.videoId)
+    waiting[video.isShort ? 'shorts' : 'videos'].push(video)
+  }
+  playlists.value = [...playlists.value, ...page.playlists]
+  // A page without anything new would be asked for again and again
+  continuation.value = newVideos.length > 0 || page.playlists.length > 0 ? page.continuation : null
 }
 </script>
 

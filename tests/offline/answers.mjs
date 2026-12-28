@@ -123,7 +123,7 @@ function tvPage({ browseId = '', continuation = `${browseId}:1` }) {
 
   return {
     responseContext: { visitorData: VISITOR_DATA },
-    items: numbers(Number(page)).map(number => tile(first + number, number % 5 === 0)),
+    items: numbers(Number(page)).map(number => tile(first + number, number % 2 === 0)),
     tabs: browseId === 'FEsubscriptions' ? numbers(1).slice(0, 12).map(channelTab) : [],
     continuations: [{ nextContinuationData: { continuation: `${topic}:${Number(page) + 1}` } }]
   }

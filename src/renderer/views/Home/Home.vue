@@ -18,7 +18,6 @@
     <TvFeed
       :key="`${topicPath}-${signedIn}-${visit}`"
       :load="load"
-      only-full-rows
     />
   </div>
 </template>
