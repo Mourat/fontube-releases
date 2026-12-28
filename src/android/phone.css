@@ -1050,7 +1050,9 @@ body {
   inset-inline: calc(8px + var(--inset-left)) auto;
 }
 
+/* ::after is as large as the page of the video, and would take the touches of the page below */
 .watchLayer.mini::before,
+.watchLayer.mini::after,
 #app .mini :is(.infoArea, .sidebarArea, .shaka-controls-container, .shaka-text-container, .skippedSegmentsWrapper) {
   display: none;
 }
