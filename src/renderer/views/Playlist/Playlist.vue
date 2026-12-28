@@ -472,7 +472,7 @@ const shownPlaylistItemCount = computed(() => shownPlaylistItems.value)
 
 const shownVideoCount = computed(() => isUserPlaylistRequested.value ? shownPlaylistItemCount.value.length : videoCount.value)
 
-function getPlaylistInfo() {
+async function getPlaylistInfo() {
   isLoading.value = true
 
   if (isUserPlaylistRequested.value) {
@@ -483,7 +483,7 @@ function getPlaylistInfo() {
     } else {
       showToast(t('User Playlists.SinglePlaylistView.Toast.This playlist does not exist'))
     }
-  } else {
+  } else if (!(playlistId.value in PRIVATE_PLAYLISTS && await getPlaylistOfAccount())) {
     if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
       getPlaylistInvidious()
     } else {
@@ -538,9 +538,6 @@ async function getPlaylistOfAccount() {
 }
 
 async function getPlaylistLocal() {
-  const isPrivate = playlistId.value in PRIVATE_PLAYLISTS
-  if (isPrivate && await getPlaylistOfAccount()) { return }
-
   try {
     const result = await getLocalPlaylist(playlistId.value)
 
@@ -596,7 +593,7 @@ async function getPlaylistLocal() {
 
     isLoading.value = false
   } catch (err) {
-    if (!isPrivate && await getPlaylistOfAccount()) { return }
+    if (await getPlaylistOfAccount()) { return }
 
     if (err.message.includes('This playlist type is unviewable') ||
         err.message.includes('The playlist does not exist')) {

@@ -412,13 +412,7 @@ watch(isLoading, (newVal, oldVal) => {
   }
 })
 
-watch(() => props.playlistId, () => {
-  if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
-    getPlaylistInformationInvidious()
-  } else {
-    getPlaylistInformationLocal()
-  }
-})
+watch(() => props.playlistId, getPlaylistInformation)
 
 onMounted(() => {
   const cachedPlaylist = store.getters.getCachedPlaylist
@@ -479,7 +473,18 @@ function getPlaylistInfoWithDelay() {
 
   if (selectedUserPlaylist.value != null) {
     parseUserPlaylist(selectedUserPlaylist.value)
-  } else if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
+  } else {
+    getPlaylistInformation()
+  }
+}
+
+async function getPlaylistInformation() {
+  isLoading.value = true
+
+  const isPrivate = props.playlistType === 'account' || props.playlistId in PRIVATE_PLAYLISTS
+  if (isPrivate && await getPlaylistInformationOfAccount()) { return }
+
+  if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
     getPlaylistInformationInvidious()
   } else {
     getPlaylistInformationLocal()
@@ -647,15 +652,15 @@ async function loadCachedPlaylistInformation(cachedPlaylist) {
   channelId.value = cachedPlaylist.channelId
 
   const videos = cachedPlaylist.items
-  if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
+  if (props.playlistType === 'account') {
+    await addPagesOfAccount(videos, cachedPlaylist.continuationData)
+    playlistTotalVideoCount.value = videos.length
+  } else if (!process.env.SUPPORTS_LOCAL_API || backendPreference.value === 'invidious') {
     const nextIndex = cachedPlaylist.nextIndex
     if (nextIndex !== -1) {
       const remainingVideos = await fetchAllInvidiousPlaylistVideos(cachedPlaylist.id, nextIndex)
       videos.push(...remainingVideos)
     }
-  } else if (props.playlistType === 'account') {
-    await addPagesOfAccount(videos, cachedPlaylist.continuationData)
-    playlistTotalVideoCount.value = videos.length
   } else if (cachedPlaylist.continuationData !== null) {
     const continuationData = await getLocalCachedFeedContinuation('playlist', cachedPlaylist.continuationData)
     videos.push(...parseLocalPlaylistVideos(continuationData.items))
@@ -710,9 +715,6 @@ async function getPlaylistInformationOfAccount() {
 async function getPlaylistInformationLocal() {
   isLoading.value = true
 
-  const isPrivate = props.playlistType === 'account' || props.playlistId in PRIVATE_PLAYLISTS
-  if (isPrivate && await getPlaylistInformationOfAccount()) { return }
-
   try {
     const playlist = await getLocalPlaylist(props.playlistId)
 
@@ -741,7 +743,7 @@ async function getPlaylistInformationLocal() {
 
     isLoading.value = false
   } catch (err) {
-    if (!isPrivate && await getPlaylistInformationOfAccount()) { return }
+    if (await getPlaylistInformationOfAccount()) { return }
 
     console.error(err)
     const errorMessage = t('Local API Error (Click to copy)')
