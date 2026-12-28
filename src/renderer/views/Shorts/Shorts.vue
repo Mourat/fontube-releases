@@ -25,7 +25,7 @@ const hasFailed = ref(false)
 
 onMounted(async () => {
   try {
-    const id = await getNearShort(undefined, 1, store.getters.getHistoryCacheById)
+    const id = await getNearShort(undefined, 1, store.getters.getHistoryCacheById, store.getters.getChannelsHiddenIdSet)
     if (!id) { throw new Error('Shorts: the feed is empty') }
     // Not when the user has gone to another page meanwhile
     if (router.currentRoute.value.path === '/shorts') { await router.replace(`/shorts/${id}`) }

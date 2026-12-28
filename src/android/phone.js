@@ -19,7 +19,7 @@ const SHORTS_DELAY = 3000
 export function prepareShorts() {
   setTimeout(() => {
     const isBusy = isVideoOpen.value || pageRoute.path.startsWith('/shorts')
-    if (!isBusy && store.getters.getBackendPreference === 'local') { prepareFirstShort(store.getters.getHistoryCacheById, loadShort) }
+    if (!isBusy && store.getters.getBackendPreference === 'local') { prepareFirstShort(store.getters.getHistoryCacheById, loadShort, store.getters.getChannelsHiddenIdSet) }
   }, SHORTS_DELAY)
 }
 

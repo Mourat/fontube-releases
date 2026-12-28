@@ -88,3 +88,21 @@ test('without an answer at the start the page asks again', async () => {
   await new Promise(resolve => setTimeout(resolve))
   assert.equal(await app.getNearShort(undefined, 1, {}), 'a')
 })
+
+test('shorts of a hidden channel are left out in both directions, except those that the user opens', async () => {
+  const app = await startApp()
+  const hidden = new Set(['bad'])
+  const load = async id => ({ info: { basic_info: { channel_id: id === 'b' || id === 'd' ? 'bad' : 'good' } } })
+  assert.equal(await app.getNearShort('x', 1, {}, hidden), 'a')
+  assert.equal(await app.getNearShort('a', 1, {}, hidden), 'b')
+
+  // The channel is known only after the short has loaded
+  await app.preloadShort('b', load)
+  assert.equal(await app.getNearShort('a', 1, {}, hidden), 'c')
+  assert.equal(await app.getNearShort('c', -1, {}, hidden), 'a')
+  app.setShortChannel('d', 'bad')
+  assert.equal(await app.getNearShort('c', 1, {}, hidden), 'e')
+  assert.equal(await app.getNearShort('a', 1, {}, new Set()), 'b')
+
+  assert.deepEqual([app.isOpenedByUser('x'), app.isOpenedByUser('a')], [true, false])
+})

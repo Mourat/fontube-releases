@@ -1283,6 +1283,9 @@ YouDesk:
   Local playlists: "Плейлисты на этом компьютере"
   Like: Нравится
   Dislike: Не нравится
+  Do not recommend channel: Не рекомендовать этот канал
+  Recommend channel: Снова рекомендовать этот канал
+  Channel not recommended: 'Канал «{channel}» больше не будет в рекомендациях. Нажмите, чтобы вернуть его'
   Share: Поделиться
   Save: Сохранить
   More: Ещё

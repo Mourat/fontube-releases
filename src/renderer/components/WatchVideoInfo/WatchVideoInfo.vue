@@ -346,6 +346,7 @@ const emit = defineEmits([
   'save-watched-progress',
   'reload-player',
   'toggle-panel',
+  'channel-hidden',
 ])
 
 const { t } = useI18n()
@@ -396,6 +397,9 @@ const moreOptions = computed(() => [
     ? [
         { label: t('YouDesk.Description'), value: 'description' },
         ...hideVideoLikesAndDislikes.value ? [] : [{ label: t('YouDesk.Dislike'), value: 'dislike', active: likeStatus.value === 'DISLIKE' }],
+        isChannelHidden.value
+          ? { label: t('YouDesk.Recommend channel'), value: 'show-channel' }
+          : { label: t('YouDesk.Do not recommend channel'), value: 'hide-channel' },
         { type: 'divider' }
       ]
     : [],
@@ -418,14 +422,32 @@ const moreOptions = computed(() => [
   }
 ])
 
+const isChannelHidden = computed(() => store.getters.getChannelsHiddenIdSet.has(props.channelId))
+
+function hideChannel() {
+  const { channelId, channelName } = props
+  store.dispatch('updateChannelsHidden', JSON.stringify([...JSON.parse(store.getters.getChannelsHidden), { name: channelId, preferredName: channelName }]))
+  showToast(t('YouDesk.Channel not recommended', { channel: channelName }), 5000, () => showChannel(channelId))
+  emit('channel-hidden')
+}
+
+/** @param {string} channelId */
+function showChannel(channelId) {
+  store.dispatch('updateChannelsHidden', JSON.stringify(JSON.parse(store.getters.getChannelsHidden).filter(channel => (channel.name ?? channel) !== channelId)))
+}
+
 /**
- * @param {'description' | 'dislike' | 'external' | 'reload' | 'dash' | 'legacy' | 'audio'} value
+ * @param {'description' | 'dislike' | 'hide-channel' | 'show-channel' | 'external' | 'reload' | 'dash' | 'legacy' | 'audio'} value
  */
 function handleMoreOption(value) {
   if (value === 'description') {
     emit('toggle-panel', 'description')
   } else if (value === 'dislike') {
     rate('DISLIKE')
+  } else if (value === 'hide-channel') {
+    hideChannel()
+  } else if (value === 'show-channel') {
+    showChannel(props.channelId)
   } else if (value === 'external') {
     handleExternalPlayer()
   } else if (value === 'reload') {

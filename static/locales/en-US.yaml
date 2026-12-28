@@ -1377,6 +1377,9 @@ YouDesk:
   Local playlists: "Playlists on this computer"
   Like: Like
   Dislike: Dislike
+  Do not recommend channel: Don't recommend this channel
+  Recommend channel: Recommend this channel again
+  Channel not recommended: '{channel} will not be recommended any more. Click to undo'
   Share: Share
   Save: Save
   More: More
