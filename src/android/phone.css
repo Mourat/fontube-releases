@@ -635,7 +635,7 @@ body {
 }
 
 /* A list of actions needs no title */
-#app .promptCard:has(.list) h2 {
+#app .promptCard:has(.list):not(:has(.saveMenu)) h2 {
   block-size: 1px;
   margin: -1px;
   overflow: hidden;

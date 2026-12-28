@@ -39,6 +39,19 @@ export function answer(url, body, range) {
       return json(context.client.clientName === 'WEB' ? sequence(continuation) : accountSequence(continuation))
     }
     if (pathname.endsWith('/reel_item_watch')) { return json(shortMenu(JSON.parse(body).playerRequest.videoId)) }
+    if (pathname.endsWith('/get_add_to_playlist')) {
+      const [videoId] = JSON.parse(body).videoIds
+      const option = ([playlistId, videos]) => ({ playlistAddToOptionRenderer: {
+        playlistId, title: { simpleText: `Playlist ${playlistId}` }, containsSelectedVideos: videos.has(videoId) ? 'ALL' : 'NONE'
+      } })
+      return json({ contents: [{ addToPlaylistRenderer: { playlists: [...PLAYLISTS].map(option) } }] })
+    }
+    if (pathname.endsWith('/edit_playlist')) {
+      const { playlistId, actions: [{ addedVideoId, removedVideoId }] } = JSON.parse(body)
+      console.log('playlist', playlistId, addedVideoId ? `+${addedVideoId}` : `-${removedVideoId}`)
+      if (addedVideoId) { PLAYLISTS.get(playlistId).add(addedVideoId) } else { PLAYLISTS.get(playlistId).delete(removedVideoId) }
+      return json({ status: 'STATUS_SUCCEEDED' })
+    }
     if (pathname.endsWith('/feedback')) {
       console.log('feedback', JSON.parse(body).feedbackTokens.join())
       return json({ feedbackResponses: [{ isProcessed: true }] })
@@ -89,6 +102,8 @@ const videoId = number => `testvid${String(number).padStart(4, '0')}`
 const shortId = number => `testsho${String(number).padStart(4, '0')}`
 /** YouTube puts ads between the shorts, and the app must leave them out */
 const AD = { command: { reelWatchEndpoint: { videoId: 'testshoAdAd', adClientParams: { isAd: true } } } }
+/** Those of the made-up account, with their videos */
+const PLAYLISTS = new Map(['WL', 'PLtest1', 'PLtest2'].map(id => [id, new Set()]))
 
 const pick = (list, number) => list[number % list.length]
 
