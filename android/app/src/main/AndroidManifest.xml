@@ -14,6 +14,7 @@
 
     <!-- No backup: the files hold the sign-in of the account -->
     <application
+        android:networkSecurityConfig="@xml/network_security_config"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
