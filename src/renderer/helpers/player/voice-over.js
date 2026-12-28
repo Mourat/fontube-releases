@@ -26,10 +26,10 @@ const orderKey = ({ videoId, isLive }) => `${videoId} ${isLive}`
  */
 export function useVoiceOver(getVideo, getTitle, getSabrData) {
   /**
-   * `silent`: Yandex did not answer or refused the address of the person, `refusal` has the number of its answer
-   * @type {{status: 'off' | 'loading' | 'waiting' | 'playing' | 'unavailable' | 'failed' | 'silent', isLive: boolean, needsAccount: boolean, awaitsLive: boolean, refusal: string}}
+   * `silent`: Yandex did not answer or refused the address of the person, `refusal` has the step and the number of its answer
+   * @type {{status: 'off' | 'loading' | 'waiting' | 'playing' | 'unavailable' | 'failed' | 'silent', isLive: boolean, needsAccount: boolean, isAccountRefused: boolean, awaitsLive: boolean, refusal: string}}
    */
-  const state = reactive({ status: 'off', isLive: false, needsAccount: false, awaitsLive: false, refusal: '' })
+  const state = reactive({ status: 'off', isLive: false, needsAccount: false, isAccountRefused: false, awaitsLive: false, refusal: '' })
 
   /** @type {HTMLAudioElement | null} */
   let voice = null
@@ -117,13 +117,15 @@ export function useVoiceOver(getVideo, getTitle, getSabrData) {
         requestTimer = setTimeout(() => request(currentRun, video, { checks, mayOrder, isRetry: true }), RETRY_PAUSE)
       } else if (!voice) {
         state.status = 'silent'
-        state.refusal = error.message.match(/answered (\d+)/)?.[1] ?? ''
+        // For example "translate 403"
+        state.refusal = error.message.match(/(\w+) answered (\d+)/)?.slice(1).join(' ') ?? ''
       }
       return
     }
     if (currentRun !== run) { return }
 
     state.needsAccount = translation.needsAccount
+    state.isAccountRefused = translation.isAccountRefused ?? false
     if (translation.url && translation.language !== 'ru') {
       play(translation.url)
       state.isLive = translation.isLive
@@ -216,7 +218,7 @@ export function useVoiceOver(getVideo, getTitle, getSabrData) {
     run++
     clearTimeout(syncTimer)
     clearTimeout(requestTimer)
-    Object.assign(state, { status: 'off', isLive: false, needsAccount: false, awaitsLive: false, refusal: '' })
+    Object.assign(state, { status: 'off', isLive: false, needsAccount: false, isAccountRefused: false, awaitsLive: false, refusal: '' })
     voiceFile = ''
 
     if (voice) {

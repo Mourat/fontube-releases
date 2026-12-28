@@ -38,6 +38,7 @@ const Status = {
  * @property {string | undefined} language of the video as the service heard it
  * @property {boolean} isLive the voices sound like the people in the video, not like a reader
  * @property {boolean} needsAccount live voices were asked for, and Yandex wants an account for them
+ * @property {boolean} isAccountRefused Yandex forbids this account, the answer is the one for people without an account
  * @property {boolean} canOrder the asked voice does not exist yet, and Yandex makes one when it gets the sound
  * @property {boolean} hasFailed Yandex could not translate the video
  */
@@ -66,7 +67,8 @@ export async function translate(fetch, { videoId, duration, isLive, token, audio
     ...plain,
     ...later.isLater ? { isLater: true, remaining: later.remaining } : {},
     canOrder: plain.canOrder || later.canOrder,
-    needsAccount: live.status === Status.ACCOUNT_REQUIRED
+    needsAccount: live.status === Status.ACCOUNT_REQUIRED,
+    isAccountRefused: live.isAccountRefused
   }
 }
 
@@ -84,12 +86,21 @@ function describe({ status, id, ...answer }) {
 }
 
 async function requestTranslation(fetch, videoId, duration, isLive, { token, audio }) {
-  const request = async () => decodeTranslation(await postSigned(
-    fetch,
-    TRANSLATE_PATH,
-    encodeRequest(videoId, duration, isLive),
-    token ? { Authorization: `OAuth ${token}` } : {}
-  ))
+  let isAccountRefused = false
+  const send = (headers) => postSigned(fetch, TRANSLATE_PATH, encodeRequest(videoId, duration, isLive), headers)
+  const request = async () => {
+    let message
+    if (token && !isAccountRefused) {
+      try {
+        message = await send({ Authorization: `OAuth ${token}` })
+      } catch (error) {
+        if (![401, 403].includes(error.status)) { throw error }
+        // Ready live voices are there for everybody
+        isAccountRefused = true
+      }
+    }
+    return { ...decodeTranslation(message ?? await send({})), isAccountRefused }
+  }
 
   const answer = await request()
   if (!audio || answer.status !== Status.AUDIO_REQUESTED || ordered.has(answer.id)) { return answer }
@@ -190,7 +201,7 @@ async function post(fetch, path, body, headers, { method = 'POST', timeout = 15_
     },
     body
   })
-  if (!response.ok) { throw new Error(`${path} answered ${response.status}`) }
+  if (!response.ok) { throw Object.assign(new Error(`${path} answered ${response.status}`), { status: response.status }) }
 
   return Buffer.from(await response.arrayBuffer())
 }

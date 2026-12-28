@@ -115,6 +115,7 @@ const status = computed(() => {
     case 'playing':
       if (state.isLive) { return t('YouDesk.Voice-over live') }
       if (state.awaitsLive) { return t('YouDesk.Voice-over live waiting') }
+      if (state.needsAccount && state.isAccountRefused) { return t('YouDesk.Voice-over account refused') }
       return state.needsAccount ? t('YouDesk.Voice-over needs account') : t('YouDesk.Voice-over ordinary')
     default:
       return t('YouDesk.Voice-over')

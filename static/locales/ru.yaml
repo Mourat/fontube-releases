@@ -1177,6 +1177,7 @@ SponsorBlock Enabled on Channel: SponsorBlock включён для канала
 
 # Added by YouDesk
 YouDesk:
+  Voice-over account refused: "Яндекс: обычный перевод. Для живых голосов нужен вход, а ваш аккаунт Яндекс не принял. Выйдите из него и войдите снова."
   Voice-over no answer: "Яндекс не ответил{refusal}. Перевод может уже быть готов. Проверьте интернет. Если включён VPN, попробуйте без него или выберите другую страну."
   Quality now: "сейчас {quality}"
   Open video: "Открыть видео"

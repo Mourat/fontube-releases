@@ -41,6 +41,22 @@ test('takes the ordinary voice when the live ones need an account', async () => 
   assert.equal(result.isLater, false)
 })
 
+test('asks without the account when Yandex forbids it', async () => {
+  const live = Buffer.from('0a0b68747470733a2f2f612f6220015001', 'hex') // https://a/b, finished, live
+  const accounts = []
+  const fetch = async (url, { headers }) => {
+    if (url.endsWith('/session/create')) { return new Response(Buffer.from('0a036b657910e807', 'hex')) }
+    accounts.push(headers.Authorization)
+    return headers.Authorization ? new Response('', { status: 403 }) : new Response(live)
+  }
+
+  const result = await translate(fetch, { videoId: 'aircAruvnKk', duration: 1120, isLive: true, token: 'secret' })
+
+  assert.deepEqual(accounts, ['OAuth secret', undefined])
+  assert.equal(result.isLive, true)
+  assert.equal(result.isAccountRefused, true)
+})
+
 test('tells a token from a code', () => {
   const token = 'y0_AgAAAAA-example_token-0123456789abcdef'
 
