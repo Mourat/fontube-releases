@@ -18,7 +18,8 @@ export class SkipButton extends shaka.ui.Element {
 
     /** @private */
     this.button_ = document.createElement('button')
-    this.button_.classList.add(`skip-${type}-button`, 'shaka-tooltip', 'ft-shaka-skip-button')
+    // Without "no-propagation" shaka takes a tap in the middle of the picture for a tap beside the buttons
+    this.button_.classList.add(`skip-${type}-button`, 'shaka-tooltip', 'shaka-no-propagation', 'ft-shaka-skip-button')
 
     const icon = type === 'next' ? PlayerIcons.SKIP_NEXT_FILLED : PlayerIcons.SKIP_PREVIOUS_FILLED
     // eslint-disable-next-line no-new
