@@ -19,6 +19,29 @@ const files = Object.fromEntries(['wide.mp4', 'upright.mp4', 'sound.m4a'].map(na
   return [name, readFileSync(new URL(`media/${name}`, import.meta.url))]
 }))
 
+/** Videos whose sound came, with the number of questions after it */
+const translations = new Map()
+
+/** Wants the sound first, then is ready at the second question. A video with a 9 at the end fails */
+function yandex(pathname, body) {
+  if (pathname === '/session/create') { return Buffer.from('0a036b657910e807', 'hex') }
+
+  const videoId = body.match(/youtu\.be\/([\w-]{11})/)[1]
+  if (pathname.endsWith('/audio')) {
+    translations.set(videoId, 0)
+    return Buffer.from('0802', 'hex')
+  }
+  const id = Buffer.from(`:\v${videoId}`)
+  if (!translations.has(videoId)) { return Buffer.concat([Buffer.from('20062824', 'hex'), id]) }
+
+  const questions = translations.get(videoId) + 1
+  translations.set(videoId, questions)
+  if (questions < 2) { return Buffer.concat([Buffer.from('20022805', 'hex'), id]) }
+  if (videoId.endsWith('9')) { return Buffer.concat([Buffer.from('2000', 'hex'), id]) }
+  const voice = Buffer.from('https://media.test/sound.m4a')
+  return Buffer.concat([Buffer.from([0x0a, voice.length]), voice, Buffer.from('2001', 'hex')])
+}
+
 /**
  * @param {URL} url
  * @param {string} [body]
@@ -31,6 +54,7 @@ export function answer(url, body, range) {
 
   // With Invidious the app asks its server for the pictures too
   if (/^(?:i\d?\.ytimg|yt3\.ggpht)\.com$/.test(hostname) || /^\/(?:vi|ggpht)\//.test(pathname)) { return picture(pathname) }
+  if (hostname === 'api.browser.yandex.ru') { return { body: yandex(pathname, body) } }
   if (hostname === 'media.test') { return media(files[pathname.slice(1)], range) }
 
   if (hostname === 'www.youtube.com') {

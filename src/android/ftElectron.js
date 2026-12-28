@@ -61,6 +61,8 @@ window.ftElectron = {
   finishYandexSignIn: yandex.finishYandexSignIn,
   signOutOfYandex: async () => yandex.signOutOfYandex(),
   translateVideo: yandex.translateVideo,
+  orderTranslation: yandex.orderTranslation,
+  getTranslationOrder: async (videoId) => yandex.getTranslationOrder(videoId),
 
   checkForUpdate: async () => {
     update = await findRelease()
@@ -83,6 +85,14 @@ for (const name of [
   'handleOpenInExternalPlayerResult', 'handleChangeView', 'handleUpdateSearchInputText', 'handleSyncSettings', 'handleSyncHistory',
   'handleSyncSearchHistory', 'handleSyncProfiles', 'handleSyncPlaylists', 'handleSyncSubscriptionCache'
 ]) { window.ftElectron[name] = nothing }
+
+// Without the first message Android would stop the app in the background before Yandex is ready
+yandex.translationEvents.onWait = (orders) => send('translating', orders.length > 0 ? { title: orders[0].texts.waiting, text: orders.map(({ texts }) => texts.title).join(', ') } : {})
+yandex.translationEvents.onEnd = ({ videoId, texts }, isReady) => send('translated', {
+  title: isReady ? texts.ready : texts.failed,
+  text: texts.title,
+  url: `https://www.youtube.com/watch?v=${videoId}`
+})
 
 /** @param {string} key */
 const cacheAddress = (key) => new URL(`player-cache/${encodeURIComponent(key)}`, location.href).toString()

@@ -60,6 +60,8 @@ const IpcChannels = {
   YANDEX_CODE: 'yandex-code',
   YANDEX_SIGN_OUT: 'yandex-sign-out',
   YANDEX_TRANSLATE: 'yandex-translate',
+  YANDEX_ORDER: 'yandex-order',
+  YANDEX_GET_ORDER: 'yandex-get-order',
 
   UPDATE_CHECK: 'update-check',
   UPDATE_INSTALL: 'update-install',

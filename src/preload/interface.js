@@ -198,6 +198,19 @@ export default {
    */
   translateVideo: (videoId, duration, isLive) => ipcRenderer.invoke(IpcChannels.YANDEX_TRANSLATE, videoId, duration, isLive),
 
+  /**
+   * Answers when the translation is ready. The app shows a notification then, also when this page is closed
+   * @param {import('../main/voice-over-orders').Order} order
+   * @returns {Promise<boolean>} false: there will be no translation
+   */
+  orderTranslation: (order) => ipcRenderer.invoke(IpcChannels.YANDEX_ORDER, order),
+
+  /**
+   * @param {string} videoId
+   * @returns {Promise<'yandex' | 'live' | null>} the voice that was ordered for this video and not heard yet
+   */
+  getTranslationOrder: (videoId) => ipcRenderer.invoke(IpcChannels.YANDEX_GET_ORDER, videoId),
+
   /** @returns {Promise<string | null>} the newer version, already downloaded */
   checkForUpdate: () => ipcRenderer.invoke(IpcChannels.UPDATE_CHECK),
 

@@ -98,6 +98,7 @@ class MainActivity : Activity() {
     override fun onDestroy() {
         PlaybackService.onAction = null
         PlaybackService.show(this, null)
+        TranslationService.show(this, JSONObject())
         turning.disable()
         page.destroy()
         requests.shutdownNow()
@@ -132,6 +133,11 @@ class MainActivity : Activity() {
             "bars" -> showBarIcons(dark = message.getBoolean("darkIcons"))
             "playback" -> showPlayback(message.optJSONObject("state"))
             "pip" -> startPip()
+            "translating" -> {
+                if (message.has("title")) askForNotifications()
+                TranslationService.show(this, message)
+            }
+            "translated" -> TranslationService.tellEnd(this, message)
             "turn" -> turning.videoOpen = message.getBoolean("on")
             "update" -> inBackground(id) { updater.install(message.getString("url")) }
         }
@@ -246,14 +252,19 @@ class MainActivity : Activity() {
         turning.wide = width > height
 
         if (Build.VERSION.SDK_INT >= 31) setPictureInPictureParams(pipParams().setAutoEnterEnabled(playing).build())
-        if (playing && Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-            val asked = getPreferences(MODE_PRIVATE)
-            if (!asked.getBoolean("askedNotifications", false)) {
-                asked.edit().putBoolean("askedNotifications", true).apply()
-                requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1)
-            }
+        val asked = getPreferences(MODE_PRIVATE)
+        if (playing && !asked.getBoolean("askedNotifications", false)) {
+            asked.edit().putBoolean("askedNotifications", true).apply()
+            askForNotifications()
         }
         PlaybackService.show(this, state)
+    }
+
+    /** Android itself stops asking after the second refusal */
+    private fun askForNotifications() {
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1)
+        }
     }
 
     private fun pipParams() = PictureInPictureParams.Builder().setAspectRatio(shape)

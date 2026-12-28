@@ -3,6 +3,7 @@ import { readFileSync, rmSync, writeFileSync } from 'fs'
 import path from 'path'
 
 import { parseToken, translate } from './voice-over-api'
+import { createOrders } from './voice-over-orders'
 
 /**
  * Yandex account for the live voices: Yandex makes new ones only for signed-in people. The person signs in in the
@@ -145,6 +146,24 @@ export function signOutOfYandex() {
  * @param {number} duration
  * @param {boolean} isLive live voices, not a live stream
  */
-export function translateVideo(videoId, duration, isLive) {
-  return translate(sessionFetch, { videoId, duration, isLive, token: getAccount()?.token })
+export async function translateVideo(videoId, duration, isLive) {
+  const translation = await askYandex({ videoId, duration, isLive })
+  if (translation.url) { orders.remove(videoId) }
+  return translation
+}
+
+/** The app puts its notifications here */
+export const translationEvents = { onWait: () => {}, onEnd: () => {} }
+
+const orders = createOrders(askYandex, {
+  onWait: (...details) => translationEvents.onWait(...details),
+  onEnd: (...details) => translationEvents.onEnd(...details)
+})
+
+/** Waits until Yandex has the translation, also when the video is closed */
+export const orderTranslation = orders.add
+export const getTranslationOrder = orders.getMode
+
+function askYandex(video) {
+  return translate(sessionFetch, { ...video, token: getAccount()?.token })
 }

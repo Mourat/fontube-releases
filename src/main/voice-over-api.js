@@ -1,4 +1,3 @@
-
 /**
  * Russian voice-over of a YouTube video by Yandex: the service answers with a link to an MP3 as long as the video.
  * Unofficial protocol (protobuf over HTTPS), as in github.com/FOSWLY/vot.js (MIT). When it stops working,
@@ -10,16 +9,23 @@ const YEAR_IN_SECONDS = 31_536_000
 const HOST = 'https://api.browser.yandex.ru'
 const SESSION_PATH = '/session/create'
 const TRANSLATE_PATH = '/video-translation/translate'
+const AUDIO_PATH = '/video-translation/audio'
+/** The sound goes to Yandex in pieces of this size */
+const AUDIO_PIECE = 5_295_308
 const KEY = 'bt8xH3VOlb4mqf0nqAibnDOoiPlXsisf'
-const VERSION = '26.11.3.960'
-const USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 YaBrowser/26.11.0.0 Safari/537.36'
+const VERSION = '26.12.1.2556'
+const USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 YaBrowser/26.12.0.0 Safari/537.36'
 
 const Status = {
+  /** Also a new video whose sound did not come in time. The sound does not help any more, only time */
+  FAILED: 0,
   FINISHED: 1,
   WAITING: 2,
   LONG_WAITING: 3,
   /** The link has the voice for the first minutes only, the rest comes later */
   PART: 5,
+  /** A new video: Yandex starts only when it gets the sound */
+  AUDIO_REQUESTED: 6,
   /** No live voices for this video without an account */
   ACCOUNT_REQUIRED: 7
 }
@@ -32,24 +38,29 @@ const Status = {
  * @property {string | undefined} language of the video as the service heard it
  * @property {boolean} isLive the voices sound like the people in the video, not like a reader
  * @property {boolean} needsAccount live voices were asked for, and Yandex wants an account for them
+ * @property {boolean} canOrder there is no translation, and Yandex makes one when it gets the sound
+ * @property {boolean} hasFailed Yandex could not translate the video
  */
 
 /** @type {{uuid: string, secretKey: string, end: number} | null} */
 let voiceSession = null
+/** @type {Set<string>} translations that Yandex got the sound for */
+const ordered = new Set()
 
 /**
  * Without live voices, or until they are ready, the answer is the ordinary voice.
  * @param {typeof fetch} fetch
- * @param {{videoId: string, duration: number, isLive: boolean, token?: string}} video
+ * @param {{videoId: string, duration: number, isLive: boolean, token?: string, audio?: Uint8Array}} video
+ * `audio` is the sound of the video, it starts a translation that does not exist yet
  * @returns {Promise<Translation>}
  */
-export async function translate(fetch, { videoId, duration, isLive, token }) {
-  if (!isLive) { return describe(await requestTranslation(fetch, videoId, duration, false)) }
+export async function translate(fetch, { videoId, duration, isLive, token, audio }) {
+  if (!isLive) { return describe(await requestTranslation(fetch, videoId, duration, false, { audio })) }
 
-  const live = await requestTranslation(fetch, videoId, duration, true, token)
+  const live = await requestTranslation(fetch, videoId, duration, true, { token, audio })
   if (live.url) { return describe(live) }
 
-  const plain = describe(await requestTranslation(fetch, videoId, duration, false))
+  const plain = describe(await requestTranslation(fetch, videoId, duration, false, { audio }))
   const later = describe(live)
   return {
     ...plain,
@@ -59,27 +70,55 @@ export async function translate(fetch, { videoId, duration, isLive, token }) {
 }
 
 /** @returns {Translation} */
-function describe({ status, ...answer }) {
+function describe({ status, id, ...answer }) {
+  const wantsAudio = status === Status.AUDIO_REQUESTED
+
   return {
     ...answer,
-    isLater: [Status.PART, Status.WAITING, Status.LONG_WAITING].includes(status),
+    isLater: [Status.PART, Status.WAITING, Status.LONG_WAITING].includes(status) || (wantsAudio && ordered.has(id)),
+    canOrder: wantsAudio && !ordered.has(id),
+    hasFailed: status === Status.FAILED,
     needsAccount: false
   }
 }
 
-async function requestTranslation(fetch, videoId, duration, isLive, token) {
+async function requestTranslation(fetch, videoId, duration, isLive, { token, audio }) {
+  const request = async () => decodeTranslation(await postSigned(
+    fetch,
+    TRANSLATE_PATH,
+    encodeRequest(videoId, duration, isLive),
+    token ? { Authorization: `OAuth ${token}` } : {}
+  ))
+
+  const answer = await request()
+  if (!audio || answer.status !== Status.AUDIO_REQUESTED || ordered.has(answer.id)) { return answer }
+
+  const fileId = `random-web_sabr-${crypto.randomUUID()}`
+  const count = Math.ceil(audio.length / AUDIO_PIECE)
+  for (let index = 0; index < count; index++) {
+    const piece = audio.subarray(index * AUDIO_PIECE, (index + 1) * AUDIO_PIECE)
+    await postSigned(fetch, AUDIO_PATH, encodeAudio(videoId, answer.id, fileId, piece, index, count), {}, {
+      method: 'PUT',
+      timeout: 120_000
+    })
+  }
+  ordered.add(answer.id)
+
+  return await request()
+}
+
+async function postSigned(fetch, path, body, headers, options) {
   if (!voiceSession || Date.now() >= voiceSession.end) { voiceSession = await createSession(fetch) }
 
-  const body = encodeRequest(videoId, duration, isLive)
-  const pass = `${voiceSession.uuid}:${TRANSLATE_PATH}:${VERSION}`
+  const pass = `${voiceSession.uuid}:${path}:${VERSION}`
 
   try {
-    return decodeTranslation(await post(fetch, TRANSLATE_PATH, body, {
+    return await post(fetch, path, body, {
       'Vtrans-Signature': await sign(body),
       'Sec-Vtrans-Sk': voiceSession.secretKey,
       'Sec-Vtrans-Token': `${await sign(pass)}:${pass}`,
-      ...token ? { Authorization: `OAuth ${token}` } : {}
-    }))
+      ...headers
+    }, options)
   } catch (error) {
     // The session may be the reason: the next try gets a new one
     voiceSession = null
@@ -96,13 +135,23 @@ async function createSession(fetch) {
   return { uuid, secretKey: fields[1].toString(), end: Date.now() + (fields[2] ?? 0) * 1000 }
 }
 
+const videoUrl = (videoId) => `https://youtu.be/${videoId}`
+
+/** Only the last piece tells how many there are */
+export function encodeAudio(videoId, translationId, fileId, piece, index, count) {
+  const audio = Buffer.concat([...index > 0 ? [number(1, index)] : [], bytes(2, piece)])
+  const part = Buffer.concat([bytes(1, audio), ...index === count - 1 ? [number(2, count)] : [], text(3, fileId), number(4, 1)])
+
+  return Buffer.concat([text(1, translationId), text(2, videoUrl(videoId)), bytes(4, part)])
+}
+
 /** No source language: the service finds it out itself */
 export function encodeRequest(videoId, duration, isLive) {
   const length = Buffer.alloc(8)
   length.writeDoubleLE(duration)
 
   return Buffer.concat([
-    text(3, `https://youtu.be/${videoId}`),
+    text(3, videoUrl(videoId)),
     number(5, 1),
     varint(6 << 3 | 1), length,
     number(7, 1),
@@ -121,16 +170,17 @@ export function decodeTranslation(message) {
     status: fields[4] ?? 0,
     url: url?.startsWith('https://') ? url : null,
     remaining: fields[5] ?? 0,
+    id: fields[7]?.toString() ?? '',
     language: fields[8]?.toString(),
     isLive: fields[10] === 1
   }
 }
 
-async function post(fetch, path, body, headers) {
+async function post(fetch, path, body, headers, { method = 'POST', timeout = 15_000 } = {}) {
   const response = await fetch(HOST + path, {
-    method: 'POST',
+    method,
     credentials: 'omit',
-    signal: AbortSignal.timeout(15_000),
+    signal: AbortSignal.timeout(timeout),
     headers: {
       'User-Agent': USER_AGENT,
       Accept: 'application/x-protobuf',
@@ -165,8 +215,12 @@ function number(field, value) {
   return Buffer.concat([varint(field << 3), varint(value)])
 }
 
+function bytes(field, value) {
+  return Buffer.concat([varint(field << 3 | 2), varint(value.length), value])
+}
+
 function text(field, value) {
-  return Buffer.concat([varint(field << 3 | 2), varint(Buffer.byteLength(value)), Buffer.from(value)])
+  return bytes(field, Buffer.from(value))
 }
 
 /** @returns {Record<number, number | Buffer>} doubles and floats are left out, no answer needs them */

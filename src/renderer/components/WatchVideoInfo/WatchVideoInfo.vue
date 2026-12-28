@@ -133,6 +133,8 @@
           :video-id="id"
           :duration="lengthSeconds"
           :get-video="getVideo"
+          :title="title"
+          :sabr-data="sabrData"
         />
         <VideoDownload
           v-if="sabrData"

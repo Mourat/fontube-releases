@@ -43,15 +43,37 @@ function getAudioFormat(formats) {
 }
 
 /**
+ * The sound in the smallest format, for a service that only listens to the words
  * @param {string} videoId
- * @param {string} title
  * @param {import('../views/Watch/Watch').SabrData} sabrData
- * @param {import('googlevideo/shared-types').SabrFormat | null} videoFormat null for the sound alone
+ * @returns {Promise<Uint8Array>}
  */
-export async function download(videoId, title, sabrData, videoFormat) {
-  const audioFormat = getAudioFormat(sabrData.formats)
+export async function loadSound(videoId, sabrData) {
+  const audio = sabrData.formats.filter(format => format.hasAudio && !format.hasVideo && !format.isDrc)
+  const original = audio.filter(format => format.isOriginal)
+  const audioFormat = (original.length > 0 ? original : audio).sort((a, b) => a.bitrate - b.bitrate)[0]
 
-  const stream = new SabrStream({
+  const stream = createStream(videoId, sabrData)
+  try {
+    const { audioStream } = stream.start({
+      videoFormat: getVideoFormats(sabrData.formats).at(-1),
+      audioFormat,
+      enabledTrackTypes: EnabledTrackTypes.AUDIO_ONLY,
+      isPostLiveDvr: false
+    })
+    return new Uint8Array(await new Response(audioStream).arrayBuffer())
+  } catch (error) {
+    stream.abort()
+    throw error
+  }
+}
+
+/**
+ * @param {string} videoId
+ * @param {import('../views/Watch/Watch').SabrData} sabrData
+ */
+function createStream(videoId, sabrData) {
+  return new SabrStream({
     videoId,
     // Without this wrapper the browser refuses the call
     fetchFunction: (...args) => fetch(...args),
@@ -61,6 +83,18 @@ export async function download(videoId, title, sabrData, videoFormat) {
     poToken: sabrData.poToken,
     formats: sabrData.formats
   })
+}
+
+/**
+ * @param {string} videoId
+ * @param {string} title
+ * @param {import('../views/Watch/Watch').SabrData} sabrData
+ * @param {import('googlevideo/shared-types').SabrFormat | null} videoFormat null for the sound alone
+ */
+export async function download(videoId, title, sabrData, videoFormat) {
+  const audioFormat = getAudioFormat(sabrData.formats)
+
+  const stream = createStream(videoId, sabrData)
 
   let isCancelled = false
 

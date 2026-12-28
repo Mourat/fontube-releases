@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url'
 import { offlineServer } from './server.mjs'
 
 const PROXY_PORT = 8899
-const NAMES = ['youtube.com', '*.youtube.com', '*.googlevideo.com', '*.ytimg.com', '*.ggpht.com', '*.google.com', 'github.com', 'api.github.com', 'media.test', 'offline.test', '*.yandex.ru', '*.ajay.app']
+const NAMES = ['youtube.com', '*.youtube.com', '*.googlevideo.com', '*.ytimg.com', '*.ggpht.com', '*.google.com', 'github.com', 'api.github.com', 'media.test', 'offline.test', '*.yandex.ru', 'api.browser.yandex.ru', '*.ajay.app']
 
 const file = (name) => fileURLToPath(new URL(name, import.meta.url))
 const folder = file('../../.tmp/offline/')
