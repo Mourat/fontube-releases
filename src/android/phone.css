@@ -1845,6 +1845,10 @@ body {
 
 /* #region Saved videos */
 
+#app .promptCard .offlineSwitch {
+  padding-inline: 16px;
+}
+
 #app .offlineNote {
   color: var(--secondary-text-color);
   font-size: 14px;

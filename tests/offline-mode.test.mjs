@@ -56,3 +56,30 @@ test('the list names both files with their places', () => {
   assert.match(list, /codecs="avc1\.64001f" bandwidth="1000" width="1280"/)
   assert.match(list, /<BaseURL>https:\/\/x\/s\.mp4<\/BaseURL>\s*<SegmentBase indexRange="632-900"><Initialization range="0-631"\/>/)
 })
+
+test('the voice of a saved video', async () => {
+  const { fetchVoice, needsVoice } = await import('../src/android/offline/voice.js')
+  const item = { id: 'a', kind: 'video', state: 'done', voice: 'live', duration: 60.1, extras: ['picture'] }
+  assert.equal(needsVoice(item), true)
+  assert.equal(needsVoice({ ...item, voice: 'off' }), false)
+  assert.equal(needsVoice({ ...item, extras: ['voice'] }), false)
+  assert.equal(needsVoice({ ...item, extras: ['voice'], voiceState: 'waiting' }), true, 'the live ones are still to come')
+  assert.equal(needsVoice({ ...item, voiceState: 'failed' }), false)
+
+  const run = async (answers) => {
+    const log = []
+    const result = await fetchVoice(item, {
+      translate: async () => answers.shift(),
+      order: async ({ audio }) => { log.push(audio ? 'order with sound' : 'order') },
+      getSound: async () => new Uint8Array(1),
+      keep: async (url) => { log.push(url) }
+    })
+    return [result, ...log]
+  }
+  assert.deepEqual(await run([{ url: 'live', isLive: true }]), ['ready', 'live'])
+  assert.deepEqual(await run([{ canOrder: true }, { url: 'live', isLive: true }]), ['ready', 'order with sound', 'live'])
+  assert.deepEqual(await run([{ url: 'plain', isLater: true }, { url: 'live', isLive: true }]), ['ready', 'plain', 'order', 'live'])
+  assert.deepEqual(await run([{ url: 'plain', canOrder: true }, { url: 'plain' }]), ['ready', 'plain', 'order with sound'])
+  assert.deepEqual(await run([{ canOrder: true }, { hasFailed: true }]), ['failed', 'order with sound'])
+  assert.deepEqual(await run([{ url: 'x', language: 'ru' }]), ['russian'])
+})

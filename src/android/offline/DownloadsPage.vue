@@ -105,10 +105,17 @@ const playlists = computed(() => Object.values(offline.playlists).filter(({ isOf
 )))
 
 /** @param {import('./rules').Item} item */
+function voiceOf(item) {
+  if (item.extras?.includes('voice')) { return t('YouDesk.Has voice') }
+  if (item.voiceState === 'waiting') { return t('YouDesk.Voice waiting') }
+  return item.voiceState === 'failed' ? t('YouDesk.Voice failed') : ''
+}
+
+/** @param {import('./rules').Item} item */
 function stateOf(item) {
   switch (item.state) {
     case 'done':
-      return sizeText(item.size, locale.value)
+      return [sizeText(item.size, locale.value), voiceOf(item)].filter(Boolean).join(' • ')
     case 'loading':
       return `${t('YouDesk.Downloading')} ${new Intl.NumberFormat(locale.value, { style: 'percent' }).format(offline.progress)}`
     case 'failed':

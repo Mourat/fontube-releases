@@ -8,10 +8,12 @@ import { computed, reactive, watch } from 'vue'
 import i18n from '../../renderer/i18n/index'
 import router from '../../renderer/router/index'
 import store from '../../renderer/store/index'
+import { orderTranslation, translateVideo } from '../../main/yandex'
 import { ask, listen, send } from '../bridge'
 import { takeOffered } from '../relay'
 import { loadItem, SourceError } from './load'
 import { fileOf, filesOf, findOrphans, keyOf, mayLoad, nextItem, savedList, wantedSongs } from './rules'
+import { fetchVoice, needsVoice } from './voice'
 
 const ADDRESS = 'https://www.youtube.com/phonetube/offline/'
 /** In milliseconds, between two files */
@@ -69,7 +71,14 @@ export const ready = (async () => {
 export async function startOffline() {
   await ready
   if (!offline.network.online && ['/', '/home'].includes(router.currentRoute.value.path)) { router.replace('/downloads') }
-  watch(isAllowed, (allowed) => { if (allowed) { work() } else { stop?.() } }, { immediate: true })
+  watch(isAllowed, (allowed) => {
+    if (allowed) {
+      work()
+      items.value.filter(needsVoice).forEach(loadVoice)
+    } else {
+      stop?.()
+    }
+  }, { immediate: true })
 }
 listen('network', network => { offline.network = network })
 
@@ -127,6 +136,7 @@ async function save(item) {
     if (isStopped) { throw new Error('Stopped') }
     Object.assign(item, saved, { state: 'done', error: undefined, tries: undefined })
     refusals = 0
+    if (needsVoice(item)) { loadVoice(item) }
   } catch (error) {
     item.state = 'waiting'
     await ask('offlineRemove', { files: filesOf(item) }).catch(() => {})
@@ -147,6 +157,53 @@ function handleError(item, error) {
   }
   item.tries = (item.tries ?? 0) + 1
   if (error instanceof SourceError || item.tries >= TRIES) { Object.assign(item, { state: 'failed', error: error.message }) }
+}
+
+/** The videos whose voice is on its way @type {Set<string>} */
+const voices = new Set()
+
+/** Asks only Yandex, and gives it the sound from the phone when the translation has to be made @param {Item} item */
+async function loadVoice(item) {
+  if (voices.has(item.id)) { return }
+  voices.add(item.id)
+  const { t } = i18n.global
+  // Removed or loaded anew meanwhile
+  const isThere = () => getSaved('video', item.id) === item
+  item.voiceState = 'waiting'
+  keepList()
+  try {
+    const result = await fetchVoice(item, {
+      translate: translateVideo,
+      order: (order) => orderTranslation({
+        ...order,
+        texts: { title: item.title, ready: t('YouDesk.Translation ready'), failed: t('YouDesk.Translation failed'), waiting: t('YouDesk.Translation waiting') }
+      }),
+      getSound: async () => new Uint8Array(await (await fetch(ADDRESS + fileOf(item, 'sound'))).arrayBuffer()),
+      keep: async (url, isLive) => {
+        if (!isThere()) { return }
+        await ask('offlineLoad', { file: fileOf(item, 'voice'), url })
+        if (!isThere()) { return }
+        item.extras = [...new Set([...item.extras ?? [], 'voice'])]
+        item.isVoiceLive = isLive
+        keepList()
+      }
+    })
+    item.voiceState = result === 'ready' ? undefined : result
+  } catch (error) {
+    console.error('No voice-over for a saved video', item.id, error)
+    // Without a network it goes on later
+    item.voiceState = isAllowed.value ? 'failed' : 'waiting'
+  }
+  voices.delete(item.id)
+  keepList()
+}
+
+/** For a video that was saved without it @param {Item} item */
+export function addVoice(item) {
+  item.voice = item.voice === 'yandex' ? 'yandex' : 'live'
+  item.voiceState = 'waiting'
+  keepList()
+  if (isAllowed.value) { loadVoice(item) }
 }
 
 function retry() {

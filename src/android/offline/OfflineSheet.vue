@@ -13,6 +13,15 @@
           {{ t('YouDesk.Show in folder') }}
         </button>
       </li>
+      <li v-if="item.kind === 'video' && item.state === 'done' && !item.extras?.includes('voice') && !['waiting', 'russian'].includes(item.voiceState)">
+        <button
+          class="listItem songAction"
+          type="button"
+          @click="choose(addVoice)"
+        >
+          {{ t('YouDesk.Download voice') }}
+        </button>
+      </li>
       <li v-if="item.state === 'failed'">
         <button
           class="listItem songAction"
@@ -42,7 +51,7 @@ import FtPrompt from '../../renderer/components/FtPrompt/FtPrompt.vue'
 
 import { showToast } from '../../renderer/helpers/utils'
 import { ask } from '../bridge'
-import { removeItem, retryItem } from './offline'
+import { addVoice, removeItem, retryItem } from './offline'
 
 const props = defineProps({
   /** @type {import('vue').PropType<import('./rules').Item>} */

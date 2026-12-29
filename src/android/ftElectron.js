@@ -23,7 +23,19 @@ function getSavedVoice(videoId) {
   const { addressOf, getSaved } = require('./offline/offline')
   const saved = getSaved('video', videoId)
   const url = saved && addressOf(saved, 'voice')
-  return url ? { url, mode: saved.voice } : {}
+  return url ? { url, mode: saved.isVoiceLive ? 'live' : 'yandex' } : {}
+}
+
+/** The kept voice that plays now */
+let voiceBlob = ''
+
+/** An <audio> gets nothing from the files of the app: WebView lets it wait without an end. So it plays from the memory. @param {string} url */
+async function loadSavedVoice(url) {
+  const response = await fetch(url)
+  if (!response.ok) { throw new Error(`Answer ${response.status}`) }
+  URL.revokeObjectURL(voiceBlob)
+  voiceBlob = URL.createObjectURL(await response.blob())
+  return voiceBlob
 }
 
 window.ftElectron = {
@@ -78,9 +90,11 @@ window.ftElectron = {
   finishYandexSignIn: yandex.finishYandexSignIn,
   signOutOfYandex: async () => yandex.signOutOfYandex(),
   /** The voice that was kept with a video needs no Yandex */
-  translateVideo: async (videoId, ...details) => {
+  translateVideo: async (videoId, duration, isLive) => {
     const { url, mode } = getSavedVoice(videoId)
-    return url ? { url, language: 'en', isLive: mode === 'live', needsAccount: false } : await yandex.translateVideo(videoId, ...details)
+    return url && (mode === 'live' || !isLive || !navigator.onLine)
+      ? { url: await loadSavedVoice(url), language: 'en', isLive: mode === 'live', needsAccount: false }
+      : await yandex.translateVideo(videoId, duration, isLive)
   },
   orderTranslation: yandex.orderTranslation,
   getTranslationOrder: async (videoId) => getSavedVoice(videoId).mode ?? yandex.getTranslationOrder(videoId),

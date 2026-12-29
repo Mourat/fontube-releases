@@ -13,8 +13,11 @@
  * @property {string} [description]
  * @property {number} [published]
  * @property {number} [height] the most lines that the user wants
- * @property {'off' | 'yandex' | 'live'} [voice] the voice-over that belongs to the video
+ * @property {'off' | 'yandex' | 'live'} [voice] the voice-over that the user wants
+ * @property {'waiting' | 'russian' | 'failed'} [voiceState] nothing when it is there, or was not asked for yet
+ * @property {boolean} [isVoiceLive] the kept one has live voices
  * @property {number} [duration] in seconds
+ * @property {number} [length] in whole seconds, as YouTube tells it
  * @property {Track[]} [tracks]
  * @property {number} [loudness]
  * @property {number} [size] in bytes

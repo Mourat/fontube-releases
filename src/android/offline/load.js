@@ -1,4 +1,4 @@
-/** Loads the files of one video or song: the tracks as YouTube has them, the pictures and the voice-over */
+/** Loads the files of one video or song: the tracks as YouTube has them, and the pictures */
 
 import { buildSabrFormat, EnabledTrackTypes } from 'googlevideo/utils'
 
@@ -133,7 +133,10 @@ export async function loadItem(item, opened, { onProgress, onStart }) {
     duration: Math.min(...chosen.map(format => format.approxDurationMs)) / 1000,
     loudness: info.player_config?.audio_config?.loudness_db ?? known[formats.indexOf(sound)].loudness_db,
     size: written,
-    extras: await loadExtras(item, basic.duration),
+    length: basic.duration,
+    extras: await loadExtras(item),
+    // Seldom known
+    voiceState: sound.language?.startsWith('ru') ? 'russian' : undefined,
     tracks: chosen.map((format) => {
       const { mime_type: mimeType, bitrate, width, height, fps, audio_sample_rate: audioSampleRate, init_range: init, index_range: index } = known[formats.indexOf(format)]
       return { mimeType, bitrate, width, height, frameRate: fps, audioSampleRate, init: `${init.start}-${init.end}`, index: `${index.start}-${index.end}` }
@@ -142,26 +145,17 @@ export async function loadItem(item, opened, { onProgress, onStart }) {
 }
 
 /** The video plays without them too */
-async function loadExtras(item, duration) {
+async function loadExtras(item) {
   const extras = []
-  const load = async (part, getUrl) => {
+  const load = async (part, url) => {
+    if (!url) { return }
     try {
-      const url = await getUrl()
-      if (!url) { return }
       await ask('offlineLoad', { file: fileOf(item, part), url })
       extras.push(part)
     } catch (error) {
       console.warn('Not kept:', part, item.id, error)
     }
   }
-  await Promise.all([
-    load('picture', () => item.picture),
-    load('author', () => item.authorPicture),
-    load('voice', async () => {
-      if (!item.voice || item.voice === 'off') { return null }
-      const { url, language } = await window.ftElectron.translateVideo(item.id, duration, item.voice === 'live')
-      return language === 'ru' ? null : url
-    })
-  ])
+  await Promise.all([load('picture', item.picture), load('author', item.authorPicture)])
   return extras
 }
