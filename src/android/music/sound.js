@@ -117,12 +117,17 @@ async function getPlayer() {
 /**
  * @param {string} id
  * @param {number} [position] in seconds
+ * @param {number} [wait] in milliseconds: the user may be on the way to a later song, and each one is a request to YouTube
  * @returns {Promise<boolean>} false: another song was chosen meanwhile
  */
-export async function playSound(id, position = 0) {
+export async function playSound(id, position = 0, wait = 0) {
   const current = ++run
   isOpen = false
   audio.pause()
+  if (wait > 0 && !prepared.has(id)) {
+    await new Promise(resolve => setTimeout(resolve, wait))
+    if (current !== run) { return false }
+  }
   const sound = await prepareSound(id)
   // Both have one address scheme, and a video that leaves takes it with itself
   while (document.querySelector('video.player')) { await new Promise(resolve => setTimeout(resolve, 50)) }

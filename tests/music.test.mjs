@@ -3,7 +3,7 @@ import { test } from 'node:test'
 
 import { mainColor } from '../src/android/music/cover-color.js'
 import { parseMusicPage, parseQueue, resizePicture } from '../src/android/music/parse.js'
-import { nextIndex, shuffleAfter, unshuffle, withoutKnown } from '../src/android/music/queue.js'
+import { nextIndex, shuffleAfter, swipeStep, unshuffle, withoutKnown } from '../src/android/music/queue.js'
 import { musicPage, musicQueue, musicSearch } from './offline/music.mjs'
 
 test('home: shelves of playlists, and the moods', () => {
@@ -74,6 +74,12 @@ test('colour of a cover: a small strong part wins, a grey cover stays grey', () 
   assert.deepEqual(mainColor(pixels([100, 140, 135, 130])), { hue: 0, saturation: 0 })
   assert.equal(mainColor(pixels([60, 20, 40, 200], [40, 20, 60, 30])).hue, 233)
   assert.equal(mainColor([]).saturation, 0)
+})
+
+test('swipe over the cover', () => {
+  assert.deepEqual([swipeStep(-200, 900, 384), swipeStep(200, 900, 384)], [1, -1], 'long and slow')
+  assert.deepEqual([swipeStep(-60, 100, 384), swipeStep(60, 100, 384)], [1, -1], 'short and quick')
+  assert.deepEqual([swipeStep(-60, 900, 384), swipeStep(15, 10, 384), swipeStep(0, 0, 384)], [0, 0, 0], 'not meant')
 })
 
 test('size of a cover', () => {

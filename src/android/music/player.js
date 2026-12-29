@@ -14,6 +14,8 @@ import {
 
 /** Then the next song is asked for: not at once, because people turn to the next one quickly */
 const PREPARE_AFTER = 10
+/** In milliseconds */
+const STEP_WAIT = 500
 /** So many songs are left when an endless list is asked for more */
 const FEW = 3
 /** Each is a request, and an address that sends many is blocked */
@@ -59,8 +61,8 @@ let list = 0
 
 const { t } = i18n.global
 
-/** @param {number} index @param {number} [position] */
-async function open(index, position = 0) {
+/** @param {number} index @param {number} [position] @param {number} [wait] */
+async function open(index, position = 0, wait = 0) {
   music.index = index
   music.position = position
   music.duration = 0
@@ -68,7 +70,7 @@ async function open(index, position = 0) {
   hasVideo.value = false
   const { videoId } = song.value
   try {
-    if (!await playSound(videoId, position)) { return }
+    if (!await playSound(videoId, position, wait)) { return }
     failures = 0
   } catch (error) {
     if (song.value?.videoId === videoId) { handleError(error) }
@@ -194,14 +196,24 @@ export function playAt(index) {
   open(index)
 }
 
+/** One song on or back: a user who looks for a song passes over several @param {number} index */
+function step(index) {
+  retried = null
+  open(index, 0, STEP_WAIT)
+}
+
 export function playNext() {
   const index = nextIndex(music.index, music.songs.length, music.repeat)
-  if (index >= 0) { playAt(index) }
+  if (index >= 0) { step(index) }
+}
+
+export function playSongBefore() {
+  if (music.index > 0) { step(music.index - 1) }
 }
 
 export function playPrevious() {
   // As everywhere: first to the start of the song
-  if (music.position > 5 || music.index === 0) { seek(0) } else { playAt(music.index - 1) }
+  if (music.position > 5 || music.index === 0) { seek(0) } else { playSongBefore() }
 }
 
 /** @param {number} seconds */

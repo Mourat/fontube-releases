@@ -79,13 +79,24 @@
           <FontAwesomeIcon :icon="['fas', 'ellipsis-v']" />
         </button>
       </header>
-      <div class="coverPlace">
+      <div
+        class="coverPlace"
+        :class="{ isSwiped: swiped !== 0 }"
+        :style="{ '--swiped': `${swiped}px` }"
+        @pointerdown="startSwipe"
+        @pointermove="moveSwipe"
+        @pointerup="endSwipe"
+        @pointercancel="cancelSwipe"
+      >
         <img
-          :key="song.picture"
+          v-for="{ index, side, picture, videoId } in covers"
+          :key="`${index} ${videoId}`"
           class="largeCover"
-          :class="{ wide: song.picture.includes('i.ytimg.com') }"
-          :src="resizePicture(song.picture, 1080)"
+          :class="{ wide: picture.includes('i.ytimg.com') }"
+          :style="{ '--side': side }"
+          :src="resizePicture(picture, 1080)"
           alt=""
+          draggable="false"
         >
       </div>
       <div class="controls">
@@ -280,8 +291,9 @@ import { pullDownToClose } from '../sheets'
 import { pageAddress, songOfMenu } from './addresses'
 import { mainColor } from './cover-color'
 import { resizePicture } from './parse'
+import { nextIndex, swipeStep } from './queue'
 import {
-  closeMusic, hasNext, isGoing, isMusicShown, music, playAt, playMix, playNext, playPrevious, seek, song, togglePlay, toggleRepeat, toggleShuffle
+  closeMusic, hasNext, isGoing, isMusicShown, music, playAt, playMix, playNext, playPrevious, playSongBefore, seek, song, togglePlay, toggleRepeat, toggleShuffle
 } from './player'
 
 const { t } = useI18n()
@@ -314,6 +326,62 @@ watch(() => song.value?.picture, async (picture) => {
   }
   if (picture === song.value?.picture) { document.documentElement.style.setProperty('--cover-color', `${color.hue} ${color.saturation}%`) }
 }, { immediate: true })
+
+/** The cover with the ones at both sides of it. The keys stay with the songs, so a new song slides in, with the buttons too */
+const covers = computed(() => {
+  const next = nextIndex(music.index, music.songs.length, music.repeat)
+  const before = music.index - 1
+  return [
+    // Of two songs that go round, the other one is on both sides
+    ...before >= 0 && before !== next ? [{ index: before, side: -1 }] : [],
+    { index: music.index, side: 0 },
+    ...next >= 0 && next !== music.index ? [{ index: next, side: 1 }] : []
+  ].map(cover => ({ ...cover, picture: music.songs[cover.index].picture, videoId: music.songs[cover.index].videoId }))
+})
+
+/** Shorter movements are taps */
+const SWIPE_START = 10
+/** How far the finger has moved the cover */
+const swiped = ref(0)
+/** @type {{ x: number, y: number, time: number, isActive: boolean } | null} */
+let swipe = null
+
+/** @param {PointerEvent} event */
+function startSwipe({ clientX: x, clientY: y, timeStamp: time, isPrimary }) {
+  if (isPrimary) { swipe = { x, y, time, isActive: false } } else { cancelSwipe() }
+}
+
+/** @param {PointerEvent} event */
+function moveSwipe({ clientX, clientY }) {
+  if (!swipe) { return }
+  const distance = clientX - swipe.x
+  if (!swipe.isActive) {
+    const down = Math.abs(clientY - swipe.y)
+    if (Math.max(Math.abs(distance), down) < SWIPE_START) { return }
+    // Up and down belongs to the page, which closes
+    if (down >= Math.abs(distance)) {
+      swipe = null
+      return
+    }
+    swipe.isActive = true
+  }
+  const hasSong = distance < 0 ? hasNext.value : music.index > 0
+  swiped.value = hasSong ? distance : distance / 4
+}
+
+/** @param {PointerEvent} event */
+function endSwipe({ clientX, timeStamp }) {
+  if (swipe?.isActive) {
+    const step = swipeStep(clientX - swipe.x, timeStamp - swipe.time, innerWidth)
+    if (step > 0) { playNext() } else if (step < 0) { playSongBefore() }
+  }
+  cancelSwipe()
+}
+
+function cancelSwipe() {
+  swipe = null
+  swiped.value = 0
+}
 
 function finishSeek() {
   seek(wanted.value)
