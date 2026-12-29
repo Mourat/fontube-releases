@@ -37,10 +37,10 @@ object Dubbing {
 
     fun isExpected(context: Context, id: String) = voice(context, id).exists() && ready(context, id) == null && id !in failed
 
-    /** @param then in the same background thread, also without a track */
-    fun prepare(context: Context, id: String, then: () -> Unit = {}) = later.execute {
+    /** @param seconds the length of the video, only for the progress @param onProgress in percent, for every 10 s of the sound @param then in the same background thread, also without a track */
+    fun prepare(context: Context, id: String, seconds: Double = 0.0, onProgress: (Int) -> Unit = {}, then: () -> Unit = {}) = later.execute {
         if (isExpected(context, id)) {
-            runCatching { make(context, id) }.onFailure {
+            runCatching { make(context, id) { if (seconds > 0) onProgress((it * 100 / seconds).toInt().coerceAtMost(99)) } }.onFailure {
                 Log.w("PhoneTube", "No Russian track for $id", it)
                 failed += id
             }
@@ -49,11 +49,11 @@ object Dubbing {
         runCatching(then).onFailure { Log.w("PhoneTube", "Nothing ready for the folder: $id", it) }
     }
 
-    private fun make(context: Context, id: String) {
+    private fun make(context: Context, id: String, onProgress: (Double) -> Unit) {
         val track = Offline.file(context, "video-$id.russian.m4a")
         val unfinished = File(context.cacheDir, "${track.name}.part")
         try {
-            mix(Offline.file(context, "video-$id.sound.mp4"), voice(context, id), unfinished)
+            mix(Offline.file(context, "video-$id.sound.mp4"), voice(context, id), unfinished, onProgress)
             // The user may have removed the video meanwhile
             check(!voice(context, id).exists() || unfinished.renameTo(track)) { "The track was not kept" }
         } finally {
@@ -61,13 +61,14 @@ object Dubbing {
         }
     }
 
-    private fun mix(original: File, voice: File, into: File) {
+    private fun mix(original: File, voice: File, into: File, onProgress: (Double) -> Unit) {
         Sound(original).use { sound ->
             Sound(voice).use { speech ->
                 // The first piece tells the real rate, the file may name half of it
                 var piece = sound.read() ?: error("The original has no sound")
                 Track(into, sound.rate, sound.channels).use { track ->
                     val russian = Resampled(speech, sound.rate)
+                    var told = 0.0
                     while (true) {
                         for (i in piece.indices step sound.channels) {
                             val spoken = russian.next()
@@ -76,6 +77,7 @@ object Dubbing {
                             }
                         }
                         track.write(piece)
+                        if (track.seconds > told + 10) { told = track.seconds; onProgress(told) }
                         piece = sound.read() ?: break
                     }
                     track.finish()
@@ -198,6 +200,7 @@ object Dubbing {
         private val info = MediaCodec.BufferInfo()
         private var track = -1
         private var written = 0L
+        val seconds get() = written.toDouble() / rate
 
         init {
             encoder.configure(MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, rate, channels).apply {

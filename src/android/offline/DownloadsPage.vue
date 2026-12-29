@@ -56,6 +56,10 @@
             dir="auto"
           >{{ item.author }}</span>
           <span class="savedText">{{ stateOf(item) }}</span>
+          <span
+            v-if="item.state === 'done'"
+            class="savedText"
+          >{{ t('YouDesk.File for players', { state: fileStateOf(item) }) }}</span>
         </span>
       </component>
       <button
@@ -111,13 +115,23 @@ function voiceOf(item) {
   return item.voiceState === 'failed' ? t('YouDesk.Voice failed') : ''
 }
 
+/** @param {number} part */
+const percentText = (part) => new Intl.NumberFormat(locale.value, { style: 'percent' }).format(part)
+
+/** The app plays the voice beside the video, other players need it as a track in the file @param {import('./rules').Item} item */
+function fileStateOf(item) {
+  const percent = item.extras?.includes('voice') ? offline.dubs[item.id] ?? 0 : 100
+  if (percent === 100) { return t('YouDesk.File ready') }
+  return percent < 0 ? t('YouDesk.File without track') : t('YouDesk.File track progress', { percent: percentText(percent / 100) })
+}
+
 /** @param {import('./rules').Item} item */
 function stateOf(item) {
   switch (item.state) {
     case 'done':
       return [sizeText(item.size, locale.value), voiceOf(item)].filter(Boolean).join(' • ')
     case 'loading':
-      return `${t('YouDesk.Downloading')} ${new Intl.NumberFormat(locale.value, { style: 'percent' }).format(offline.progress)}`
+      return `${t('YouDesk.Downloading')} ${percentText(offline.progress)}`
     case 'failed':
       return `${t('YouDesk.Download failed')}: ${item.error}`
     default:

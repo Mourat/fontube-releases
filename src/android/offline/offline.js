@@ -35,7 +35,9 @@ export const offline = reactive({
   songs: {},
   isRefused: false,
   /** Part of the present file */
-  progress: 0
+  progress: 0,
+  /** The Russian tracks for other players by the id of the video: ready in percent, or -1 when it did not work @type {Record<string, number>} */
+  dubs: {}
 })
 
 const items = computed(() => Object.values(offline.items))
@@ -66,7 +68,9 @@ export const ready = (async () => {
   const orphans = findOrphans(Object.keys(sizes), items.value)
   if (orphans.length > 0) { await ask('offlineRemove', { files: orphans }) }
   // Those that the app did not finish the last time
-  items.value.filter(item => item.extras?.includes('voice') && !sizes[fileOf(item, 'russian')]).forEach(dub)
+  items.value.filter(item => item.extras?.includes('voice')).forEach(item => {
+    if (sizes[fileOf(item, 'russian')]) { offline.dubs[item.id] = 100 } else { dub(item) }
+  })
 })().catch(error => console.error('The saved videos could not be read', error))
 
 /** After the settings are there */
@@ -165,11 +169,25 @@ let dubs = 0
 /** The Russian track for other players, see Dubbing.kt. Without the notice Android may stop the app in the middle @param {Item} item */
 async function dub(item) {
   dubs++
-  send('saving', { title: i18n.global.t('YouDesk.Russian track'), text: item.title })
-  await ask('offlineDub', { video: item.id }).catch(error => console.error('No Russian track', item.id, error))
+  offline.dubs[item.id] = 0
+  tellDub(item)
+  const isReady = await ask('offlineDub', { video: item.id, seconds: item.duration }).catch(error => console.error('No Russian track', item.id, error))
+  offline.dubs[item.id] = isReady ? 100 : -1
   dubs--
   endNotice()
 }
+
+/** @param {Item} item */
+function tellDub(item) {
+  // A download has the notice for itself
+  if (!isWorking) { send('saving', { title: i18n.global.t('YouDesk.Russian track'), text: item.title, progress: offline.dubs[item.id] }) }
+}
+
+listen('dub', ({ video, percent }) => {
+  offline.dubs[video] = percent
+  const item = getSaved('video', video)
+  if (item) { tellDub(item) }
+})
 
 function endNotice() {
   if (!isWorking && dubs === 0) { send('saving', {}) }
