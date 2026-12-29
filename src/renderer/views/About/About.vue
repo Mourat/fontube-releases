@@ -10,14 +10,14 @@
           :disabled="isBusy"
           @click="newVersion ? install() : check()"
         >
-          {{ newVersion ? t('YouDesk.Install update') : t('YouDesk.Check for updates') }}
+          {{ newVersion ? t('App.Install update') : t('App.Check for updates') }}
         </button>
         <span role="status">{{ message }}</span>
       </div>
       <p>
         {{ t('About.Licensed under the {licenseLink}', { licenseLink: 'AGPL-3.0' }) }}
       </p>
-      <h2>{{ t('YouDesk.Based on') }}</h2>
+      <h2>{{ t('App.Based on') }}</h2>
       <ul class="projects">
         <li
           v-for="[name, url, license] in PROJECTS"
@@ -53,15 +53,15 @@ const message = ref('')
 
 async function check() {
   isBusy.value = true
-  message.value = t('YouDesk.Checking for updates')
+  message.value = t('App.Checking for updates')
   try {
     newVersion.value = await window.ftElectron.checkForUpdate()
     message.value = newVersion.value
-      ? t('YouDesk.Update found', { version: newVersion.value })
-      : t('YouDesk.No updates')
+      ? t('App.Update found', { version: newVersion.value })
+      : t('App.No updates')
   } catch (error) {
     console.error(error)
-    message.value = t('YouDesk.Update check failed')
+    message.value = t('App.Update check failed')
   }
   isBusy.value = false
 }

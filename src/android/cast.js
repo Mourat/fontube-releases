@@ -54,13 +54,13 @@ listen('cast', (answer) => {
     return
   }
   if (answer === null) {
-    showToast(i18n.global.t('YouDesk.TV gone'))
+    showToast(i18n.global.t('App.TV gone'))
     cast.tv = null
   } else if (!wanted || state.video === wanted) {
     wanted = ''
     hear(state)
     if (event) { isOver = true }
-    if (event === 'failed') { showToast(i18n.global.t('YouDesk.TV cannot play')) }
+    if (event === 'failed') { showToast(i18n.global.t('App.TV cannot play')) }
     if (event === 'ended') { onEnded?.() }
   }
 })
@@ -108,7 +108,7 @@ async function playThroughPhone(video, position) {
     if (cast.tv === null || cast.video !== video) { return }
     isOver = true
     hear({ loading: false })
-    showToast(i18n.global.t('YouDesk.TV cannot play'))
+    showToast(i18n.global.t('App.TV cannot play'))
   }
 }
 

@@ -1,6 +1,6 @@
 <template>
   <div class="signIn">
-    <h1>{{ $t('YouDesk.Sign in title') }}</h1>
+    <h1>{{ $t('App.Sign in title') }}</h1>
     <div class="columns">
       <ol class="steps">
         <li>
@@ -24,7 +24,7 @@
               type="button"
               @click="start"
             >
-              {{ $t('YouDesk.New code') }}
+              {{ $t('App.New code') }}
             </button>
           </template>
           <strong
@@ -36,7 +36,7 @@
             v-if="isSlow"
             class="error"
             role="alert"
-          >{{ $t('YouDesk.Sign in slow') }}</span>
+          >{{ $t('App.Sign in slow') }}</span>
         </li>
         <li>{{ steps[2] }}</li>
       </ol>
@@ -54,18 +54,18 @@
         class="filledButton"
         :href="url"
         @click="copyCode"
-      >{{ $t('YouDesk.Open sign in page') }}</a>
+      >{{ $t('App.Open sign in page') }}</a>
       <button
         class="tonalButton"
         type="button"
         :disabled="!code"
         @click="copyCode"
       >
-        {{ $t('YouDesk.Copy code') }}
+        {{ $t('App.Copy code') }}
       </button>
     </div>
     <p class="note">
-      {{ $t('YouDesk.Sign in note') }}
+      {{ $t('App.Sign in note') }}
     </p>
   </div>
 </template>
@@ -90,7 +90,7 @@ const error = ref('')
 /** No code for ten seconds: the connection to YouTube is bad or closed */
 const isSlow = ref(false)
 
-const steps = computed(() => tm('YouDesk.Sign in steps').map(step => rt(step)))
+const steps = computed(() => tm('App.Sign in steps').map(step => rt(step)))
 const account = computed(() => store.getters.getAccount)
 
 watch(account, ({ signedIn, error: reason }) => {
@@ -98,9 +98,9 @@ watch(account, ({ signedIn, error: reason }) => {
     router.replace('/home')
   } else if (reason) {
     error.value = {
-      denied: t('YouDesk.Sign in denied'),
-      expired: t('YouDesk.Sign in expired')
-    }[reason] ?? t('YouDesk.Sign in failed')
+      denied: t('App.Sign in denied'),
+      expired: t('App.Sign in expired')
+    }[reason] ?? t('App.Sign in failed')
   }
 })
 
@@ -116,7 +116,7 @@ async function start() {
     ({ code: code.value } = await window.ftElectron.startSignIn())
   } catch (reason) {
     console.error(reason)
-    error.value = t('YouDesk.No sign in code')
+    error.value = t('App.No sign in code')
   } finally {
     clearTimeout(timer)
     isSlow.value = false
@@ -124,7 +124,7 @@ async function start() {
 }
 
 function copyCode() {
-  if (code.value) { copyToClipboard(code.value, { messageOnSuccess: t('YouDesk.Copied') }) }
+  if (code.value) { copyToClipboard(code.value, { messageOnSuccess: t('App.Copied') }) }
 }
 </script>
 

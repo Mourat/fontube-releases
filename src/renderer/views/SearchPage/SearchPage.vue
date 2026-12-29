@@ -24,7 +24,7 @@
           type="button"
           @click="store.dispatch('showSearchFilters')"
         >
-          {{ t('YouDesk.Filters') }}
+          {{ t('App.Filters') }}
           <FontAwesomeIcon :icon="['fas', 'filter']" />
         </button>
       </div>
@@ -102,7 +102,7 @@ const lastSearchHasSomeValidResults = ref(true)
 const lastSearchHasSomeRawResults = ref(true)
 
 const types = computed(() => [
-  { value: 'all', label: t('YouDesk.All') },
+  { value: 'all', label: t('App.All') },
   { value: 'video', label: t('Search Filters.Type.Videos') },
   { value: 'channel', label: t('Search Filters.Type.Channels') },
   { value: 'playlist', label: t('Playlists') }

@@ -20,14 +20,14 @@
       class="musicShelf"
     >
       <div class="shelfHead">
-        <h2>{{ t('YouDesk.My playlists') }}</h2>
+        <h2>{{ t('App.My playlists') }}</h2>
         <button
           v-if="isSignedIn"
           class="shelfMore"
           type="button"
           @click="isNamingPlaylist = true"
         >
-          {{ t('YouDesk.New playlist') }}
+          {{ t('App.New playlist') }}
         </button>
       </div>
       <SignInHint v-if="!isSignedIn && ownPlaylists.length === 0" />
@@ -46,7 +46,7 @@
         v-else
         class="offlineNote"
       >
-        {{ t('YouDesk.No music playlists') }}
+        {{ t('App.No music playlists') }}
       </p>
     </section>
     <header
@@ -88,7 +88,7 @@
           @click="playAll(true)"
         >
           <FontAwesomeIcon :icon="['fas', 'random']" />
-          {{ t('YouDesk.Shuffle') }}
+          {{ t('App.Shuffle') }}
         </button>
         <button
           v-if="page.header.mix && page.header.isArtist"
@@ -96,7 +96,7 @@
           type="button"
           @click="startMix"
         >
-          {{ t('YouDesk.Mix') }}
+          {{ t('App.Mix') }}
         </button>
       </div>
       <button
@@ -126,7 +126,7 @@
           class="shelfMore"
           :to="pageAddress(shelf.more)"
         >
-          {{ t('YouDesk.Show all') }}
+          {{ t('App.Show all') }}
         </RouterLink>
       </div>
       <!-- The cards that come later must not move the results below -->
@@ -145,14 +145,14 @@
       v-else-if="error || shelves.length === 0"
       class="musicMessage"
     >
-      <p>{{ error || t('YouDesk.Nothing found') }}</p>
+      <p>{{ error || t('App.Nothing found') }}</p>
       <button
         v-if="error"
         class="headerButton"
         type="button"
         @click="load"
       >
-        {{ t('YouDesk.Retry') }}
+        {{ t('App.Retry') }}
       </button>
     </div>
     <FtAutoLoadNextPageWrapper
@@ -245,7 +245,7 @@ async function load() {
     if (props.query) { props.kind ? tint(null) : orderSearch(current) }
   } catch (reason) {
     console.error(reason)
-    if (current === run) { error.value = offline.network.online ? `${t('YouDesk.YouTube Music does not answer')}: ${reason.message}` : t('YouDesk.No internet') }
+    if (current === run) { error.value = offline.network.online ? `${t('App.YouTube Music does not answer')}: ${reason.message}` : t('App.No internet') }
   }
   if (current === run) { isLoading.value = false }
 }
@@ -268,23 +268,23 @@ async function orderSearch(current) {
   const shelf = (title, items, more) => ({ title, strapline: '', items, isRow: false, more: null, ...more })
   const ownItems = ownSongs(props.query, [...new Map(Object.values(offline.playlists).flatMap(songsOfPlaylist).map(song => [song.videoId, song])).values()])
   const [{ items: own }] = withClips([{ items: ownItems }, ...shelves.value])
-  const ownShelf = own.length > 0 ? [shelf(t('YouDesk.In your playlists'), own)] : []
+  const ownShelf = own.length > 0 ? [shelf(t('App.In your playlists'), own)] : []
   const found = all ? findSong(props.query, all.items) : null
   tint(own[0] ?? found?.song ?? null)
   if (!found) {
-    if (own.length > 0) { shelves.value = [...ownShelf, ...all ? [{ ...all, title: t('YouDesk.Search results') }] : [], ...others] }
+    if (own.length > 0) { shelves.value = [...ownShelf, ...all ? [{ ...all, title: t('App.Search results') }] : [], ...others] }
     return
   }
 
   const { song, artist } = found
   const isOwn = own.some(other => isSameSong(other, song))
-  const lists = shelf(t('YouDesk.Lists with the song'), [], { isRow: true, isFilling: true })
+  const lists = shelf(t('App.Lists with the song'), [], { isRow: true, isFilling: true })
   shelves.value = [
     ...ownShelf,
-    ...isOwn ? [] : [shelf(t('YouDesk.Best match'), [song])],
-    shelf(t('YouDesk.Artist'), [artist]),
+    ...isOwn ? [] : [shelf(t('App.Best match'), [song])],
+    shelf(t('App.Artist'), [artist]),
     lists,
-    { ...all, title: t('YouDesk.Search results'), items: all.items.filter(item => item !== artist && (isOwn || item !== song)) },
+    { ...all, title: t('App.Search results'), items: all.items.filter(item => item !== artist && (isOwn || item !== song)) },
     ...others
   ]
   const replace = (shelfNow, change) => { shelves.value = shelves.value.map(one => one.title === shelfNow.title ? { ...one, ...change } : one) }
@@ -297,7 +297,7 @@ async function orderSearch(current) {
     }
     if (!artist.picture) {
       const { header } = await getMusicPage(artist.browseId)
-      if (current === run && header) { replace({ title: t('YouDesk.Artist') }, { items: [{ ...artist, picture: header.picture }] }) }
+      if (current === run && header) { replace({ title: t('App.Artist') }, { items: [{ ...artist, picture: header.picture }] }) }
     }
   } catch (reason) {
     console.warn('The lists with the song did not come', reason)
@@ -311,7 +311,7 @@ const ownPlaylists = computed(() => Object.values(offline.playlists).map((playli
   type: 'page',
   to: `/music/playlist/${playlist.id}`,
   title: playlist.title,
-  subtitle: playlist.songs.length > 0 ? t('YouDesk.Song count', { count: playlist.songs.length }) : '',
+  subtitle: playlist.songs.length > 0 ? t('App.Song count', { count: playlist.songs.length }) : '',
   picture: songsOfPlaylist(playlist)[0]?.picture ?? ''
 })))
 watch([isHome, isSignedIn], ([home, signedIn]) => {
@@ -343,7 +343,7 @@ const chips = computed(() => {
   if (props.query) {
     const path = `/music/search/${encodeURIComponent(props.query)}`
     return [undefined, 'songs', 'albums', 'artists'].map(kind => ({
-      title: { songs: t('YouDesk.Songs'), albums: t('YouDesk.Albums'), artists: t('YouDesk.Artists') }[kind] ?? t('YouDesk.All'),
+      title: { songs: t('App.Songs'), albums: t('App.Albums'), artists: t('App.Artists') }[kind] ?? t('App.All'),
       isSelected: props.kind === kind,
       to: { path, query: kind ? { kind } : {} }
     }))
@@ -393,6 +393,6 @@ function play(shelf, item) {
 
 function startMix() {
   const { mix, title } = page.value.header
-  playList(mix, title).catch(reason => showToast(`${t('YouDesk.YouTube Music does not answer')}: ${reason.message}`))
+  playList(mix, title).catch(reason => showToast(`${t('App.YouTube Music does not answer')}: ${reason.message}`))
 }
 </script>

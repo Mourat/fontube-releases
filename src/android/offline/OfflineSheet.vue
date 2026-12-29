@@ -10,7 +10,7 @@
           type="button"
           @click="choose(openInPlayer)"
         >
-          {{ t('YouDesk.Open in player') }}
+          {{ t('App.Open in player') }}
         </button>
       </li>
       <li v-if="item.kind === 'video' && item.state === 'done'">
@@ -19,7 +19,7 @@
           type="button"
           @click="choose(showFolder)"
         >
-          {{ t('YouDesk.Show in folder') }}
+          {{ t('App.Show in folder') }}
         </button>
       </li>
       <li v-if="item.kind === 'video' && item.state === 'done' && !item.extras?.includes('voice') && !['waiting', 'russian'].includes(item.voiceState)">
@@ -28,7 +28,7 @@
           type="button"
           @click="choose(addVoice)"
         >
-          {{ t('YouDesk.Download voice') }}
+          {{ t('App.Download voice') }}
         </button>
       </li>
       <li v-if="item.kind === 'video' && item.state === 'done' && (!item.extras?.includes('captions') || item.captionsState === 'partial') && item.captionsState !== 'waiting'">
@@ -37,7 +37,7 @@
           type="button"
           @click="choose(addCaptions)"
         >
-          {{ t('YouDesk.Download captions') }}
+          {{ t('App.Download captions') }}
         </button>
       </li>
       <li v-if="item.state === 'failed'">
@@ -46,7 +46,7 @@
           type="button"
           @click="choose(retryItem)"
         >
-          {{ t('YouDesk.Retry') }}
+          {{ t('App.Retry') }}
         </button>
       </li>
       <li>
@@ -55,7 +55,7 @@
           type="button"
           @click="choose(removeItem)"
         >
-          {{ item.state === 'done' || item.state === 'failed' ? t('YouDesk.Remove from downloads') : t('YouDesk.Cancel download') }}
+          {{ item.state === 'done' || item.state === 'failed' ? t('App.Remove from downloads') : t('App.Cancel download') }}
         </button>
       </li>
     </ul>
@@ -83,12 +83,12 @@ const { t } = useI18n()
 
 /** @param {import('./rules').Item} item */
 async function openInPlayer({ id }) {
-  if (!await ask('offlinePlay', { video: id })) { showToast(t('YouDesk.No player')) }
+  if (!await ask('offlinePlay', { video: id })) { showToast(t('App.No player')) }
 }
 
 /** Android can open a folder, but not mark a file in it */
 async function showFolder() {
-  if (!await ask('offlineFolder')) { showToast(t('YouDesk.No file manager')) }
+  if (!await ask('offlineFolder')) { showToast(t('App.No file manager')) }
 }
 
 /** @param {(item: import('./rules').Item) => void} act */

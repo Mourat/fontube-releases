@@ -1,5 +1,5 @@
 <template>
-  <FtSettingsSection :title="$t('YouDesk.Yandex voice-over')">
+  <FtSettingsSection :title="$t('App.Yandex voice-over')">
     <VoiceOverSettings />
   </FtSettingsSection>
 </template>

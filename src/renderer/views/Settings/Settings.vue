@@ -234,7 +234,7 @@ const settingsComponentsData = computed(() => {
     ...(process.env.IS_ELECTRON
       ? [{
           type: 'voice-over',
-          title: t('YouDesk.Yandex voice-over'),
+          title: t('App.Yandex voice-over'),
           icon: ['fas', 'yt-translate'],
           component: VoiceOverSection
         }]

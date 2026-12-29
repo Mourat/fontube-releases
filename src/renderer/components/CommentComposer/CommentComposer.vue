@@ -47,7 +47,7 @@
         type="submit"
         :disabled="isSending || !text.trim()"
       >
-        {{ $t('YouDesk.Send') }}
+        {{ $t('App.Send') }}
       </button>
     </div>
   </form>
@@ -80,7 +80,7 @@ const emit = defineEmits(['created', 'close'])
 const { t } = useI18n()
 
 const account = computed(() => store.getters.getAccount)
-const placeholder = computed(() => props.replyTo ? t('YouDesk.Write a reply') : t('YouDesk.Write a comment'))
+const placeholder = computed(() => props.replyTo ? t('App.Write a reply') : t('App.Write a comment'))
 
 const field = useTemplateRef('field')
 // A reply to a reply lands under the same comment, so the name tells whom it answers
@@ -98,7 +98,7 @@ function open() {
     isOpen.value = true
   } else {
     field.value.blur()
-    showToast(t('YouDesk.Sign in hint'))
+    showToast(t('App.Sign in hint'))
     emit('close')
   }
 }
@@ -126,13 +126,13 @@ async function submit() {
   try {
     const created = await createComment(props.videoId, comment, props.replyTo?.id)
     // Without a description of the comment there is nothing to show in the list
-    if (created) { emit('created', created) } else { showToast(t('YouDesk.Comment sent')) }
+    if (created) { emit('created', created) } else { showToast(t('App.Comment sent')) }
     close()
   } catch (error) {
     // The text stays in the field
     console.error(error)
     const reason = error.cause === 'youtube' ? `: ${error.message}` : ''
-    showToast(t('YouDesk.Comment error') + reason)
+    showToast(t('App.Comment error') + reason)
   } finally {
     isSending.value = false
   }

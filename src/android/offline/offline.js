@@ -125,7 +125,7 @@ async function save(item) {
     isStopped = true
     abort()
   }
-  const tell = () => send('saving', { title: i18n.global.t('YouDesk.Downloading'), text: item.title, progress: Math.round(offline.progress * 100) })
+  const tell = () => send('saving', { title: i18n.global.t('App.Downloading'), text: item.title, progress: Math.round(offline.progress * 100) })
 
   item.state = 'loading'
   offline.progress = 0
@@ -185,7 +185,7 @@ async function makeFilm(item) {
 /** The track takes minutes, and without the notice Android may stop the app meanwhile @param {Item} item */
 function tellFilm(item) {
   // A download has the notice for itself
-  if (!isWorking && item.extras?.includes('voice')) { send('saving', { title: i18n.global.t('YouDesk.Russian track'), text: item.title, progress: offline.films[item.id] }) }
+  if (!isWorking && item.extras?.includes('voice')) { send('saving', { title: i18n.global.t('App.Russian track'), text: item.title, progress: offline.films[item.id] }) }
 }
 
 listen('film', ({ video, percent }) => {
@@ -215,7 +215,7 @@ async function loadVoice(item) {
       translate: translateVideo,
       order: (order) => orderTranslation({
         ...order,
-        texts: { title: item.title, ready: t('YouDesk.Translation ready'), failed: t('YouDesk.Translation failed'), waiting: t('YouDesk.Translation waiting') }
+        texts: { title: item.title, ready: t('App.Translation ready'), failed: t('App.Translation failed'), waiting: t('App.Translation waiting') }
       }),
       getSound: async () => new Uint8Array(await (await fetch(ADDRESS + fileOf(item, 'sound'))).arrayBuffer()),
       keep: async (url, isLive) => {

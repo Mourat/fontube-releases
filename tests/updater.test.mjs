@@ -5,19 +5,19 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 
-import { download, findUpdate, installDeb, replaceApp } from '../src/main/updater.js'
+import { download, findUpdate, installDeb, pathAfterUpdate, replaceApp } from '../src/main/updater.js'
 
 const sha256 = createHash('sha256').update('new').digest('hex')
 const release = tag => ({
   tag_name: tag,
   assets: [
-    { name: 'YouDesk-0.1.10-mac-intel.dmg', digest: 'sha256:0', browser_download_url: 'wrong' },
-    { name: 'YouDesk-0.1.10-linux.AppImage', digest: `sha256:${sha256}`, browser_download_url: 'right' }
+    { name: 'TiviTube-0.1.10-mac-intel.dmg', digest: 'sha256:0', browser_download_url: 'wrong' },
+    { name: 'TiviTube-0.1.10-linux.AppImage', digest: `sha256:${sha256}`, browser_download_url: 'right' }
   ]
 })
 
-function folder (t) {
-  const path = mkdtempSync(join(tmpdir(), 'youdesk-updater-'))
+function folder(t) {
+  const path = mkdtempSync(join(tmpdir(), 'tivitube-updater-'))
   t.after(() => rmSync(path, { recursive: true }))
   return path
 }
@@ -54,6 +54,17 @@ test('replaces the app, or leaves the old one in its place', t => {
   replaceApp(fresh, old, renamed)
   assert.deepEqual(readdirSync(path), ['App.AppImage'])
   assert.equal(readFileSync(renamed, 'utf-8'), 'new')
+})
+
+test('takes the version and the earlier name out of the file name, unless that place is taken', () => {
+  assert.equal(pathAfterUpdate('/a/TiviTube-0.1.43-linux.AppImage', '0.1.43'), '/a/TiviTube-linux.AppImage')
+  assert.equal(pathAfterUpdate('/a/YouDesk.app', '0.1.43'), '/a/TiviTube.app')
+  assert.equal(pathAfterUpdate('/a/My tube.AppImage', '0.1.43'), '/a/My tube.AppImage')
+
+  const path = mkdtempSync(join(tmpdir(), 'tivitube-updater-'))
+  writeFileSync(join(path, 'TiviTube.app'), '')
+  assert.equal(pathAfterUpdate(join(path, 'YouDesk.app'), '0.1.43'), join(path, 'YouDesk.app'))
+  rmSync(path, { recursive: true })
 })
 
 test('installs the deb, and a closed password question is not an error', async () => {

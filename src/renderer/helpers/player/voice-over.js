@@ -70,7 +70,7 @@ export function useVoiceOver(getVideo, getTitle, getSabrData) {
       .then(audio => waitForYandex({ ...video, title, audio }))
       .catch(error => {
         console.error('Yandex did not get the sound', error)
-        showToast(i18n.global.t('YouDesk.Translation failed'))
+        showToast(i18n.global.t('App.Translation failed'))
         return false
       })
       .finally(() => orders.delete(orderKey(video)))
@@ -83,7 +83,7 @@ export function useVoiceOver(getVideo, getTitle, getSabrData) {
     const { t } = i18n.global
     return window.ftElectron.orderTranslation({
       ...order,
-      texts: { title, ready: t('YouDesk.Translation ready'), failed: t('YouDesk.Translation failed'), waiting: t('YouDesk.Translation waiting') }
+      texts: { title, ready: t('App.Translation ready'), failed: t('App.Translation failed'), waiting: t('App.Translation waiting') }
     })
   }
 

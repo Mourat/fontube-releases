@@ -2,7 +2,7 @@ import packageDetails from '../package.json' with { type: 'json' }
 
 /** @satisfies {import('electron-builder').Configuration} */
 export default {
-  appId: 'app.youdesk',
+  appId: 'app.tivitube',
   copyright: 'Copyleft © 2020-2026',
   // asar: false,
   // compression: 'store',
@@ -14,7 +14,7 @@ export default {
     {
       name: packageDetails.displayName,
       schemes: [
-        'youdesk'
+        'tivitube'
       ]
     }
   ],
@@ -55,7 +55,7 @@ export default {
     category: 'AudioVideo;Video;Player;Feed;Network',
     desktop: { entry: { Name: packageDetails.displayName } },
     icon: '_icons/icon.svg',
-    maintainer: 'YouDesk <youdesk@localhost>',
+    maintainer: 'TiviTube <tivitube@localhost>',
     syncDesktopName: true,
     target: ['deb', 'AppImage'],
   },
@@ -115,10 +115,10 @@ export default {
     type: 'distribution',
     extendInfo: {
       CFBundleURLTypes: [
-        'youdesk'
+        'tivitube'
       ],
       CFBundleURLSchemes: [
-        'youdesk'
+        'tivitube'
       ],
 
       // Clear the default usage descriptions in the Info.plist file set by Electron that we don't need

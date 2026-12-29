@@ -37,7 +37,7 @@ export function translateWindowTitle(title) {
     case 'Library':
     case 'Sign in':
       // eslint-disable-next-line @intlify/vue-i18n/no-dynamic-keys
-      return i18n.global.t(`YouDesk.${title}`)
+      return i18n.global.t(`App.${title}`)
     case 'Channels':
       return i18n.global.t('Channels.Title')
     case 'Trending':

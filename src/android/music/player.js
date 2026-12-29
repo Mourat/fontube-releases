@@ -111,11 +111,11 @@ function handleError(error) {
   closeSound()
   music.isLoading = music.isPlaying = false
   if (error.isBlocked) {
-    showToast(t('YouDesk.Music blocked'))
+    showToast(t('App.Music blocked'))
   } else if (error instanceof SongError && ++failures < FAILURES && music.index + 1 < music.songs.length) {
     open(music.index + 1)
   } else {
-    showToast(`${t('YouDesk.Song does not play')}: ${error.message}`)
+    showToast(`${t('App.Song does not play')}: ${error.message}`)
   }
 }
 
@@ -170,7 +170,7 @@ export function playSongs(songs, { index = 0, title = '', from = '', isShuffled 
 
 /** The song, then similar ones without an end @param {Song} first */
 export const playMix = (first) => playSongs([first], {
-  title: t('YouDesk.Mix'),
+  title: t('App.Mix'),
   rest: { ask: (continuation) => continuation ? getMoreSongs(continuation) : getSongMix(first.videoId), continuation: null, isEndless: true }
 })
 
@@ -191,7 +191,7 @@ export function addToQueue(next, isLast) {
   const copy = { ...next }
   music.songs = music.songs.toSpliced(isLast ? music.songs.length : music.index + 1, 0, copy)
   original.push(copy)
-  showToast(t('YouDesk.Added to queue'))
+  showToast(t('App.Added to queue'))
 }
 
 export function togglePlay() {

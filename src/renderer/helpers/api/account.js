@@ -42,7 +42,7 @@ export async function getAccountPlaylist(playlistId) {
   if (!info.title && page.videos.length === 0) { throw new Error('The account has no such playlist') }
 
   // eslint-disable-next-line @intlify/vue-i18n/no-dynamic-keys
-  const title = PRIVATE_PLAYLISTS[playlistId] ? i18n.global.t(`YouDesk.${PRIVATE_PLAYLISTS[playlistId]}`) : info.title
+  const title = PRIVATE_PLAYLISTS[playlistId] ? i18n.global.t(`App.${PRIVATE_PLAYLISTS[playlistId]}`) : info.title
   return { ...page, ...info, title }
 }
 
@@ -187,7 +187,7 @@ export async function createComment(videoId, text, replyTo) {
     dataType: 'local',
     isOwn: true,
     text: escapeHTML(text),
-    time: i18n.global.t('YouDesk.Just now'),
+    time: i18n.global.t('App.Just now'),
     likes: 0,
     numReplies: 0
   }

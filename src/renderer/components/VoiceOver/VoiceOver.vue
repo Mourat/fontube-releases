@@ -9,8 +9,8 @@
       v-if="!isShort"
       class="tonalButton"
       type="button"
-      :title="$t('YouDesk.Voice-over')"
-      :aria-label="$t('YouDesk.Voice-over')"
+      :title="$t('App.Voice-over')"
+      :aria-label="$t('App.Voice-over')"
       :aria-expanded="isOpen"
       :aria-pressed="mode !== 'off'"
       @click="isOpen = !isOpen"
@@ -19,7 +19,7 @@
         class="icon"
         :icon="['fas', 'yt-translate']"
       />
-      {{ mode === 'off' ? $t('YouDesk.Voice-over') : $t('YouDesk.Russian') }}
+      {{ mode === 'off' ? $t('App.Voice-over') : $t('App.Russian') }}
     </button>
     <div
       v-if="isOpen"
@@ -103,22 +103,22 @@ onBeforeUnmount(stop)
 const status = computed(() => {
   switch (state.status) {
     case 'loading':
-      return t('YouDesk.Voice-over loading')
+      return t('App.Voice-over loading')
     case 'waiting':
-      return t('YouDesk.Voice-over waiting')
+      return t('App.Voice-over waiting')
     case 'failed':
-      return t('YouDesk.Translation failed')
+      return t('App.Translation failed')
     case 'silent':
-      return t('YouDesk.Voice-over no answer', { refusal: state.refusal && ` (${state.refusal})` })
+      return t('App.Voice-over no answer', { refusal: state.refusal && ` (${state.refusal})` })
     case 'unavailable':
-      return t('YouDesk.Voice-over unavailable')
+      return t('App.Voice-over unavailable')
     case 'playing':
-      if (state.isLive) { return t('YouDesk.Voice-over live') }
-      if (state.awaitsLive) { return t('YouDesk.Voice-over live waiting') }
-      if (state.needsAccount && state.isAccountRefused) { return t('YouDesk.Voice-over account refused') }
-      return state.needsAccount ? t('YouDesk.Voice-over needs account') : t('YouDesk.Voice-over ordinary')
+      if (state.isLive) { return t('App.Voice-over live') }
+      if (state.awaitsLive) { return t('App.Voice-over live waiting') }
+      if (state.needsAccount && state.isAccountRefused) { return t('App.Voice-over account refused') }
+      return state.needsAccount ? t('App.Voice-over needs account') : t('App.Voice-over ordinary')
     default:
-      return t('YouDesk.Voice-over')
+      return t('App.Voice-over')
   }
 })
 </script>

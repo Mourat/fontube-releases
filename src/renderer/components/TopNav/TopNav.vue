@@ -44,8 +44,8 @@
         v-if="isAndroid"
         class="castButton navButton"
         type="button"
-        :aria-label="t('YouDesk.Cast')"
-        :title="t('YouDesk.Cast')"
+        :aria-label="t('App.Cast')"
+        :title="t('App.Cast')"
         @click="tv.isCastOpen.value = true"
       >
         <FontAwesomeIcon
@@ -64,7 +64,7 @@
       >
         <FtInput
           ref="searchInput"
-          :placeholder="isAndroid && route.path.startsWith('/music') ? t('YouDesk.Search music') : t('YouDesk.Search')"
+          :placeholder="isAndroid && route.path.startsWith('/music') ? t('App.Search music') : t('App.Search')"
           class="searchInput"
           is-search
           :action-button-label="t('Search Bar.Search')"
@@ -81,7 +81,7 @@
           v-if="isAndroid && route.path.startsWith('/music')"
           class="listenOpen navButton"
           type="button"
-          :aria-label="t('YouDesk.Recognise song')"
+          :aria-label="t('App.Recognise song')"
           @click="openListening"
         >
           <FontAwesomeIcon
@@ -128,8 +128,8 @@ const router = useRouter()
 
 const isMainPage = computed(() => /^\/(home|subscriptions$|library|music$)/.test(route.path))
 const pageTitle = computed(() => {
-  if (route.path.startsWith('/feed/')) { return route.params.id === 'WL' ? t('YouDesk.Watch later') : t('YouDesk.Liked videos') }
-  const names = { '/history': t('YouDesk.History'), '/userplaylists': t('YouDesk.Playlists'), '/settings': t('YouDesk.Settings'), '/about': t('About.About') }
+  if (route.path.startsWith('/feed/')) { return route.params.id === 'WL' ? t('App.Watch later') : t('App.Liked videos') }
+  const names = { '/history': t('App.History'), '/userplaylists': t('App.Playlists'), '/settings': t('App.Settings'), '/about': t('About.About') }
   return names[route.path] ?? ''
 })
 

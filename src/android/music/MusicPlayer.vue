@@ -6,7 +6,7 @@
     <button
       class="barOpen"
       type="button"
-      :aria-label="$t('YouDesk.Open player')"
+      :aria-label="$t('App.Open player')"
       @click="music.isOpen = true"
     >
       <img
@@ -36,7 +36,7 @@
     <button
       class="barButton"
       type="button"
-      :aria-label="$t('YouDesk.Next song')"
+      :aria-label="$t('App.Next song')"
       :disabled="!hasNext"
       @click="playNext"
     >
@@ -79,7 +79,7 @@
         <button
           class="roundButton"
           type="button"
-          :aria-label="$t('YouDesk.More')"
+          :aria-label="$t('App.More')"
           @click="songOfMenu = song"
         >
           <FontAwesomeIcon :icon="['fas', 'ellipsis-v']" />
@@ -113,7 +113,7 @@
             class="clipButton"
             :class="{ waiting: clip.isWanted }"
             type="button"
-            :aria-label="$t('YouDesk.Show clip')"
+            :aria-label="$t('App.Show clip')"
             @click="wantClip"
           >
             <ClipMark />
@@ -140,7 +140,7 @@
             @click="send('share', { text: `https://music.youtube.com/watch?v=${song.videoId}` })"
           >
             <FontAwesomeIcon :icon="['fas', 'share-alt']" />
-            {{ $t('YouDesk.Share') }}
+            {{ $t('App.Share') }}
           </button>
           <button
             class="songChip"
@@ -148,7 +148,7 @@
             @click="playMix(song)"
           >
             <FontAwesomeIcon :icon="['fas', 'tower-broadcast']" />
-            {{ $t('YouDesk.Mix') }}
+            {{ $t('App.Mix') }}
           </button>
         </div>
         <input
@@ -159,7 +159,7 @@
           step="1"
           :value="shownPosition"
           :style="{ '--part': `${(music.duration ? shownPosition / music.duration : 0) * 100}%` }"
-          :aria-label="$t('YouDesk.Place in the song')"
+          :aria-label="$t('App.Place in the song')"
           :aria-valuetext="formatDurationAsTimestamp(Math.floor(shownPosition))"
           @input="wanted = Number($event.target.value)"
           @change="finishSeek"
@@ -172,7 +172,7 @@
           <button
             class="roundButton"
             type="button"
-            :aria-label="$t('YouDesk.Shuffle')"
+            :aria-label="$t('App.Shuffle')"
             :aria-pressed="music.isShuffled"
             @click="toggleShuffle"
           >
@@ -181,7 +181,7 @@
           <button
             class="roundButton large"
             type="button"
-            :aria-label="$t('YouDesk.Previous song')"
+            :aria-label="$t('App.Previous song')"
             @click="playPrevious"
           >
             <FontAwesomeIcon :icon="['fas', 'step-backward']" />
@@ -198,7 +198,7 @@
           <button
             class="roundButton large"
             type="button"
-            :aria-label="$t('YouDesk.Next song')"
+            :aria-label="$t('App.Next song')"
             :disabled="!hasNext"
             @click="playNext"
           >
@@ -208,7 +208,7 @@
             class="roundButton repeat"
             :class="music.repeat"
             type="button"
-            :aria-label="{ off: $t('YouDesk.Repeat off'), all: $t('YouDesk.Repeat all'), one: $t('YouDesk.Repeat one') }[music.repeat]"
+            :aria-label="{ off: $t('App.Repeat off'), all: $t('App.Repeat all'), one: $t('App.Repeat one') }[music.repeat]"
             :aria-pressed="music.repeat !== 'off'"
             @click="toggleRepeat"
           >
@@ -221,7 +221,7 @@
         type="button"
         @click="isQueueOpen = true"
       >
-        {{ $t('YouDesk.Up next') }}
+        {{ $t('App.Up next') }}
       </button>
     </div>
   </Transition>
@@ -235,7 +235,7 @@
         <button
           class="barOpen"
           type="button"
-          :aria-label="$t('YouDesk.Open player')"
+          :aria-label="$t('App.Open player')"
           @click="isQueueOpen = false"
         >
           <img
@@ -269,13 +269,13 @@
           type="button"
           @click="isQueueOpen = false"
         >
-          <span>{{ $t('YouDesk.Up next') }}</span>
+          <span>{{ $t('App.Up next') }}</span>
         </button>
         <p
           v-if="music.title"
           class="queueFrom"
         >
-          {{ $t('YouDesk.Playing from') }}
+          {{ $t('App.Playing from') }}
           <b dir="auto">{{ music.title }}</b>
         </p>
         <div
@@ -329,7 +329,7 @@ const wanted = ref(null)
 const shownPosition = computed(() => wanted.value ?? music.position)
 const progress = computed(() => music.duration ? music.position / music.duration : 0)
 /** A song that loads starts by itself */
-const playLabel = computed(() => isGoing.value ? t('YouDesk.Pause') : t('YouDesk.Play'))
+const playLabel = computed(() => isGoing.value ? t('App.Pause') : t('App.Play'))
 
 /** The background takes the main colour of the cover */
 watch(() => song.value?.picture, async (picture) => {

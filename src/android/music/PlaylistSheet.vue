@@ -1,7 +1,7 @@
 <template>
   <FtPrompt
     v-if="isNamingPlaylist"
-    :label="t('YouDesk.New playlist')"
+    :label="t('App.New playlist')"
     @click="close"
   >
     <form
@@ -15,21 +15,21 @@
         type="text"
         maxlength="140"
         enterkeyhint="done"
-        :placeholder="t('YouDesk.Playlist name')"
-        :aria-label="t('YouDesk.Playlist name')"
+        :placeholder="t('App.Playlist name')"
+        :aria-label="t('App.Playlist name')"
       >
       <button
         class="headerButton filled"
         type="submit"
         :disabled="!name.trim() || isBusy"
       >
-        {{ t('YouDesk.Create') }}
+        {{ t('App.Create') }}
       </button>
     </form>
   </FtPrompt>
   <FtPrompt
     v-else-if="songToAdd"
-    :label="t('YouDesk.Add to playlist')"
+    :label="t('App.Add to playlist')"
     @click="close"
   >
     <ul
@@ -42,7 +42,7 @@
           type="button"
           @click="isNamingPlaylist = true"
         >
-          {{ t('YouDesk.New playlist') }}
+          {{ t('App.New playlist') }}
         </button>
       </li>
       <li

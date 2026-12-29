@@ -1,8 +1,8 @@
 {
-  "name": "youdesk",
-  "productName": "YouDesk",
+  "name": "tivitube",
+  "productName": "TiviTube",
   "displayName": "FonTube",
-  "desktopName": "youdesk.desktop",
+  "desktopName": "tivitube.desktop",
   "description": "A desktop YouTube client with tabs, based on FreeTube",
   "version": "0.1.30",
   "license": "AGPL-3.0-or-later",

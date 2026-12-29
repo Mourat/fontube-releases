@@ -58,7 +58,7 @@
         class="preparedMark"
         role="status"
       >
-        {{ prepared.isReady ? t('YouDesk.Ready') : t('YouDesk.Preparing') }}
+        {{ prepared.isReady ? t('App.Ready') : t('App.Preparing') }}
       </div>
       <div
         v-if="isLive || isUpcoming || isStation || (displayDuration !== '' && displayDuration !== '0:00')"
@@ -337,7 +337,7 @@
     <FtPrompt
       v-if="isSaveOpen"
       autosize
-      :label="t('YouDesk.Save to')"
+      :label="t('App.Save to')"
       @click="isSaveOpen = false"
     >
       <SaveMenu
@@ -598,11 +598,11 @@ const PHONE_ICONS = {
 
 /** The menu of a video in the YouTube app, then what only this app has */
 const phoneOptions = computed(() => [
-  showPlaylists.value && signedIn.value && { icon: 'yt-clock', label: t('YouDesk.Watch later'), value: 'watchLater' },
+  showPlaylists.value && signedIn.value && { icon: 'yt-clock', label: t('App.Watch later'), value: 'watchLater' },
   showPlaylists.value && { icon: 'yt-bookmark', label: t('User Playlists.Add to Playlist'), value: 'playlist' },
-  { icon: 'share-alt', label: t('YouDesk.Share'), value: 'share' },
+  { icon: 'share-alt', label: t('App.Share'), value: 'share' },
   signedIn.value && canMarkNotInterested(id.value) &&
-    { icon: 'yt-not-interested', label: t('YouDesk.Not interested'), value: 'notInterested' },
+    { icon: 'yt-not-interested', label: t('App.Not interested'), value: 'notInterested' },
   ...dropdownOptions.value.filter(({ value }) => value in PHONE_ICONS).map(option => ({ ...option, icon: PHONE_ICONS[option.value] }))
 ].filter(Boolean))
 
@@ -1015,7 +1015,7 @@ async function prepare() {
     await prepareVideo(id.value, loadVideo)
   } catch (error) {
     console.warn('The video could not be prepared', error)
-    showToast(t('YouDesk.The video could not be prepared'))
+    showToast(t('App.The video could not be prepared'))
   }
 }
 
@@ -1375,10 +1375,10 @@ function moveVideoToTheBottom() {
 async function addToWatchLater() {
   try {
     await setInPlaylist('WL', id.value, true)
-    showToast(t('YouDesk.Added'))
+    showToast(t('App.Added'))
   } catch (error) {
     console.error(error)
-    showToast(t('YouDesk.Account error'))
+    showToast(t('App.Account error'))
   }
 }
 
@@ -1389,11 +1389,11 @@ async function handleNotInterested() {
 
   try {
     await markNotInterested(id.value)
-    showToast(t('YouDesk.Not interested taken'))
+    showToast(t('App.Not interested taken'))
   } catch (error) {
     console.error(error)
     isNotInterested.value = false
-    showToast(t('YouDesk.Not interested error'))
+    showToast(t('App.Not interested error'))
   }
 }
 

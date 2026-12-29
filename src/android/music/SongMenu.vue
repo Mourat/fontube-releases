@@ -56,15 +56,15 @@ function openPage(browseId) {
 const actions = computed(() => {
   const { value: song } = songOfMenu
   return [
-    { label: t('YouDesk.Start mix'), act: () => playMix(song) },
-    { label: t('YouDesk.Play next'), act: () => addToQueue(song, false) },
-    { label: t('YouDesk.Add to queue'), act: () => addToQueue(song, true) },
-    { label: t('YouDesk.Add to playlist'), act: () => { songToAdd.value = song } },
+    { label: t('App.Start mix'), act: () => playMix(song) },
+    { label: t('App.Play next'), act: () => addToQueue(song, false) },
+    { label: t('App.Add to queue'), act: () => addToQueue(song, true) },
+    { label: t('App.Add to playlist'), act: () => { songToAdd.value = song } },
     ...offline.playlists[song.playlistId]?.songs.some(({ videoId }) => videoId === song.videoId)
-      ? [{ label: t('YouDesk.Remove from playlist'), act: () => changePlaylist(song.playlistId, song, false) }]
+      ? [{ label: t('App.Remove from playlist'), act: () => changePlaylist(song.playlistId, song, false) }]
       : [],
-    ...song.artistId ? [{ label: t('YouDesk.Go to artist'), act: () => openPage(song.artistId) }] : [],
-    ...song.albumId ? [{ label: t('YouDesk.Go to album'), act: () => openPage(song.albumId) }] : []
+    ...song.artistId ? [{ label: t('App.Go to artist'), act: () => openPage(song.artistId) }] : [],
+    ...song.albumId ? [{ label: t('App.Go to album'), act: () => openPage(song.albumId) }] : []
   ]
 })
 </script>

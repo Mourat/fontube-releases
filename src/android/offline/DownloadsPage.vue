@@ -1,6 +1,6 @@
 <template>
   <div class="downloadsPage">
-    <h1>{{ t('YouDesk.Downloads') }}</h1>
+    <h1>{{ t('App.Downloads') }}</h1>
     <p
       v-if="note"
       class="offlineNote"
@@ -9,7 +9,7 @@
       {{ note }}
     </p>
     <template v-if="playlists.length > 0">
-      <h2>{{ t('YouDesk.Music') }}</h2>
+      <h2>{{ t('App.Music') }}</h2>
       <RouterLink
         v-for="{ id, title, saved, all } in playlists"
         :key="id"
@@ -21,9 +21,9 @@
           class="savedTitle"
           dir="auto"
         >{{ title }}</span>
-        <span class="savedText">{{ t('YouDesk.Songs saved', { count: saved, all }) }}</span>
+        <span class="savedText">{{ t('App.Songs saved', { count: saved, all }) }}</span>
       </RouterLink>
-      <h2>{{ t('YouDesk.Videos') }}</h2>
+      <h2>{{ t('App.Videos') }}</h2>
     </template>
     <div
       v-for="item in savedVideos"
@@ -59,13 +59,13 @@
           <span
             v-if="item.state === 'done'"
             class="savedText"
-          >{{ t('YouDesk.File for players', { state: fileStateOf(item) }) }}</span>
+          >{{ t('App.File for players', { state: fileStateOf(item) }) }}</span>
         </span>
       </component>
       <button
         class="savedMore"
         type="button"
-        :aria-label="t('YouDesk.More')"
+        :aria-label="t('App.More')"
         @click="chosen = item"
       >
         <FontAwesomeIcon :icon="['fas', 'ellipsis-v']" />
@@ -75,7 +75,7 @@
       v-if="savedVideos.length === 0"
       class="offlineNote"
     >
-      {{ t('YouDesk.No downloads') }}
+      {{ t('App.No downloads') }}
     </p>
     <OfflineSheet
       v-if="chosen"
@@ -110,25 +110,25 @@ const playlists = computed(() => Object.values(offline.playlists).filter(({ isOf
 
 /** @param {import('./rules').Item} item */
 function voiceOf(item) {
-  if (item.extras?.includes('voice')) { return t('YouDesk.Has voice') }
+  if (item.extras?.includes('voice')) { return t('App.Has voice') }
   switch (item.voiceState) {
-    case 'waiting': return t('YouDesk.Voice waiting')
-    case 'failed': return t('YouDesk.Voice failed')
-    case 'russian': return t('YouDesk.Voice not needed')
+    case 'waiting': return t('App.Voice waiting')
+    case 'failed': return t('App.Voice failed')
+    case 'russian': return t('App.Voice not needed')
     // It can be added in the menu
-    default: return t('YouDesk.No voice')
+    default: return t('App.No voice')
   }
 }
 
 /** @param {import('./rules').Item} item */
 function captionsOf(item) {
   switch (item.captionsState) {
-    case 'waiting': return t('YouDesk.Captions waiting')
-    case 'failed': return t('YouDesk.Captions failed')
-    case 'partial': return t('YouDesk.Captions partial')
-    case 'none': return t('YouDesk.Captions none')
+    case 'waiting': return t('App.Captions waiting')
+    case 'failed': return t('App.Captions failed')
+    case 'partial': return t('App.Captions partial')
+    case 'none': return t('App.Captions none')
     // They can be added in the menu
-    default: return item.extras?.includes('captions') ? t('YouDesk.Has captions') : t('YouDesk.No captions')
+    default: return item.extras?.includes('captions') ? t('App.Has captions') : t('App.No captions')
   }
 }
 
@@ -140,9 +140,9 @@ function fileStateOf(item) {
   const hasVoice = item.extras?.includes('voice')
   const isVoiceComing = !hasVoice && item.voiceState === 'waiting'
   const percent = isVoiceComing ? 0 : offline.films[item.id] ?? 0
-  if (percent === 100) { return t('YouDesk.File ready') }
-  if (percent < 0) { return hasVoice ? t('YouDesk.File without track') : t('YouDesk.File failed') }
-  return hasVoice || isVoiceComing ? t('YouDesk.File track progress', { percent: percentText(percent / 100) }) : t('YouDesk.File preparing')
+  if (percent === 100) { return t('App.File ready') }
+  if (percent < 0) { return hasVoice ? t('App.File without track') : t('App.File failed') }
+  return hasVoice || isVoiceComing ? t('App.File track progress', { percent: percentText(percent / 100) }) : t('App.File preparing')
 }
 
 /** @param {import('./rules').Item} item */
@@ -151,11 +151,11 @@ function stateOf(item) {
     case 'done':
       return [sizeText(item.size, locale.value), voiceOf(item), captionsOf(item)].filter(Boolean).join(' • ')
     case 'loading':
-      return `${t('YouDesk.Downloading')} ${percentText(offline.progress)}`
+      return `${t('App.Downloading')} ${percentText(offline.progress)}`
     case 'failed':
-      return `${t('YouDesk.Download failed')}: ${item.error}`
+      return `${t('App.Download failed')}: ${item.error}`
     default:
-      return t('YouDesk.Download waiting')
+      return t('App.Download waiting')
   }
 }
 </script>

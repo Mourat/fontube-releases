@@ -7,7 +7,7 @@
     v-else
     class="message"
   >
-    {{ $t('YouDesk.Shorts error') }}
+    {{ $t('App.Shorts error') }}
   </p>
 </template>
 

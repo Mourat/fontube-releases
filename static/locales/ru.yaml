@@ -1175,8 +1175,8 @@ Screenshot Clipboard Error: Не удалось скопировать скри�
 SponsorBlock Disabled on Channel: SponsorBlock отключён для канала {channel}
 SponsorBlock Enabled on Channel: SponsorBlock включён для канала {channel}
 
-# Added by YouDesk
-YouDesk:
+# Texts of our own
+App:
   Downloads: "Скачанное"
   Videos: "Видео"
   In downloads: "Скачано"

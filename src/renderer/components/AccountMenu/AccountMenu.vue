@@ -14,7 +14,7 @@
         class="buttonIcon"
         :icon="['fas', 'yt-person-circle']"
       />
-      {{ $t('YouDesk.Sign in') }}
+      {{ $t('App.Sign in') }}
     </RouterLink>
     <button
       v-else
@@ -58,7 +58,7 @@
         @click="isOpen = false"
       >
         <FontAwesomeIcon :icon="['fas', 'yt-person-circle']" />
-        {{ $t('YouDesk.Library') }}
+        {{ $t('App.Library') }}
       </RouterLink>
       <RouterLink
         class="menuItem"
@@ -66,7 +66,7 @@
         @click="isOpen = false"
       >
         <FontAwesomeIcon :icon="['fas', 'yt-gear']" />
-        {{ $t('YouDesk.Settings') }}
+        {{ $t('App.Settings') }}
       </RouterLink>
       <button
         class="menuItem"
@@ -74,7 +74,7 @@
         @click="signOut"
       >
         <FontAwesomeIcon :icon="['fas', 'arrow-right']" />
-        {{ $t('YouDesk.Sign out') }}
+        {{ $t('App.Sign out') }}
       </button>
     </div>
   </div>

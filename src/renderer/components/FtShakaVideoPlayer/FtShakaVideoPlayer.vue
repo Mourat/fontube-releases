@@ -10,7 +10,7 @@
     }"
     :style="shownQuality ? {
       '--shown-quality': `'${shownQuality}'`,
-      '--shown-quality-text': `'${t('YouDesk.Quality now', { quality: shownQuality })}'`
+      '--shown-quality-text': `'${t('App.Quality now', { quality: shownQuality })}'`
     } : null"
   >
     <!-- eslint-disable-next-line vuejs-accessibility/media-has-caption -->
@@ -2109,7 +2109,7 @@ function registerShrinkButton() {
       const element = new shaka.ui.Element(rootElement, controls)
       const button = document.createElement('button')
       button.className = 'castButton'
-      button.ariaLabel = t('YouDesk.Cast')
+      button.ariaLabel = t('App.Cast')
       button.append(icon({ prefix: 'fas', iconName: 'yt-cast' }).node[0])
       button.addEventListener('click', () => { require('../../../android/cast').isCastOpen.value = true })
       rootElement.append(button)

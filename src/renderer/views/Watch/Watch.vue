@@ -216,7 +216,7 @@
       <ShortsPanel
         v-if="(isShort || isAndroid) && shortsPanel"
         :key="shortsPanel"
-        :title="shortsPanel === 'comments' ? $t('Comments.Comments') : isAndroid ? $t('YouDesk.Description') : videoTitle"
+        :title="shortsPanel === 'comments' ? $t('Comments.Comments') : isAndroid ? $t('App.Description') : videoTitle"
         :count="shortsPanel === 'comments' ? commentCountText : ''"
         @close="toggleShortsPanel(shortsPanel)"
       >

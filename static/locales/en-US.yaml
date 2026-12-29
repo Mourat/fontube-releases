@@ -1269,8 +1269,8 @@ KeyboardShortcutPrompt:
   Skip to Next Video: Skip to the next video in a playlist or next recommended video
   Skip to Previous Video: Skip to the previous video in a playlist
 
-# Added by YouDesk
-YouDesk:
+# Texts of our own
+App:
   Downloads: "Downloads"
   Videos: "Videos"
   In downloads: "Saved"

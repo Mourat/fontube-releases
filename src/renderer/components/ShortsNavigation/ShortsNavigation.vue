@@ -15,8 +15,8 @@
     <button
       class="tonalButton"
       type="button"
-      :title="$t('YouDesk.Previous short')"
-      :aria-label="$t('YouDesk.Previous short')"
+      :title="$t('App.Previous short')"
+      :aria-label="$t('App.Previous short')"
       @click="move(-1)"
     >
       <FontAwesomeIcon :icon="['fas', 'arrow-up']" />
@@ -24,8 +24,8 @@
     <button
       class="tonalButton"
       type="button"
-      :title="$t('YouDesk.Next short')"
-      :aria-label="$t('YouDesk.Next short')"
+      :title="$t('App.Next short')"
+      :aria-label="$t('App.Next short')"
       @click="move(1)"
     >
       <FontAwesomeIcon :icon="['fas', 'arrow-down']" />
@@ -190,7 +190,7 @@ async function move(step, from) {
     await router.replace(`/shorts/${id}`)
   } catch (error) {
     console.error(error)
-    showToast(t('YouDesk.Shorts error'))
+    showToast(t('App.Shorts error'))
   } finally {
     // One turn of a wheel or a touchpad gives many events
     setTimeout(() => {

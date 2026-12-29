@@ -5,7 +5,7 @@
     @click="isHere ? togglePlay() : $emit('play')"
   >
     <FontAwesomeIcon :icon="['fas', isHere && isGoing ? 'pause' : 'play']" />
-    {{ isHere && isGoing ? $t('YouDesk.Pause') : $t('YouDesk.Play') }}
+    {{ isHere && isGoing ? $t('App.Pause') : $t('App.Play') }}
   </button>
 </template>
 

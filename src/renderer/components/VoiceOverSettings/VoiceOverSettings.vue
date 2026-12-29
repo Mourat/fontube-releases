@@ -32,26 +32,26 @@
     </label>
     <div class="account">
       <template v-if="account.signedIn">
-        <span>{{ $t('YouDesk.Yandex account') }}</span>
+        <span>{{ $t('App.Yandex account') }}</span>
         <bdi>{{ account.login }}</bdi>
         <button
           class="tonalButton"
           type="button"
-          :data-settings-search-label="$t('YouDesk.Yandex account')"
+          :data-settings-search-label="$t('App.Yandex account')"
           @click="signOut"
         >
-          {{ $t('YouDesk.Sign out') }}
+          {{ $t('App.Sign out') }}
         </button>
       </template>
       <template v-else-if="!isSigningIn">
-        <span class="hint">{{ $t('YouDesk.Yandex account hint') }}</span>
+        <span class="hint">{{ $t('App.Yandex account hint') }}</span>
         <button
           class="tonalButton"
           type="button"
-          :data-settings-search-label="$t('YouDesk.Yandex account')"
+          :data-settings-search-label="$t('App.Yandex account')"
           @click="signIn"
         >
-          {{ $t('YouDesk.Yandex sign in') }}
+          {{ $t('App.Yandex sign in') }}
         </button>
       </template>
       <template v-else>
@@ -59,7 +59,7 @@
           class="codeForm"
           @submit.prevent="sendCode"
         >
-          <label :for="`${id}-code`">{{ $t('YouDesk.Yandex code hint') }}</label>
+          <label :for="`${id}-code`">{{ $t('App.Yandex code hint') }}</label>
           <input
             :id="`${id}-code`"
             v-model.trim="code"
@@ -72,32 +72,32 @@
             class="filledButton"
             type="submit"
           >
-            {{ $t('YouDesk.Sign in') }}
+            {{ $t('App.Sign in') }}
           </button>
         </form>
         <details class="refused">
-          <summary>{{ $t('YouDesk.Yandex refused.Question') }}</summary>
-          <p>{{ $t('YouDesk.Yandex refused.Account') }}</p>
+          <summary>{{ $t('App.Yandex refused.Question') }}</summary>
+          <p>{{ $t('App.Yandex refused.Account') }}</p>
           <button
             class="tonalButton"
             type="button"
             @click="openSignIn()"
           >
-            {{ $t('YouDesk.Yandex refused.Again') }}
+            {{ $t('App.Yandex refused.Again') }}
           </button>
-          <p>{{ $t('YouDesk.Yandex refused.Own app') }}</p>
+          <p>{{ $t('App.Yandex refused.Own app') }}</p>
           <button
             class="tonalButton"
             type="button"
             @click="createApp"
           >
-            {{ $t('YouDesk.Yandex refused.Create button') }}
+            {{ $t('App.Yandex refused.Create button') }}
           </button>
           <form
             class="codeForm"
             @submit.prevent="openSignIn(ownClientId)"
           >
-            <label :for="`${id}-client`">{{ $t('YouDesk.Yandex refused.Client id') }}</label>
+            <label :for="`${id}-client`">{{ $t('App.Yandex refused.Client id') }}</label>
             <input
               :id="`${id}-client`"
               v-model.trim="ownClientId"
@@ -111,7 +111,7 @@
               class="tonalButton"
               type="submit"
             >
-              {{ $t('YouDesk.Yandex refused.Get token') }}
+              {{ $t('App.Yandex refused.Get token') }}
             </button>
           </form>
         </details>
@@ -147,14 +147,14 @@ const mode = defineModel({ type: String, default: undefined })
 const modes = computed(() => mode.value === undefined
   ? []
   : [
-      { value: 'off', label: t('YouDesk.Original sound') },
-      { value: 'yandex', label: t('YouDesk.Yandex translation') },
-      { value: 'live', label: t('YouDesk.Yandex live voices') }
+      { value: 'off', label: t('App.Original sound') },
+      { value: 'yandex', label: t('App.Yandex translation') },
+      { value: 'live', label: t('App.Yandex live voices') }
     ])
 
 const volumes = computed(() => [
-  { label: t('YouDesk.Original volume'), value: store.getters.getVoiceOverOriginalVolume, update: 'updateVoiceOverOriginalVolume' },
-  { label: t('YouDesk.Voice volume'), value: store.getters.getVoiceOverVolume, update: 'updateVoiceOverVolume' }
+  { label: t('App.Original volume'), value: store.getters.getVoiceOverOriginalVolume, update: 'updateVoiceOverOriginalVolume' },
+  { label: t('App.Voice volume'), value: store.getters.getVoiceOverVolume, update: 'updateVoiceOverVolume' }
 ])
 
 const account = ref({ signedIn: false, login: '' })
@@ -191,14 +191,14 @@ async function sendCode() {
   error.value = ''
   try {
     if (!await window.ftElectron.finishYandexSignIn(code.value)) {
-      error.value = t('YouDesk.Yandex wrong code')
+      error.value = t('App.Yandex wrong code')
       return
     }
     isSigningIn.value = false
     await loadAccount()
   } catch (reason) {
     console.error(reason)
-    error.value = t('YouDesk.Sign in failed')
+    error.value = t('App.Sign in failed')
   }
 }
 

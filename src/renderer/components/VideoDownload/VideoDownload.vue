@@ -7,8 +7,8 @@
     <button
       class="tonalButton"
       type="button"
-      :title="t('YouDesk.Download')"
-      :aria-label="t('YouDesk.Download')"
+      :title="t('App.Download')"
+      :aria-label="t('App.Download')"
       :aria-expanded="isOpen"
       @click="isOpen = !isOpen"
     >
@@ -43,7 +43,7 @@
         type="button"
         @click="showFile"
       >
-        {{ t('YouDesk.Show in folder') }}
+        {{ t('App.Show in folder') }}
       </button>
       <template v-if="current?.state !== 'loading'">
         <button
@@ -61,7 +61,7 @@
           type="button"
           @click="download(videoId, title, sabrData, null)"
         >
-          {{ t('YouDesk.Sound only') }}
+          {{ t('App.Sound only') }}
         </button>
       </template>
     </div>
@@ -103,13 +103,13 @@ const percent = computed(() => new Intl.NumberFormat(locale.value, { style: 'per
 const status = computed(() => {
   switch (current.value?.state) {
     case 'loading':
-      return t('YouDesk.Downloading')
+      return t('App.Downloading')
     case 'done':
-      return t('YouDesk.Downloaded')
+      return t('App.Downloaded')
     case 'failed':
-      return t('YouDesk.Download failed')
+      return t('App.Download failed')
     default:
-      return t('YouDesk.Download')
+      return t('App.Download')
   }
 })
 

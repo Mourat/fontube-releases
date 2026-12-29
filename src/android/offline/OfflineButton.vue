@@ -2,7 +2,7 @@
   <button
     class="tonalButton offlineButton"
     type="button"
-    :aria-label="t('YouDesk.Download')"
+    :aria-label="t('App.Download')"
     :aria-haspopup="true"
     @click="isOpen = true"
   >
@@ -19,12 +19,12 @@
   />
   <FtPrompt
     v-else-if="isOpen"
-    :label="t('YouDesk.Download')"
+    :label="t('App.Download')"
     @click="isOpen = false"
   >
     <FtToggleSwitch
       class="offlineSwitch"
-      :label="t('YouDesk.With voice')"
+      :label="t('App.With voice')"
       :compact="true"
       :default-value="withVoice"
       @change="setVoice"
@@ -50,7 +50,7 @@
       v-if="withVoice"
       class="offlineNote"
     >
-      {{ t('YouDesk.Saved with voice') }}
+      {{ t('App.Saved with voice') }}
     </p>
   </FtPrompt>
 </template>
@@ -94,13 +94,13 @@ const item = computed(() => getItem('video', props.video.id))
 const label = computed(() => {
   switch (item.value?.state) {
     case undefined:
-      return t('YouDesk.Download')
+      return t('App.Download')
     case 'done':
-      return t('YouDesk.In downloads')
+      return t('App.In downloads')
     case 'failed':
-      return t('YouDesk.Download failed')
+      return t('App.Download failed')
     default:
-      return t('YouDesk.Downloading')
+      return t('App.Downloading')
   }
 })
 
@@ -134,6 +134,6 @@ function save(height) {
   // Yandex gives the ordinary voice where there are no live ones
   const voice = withVoice.value ? (props.voice === 'yandex' ? 'yandex' : 'live') : 'off'
   saveItem({ ...props.video, kind: 'video', height, voice })
-  showToast(needsWifi.value ? t('YouDesk.Waits for wifi') : t('YouDesk.Download started'))
+  showToast(needsWifi.value ? t('App.Waits for wifi') : t('App.Download started'))
 }
 </script>

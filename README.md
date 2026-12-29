@@ -3,7 +3,7 @@
 Программа для просмотра YouTube на телефоне с Android: Shorts, комментарии, фоновое воспроизведение, картинка
 в картинке, пропуск рекламы в роликах (SponsorBlock) и русская озвучка Яндекса.
 
-Версия для компьютера: [YouDesk](https://github.com/Mourat/youdesk-releases).
+Версия для компьютера: [TiviTube](https://github.com/Mourat/tivitube-releases).
 
 ## Установка
 
@@ -12,7 +12,7 @@
 
 ## Сборка из исходного кода
 
-Нужны Node.js, pnpm и Android SDK. Страницы у FonTube и YouDesk общие, приложение для Android лежит в папке `android/`.
+Нужны Node.js, pnpm и Android SDK. Страницы у FonTube и TiviTube общие, приложение для Android лежит в папке `android/`.
 
 ```bash
 pnpm install

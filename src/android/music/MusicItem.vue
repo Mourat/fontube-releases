@@ -43,7 +43,7 @@
           <ClipMark
             v-if="item.clipId && !isCard"
             role="img"
-            :aria-label="$t('YouDesk.Has clip')"
+            :aria-label="$t('App.Has clip')"
           />
         </span>
         <span
@@ -60,7 +60,7 @@
       v-if="item.type === 'song' && !isCard"
       class="more"
       type="button"
-      :aria-label="$t('YouDesk.More')"
+      :aria-label="$t('App.More')"
       @click="songOfMenu = item"
     >
       <FontAwesomeIcon :icon="['fas', 'ellipsis-v']" />

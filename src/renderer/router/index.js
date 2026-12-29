@@ -33,7 +33,7 @@ function accountPage(browseId, title) {
   return h(TvFeed, {
     key: browseId,
     // eslint-disable-next-line @intlify/vue-i18n/no-dynamic-keys
-    title: i18n.global.t(`YouDesk.${title}`),
+    title: i18n.global.t(`App.${title}`),
     load: continuation => getTvPage(browseId, continuation)
   })
 }

@@ -19,12 +19,12 @@
     <button
       class="endReplay shaka-no-propagation"
       type="button"
-      :aria-label="t('YouDesk.Watch again')"
+      :aria-label="t('App.Watch again')"
       @click="emit('replay')"
     >
       <FontAwesomeIcon :icon="['fas', 'rotate-right']" />
       <template v-if="!isAndroid">
-        {{ t('YouDesk.Watch again') }}
+        {{ t('App.Watch again') }}
       </template>
     </button>
     <div

@@ -13,13 +13,13 @@
       <button
         class="miniOpen"
         type="button"
-        :aria-label="$t('YouDesk.Open video')"
+        :aria-label="$t('App.Open video')"
         @click="router.push(videoRoute.fullPath)"
       />
       <button
         class="miniPlay"
         type="button"
-        :aria-label="isSmallPaused ? $t('YouDesk.Play') : $t('YouDesk.Pause')"
+        :aria-label="isSmallPaused ? $t('App.Play') : $t('App.Pause')"
         @click="togglePlay"
       >
         <FontAwesomeIcon :icon="['fas', isSmallPaused ? 'play' : 'pause']" />

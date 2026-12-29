@@ -48,7 +48,7 @@
       type="button"
       @click="isExpanded = true"
     >
-      {{ $t('YouDesk.Show more') }}
+      {{ $t('App.Show more') }}
     </button>
   </section>
 </template>

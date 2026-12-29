@@ -1,6 +1,6 @@
 <template>
   <FtPrompt
-    :label="isListening ? t('YouDesk.Listening') : title"
+    :label="isListening ? t('App.Listening') : title"
     @click="emit('close')"
   >
     <div class="listenSheet">
@@ -9,13 +9,13 @@
         :class="{ listening: isListening }"
         type="button"
         :disabled="isListening"
-        :aria-label="t('YouDesk.Recognise song')"
+        :aria-label="t('App.Recognise song')"
         @click="start"
       >
         <FontAwesomeIcon :icon="['fas', 'microphone']" />
       </button>
       <p role="status">
-        {{ isListening ? t('YouDesk.Listening hint') : message }}
+        {{ isListening ? t('App.Listening hint') : message }}
       </p>
     </div>
   </FtPrompt>
@@ -47,12 +47,12 @@ async function start() {
       emit('found', `${song.artist} ${song.title}`)
       return
     }
-    title.value = t('YouDesk.Song not recognised')
-    message.value = t('YouDesk.Song not recognised hint')
+    title.value = t('App.Song not recognised')
+    message.value = t('App.Song not recognised hint')
   } catch (error) {
     console.warn('Not recognised', error)
-    title.value = t('YouDesk.Recognise song')
-    message.value = error instanceof NoMicrophone ? t('YouDesk.No microphone') : t('YouDesk.Recognition failed')
+    title.value = t('App.Recognise song')
+    message.value = error instanceof NoMicrophone ? t('App.No microphone') : t('App.Recognition failed')
   }
   isListening.value = false
 }

@@ -50,20 +50,20 @@
       v-else-if="failed"
       class="message"
     >
-      <p>{{ $t('YouDesk.Load error') }}</p>
+      <p>{{ $t('App.Load error') }}</p>
       <button
         class="tonalButton"
         type="button"
         @click="loadMore"
       >
-        {{ $t('YouDesk.Retry') }}
+        {{ $t('App.Retry') }}
       </button>
     </div>
     <p
       v-else-if="blocks.length === 0 && playlists.length === 0"
       class="message"
     >
-      {{ $t('YouDesk.Empty') }}
+      {{ $t('App.Empty') }}
     </p>
   </div>
 </template>

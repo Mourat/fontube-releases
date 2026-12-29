@@ -56,7 +56,7 @@ const video = useTemplateRef('video')
 const source = shallowRef(null)
 const isPlaying = ref(false)
 const isMuted = computed(() => props.silent || !previewHasSound.value)
-const label = computed(() => isMuted.value ? t('YouDesk.Turn on the sound') : t('YouDesk.Turn off the sound'))
+const label = computed(() => isMuted.value ? t('App.Turn on the sound') : t('App.Turn off the sound'))
 
 let isClosed = false
 

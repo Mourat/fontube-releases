@@ -40,7 +40,7 @@ onMounted(async () => {
     if (isGone) { return }
     console.warn('No clip', song.videoId, error)
     failClip()
-    showToast(t('YouDesk.Clip does not load'))
+    showToast(t('App.Clip does not load'))
   }
 })
 

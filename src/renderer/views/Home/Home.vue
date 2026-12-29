@@ -2,7 +2,7 @@
   <div>
     <nav
       class="chips"
-      :aria-label="$t('YouDesk.Explore')"
+      :aria-label="$t('App.Explore')"
     >
       <RouterLink
         v-for="{ path, label } in topics"
@@ -63,11 +63,11 @@ onActivated(() => {
 })
 
 const topics = computed(() => [
-  { path: '/home', label: t('YouDesk.All') },
-  { path: '/home/music', label: t('YouDesk.Music') },
-  { path: '/home/gaming', label: t('YouDesk.Gaming') },
-  { path: '/home/sports', label: t('YouDesk.Sports') },
-  { path: '/home/live', label: t('YouDesk.Live') }
+  { path: '/home', label: t('App.All') },
+  { path: '/home/music', label: t('App.Music') },
+  { path: '/home/gaming', label: t('App.Gaming') },
+  { path: '/home/sports', label: t('App.Sports') },
+  { path: '/home/live', label: t('App.Live') }
 ])
 
 /** @param {string | null} continuation */

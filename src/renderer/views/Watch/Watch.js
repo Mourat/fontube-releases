@@ -307,8 +307,8 @@ export default defineComponent({
       const number = value => formatNumber(value, { notation: 'compact' })
 
       return [
-        !this.hideVideoLikesAndDislikes && this.videoLikeCount !== null && { value: number(this.videoLikeCount), label: this.t('YouDesk.Likes') },
-        !this.hideVideoViews && this.videoViewCount !== null && { value: number(this.videoViewCount), label: this.t('YouDesk.Views') },
+        !this.hideVideoLikesAndDislikes && this.videoLikeCount !== null && { value: number(this.videoLikeCount), label: this.t('App.Likes') },
+        !this.hideVideoViews && this.videoViewCount !== null && { value: number(this.videoViewCount), label: this.t('App.Views') },
         { value: date({ day: 'numeric', month: 'short' }), label: date({ year: 'numeric' }) }
       ].filter(Boolean)
     },

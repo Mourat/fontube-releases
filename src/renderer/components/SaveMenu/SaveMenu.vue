@@ -1,7 +1,7 @@
 <template>
   <div class="saveMenu">
     <h2 class="title">
-      {{ t('YouDesk.Save to') }}
+      {{ t('App.Save to') }}
     </h2>
     <ul class="list">
       <li
@@ -30,7 +30,7 @@
       type="button"
       @click="emit('local')"
     >
-      {{ t('YouDesk.On this computer') }}
+      {{ t('App.On this computer') }}
     </button>
   </div>
 </template>
@@ -58,7 +58,7 @@ const { t } = useI18n()
 
 /** Shown at once, the marks come with the answer of YouTube */
 const playlists = ref([
-  { playlistId: 'WL', title: t('YouDesk.Watch later'), added: false },
+  { playlistId: 'WL', title: t('App.Watch later'), added: false },
   ...store.getters.getAccountPlaylists.map(({ playlistId, title }) => ({ playlistId, title, added: false }))
 ])
 
@@ -66,7 +66,7 @@ onMounted(async () => {
   try {
     const known = await getPlaylistsForVideo(props.videoId)
     if (known.length > 0) {
-      playlists.value = known.map(playlist => playlist.playlistId === 'WL' ? { ...playlist, title: t('YouDesk.Watch later') } : playlist)
+      playlists.value = known.map(playlist => playlist.playlistId === 'WL' ? { ...playlist, title: t('App.Watch later') } : playlist)
     }
   } catch (error) {
     console.error(error)
@@ -78,11 +78,11 @@ async function toggle(playlist) {
 
   try {
     await setInPlaylist(playlist.playlistId, props.videoId, playlist.added)
-    showToast(playlist.added ? t('YouDesk.Added') : t('YouDesk.Removed'))
+    showToast(playlist.added ? t('App.Added') : t('App.Removed'))
   } catch (error) {
     console.error(error)
     playlist.added = !playlist.added
-    showToast(t('YouDesk.Account error'))
+    showToast(t('App.Account error'))
   }
 }
 </script>

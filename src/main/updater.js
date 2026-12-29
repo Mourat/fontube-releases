@@ -11,8 +11,8 @@ import { registerAppImage, runningAppImage } from './appimage.js'
 
 const run = promisify(execFile)
 
-const LATEST_RELEASE = 'https://api.github.com/repos/Mourat/youdesk-releases/releases/latest'
-const DOWNLOAD_PAGE = 'https://github.com/Mourat/youdesk-releases/releases/latest'
+const LATEST_RELEASE = 'https://api.github.com/repos/Mourat/tivitube-releases/releases/latest'
+const DOWNLOAD_PAGE = 'https://github.com/Mourat/tivitube-releases/releases/latest'
 const FIRST_CHECK = 5_000
 const NEXT_CHECK = 6 * 60 * 60 * 1000
 
@@ -119,8 +119,8 @@ async function lookForUpdate() {
 
 /** Whether this copy came from the deb. It also needs a way to ask for the password */
 function isDeb() {
-  return process.platform === 'linux' && process.execPath === '/opt/YouDesk/youdesk' &&
-    existsSync('/var/lib/dpkg/info/youdesk.list') && existsSync('/usr/bin/pkexec')
+  return process.platform === 'linux' && process.execPath === '/opt/TiviTube/tivitube' &&
+    existsSync('/var/lib/dpkg/info/tivitube.list') && existsSync('/usr/bin/pkexec')
 }
 
 /** @returns {string | null} what the update replaces, null when it cannot (a portable exe, an app that runs from its dmg) */
@@ -178,22 +178,23 @@ async function prepare(file, target) {
 
   // In the same folder, because a file cannot be moved to another disk in one step
   const extension = path.extname(target)
-  const fresh = path.join(path.dirname(target), `.youdesk-update${extension}`)
+  const fresh = path.join(path.dirname(target), `.tivitube-update${extension}`)
   await rm(fresh, { recursive: true, force: true })
 
   if (process.platform === 'darwin') {
-    const disk = await mkdtemp(path.join(tmpdir(), 'youdesk-update-'))
+    const disk = await mkdtemp(path.join(tmpdir(), 'tivitube-update-'))
     await run('hdiutil', ['attach', file, '-nobrowse', '-readonly', '-mountpoint', disk])
     try {
-      await run('ditto', [path.join(disk, 'YouDesk.app'), fresh])
+      await run('ditto', [path.join(disk, 'TiviTube.app'), fresh])
     } finally {
       await run('hdiutil', ['detach', disk, '-force'])
       await rm(disk, { recursive: true, force: true })
     }
 
     return (restart) => {
-      replaceApp(fresh, target, target)
-      if (restart) { startAfterQuit('open', target, '--args') }
+      const newPath = pathAfterUpdate(target, app.version)
+      replaceApp(fresh, target, newPath)
+      if (restart) { startAfterQuit('open', newPath, '--args') }
     }
   }
 
@@ -201,12 +202,21 @@ async function prepare(file, target) {
   await chmod(fresh, 0o755)
 
   return (restart) => {
-    // A number in the name would be wrong after the update
-    const newPath = path.join(path.dirname(target), path.basename(target).replace(`-${app.version}`, ''))
+    const newPath = pathAfterUpdate(target, app.version)
     replaceApp(fresh, target, newPath)
     registerAppImage(app.userData, newPath)
     if (restart) { startAfterQuit(newPath) }
   }
+}
+
+/**
+ * A number in the name would be wrong after the update. A copy that came here by itself from 0.1.41 still has the name of that time.
+ * @param {string} file
+ * @param {string} version
+ */
+export function pathAfterUpdate(file, version) {
+  const renamed = path.join(path.dirname(file), path.basename(file).replace(`-${version}`, '').replace(/^YouDesk\b/, 'TiviTube'))
+  return existsSync(renamed) ? file : renamed
 }
 
 /**
@@ -216,7 +226,7 @@ async function prepare(file, target) {
  * @param {string} newPath
  */
 export function replaceApp(fresh, old, newPath) {
-  const aside = path.join(path.dirname(old), `.youdesk-old${path.extname(old)}`)
+  const aside = path.join(path.dirname(old), `.tivitube-old${path.extname(old)}`)
   rmSync(aside, { recursive: true, force: true })
   renameSync(old, aside)
   try {

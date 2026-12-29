@@ -101,7 +101,7 @@ export async function changePlaylist(id, song, added) {
     await setInPlaylist(id, song.videoId, added)
   } catch (error) {
     console.error(error)
-    showToast(t('YouDesk.Account error'))
+    showToast(t('App.Account error'))
     return false
   }
   if (added) {
@@ -111,7 +111,7 @@ export async function changePlaylist(id, song, added) {
     playlist.songs = playlist.songs.filter(({ videoId }) => videoId !== song.videoId)
   }
   updateSongs()
-  showToast(added ? t('YouDesk.Added') : t('YouDesk.Removed'))
+  showToast(added ? t('App.Added') : t('App.Removed'))
   return true
 }
 
@@ -128,12 +128,12 @@ export async function newMusicPlaylist(name, song) {
     if (song) { keepSong(song) }
     offline.playlists[id] = { ...newPlaylist(id), title: name.trim(), songs: song ? [offline.songs[song.videoId]] : [], checked: Date.now() }
     keepList()
-    showToast(t('YouDesk.Playlist created'))
+    showToast(t('App.Playlist created'))
     return id
   } catch (error) {
     console.error(error)
     // The number of the refusal: the installed app keeps no journal
-    showToast([t('YouDesk.Account error'), error.message.match(/answered (\d+)/)?.[1]].filter(Boolean).join(': '))
+    showToast([t('App.Account error'), error.message.match(/answered (\d+)/)?.[1]].filter(Boolean).join(': '))
     return null
   }
 }

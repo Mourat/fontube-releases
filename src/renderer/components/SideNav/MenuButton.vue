@@ -22,7 +22,7 @@
     <span
       v-if="!hideHeaderLogo && country"
       class="country"
-      :title="t('YouDesk.Country of the connection')"
+      :title="t('App.Country of the connection')"
     >
       {{ country }}
     </span>

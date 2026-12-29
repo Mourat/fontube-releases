@@ -22,12 +22,12 @@
           @click="playSongs(songs, { title: playlist.title, from: id, isShuffled: true })"
         >
           <FontAwesomeIcon :icon="['fas', 'random']" />
-          {{ t('YouDesk.Shuffle') }}
+          {{ t('App.Shuffle') }}
         </button>
       </div>
       <FtToggleSwitch
         class="offlineSwitch"
-        :label="t('YouDesk.Listen offline')"
+        :label="t('App.Listen offline')"
         :compact="true"
         :default-value="playlist.isOffline"
         @change="setOffline(id, $event)"
@@ -53,7 +53,7 @@
       v-else-if="songs.length === 0"
       class="musicMessage"
     >
-      <p>{{ error || t('YouDesk.Empty playlist') }}</p>
+      <p>{{ error || t('App.Empty playlist') }}</p>
     </div>
   </div>
 </template>
@@ -90,8 +90,8 @@ const error = ref('')
 
 const status = computed(() => {
   const { length } = songs.value
-  if (!playlist.value.isOffline || length === 0) { return t('YouDesk.Song count', { count: length }) }
-  return t('YouDesk.Songs saved', { count: songs.value.filter(({ videoId }) => getSaved('song', videoId)).length, all: length })
+  if (!playlist.value.isOffline || length === 0) { return t('App.Song count', { count: length }) }
+  return t('App.Songs saved', { count: songs.value.filter(({ videoId }) => getSaved('song', videoId)).length, all: length })
 })
 
 watch(() => props.id, async (id) => {
@@ -102,7 +102,7 @@ watch(() => props.id, async (id) => {
     await loadPlaylist(id)
   } catch (reason) {
     console.error(reason)
-    if (id === props.id) { error.value = t('YouDesk.Account error') }
+    if (id === props.id) { error.value = t('App.Account error') }
   }
   isLoading.value = false
 }, { immediate: true })

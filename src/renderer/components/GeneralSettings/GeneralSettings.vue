@@ -46,7 +46,7 @@
     </div>
     <FtFlexBox v-if="isAndroid">
       <FtButton
-        :label="t('YouDesk.Open YouTube links here')"
+        :label="t('App.Open YouTube links here')"
         @click="openLinkSettings"
       />
     </FtFlexBox>

@@ -87,7 +87,7 @@
           <button
             class="tonalButton like"
             type="button"
-            :title="t('YouDesk.Like')"
+            :title="t('App.Like')"
             :aria-pressed="likeStatus === 'LIKE'"
             @click="rate('LIKE')"
           >
@@ -101,8 +101,8 @@
             v-if="!isShort"
             class="tonalButton dislike"
             type="button"
-            :title="t('YouDesk.Dislike')"
-            :aria-label="t('YouDesk.Dislike')"
+            :title="t('App.Dislike')"
+            :aria-label="t('App.Dislike')"
             :aria-pressed="likeStatus === 'DISLIKE'"
             @click="rate('DISLIKE')"
           >
@@ -144,7 +144,7 @@
         <VideoDownload
           v-else-if="!isAndroid && sabrData"
           class="download"
-          :data-label="t('YouDesk.Download')"
+          :data-label="t('App.Download')"
           :video-id="id"
           :title="title"
           :sabr-data="sabrData"
@@ -152,7 +152,7 @@
         <FtShareButton
           v-if="!hideSharingActions"
           :id="id"
-          :data-label="t('YouDesk.Share')"
+          :data-label="t('App.Share')"
           v-bind="dropdownPosition"
           :size="24"
           :get-timestamp="getTimestamp"
@@ -162,8 +162,8 @@
           v-if="showPlaylists && !isUpcoming"
           ref="saveButton"
           class="save"
-          :data-label="t('YouDesk.Save')"
-          :title="t('YouDesk.Save')"
+          :data-label="t('App.Save')"
+          :title="t('App.Save')"
           :icon="['fas', 'yt-bookmark']"
           theme="tonal"
           :size="24"
@@ -191,8 +191,8 @@
         <FtIconButton
           v-if="!isUpcoming"
           class="more"
-          :data-label="t('YouDesk.More')"
-          :title="t('YouDesk.More')"
+          :data-label="t('App.More')"
+          :title="t('App.More')"
           :icon="['fas', 'ellipsis-h']"
           theme="tonal"
           :size="24"
@@ -409,12 +409,12 @@ const moreOptions = computed(() => [
   // They have no place in the column of a short
   ...props.isShort
     ? [
-        { label: t('YouDesk.Description'), value: 'description' },
-        ...hideVideoLikesAndDislikes.value ? [] : [{ label: t('YouDesk.Dislike'), value: 'dislike', active: likeStatus.value === 'DISLIKE' }],
-        ...signedIn.value ? [{ label: t('YouDesk.Not interested'), value: 'not-interested' }] : [],
+        { label: t('App.Description'), value: 'description' },
+        ...hideVideoLikesAndDislikes.value ? [] : [{ label: t('App.Dislike'), value: 'dislike', active: likeStatus.value === 'DISLIKE' }],
+        ...signedIn.value ? [{ label: t('App.Not interested'), value: 'not-interested' }] : [],
         isChannelHidden.value
-          ? { label: t('YouDesk.Recommend channel'), value: 'show-channel' }
-          : { label: t('YouDesk.Do not recommend channel'), value: 'hide-channel' },
+          ? { label: t('App.Recommend channel'), value: 'show-channel' }
+          : { label: t('App.Do not recommend channel'), value: 'hide-channel' },
         { type: 'divider' }
       ]
     : [],
@@ -444,7 +444,7 @@ const UNDO_TIME = 5000
 function hideChannel() {
   const { id, channelId, channelName } = props
   store.dispatch('updateChannelsHidden', JSON.stringify([...JSON.parse(store.getters.getChannelsHidden), { name: channelId, preferredName: channelName }]))
-  showToast(t('YouDesk.Channel not recommended', { channel: channelName }), UNDO_TIME, () => showChannel(channelId))
+  showToast(t('App.Channel not recommended', { channel: channelName }), UNDO_TIME, () => showChannel(channelId))
   emit('next-short')
 
   // Only when the message with the way back is gone
@@ -461,10 +461,10 @@ async function handleNotInterested() {
 
   try {
     await markNotInterested(id)
-    showToast(t('YouDesk.Not interested taken'))
+    showToast(t('App.Not interested taken'))
   } catch (error) {
     console.error(error)
-    showToast(t('YouDesk.Not interested error'))
+    showToast(t('App.Not interested error'))
   }
 }
 
@@ -627,7 +627,7 @@ watch([signedIn, () => props.id], async ([isSignedIn, id]) => {
 /** @param {'LIKE' | 'DISLIKE'} status */
 async function rate(status) {
   if (!signedIn.value) {
-    showToast(t('YouDesk.Sign in hint'))
+    showToast(t('App.Sign in hint'))
     return
   }
 
@@ -640,7 +640,7 @@ async function rate(status) {
   } catch (error) {
     console.error(error)
     likeStatus.value = from
-    showToast(t('YouDesk.Account error'))
+    showToast(t('App.Account error'))
   }
 }
 

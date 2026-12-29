@@ -35,7 +35,7 @@ export class VoiceOverButton extends shaka.ui.Element {
 
   /** @override */
   updateLocalizedStrings() {
-    const label = i18n.global.t('YouDesk.Yandex voice-over')
+    const label = i18n.global.t('App.Yandex voice-over')
     this.nameSpan_.textContent = label
     this.button_.ariaLabel = label
   }

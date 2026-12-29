@@ -199,7 +199,7 @@ async function toggleAccountSubscription() {
     if (isSubscribed.value) { emit('subscribed') }
   } catch (error) {
     console.error(error)
-    showToast(t('YouDesk.Account error'))
+    showToast(t('App.Account error'))
   }
 }
 

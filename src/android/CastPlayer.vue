@@ -12,10 +12,10 @@
           :aria-label="$t('Close')"
           @click="shrink"
         />
-        <p>{{ $t('YouDesk.Plays on TV', { tv: cast.tv }) }}</p>
+        <p>{{ $t('App.Plays on TV', { tv: cast.tv }) }}</p>
         <button
           type="button"
-          :aria-label="$t('YouDesk.Cast')"
+          :aria-label="$t('App.Cast')"
           @click="isCastOpen = true"
         >
           <FontAwesomeIcon :icon="['fas', 'yt-cast-connected']" />
@@ -25,7 +25,7 @@
         <button
           v-if="watchingPlaylist"
           type="button"
-          :aria-label="$t('YouDesk.Previous video')"
+          :aria-label="$t('App.Previous video')"
           @click="emit('skip-to-prev')"
         >
           <FontAwesomeIcon :icon="['fas', 'step-backward']" />
@@ -34,7 +34,7 @@
           class="castPlay"
           :class="{ loading: cast.loading }"
           type="button"
-          :aria-label="cast.playing ? $t('YouDesk.Pause') : $t('YouDesk.Play')"
+          :aria-label="cast.playing ? $t('App.Pause') : $t('App.Play')"
           @click="togglePlayOnTv"
         >
           <FontAwesomeIcon
@@ -43,7 +43,7 @@
         </button>
         <button
           type="button"
-          :aria-label="$t('YouDesk.Next video')"
+          :aria-label="$t('App.Next video')"
           @click="emit('skip-to-next')"
         >
           <FontAwesomeIcon :icon="['fas', 'step-forward']" />
@@ -58,7 +58,7 @@
           :max="Math.max(1, Math.floor(cast.duration))"
           :value="shownPosition"
           :style="{ '--done': `${cast.duration > 0 ? shownPosition / cast.duration * 100 : 0}%` }"
-          :aria-label="$t('YouDesk.Position')"
+          :aria-label="$t('App.Position')"
           :disabled="!(cast.duration > 0)"
           @input="dragged = Number($event.target.value)"
           @change="seek"

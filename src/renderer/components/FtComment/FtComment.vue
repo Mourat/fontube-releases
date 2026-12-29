@@ -7,7 +7,7 @@
     <FtIconButton
       v-if="isOwn && videoId && comment.id"
       class="commentMenu"
-      :title="$t('YouDesk.Delete')"
+      :title="$t('App.Delete')"
       :icon="['fas', 'trash']"
       theme="base-no-default"
       :size="18"
@@ -16,8 +16,8 @@
     />
     <FtPrompt
       v-if="showDeletePrompt"
-      :label="$t('YouDesk.Delete comment question')"
-      :option-names="[$t('YouDesk.Delete'), $t('Cancel')]"
+      :label="$t('App.Delete comment question')"
+      :option-names="[$t('App.Delete'), $t('Cancel')]"
       :option-values="['delete', 'cancel']"
       autosize
       is-first-option-destructive
@@ -125,7 +125,7 @@
         type="button"
         @click="isReplying = !isReplying"
       >
-        {{ $t('YouDesk.Reply') }}
+        {{ $t('App.Reply') }}
       </button>
     </p>
     <CommentComposer
@@ -326,7 +326,7 @@ const toggleCommentRepliesText = computed(() => {
   const count = props.comment.numReplies
   if (count == null) { return t('Comments.Show Replies') }
 
-  return t('YouDesk.Replies count', {
+  return t('App.Replies count', {
     count: isNumberRounded(count) ? formatNumber(count, { notation: 'compact' }) : count
   }, count)
 })
@@ -365,11 +365,11 @@ async function handleDeletePrompt(option) {
 
   try {
     await deleteComment(props.videoId, props.comment.id)
-    showToast(t('YouDesk.Comment deleted'))
+    showToast(t('App.Comment deleted'))
     emit('delete')
   } catch (error) {
     console.error(error)
-    showToast(t('YouDesk.Account error'))
+    showToast(t('App.Account error'))
   }
 }
 

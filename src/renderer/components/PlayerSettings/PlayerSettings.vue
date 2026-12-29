@@ -62,34 +62,34 @@
           @change="updateAutoplayVideos"
         />
         <FtToggleSwitch
-          :label="isAndroid ? t('YouDesk.Video previews in the lists') : t('YouDesk.Video previews')"
+          :label="isAndroid ? t('App.Video previews in the lists') : t('App.Video previews')"
           :compact="true"
           :default-value="videoPreviews"
-          :tooltip="t('YouDesk.Video previews hint')"
+          :tooltip="t('App.Video previews hint')"
           @change="updateVideoPreviews"
         />
         <FtToggleSwitch
           v-if="isAndroid"
-          :label="t('YouDesk.Small window')"
+          :label="t('App.Small window')"
           :compact="true"
           :default-value="smallWindow"
-          :tooltip="t('YouDesk.Small window hint')"
+          :tooltip="t('App.Small window hint')"
           @change="updateSmallWindow"
         />
         <FtToggleSwitch
           v-if="isAndroid"
-          :label="t('YouDesk.Clip autoplay')"
+          :label="t('App.Clip autoplay')"
           :compact="true"
           :default-value="clipAutoplay"
-          :tooltip="t('YouDesk.Clip autoplay hint')"
+          :tooltip="t('App.Clip autoplay hint')"
           @change="updateClipAutoplay"
         />
         <FtToggleSwitch
           v-if="isAndroid"
-          :label="t('YouDesk.Download over mobile')"
+          :label="t('App.Download over mobile')"
           :compact="true"
           :default-value="downloadOverMobile"
-          :tooltip="t('YouDesk.Download over mobile hint')"
+          :tooltip="t('App.Download over mobile hint')"
           @change="updateDownloadOverMobile"
         />
         <FtToggleSwitch
@@ -162,7 +162,7 @@
         @change="updateDefaultAutoplayInterruptionIntervalHours"
       />
       <FtSlider
-        :label="isAndroid ? t('YouDesk.Double tap to seek') : t('Settings.Player Settings.Fast-Forward / Rewind Interval')"
+        :label="isAndroid ? t('App.Double tap to seek') : t('Settings.Player Settings.Fast-Forward / Rewind Interval')"
         :default-value="defaultSkipInterval"
         :min-value="isAndroid ? 5 : 1"
         :max-value="isAndroid ? 60 : 70"

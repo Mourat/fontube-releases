@@ -16,7 +16,7 @@
       @click="expandDescription"
       @keydown.enter.space.prevent="expandDescription"
     >
-      {{ $t('YouDesk.Show more') }}
+      {{ $t('App.Show more') }}
     </span>
     <FtTimestampCatcher
       v-if="shownDescription.length > 0"
@@ -70,7 +70,7 @@
       @click="collapseDescription"
       @keydown.enter.space.prevent="collapseDescription"
     >
-      {{ $t('YouDesk.Show fewer') }}
+      {{ $t('App.Show fewer') }}
     </span>
   </FtCard>
 </template>

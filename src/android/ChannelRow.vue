@@ -2,7 +2,7 @@
   <nav
     v-if="channels.length > 0"
     class="channelRow"
-    :aria-label="$t('YouDesk.Subscriptions')"
+    :aria-label="$t('App.Subscriptions')"
   >
     <RouterLink
       v-for="{ id, name, thumbnail } in channels"

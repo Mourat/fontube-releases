@@ -67,7 +67,7 @@
             class="icon"
             :icon="['fas', showAllChannels ? 'angle-up' : 'angle-down']"
           />
-          <span class="label">{{ showAllChannels ? t('YouDesk.Show fewer') : t('YouDesk.Show more') }}</span>
+          <span class="label">{{ showAllChannels ? t('App.Show fewer') : t('App.Show more') }}</span>
         </button>
       </template>
     </div>
@@ -102,11 +102,11 @@ const sections = computed(() => [
   // The closed menu shows only this section, at the same place, so that nothing moves under the mouse when it opens
   {
     entries: [
-      { to: '/home', label: t('YouDesk.Home'), icon: 'yt-home' },
+      { to: '/home', label: t('App.Home'), icon: 'yt-home' },
       { to: '/shorts', label: 'Shorts', icon: 'yt-shorts' },
-      ...process.env.IS_ANDROID ? [{ to: '/music', label: t('YouDesk.Music'), icon: 'yt-music-video' }] : [],
-      { to: '/subscriptions', label: t('YouDesk.Subscriptions'), icon: 'yt-subscriptions' },
-      { to: '/library', label: t('YouDesk.Library'), icon: 'yt-person-circle' }
+      ...process.env.IS_ANDROID ? [{ to: '/music', label: t('App.Music'), icon: 'yt-music-video' }] : [],
+      { to: '/subscriptions', label: t('App.Subscriptions'), icon: 'yt-subscriptions' },
+      { to: '/library', label: t('App.Library'), icon: 'yt-person-circle' }
     ]
   },
   ...channels.value.length > 0 ? [{ channels: true }] : [],
@@ -114,40 +114,40 @@ const sections = computed(() => [
     entries: [
       {
         to: '/history',
-        label: t('YouDesk.History'),
+        label: t('App.History'),
         icon: 'yt-history',
         title: localizeAndAddKeyboardShortcutToActionTitle(
-          t('YouDesk.History'),
+          t('App.History'),
           process.platform === 'darwin'
             ? KeyboardShortcuts.APP.GENERAL.NAVIGATE_TO_HISTORY_MAC
             : KeyboardShortcuts.APP.GENERAL.NAVIGATE_TO_HISTORY
         )
       },
-      { to: '/userplaylists', label: t('YouDesk.Playlists'), icon: 'yt-playlist' },
+      { to: '/userplaylists', label: t('App.Playlists'), icon: 'yt-playlist' },
       ...signedIn.value
         ? [
-            { to: '/feed/WL', label: t('YouDesk.Watch later'), icon: 'yt-clock' },
-            { to: '/feed/LL', label: t('YouDesk.Liked videos'), icon: 'yt-thumb-up' }
+            { to: '/feed/WL', label: t('App.Watch later'), icon: 'yt-clock' },
+            { to: '/feed/LL', label: t('App.Liked videos'), icon: 'yt-thumb-up' }
           ]
         : []
     ]
   },
   {
     entries: [
-      { to: '/home/music', label: t('YouDesk.Music'), icon: 'yt-music-video' },
-      { to: '/home/gaming', label: t('YouDesk.Gaming'), icon: 'yt-gaming' },
-      { to: '/home/sports', label: t('YouDesk.Sports'), icon: 'yt-trophy' },
-      { to: '/home/live', label: t('YouDesk.Live'), icon: 'yt-live' }
+      { to: '/home/music', label: t('App.Music'), icon: 'yt-music-video' },
+      { to: '/home/gaming', label: t('App.Gaming'), icon: 'yt-gaming' },
+      { to: '/home/sports', label: t('App.Sports'), icon: 'yt-trophy' },
+      { to: '/home/live', label: t('App.Live'), icon: 'yt-live' }
     ]
   },
   {
     entries: [
       {
         to: '/settings',
-        label: t('YouDesk.Settings'),
+        label: t('App.Settings'),
         icon: 'yt-gear',
         title: localizeAndAddKeyboardShortcutToActionTitle(
-          t('YouDesk.Settings'),
+          t('App.Settings'),
           KeyboardShortcuts.APP.GENERAL.NAVIGATE_TO_SETTINGS
         )
       },

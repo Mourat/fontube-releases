@@ -352,15 +352,15 @@ function runApp() {
 
   // See: https://stackoverflow.com/questions/45570589/electron-protocol-handler-not-working-on-windows
   // remove so we can register each time as we run the app.
-  app.removeAsDefaultProtocolClient('youdesk')
+  app.removeAsDefaultProtocolClient('tivitube')
 
   // If we are running a non-packaged version of the app && on windows
   if (process.env.NODE_ENV === 'development' && process.platform === 'win32') {
     // Set the path of electron.exe and your app.
     // These two additional parameters are only available on windows.
-    app.setAsDefaultProtocolClient('youdesk', process.execPath, [path.resolve(process.argv[1])])
+    app.setAsDefaultProtocolClient('tivitube', process.execPath, [path.resolve(process.argv[1])])
   } else {
-    app.setAsDefaultProtocolClient('youdesk')
+    app.setAsDefaultProtocolClient('tivitube')
   }
 
   if (process.env.NODE_ENV !== 'development') {
@@ -2429,9 +2429,9 @@ function runApp() {
   }
 
   function baseUrl(arg) {
-    let newArg = arg.replace('youdesk://', '')
+    let newArg = arg.replace('tivitube://', '')
     // add support for authority free url
-      .replace('youdesk:', '')
+      .replace('tivitube:', '')
 
     // fix for Qt URL, like `freetube://https//www.youtube.com/watch?v=...`
     // For details see https://github.com/FreeTubeApp/FreeTube/pull/3119
