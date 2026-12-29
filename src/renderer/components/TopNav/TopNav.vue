@@ -64,7 +64,7 @@
       >
         <FtInput
           ref="searchInput"
-          :placeholder="t('YouDesk.Search')"
+          :placeholder="isAndroid && route.path.startsWith('/music') ? t('YouDesk.Search music') : t('YouDesk.Search')"
           class="searchInput"
           is-search
           :action-button-label="t('Search Bar.Search')"
@@ -107,7 +107,7 @@ const tv = process.env.IS_ANDROID ? require('../../../android/cast') : null
 const route = useRoute()
 const router = useRouter()
 
-const isMainPage = computed(() => /^\/(home|subscriptions$|library)/.test(route.path))
+const isMainPage = computed(() => /^\/(home|subscriptions$|library|music$)/.test(route.path))
 const pageTitle = computed(() => {
   if (route.path.startsWith('/feed/')) { return route.params.id === 'WL' ? t('YouDesk.Watch later') : t('YouDesk.Liked videos') }
   const names = { '/history': t('YouDesk.History'), '/userplaylists': t('YouDesk.Playlists'), '/settings': t('YouDesk.Settings'), '/about': t('About.About') }
@@ -206,6 +206,11 @@ function goToSearch(queryText, { event }) {
   }
 
   clearLocalSearchSuggestionsSession()
+
+  if (process.env.IS_ANDROID && route.path.startsWith('/music') && queryText.trim()) {
+    openInternalPath({ path: `/music/search/${encodeURIComponent(queryText.trim())}`, searchQueryText: queryText.trim() })
+    return
+  }
 
   store.dispatch('getYoutubeUrlInfo', queryText).then(async (result) => {
     switch (result.urlType) {

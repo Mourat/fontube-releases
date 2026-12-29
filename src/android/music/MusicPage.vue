@@ -1,0 +1,269 @@
+<template>
+  <div class="musicPage">
+    <nav
+      v-if="chips.length > 0"
+      class="chips"
+    >
+      <button
+        v-for="chip in chips"
+        :key="chip.title"
+        class="chip"
+        type="button"
+        :aria-pressed="chip.isSelected"
+        @click="router.replace(chip.to)"
+      >
+        {{ chip.title }}
+      </button>
+    </nav>
+    <header
+      v-if="page?.header"
+      class="musicHeader"
+      :class="{ artist: page.header.isArtist }"
+    >
+      <img
+        v-if="page.header.picture"
+        class="headerPicture"
+        :src="resizePicture(page.header.picture, 720)"
+        alt=""
+      >
+      <h1 dir="auto">
+        {{ page.header.title }}
+      </h1>
+      <RouterLink
+        v-if="page.header.artistId"
+        class="headerArtist"
+        :to="pageAddress({ browseId: page.header.artistId })"
+        dir="auto"
+      >
+        {{ page.header.artist }}
+      </RouterLink>
+      <p v-if="page.header.subtitle">
+        {{ page.header.subtitle }}
+      </p>
+      <div
+        v-if="songs.length > 0"
+        class="headerButtons"
+      >
+        <button
+          class="headerButton filled"
+          type="button"
+          @click="playSongs(songs, { title: page.header.title })"
+        >
+          <FontAwesomeIcon :icon="['fas', 'play']" />
+          {{ t('YouDesk.Play') }}
+        </button>
+        <button
+          class="headerButton"
+          type="button"
+          @click="playSongs(songs, { title: page.header.title, isShuffled: true })"
+        >
+          <FontAwesomeIcon :icon="['fas', 'random']" />
+          {{ t('YouDesk.Shuffle') }}
+        </button>
+        <button
+          v-if="page.header.mix && page.header.isArtist"
+          class="headerButton"
+          type="button"
+          @click="startMix"
+        >
+          {{ t('YouDesk.Mix') }}
+        </button>
+      </div>
+      <button
+        v-if="page.header.description"
+        class="description"
+        type="button"
+        :aria-expanded="isWhole"
+        @click="isWhole = !isWhole"
+      >
+        <span dir="auto">{{ page.header.description }}</span>
+      </button>
+    </header>
+    <section
+      v-for="(shelf, index) in shelves"
+      :key="index"
+      class="musicShelf"
+    >
+      <div
+        v-if="shelf.title"
+        class="shelfHead"
+      >
+        <h2 dir="auto">
+          {{ shelf.title }}
+        </h2>
+        <RouterLink
+          v-if="shelf.more"
+          class="shelfMore"
+          :to="pageAddress(shelf.more)"
+        >
+          {{ t('YouDesk.Show all') }}
+        </RouterLink>
+      </div>
+      <div :class="shelf.isRow ? (isSongs(shelf) ? 'songColumns' : 'cardRow') : hasCards(shelf) ? 'cardGrid' : 'rowList'">
+        <MusicItem
+          v-for="(item, number) in shelf.items"
+          :key="number"
+          :item="item"
+          :is-card="shelf.isRow ? !isSongs(shelf) : hasCards(shelf)"
+          @play="play(shelf, item)"
+        />
+      </div>
+    </section>
+    <FtLoader v-if="isLoading" />
+    <div
+      v-else-if="error || shelves.length === 0"
+      class="musicMessage"
+    >
+      <p>{{ error || t('YouDesk.Nothing found') }}</p>
+      <button
+        v-if="error"
+        class="headerButton"
+        type="button"
+        @click="load"
+      >
+        {{ t('YouDesk.Retry') }}
+      </button>
+    </div>
+    <FtAutoLoadNextPageWrapper
+      v-if="continuation && !isLoading"
+      :ahead="1"
+      @load-next-page="loadMore"
+    />
+  </div>
+</template>
+
+<script setup>
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { computed, ref, shallowRef, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
+
+import FtAutoLoadNextPageWrapper from '../../renderer/components/FtAutoLoadNextPageWrapper.vue'
+import FtLoader from '../../renderer/components/FtLoader/FtLoader.vue'
+import MusicItem from './MusicItem.vue'
+
+import { showToast } from '../../renderer/helpers/utils'
+import { pageAddress } from './addresses'
+import { getMorePage, getMusicPage, searchMore, searchMusic } from './api'
+import { resizePicture } from './parse'
+import { playList, playMix, playSongs } from './player'
+
+const HOME = 'FEmusic_home'
+
+const props = defineProps({
+  id: {
+    type: String,
+    default: ''
+  },
+  params: {
+    type: String,
+    default: undefined
+  },
+  query: {
+    type: String,
+    default: ''
+  },
+  /** Of the search */
+  kind: {
+    type: String,
+    default: undefined
+  }
+})
+
+const { t } = useI18n()
+const router = useRouter()
+
+/** @type {import('vue').ShallowRef<import('./parse').MusicPage | null>} */
+const page = shallowRef(null)
+/** @type {import('vue').ShallowRef<import('./parse').Shelf[]>} */
+const shelves = shallowRef([])
+const continuation = ref(null)
+const isLoading = ref(false)
+const error = ref('')
+const isWhole = ref(false)
+
+let run = 0
+
+async function load() {
+  const current = ++run
+  isLoading.value = true
+  error.value = ''
+  shelves.value = []
+  continuation.value = null
+  isWhole.value = false
+  // The moods stay while their page loads
+  if (props.id || props.query) { page.value = null }
+  try {
+    const answer = await (props.query ? searchMusic(props.query, props.kind) : getMusicPage(props.id || HOME, props.params))
+    if (current !== run) { return }
+    page.value = answer
+    shelves.value = answer.shelves
+    continuation.value = answer.continuation
+  } catch (reason) {
+    console.error(reason)
+    if (current === run) { error.value = `${t('YouDesk.YouTube Music does not answer')}: ${reason.message}` }
+  }
+  if (current === run) { isLoading.value = false }
+}
+watch(props, load, { immediate: true })
+
+async function loadMore() {
+  const current = run
+  const token = continuation.value
+  continuation.value = null
+  try {
+    const more = await (props.query ? searchMore : getMorePage)(token)
+    if (current !== run) { return }
+    // The next songs of a list belong to the same shelf
+    const [first, ...others] = more.shelves
+    const last = shelves.value.at(-1)
+    shelves.value = first && !first.title && last && !last.isRow
+      ? [...shelves.value.slice(0, -1), { ...last, items: [...last.items, ...first.items] }, ...others]
+      : [...shelves.value, ...more.shelves]
+    if (more.shelves.length > 0) { continuation.value = more.continuation }
+  } catch (reason) {
+    console.warn('No more music', reason)
+  }
+}
+
+const chips = computed(() => {
+  if (props.query) {
+    const path = `/music/search/${encodeURIComponent(props.query)}`
+    return [undefined, 'songs', 'albums', 'artists'].map(kind => ({
+      title: { songs: t('YouDesk.Songs'), albums: t('YouDesk.Albums'), artists: t('YouDesk.Artists') }[kind] ?? t('YouDesk.All'),
+      isSelected: props.kind === kind,
+      to: { path, query: kind ? { kind } : {} }
+    }))
+  }
+  if (props.id) { return [] }
+  // The chosen one leads back
+  return page.value?.chips.filter(({ browseId }) => browseId === HOME).map(({ title, params, isSelected }) => (
+    { title, isSelected, to: { path: '/music', query: isSelected ? {} : { params } } }
+  )) ?? []
+})
+
+/** @param {import('./parse').Shelf} shelf */
+const songsOf = (shelf) => shelf.items.filter(({ type }) => type === 'song')
+const isSongs = (shelf) => songsOf(shelf).length === shelf.items.length && !shelf.items[0].picture.includes('i.ytimg.com')
+const hasCards = (shelf) => props.id !== '' && !shelf.isRow && songsOf(shelf).length === 0
+/** The list of an album or a playlist, or the best songs of an artist */
+const songs = computed(() => songsOf(shelves.value.find(shelf => !shelf.isRow) ?? { items: [] }))
+
+/**
+ * @param {import('./parse').Shelf} shelf
+ * @param {import('./parse').Song} item
+ */
+function play(shelf, item) {
+  if (page.value.header) {
+    const list = songsOf(shelf)
+    playSongs(list, { index: list.indexOf(item), title: page.value.header.title })
+  } else {
+    playMix(item)
+  }
+}
+
+function startMix() {
+  const { mix, title } = page.value.header
+  playList(mix, title).catch(reason => showToast(`${t('YouDesk.YouTube Music does not answer')}: ${reason.message}`))
+}
+</script>

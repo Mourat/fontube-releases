@@ -21,6 +21,18 @@ export function setRemote(value) {
   update()
 }
 
+/** A song has no page with a player @type {{ state: object, handlers: Record<string, (details: object) => void> } | null} */
+let music = null
+
+/**
+ * @param {{ playing: boolean, title: string, artist: string, picture: string, position: number, duration?: number } | null} state
+ * @param {Record<string, (details: object) => void>} handlers
+ */
+export function setMusic(state, handlers) {
+  music = state && { state: { ...state, actions: Object.keys(handlers), speed: 1, sound: true }, handlers }
+  update()
+}
+
 function update() {
   if (scheduled) { return }
   scheduled = true
@@ -28,7 +40,7 @@ function update() {
     scheduled = false
     const video = document.querySelector('video.player')
     const isOpen = (video !== null || remote !== null) && playbackState !== 'none'
-    const state = isOpen
+    const state = music?.state ?? (isOpen
       ? {
           playing: playbackState === 'playing',
           title: metadata?.title ?? '',
@@ -40,7 +52,7 @@ function update() {
           speed: remote ? 1 : video.playbackRate,
           ...remote ?? { width: video.videoWidth, height: video.videoHeight }
         }
-      : null
+      : null)
 
     // The position comes several times a second, Android counts it itself
     const { position: _, ...rest } = state ?? {}
@@ -72,6 +84,10 @@ window.MediaMetadata ??= class { constructor(data) { Object.assign(this, data) }
 Object.defineProperty(navigator, 'mediaSession', { value: mediaSession, configurable: true })
 
 listen('media', ({ action, seconds }) => {
+  if (music) {
+    music.handlers[action]?.({ action, seekTime: seconds })
+    return
+  }
   actions.get(action)?.({ action, seekTime: seconds })
   if (action === 'seekto') { position = { ...position, position: seconds } }
 })

@@ -30,7 +30,8 @@ function isOnScreen(picture, part) {
 }
 
 function choose() {
-  if (hasVideo.value || !isAppShown || navigator.connection?.saveData) { return }
+  // hasMusic: MusicPlayer.vue
+  if (hasVideo.value || document.documentElement.classList.contains('hasMusic') || !isAppShown || navigator.connection?.saveData) { return }
   const onScreen = [...pictures.keys()].filter(picture => pictures.get(picture).canOpen() && isOnScreen(picture, 1))
   onScreen.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)
   // In a short window no picture may be whole: the current one goes on

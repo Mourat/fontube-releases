@@ -104,6 +104,7 @@ const sections = computed(() => [
     entries: [
       { to: '/home', label: t('YouDesk.Home'), icon: 'yt-home' },
       { to: '/shorts', label: 'Shorts', icon: 'yt-shorts' },
+      ...process.env.IS_ANDROID ? [{ to: '/music', label: t('YouDesk.Music'), icon: 'yt-music-video' }] : [],
       { to: '/subscriptions', label: t('YouDesk.Subscriptions'), icon: 'yt-subscriptions' },
       { to: '/library', label: t('YouDesk.Library'), icon: 'yt-person-circle' }
     ]

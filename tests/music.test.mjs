@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+
+import { parseMusicPage, parseQueue, resizePicture } from '../src/android/music/parse.js'
+import { nextIndex, shuffleAfter, unshuffle, withoutKnown } from '../src/android/music/queue.js'
+import { musicPage, musicQueue, musicSearch } from './offline/music.mjs'
+
+test('home: shelves of playlists, and the moods', () => {
+  const { header, shelves, chips } = parseMusicPage(musicPage({ browseId: 'FEmusic_home' }))
+  assert.equal(header, null)
+  assert.deepEqual(shelves.map(({ title, isRow }) => [title, isRow]), [['Shelf 1', true], ['Songs for you', true], ['Shelf 2', true]])
+  assert.deepEqual([shelves[0].items[0].type, shelves[0].items[0].browseId], ['page', 'VLRDtest1'])
+  assert.deepEqual([shelves[1].items[0].videoId, shelves[1].items[0].artist], ['testvid0001', 'Artist 1'])
+  assert.equal(chips[0].title, 'Mood 1')
+})
+
+test('album: the tracks take the artist and the picture of the album', () => {
+  const { header, shelves: [tracks, others] } = parseMusicPage(musicPage({ browseId: 'MPREb_1' }))
+  assert.deepEqual([header.title, header.artist, header.artistId, header.isArtist], ['Album 1', 'Artist 1', 'UCartist1', false])
+  assert.equal(header.subtitle, 'Album • 1975 • 12 songs • 43 minutes')
+  const [track] = tracks.items
+  assert.deepEqual([track.number, track.duration, track.artist, track.subtitle], ['1', '3:01', 'Artist 1', '11 M plays'])
+  assert.match(track.picture, /^https/)
+  assert.equal(tracks.items.length, 11, 'a track without a video is left out')
+  assert.equal(others.title, 'Other versions')
+})
+
+test('artist: songs, albums and the way to all songs', () => {
+  const { header, shelves: [songs, albums] } = parseMusicPage(musicPage({ browseId: 'UCartist1' }))
+  assert.equal(header.isArtist, true)
+  assert.equal(header.mix.playlistId, 'RDEMartist')
+  assert.deepEqual(songs.more, { browseId: 'VLOLAKall', params: undefined })
+  assert.equal(albums.items[0].browseId, 'MPREb_1')
+})
+
+test('playlist: the next part of the list', () => {
+  const page = parseMusicPage(musicPage({ browseId: 'VLRDtest1' }))
+  assert.equal(page.continuation, 'more:VLRDtest1')
+  const more = parseMusicPage(musicPage({ continuation: page.continuation }))
+  assert.deepEqual([more.shelves.length, more.shelves[0].items.length, more.continuation], [1, 4, null])
+})
+
+test('search: the best answer first, everything in one list', () => {
+  const { shelves } = parseMusicPage(musicSearch({ query: 'queen' }))
+  assert.equal(shelves.length, 1)
+  const [best, artist, album, song] = shelves[0].items
+  assert.deepEqual([best.title, best.artist, best.duration], ['queen', 'Artist 1', '5:55'])
+  assert.deepEqual([artist.isArtist, album.browseId], [true, 'MPREb_1'])
+  assert.deepEqual([song.artist, song.albumId], ['Artist 2', 'MPREb_2'])
+})
+
+test('mix: songs with artist and length', () => {
+  const { songs, continuation } = parseQueue(musicQueue({ videoId: 'testvid0003' }))
+  assert.deepEqual([songs[0].videoId, songs[0].artist, songs[0].artistId, songs[0].duration], ['testvid0003', 'Artist 3', 'UCartist3', '1:00'])
+  assert.ok(continuation)
+  assert.ok(parseQueue(musicQueue({ continuation })).songs.length > 0)
+})
+
+test('order of the queue', () => {
+  const songs = ['a', 'b', 'c', 'd'].map(videoId => ({ videoId }))
+  const shuffled = shuffleAfter(songs, 1, () => 0)
+  assert.deepEqual(shuffled.map(song => song.videoId).join(''), 'abdc')
+  const added = { videoId: 'e' }
+  assert.deepEqual(unshuffle([...shuffled, added], songs), [...songs, added])
+  assert.deepEqual([nextIndex(3, 4, 'off'), nextIndex(3, 4, 'all'), nextIndex(1, 4, 'one', true), nextIndex(1, 4, 'one')], [-1, 0, 1, 2])
+  assert.deepEqual(withoutKnown(songs, [songs[0], added, added]), [added])
+})
+
+test('size of a cover', () => {
+  assert.equal(resizePicture('https://yt3.googleusercontent.com/a=w226-h226-l90-rj', 1080), 'https://yt3.googleusercontent.com/a=w1080-h1080-l90-rj')
+  assert.equal(resizePicture('https://i.ytimg.com/vi/a/hq.jpg', 1080), 'https://i.ytimg.com/vi/a/hq.jpg')
+})

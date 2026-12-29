@@ -303,8 +303,8 @@ class MainActivity : Activity() {
     // #region Playback
 
     private fun showPlayback(state: JSONObject?) {
-        // A TV plays nothing that could go into a small window
-        playing = state?.optBoolean("playing") == true && !state.has("volume")
+        // A TV and a song show nothing that could go into a small window
+        playing = state?.optBoolean("playing") == true && !state.has("volume") && !state.has("sound")
         val width = state?.optInt("width") ?: 0
         val height = state?.optInt("height") ?: 0
         // Android takes only shapes between these two
@@ -313,7 +313,7 @@ class MainActivity : Activity() {
 
         if (Build.VERSION.SDK_INT >= 31) setPictureInPictureParams(pipParams().setAutoEnterEnabled(playing).build())
         val asked = getPreferences(MODE_PRIVATE)
-        if (playing && !asked.getBoolean("askedNotifications", false)) {
+        if ((playing || state?.has("sound") == true) && !asked.getBoolean("askedNotifications", false)) {
             asked.edit().putBoolean("askedNotifications", true).apply()
             askForNotifications()
         }

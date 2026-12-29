@@ -120,7 +120,7 @@ async function createSession({ withPlayer = false, location = undefined, safetyM
  * @param {Parameters<createSession>[0]} [options={}]
  * @see {@linkcode createSession} for the description of the various options
  */
-async function createInnertube(options = {}) {
+export async function createInnertube(options = {}) {
   const session = await createSession(options)
   return new Innertube(session)
 }

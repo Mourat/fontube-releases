@@ -2,6 +2,8 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { basename } from 'node:path'
 
+import { musicPage, musicQueue, musicSearch } from './music.mjs'
+
 const PAGE = 30
 /** The form of the real one: id, time, country */
 const VISITOR_DATA = encodeURIComponent(Buffer.from('\n\x0babcdefghijk(\x012\x0a\n\x02FR\x12\x04\x1a\x00 \x20').toString('base64url'))
@@ -84,6 +86,10 @@ export function answer(url, body, range) {
       console.log('playlist', playlistId, addedVideoId ? `+${addedVideoId}` : `-${removedVideoId}`)
       if (addedVideoId) { PLAYLISTS.get(playlistId).add(addedVideoId) } else { PLAYLISTS.get(playlistId).delete(removedVideoId) }
       return json({ status: 'STATUS_SUCCEEDED' })
+    }
+    if (/\/(?:browse|search|next)$/.test(pathname) && JSON.parse(body).context?.client?.clientName === 'WEB_REMIX') {
+      const request = JSON.parse(body)
+      return json({ browse: musicPage, search: musicSearch, next: musicQueue }[pathname.split('/').at(-1)](request))
     }
     if (pathname.endsWith('/feedback')) {
       console.log('feedback', JSON.parse(body).feedbackTokens.join())

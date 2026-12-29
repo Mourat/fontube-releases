@@ -75,6 +75,17 @@ const router = createRouter({
       },
       component: Home
     },
+    ...process.env.IS_ANDROID
+      ? ['/music', '/music/page/:id', '/music/search/:query'].map(path => ({
+          path,
+          meta: {
+            title: 'Music'
+          },
+          // Later: the music itself needs the router
+          component: async () => require('../../android/music/MusicPage.vue').default,
+          props: ({ params: { id, query }, query: { params, kind } }) => ({ id, query, params, kind })
+        }))
+      : [],
     {
       path: '/library',
       meta: {

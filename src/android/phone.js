@@ -7,12 +7,14 @@ import { getAccountFeed } from '../renderer/helpers/api/shorts-feed'
 import store from '../renderer/store/index'
 import { send } from './bridge'
 import { isVideoOpen, pageRoute } from './navigation'
+import { isMusicShown, music } from './music/player'
 import './phone.css'
 import './sheets'
 
 export { pageLocation, pageRoute } from './navigation'
 export { default as WatchLayer } from './WatchLayer.vue'
 export { default as CastSheet } from './CastSheet.vue'
+export { default as MusicPlayer } from './music/MusicPlayer.vue'
 
 /** The first page comes first */
 const SHORTS_DELAY = 3000
@@ -35,7 +37,7 @@ const isDark = (element) => getComputedStyle(element).getPropertyValue('--menu-c
 
 // The icons of the status bar are white above a video
 watchEffect(() => {
-  const isAboveVideo = isVideoOpen.value || pageRoute.path.startsWith('/shorts')
+  const isAboveVideo = isVideoOpen.value || pageRoute.path.startsWith('/shorts') || (music.isOpen && isMusicShown.value)
   document.documentElement.classList.toggle('aboveVideo', isAboveVideo)
   document.documentElement.classList.toggle('shortsPage', !isVideoOpen.value && pageRoute.path.startsWith('/shorts'))
   send('bars', { darkIcons: !isAboveVideo && !isDark(document.body) })

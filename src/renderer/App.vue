@@ -39,6 +39,7 @@
       v-if="isAndroid"
       :inert="isAnyPromptOpen"
     />
+    <MusicPlayer v-if="isAndroid" />
     <CastSheet v-if="isAndroid" />
     <FtPrompt
       v-if="showExternalLinkOpeningPrompt"
@@ -101,11 +102,13 @@ const isAndroid = process.env.IS_ANDROID
 const pageLocation = shallowRef()
 let WatchLayer = null
 let CastSheet = null
+let MusicPlayer = null
 
 if (process.env.IS_ANDROID) {
   const phone = require('../android/phone')
   WatchLayer = phone.WatchLayer
   CastSheet = phone.CastSheet
+  MusicPlayer = phone.MusicPlayer
   provide(routeLocationKey, phone.pageRoute)
   watch(phone.pageLocation, (value) => { pageLocation.value = value }, { immediate: true, flush: 'sync' })
 }
