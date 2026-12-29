@@ -115,7 +115,7 @@
             type="button"
             :aria-label="$t('YouDesk.Show clip')"
             :aria-pressed="clip.isWanted"
-            @click="clip.isWanted = !clip.isWanted"
+            @click="toggleClip"
           >
             <ClipMark />
           </button>
@@ -313,7 +313,7 @@ import { send } from '../bridge'
 import { closeWithBack } from '../navigation'
 import { pullDownToClose } from '../sheets'
 import { pageAddress, songOfMenu } from './addresses'
-import { clip, hasClip } from './clip'
+import { clip, hasClip, toggleClip } from './clip'
 import { colorOfCover } from './cover'
 import { resizePicture } from './parse'
 import { nextIndex, swipeStep } from './queue'

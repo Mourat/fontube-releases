@@ -163,6 +163,8 @@ const state = {
   // Off: each one is a full request, and many of them make YouTube block the address
   videoPreviews: false,
   smallWindow: true,
+  // Off: a clip is 3-4 MB and several requests for each song
+  clipAutoplay: false,
   /** Only on a phone: also with the internet of the mobile operator */
   downloadOverMobile: false,
   backendFallback: false,

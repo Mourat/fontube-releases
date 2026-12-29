@@ -1327,6 +1327,8 @@ YouDesk:
   Show clip: "Show the music video"
   Has clip: "Has a music video"
   Clip does not load: "The music video did not load"
+  Clip autoplay: "Start the music video by itself"
+  Clip autoplay hint: "It takes the place of the cover 5 seconds after the song starts. That is 3–4 MB more for each song. When off, the sign on the cover starts it."
   Previous song: "Previous song"
   Next song: "Next song"
   Up next: "Up next"

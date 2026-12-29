@@ -78,6 +78,14 @@
         />
         <FtToggleSwitch
           v-if="isAndroid"
+          :label="t('YouDesk.Clip autoplay')"
+          :compact="true"
+          :default-value="clipAutoplay"
+          :tooltip="t('YouDesk.Clip autoplay hint')"
+          @change="updateClipAutoplay"
+        />
+        <FtToggleSwitch
+          v-if="isAndroid"
           :label="t('YouDesk.Download over mobile')"
           :compact="true"
           :default-value="downloadOverMobile"
@@ -393,6 +401,15 @@ function updateVideoPreviews(value) {
 }
 
 const smallWindow = computed(() => store.getters.getSmallWindow)
+const clipAutoplay = computed(() => store.getters.getClipAutoplay)
+
+/**
+ * @param {boolean} value
+ */
+function updateClipAutoplay(value) {
+  store.dispatch('updateClipAutoplay', value)
+}
+
 const downloadOverMobile = computed(() => store.getters.getDownloadOverMobile)
 
 /**

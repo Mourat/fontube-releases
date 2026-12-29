@@ -15,7 +15,7 @@ import { onBeforeUnmount, onMounted, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { showToast } from '../../renderer/helpers/utils'
-import { clip, isClipGoing, openClip } from './clip'
+import { clip, failClip, isClipGoing, openClip } from './clip'
 
 const { song } = defineProps({
   /** @type {import('vue').PropType<import('./parse').Song>} */
@@ -39,8 +39,7 @@ onMounted(async () => {
   } catch (error) {
     if (isGone) { return }
     console.warn('No clip', song.videoId, error)
-    // Also for the next songs: each try is several requests to YouTube
-    clip.isWanted = false
+    failClip()
     showToast(t('YouDesk.Clip does not load'))
   }
 })

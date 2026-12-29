@@ -7,6 +7,7 @@ import { computed, ref, shallowReactive, watch } from 'vue'
 
 import { buildFormatId } from '../../renderer/helpers/player/SabrManifestParser'
 import { getSabrFormats, hasSabr } from '../../renderer/helpers/player/sabr-start'
+import store from '../../renderer/store/index'
 import { ask, listen } from '../bridge'
 import { getSource } from '../offline/load'
 import { getRequest, readTrack } from '../relay'
@@ -16,11 +17,13 @@ import { getSource as getKnown } from './sound'
 
 /** Small pictures of the video that are compared */
 const PICTURES = 8
+/** How long the cover is there before a clip starts by itself. A song that is skipped sooner costs no request */
+const COVER_TIME = 5000
 
 export const clip = shallowReactive({
   /** The song that has one */
   id: '',
-  /** Stays for the next songs too, until the user closes the clip */
+  /** For this song only */
   isWanted: false,
   isShown: false
 })
@@ -47,6 +50,37 @@ watch(() => music.isOpen && isClipGoing.value && !music.isLoading ? song.value.v
     }))
   }
   if (await checked.get(id) && song.value?.videoId === id) { clip.id = id }
+})
+
+/** The song for which the clip was opened or closed already, so that it does not start again after a pause */
+let decided = ''
+/** Each try is several requests to YouTube, so after a failure only a press starts a clip */
+let hasFailed = false
+
+export function toggleClip() {
+  decided = song.value.videoId
+  hasFailed = false
+  clip.isWanted = !clip.isWanted
+}
+
+export function failClip() {
+  hasFailed = true
+  clip.isWanted = false
+}
+
+watch(() => song.value?.videoId, () => {
+  decided = ''
+  clip.isWanted = false
+})
+
+watch(() => store.getters.getClipAutoplay && music.isOpen && isClipGoing.value && !music.isLoading && hasClip.value ? song.value.videoId : '', (id, _, onCleanup) => {
+  if (!id || decided === id || hasFailed) { return }
+  const timer = setTimeout(() => {
+    if (decided === id) { return }
+    decided = id
+    clip.isWanted = true
+  }, COVER_TIME)
+  onCleanup(() => clearTimeout(timer))
 })
 
 /** @param {string} id */
