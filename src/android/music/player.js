@@ -39,6 +39,8 @@ export const music = shallowReactive({
 
 /** @type {import('vue').ComputedRef<Song | undefined>} */
 export const song = computed(() => music.songs[music.index])
+/** Also while it loads: then it starts by itself */
+export const isGoing = computed(() => music.isPlaying || music.isLoading)
 export const hasNext = computed(() => nextIndex(music.index, music.songs.length, music.repeat) >= 0)
 
 /** The order before the shuffle @type {Song[]} */

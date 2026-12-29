@@ -111,6 +111,23 @@
   text-decoration: none;
 }
 
+.musicItem .picture {
+  display: flex;
+  flex: none;
+  position: relative;
+}
+
+.musicItem .playState {
+  background-color: rgb(0 0 0 / 55%);
+  border-radius: 4px;
+  color: #fff;
+  display: grid;
+  font-size: 22px;
+  inset: 0;
+  place-items: center;
+  position: absolute;
+}
+
 .musicItem .cover {
   aspect-ratio: 1;
   background-color: var(--tonal-color);
@@ -172,8 +189,7 @@
   inline-size: 48px;
 }
 
-.musicItem.isCurrent,
-.musicItem.playing {
+.musicItem.isCurrent {
   background-color: var(--tonal-color);
 }
 
@@ -198,6 +214,11 @@
   block-size: auto;
   border-radius: 8px;
   inline-size: 100%;
+}
+
+.musicItem.asCard .playState {
+  border-radius: 8px;
+  font-size: 40px;
 }
 
 .musicItem.asCard .cover.round {

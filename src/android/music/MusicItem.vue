@@ -1,28 +1,39 @@
 <template>
   <div
     class="musicItem"
-    :class="{ asCard: isCard, isCurrent }"
+    :class="{ asCard: isCard, isCurrent: isActive }"
   >
     <component
       :is="item.type === 'page' ? RouterLink : 'button'"
       class="main"
       :to="item.type === 'page' ? pageAddress(item) : undefined"
       :type="item.type === 'page' ? undefined : 'button'"
-      :aria-current="isCurrent ? 'true' : null"
-      @click="item.type === 'song' && emit('play')"
+      :aria-current="isActive ? 'true' : null"
+      @click="item.type === 'song' && (isActive ? togglePlay() : emit('play'))"
     >
       <span
         v-if="item.number && !isCard"
         class="number"
-      >{{ item.number }}</span>
-      <img
+      ><FontAwesomeIcon
+        v-if="isActive"
+        :icon="stateIcon"
+      /><template v-else>{{ item.number }}</template></span>
+      <span
         v-else
-        class="cover"
-        :class="{ round: item.isArtist }"
-        :src="resizePicture(item.picture, isCard ? 480 : 168)"
-        loading="lazy"
-        alt=""
+        class="picture"
       >
+        <img
+          class="cover"
+          :class="{ round: item.isArtist }"
+          :src="resizePicture(item.picture, isCard ? 480 : 168)"
+          loading="lazy"
+          alt=""
+        >
+        <span
+          v-if="isActive"
+          class="playState"
+        ><FontAwesomeIcon :icon="stateIcon" /></span>
+      </span>
       <span class="texts">
         <span
           class="title"
@@ -53,7 +64,7 @@ import { RouterLink } from 'vue-router'
 
 import { pageAddress, songOfMenu } from './addresses'
 import { resizePicture } from './parse'
-import { song } from './player'
+import { isGoing, song, togglePlay } from './player'
 
 const props = defineProps({
   /** @type {import('vue').PropType<import('./parse').Song | import('./parse').Page>} */
@@ -62,9 +73,16 @@ const props = defineProps({
     required: true
   },
   /** A large picture with the text below it */
-  isCard: Boolean
+  isCard: Boolean,
+  /** For the queue, where the same song may stand twice */
+  isCurrent: {
+    type: Boolean,
+    default: undefined
+  }
 })
 const emit = defineEmits(['play'])
 
-const isCurrent = computed(() => props.item.type === 'song' && props.item.videoId === song.value?.videoId)
+const isActive = computed(() => props.isCurrent ?? (props.item.type === 'song' && props.item.videoId === song.value?.videoId))
+// What a press does
+const stateIcon = computed(() => ['fas', isGoing.value ? 'pause' : 'play'])
 </script>

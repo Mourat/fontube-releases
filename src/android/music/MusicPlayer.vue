@@ -206,7 +206,7 @@
           v-for="(item, index) in music.songs"
           :key="index"
           :item="{ ...item, number: '', subtitle: item.artist }"
-          :class="{ playing: index === music.index }"
+          :is-current="index === music.index"
           @play="playAt(index)"
         />
       </div>
@@ -230,7 +230,7 @@ import { pullDownToClose } from '../sheets'
 import { pageAddress, songOfMenu } from './addresses'
 import { resizePicture } from './parse'
 import {
-  closeMusic, hasNext, isMusicShown, music, playAt, playNext, playPrevious, seek, song, togglePlay, toggleRepeat, toggleShuffle
+  closeMusic, hasNext, isGoing, isMusicShown, music, playAt, playNext, playPrevious, seek, song, togglePlay, toggleRepeat, toggleShuffle
 } from './player'
 
 const { t } = useI18n()
@@ -242,7 +242,6 @@ const wanted = ref(null)
 const shownPosition = computed(() => wanted.value ?? music.position)
 const progress = computed(() => music.duration ? music.position / music.duration : 0)
 /** A song that loads starts by itself */
-const isGoing = computed(() => music.isPlaying || music.isLoading)
 const playLabel = computed(() => isGoing.value ? t('YouDesk.Pause') : t('YouDesk.Play'))
 
 function finishSeek() {
@@ -274,7 +273,7 @@ watch(full, (element) => { if (element) { pullDownToClose(element, () => { music
 watch(queue, (element) => {
   if (!element) { return }
   pullDownToClose(element, () => { isQueueOpen.value = false })
-  queueList.value.querySelector('.playing')?.scrollIntoView({ block: 'center' })
+  queueList.value.querySelector('.isCurrent')?.scrollIntoView({ block: 'center' })
 })
 
 watch(isMusicShown, isShown => document.documentElement.classList.toggle('hasMusic', isShown), { immediate: true })
