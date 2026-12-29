@@ -97,6 +97,25 @@
         <span>{{ valueChangeMessage }}</span>
       </div>
     </Transition>
+    <Transition name="fade">
+      <div
+        v-if="tapSeek"
+        class="tapSeek"
+        :class="{ back: tapSeek < 0 }"
+      >
+        <span
+          class="tapSeekArrows"
+          aria-hidden="true"
+        >
+          <FontAwesomeIcon
+            v-for="arrow in 3"
+            :key="arrow"
+            :icon="['fas', 'play']"
+          />
+        </span>
+        <span>{{ tapSeekText }}</span>
+      </div>
+    </Transition>
     <div
       v-if="showOfflineMessage"
       class="offlineWrapper"
@@ -181,6 +200,7 @@ import { MANIFEST_TYPE_SABR } from '../../helpers/player/SabrManifestParser.js'
 import { rememberFormats } from '../../helpers/player/sabr-start'
 import { setupSabrScheme } from '../../helpers/player/SabrSchemePlugin.js'
 import { differentQuality } from '../../helpers/player/shown-quality.js'
+import { followDoubleTap } from '../../../android/double-tap'
 
 const props = defineProps({
   format: {
@@ -2938,6 +2958,8 @@ onMounted(async () => {
     vrCanvas.value
   )
 
+  if (process.env.IS_ANDROID && !props.isShort) { followDoubleTap(container.value, handleTaps) }
+
   // This has to be called after creating the UI, so that the player uses the UI's UITextDisplayer
   // otherwise it uses the browsers native captions which get displayed underneath the UI controls
   await localPlayer.attach(videoElement)
@@ -3530,6 +3552,28 @@ let valueChangeTimeout = null
 
 function showOverlayControls() {
   ui.getControls().showUI()
+}
+
+/** The seconds of the taps at a side of the video, negative to the left, 0: nothing to show */
+const tapSeek = ref(0)
+const tapSeekText = computed(() => new Intl.NumberFormat(locale.value, { style: 'unit', unit: 'second' }).format(Math.abs(tapSeek.value)))
+let tapSeekTimeout
+
+/**
+ * @param {1 | -1} side
+ * @param {number} steps
+ */
+function handleTaps(side, steps) {
+  if (!canSeek()) { return false }
+
+  seekBySeconds(side * defaultSkipInterval.value, true)
+  // As in the YouTube app: only the seconds, without the buttons over the picture
+  ui.getControls().hideUI()
+
+  tapSeek.value = side * steps * defaultSkipInterval.value
+  clearTimeout(tapSeekTimeout)
+  tapSeekTimeout = setTimeout(() => { tapSeek.value = 0 }, 650)
+  return true
 }
 
 /**

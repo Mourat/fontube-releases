@@ -51,7 +51,10 @@ import store from '../renderer/store/index'
 import { send } from './bridge'
 import { cast, togglePlayOnTv } from './cast'
 import { followDrag } from './drag'
+import { setSmallWindow } from './media'
 import { hasVideo, isVideoOpen, shrinkVideo, videoRoute } from './navigation'
+
+watchChange(() => store.getters.getSmallWindow, setSmallWindow, { immediate: true })
 
 provide(routeLocationKey, videoRoute)
 const router = useRouter()

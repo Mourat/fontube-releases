@@ -69,6 +69,14 @@
           @change="updateVideoPreviews"
         />
         <FtToggleSwitch
+          v-if="isAndroid"
+          :label="t('YouDesk.Small window')"
+          :compact="true"
+          :default-value="smallWindow"
+          :tooltip="t('YouDesk.Small window hint')"
+          @change="updateSmallWindow"
+        />
+        <FtToggleSwitch
           :label="t('Settings.Player Settings.Display Play Button In Video Player')"
           :compact="true"
           :default-value="displayVideoPlayButton"
@@ -138,11 +146,11 @@
         @change="updateDefaultAutoplayInterruptionIntervalHours"
       />
       <FtSlider
-        :label="t('Settings.Player Settings.Fast-Forward / Rewind Interval')"
+        :label="isAndroid ? t('YouDesk.Double tap to seek') : t('Settings.Player Settings.Fast-Forward / Rewind Interval')"
         :default-value="defaultSkipInterval"
-        :min-value="1"
-        :max-value="70"
-        :step="1"
+        :min-value="isAndroid ? 5 : 1"
+        :max-value="isAndroid ? 60 : 70"
+        :step="isAndroid ? 5 : 1"
         value-extension="s"
         @change="updateDefaultSkipInterval"
       />
@@ -374,6 +382,15 @@ const videoPreviews = computed(() => store.getters.getVideoPreviews)
  */
 function updateVideoPreviews(value) {
   store.dispatch('updateVideoPreviews', value)
+}
+
+const smallWindow = computed(() => store.getters.getSmallWindow)
+
+/**
+ * @param {boolean} value
+ */
+function updateSmallWindow(value) {
+  store.dispatch('updateSmallWindow', value)
 }
 
 /** @type {import('vue').ComputedRef<boolean>} */

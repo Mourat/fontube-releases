@@ -1177,6 +1177,9 @@ SponsorBlock Enabled on Channel: SponsorBlock включён для канала
 
 # Added by YouDesk
 YouDesk:
+  Small window: "Картинка в картинке при сворачивании"
+  Small window hint: "Если выключено, после сворачивания остаётся только звук видео. Кнопки управления – в уведомлениях."
+  Double tap to seek: "Перемотка двойным касанием"
   Search music: "Песни, альбомы, исполнители"
   Mix: "Микс"
   Start mix: "Включить микс по этой песне"

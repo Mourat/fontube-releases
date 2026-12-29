@@ -98,6 +98,62 @@
   flex-direction: row-reverse;
 }
 
+.tapSeek {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 50% 0 0 50% / 100% 0 0 100%;
+  background-color: rgb(255 255 255 / 20%);
+  color: #fff;
+  font-size: 13px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tapSeek.back {
+  right: auto;
+  left: 0;
+  border-radius: 0 50% 50% 0 / 0 100% 100% 0;
+}
+
+.tapSeekArrows {
+  display: flex;
+  font-size: 14px;
+}
+
+.tapSeek.back .tapSeekArrows {
+  transform: scaleX(-1);
+}
+
+.tapSeekArrows > * {
+  animation: tap-seek-arrow 0.65s infinite;
+}
+
+.tapSeekArrows > :nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.tapSeekArrows > :nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes tap-seek-arrow {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.5s ease;

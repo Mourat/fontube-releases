@@ -162,6 +162,7 @@ const state = {
   autoplayVideos: true,
   // Off: each one is a full request, and many of them make YouTube block the address
   videoPreviews: false,
+  smallWindow: true,
   backendFallback: false,
   backendPreference: !process.env.SUPPORTS_LOCAL_API ? 'invidious' : 'local',
   barColor: false,
@@ -174,7 +175,7 @@ const state = {
   defaultPlayback: 1,
   defaultProfile: MAIN_PROFILE_ID,
   defaultQuality: '1080',
-  defaultSkipInterval: 5,
+  defaultSkipInterval: process.env.IS_ANDROID ? 10 : 5,
   defaultViewingMode: 'default',
   defaultVideoFormat: 'dash',
   disableSmoothScrolling: false,

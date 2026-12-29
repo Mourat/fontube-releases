@@ -1271,6 +1271,9 @@ KeyboardShortcutPrompt:
 
 # Added by YouDesk
 YouDesk:
+  Small window: "Small window when the app is left"
+  Small window hint: "When off, only the sound of the video goes on. The controls stay in the notifications."
+  Double tap to seek: "Double tap to seek"
   Search music: "Search songs, albums, artists"
   Mix: "Mix"
   Start mix: "Start a mix"

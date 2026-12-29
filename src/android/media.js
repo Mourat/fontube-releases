@@ -14,6 +14,14 @@ let scheduled = false
 let last = ''
 /** While a TV plays: its volume @type {{ volume: number } | null} */
 let remote = null
+/** The setting: a playing video goes into a small window when the app is left */
+let hasSmallWindow = true
+
+/** @param {boolean} value */
+export function setSmallWindow(value) {
+  hasSmallWindow = value
+  update()
+}
 
 /** @param {{ volume: number, relay: boolean } | null} value */
 export function setRemote(value) {
@@ -50,6 +58,7 @@ function update() {
           position: position.position ?? video?.currentTime ?? 0,
           duration: Number.isFinite(position.duration) ? position.duration : undefined,
           speed: remote ? 1 : video.playbackRate,
+          smallWindow: hasSmallWindow,
           ...remote ?? { width: video.videoWidth, height: video.videoHeight }
         }
       : null)

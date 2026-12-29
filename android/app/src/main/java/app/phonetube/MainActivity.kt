@@ -44,6 +44,8 @@ class MainActivity : Activity() {
     private var insets = JSONObject()
     private var address: String? = null
     private var playing = false
+    /** Also into the small window, unless it is switched off in the settings */
+    private var canShrink = false
     private var shape = Rational(16, 9)
     private lateinit var turning: Turning
     private lateinit var cast: Cast
@@ -305,13 +307,14 @@ class MainActivity : Activity() {
     private fun showPlayback(state: JSONObject?) {
         // A TV and a song show nothing that could go into a small window
         playing = state?.optBoolean("playing") == true && !state.has("volume") && !state.has("sound")
+        canShrink = playing && state?.optBoolean("smallWindow", true) == true
         val width = state?.optInt("width") ?: 0
         val height = state?.optInt("height") ?: 0
         // Android takes only shapes between these two
         if (width > 0 && height > 0) shape = (width.toFloat() / height).let { if (it > 2.39f) Rational(239, 100) else if (it < 0.42f) Rational(42, 100) else Rational(width, height) }
         turning.wide = width > height
 
-        if (Build.VERSION.SDK_INT >= 31) setPictureInPictureParams(pipParams().setAutoEnterEnabled(playing).build())
+        if (Build.VERSION.SDK_INT >= 31) setPictureInPictureParams(pipParams().setAutoEnterEnabled(canShrink).build())
         val asked = getPreferences(MODE_PRIVATE)
         if ((playing || state?.has("sound") == true) && !asked.getBoolean("askedNotifications", false)) {
             asked.edit().putBoolean("askedNotifications", true).apply()
@@ -333,7 +336,7 @@ class MainActivity : Activity() {
 
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
-        if (playing && Build.VERSION.SDK_INT < 31) startPip()
+        if (canShrink && Build.VERSION.SDK_INT < 31) startPip()
     }
 
     override fun onPictureInPictureModeChanged(active: Boolean, configuration: Configuration) {
