@@ -45,8 +45,12 @@ export const hasNext = computed(() => nextIndex(music.index, music.songs.length,
 
 /** The order before the shuffle @type {Song[]} */
 let original = []
-/** Of an endless list @type {string | null} */
-let continuation = null
+/**
+ * What comes after the songs that are already here: the next part of a long list, or more songs of an endless mix
+ * @typedef {{ ask: (continuation: string | null) => Promise<{ songs: Song[], continuation: string | null }>, continuation: string | null, isEndless?: boolean }} Rest
+ * @type {Rest | null}
+ */
+let rest = null
 let failures = 0
 /** The song that was loaded once more after an error */
 let retried = null
@@ -104,22 +108,22 @@ function handleError(error) {
 
 /** @param {Song[]} songs */
 function add(songs) {
-  const fresh = withoutKnown(music.songs, songs)
-  original.push(...fresh)
-  music.songs = [...music.songs, ...fresh]
+  original.push(...songs)
+  music.songs = [...music.songs, ...music.isShuffled ? shuffleAfter(songs, -1) : songs]
 }
 
-/** More songs for the end of the list. A list of songs that is over goes on with similar ones */
+/** A list goes on to its own end and stops there. Only a mix has no end, and going round it stays as it is */
 let isExtending = false
 async function extend() {
-  if (isExtending || music.repeat !== 'off' || music.songs.length - music.index > FEW) { return }
+  if (!rest || isExtending || (rest.isEndless && music.repeat !== 'off') || music.songs.length - music.index > FEW) { return }
   isExtending = true
   const current = list
   try {
-    const more = await (continuation ? getMoreSongs(continuation) : getSongMix(music.songs.at(-1).videoId))
+    const { songs, continuation } = await rest.ask(rest.continuation)
     if (current !== list) { return }
-    continuation = more.continuation
-    add(more.songs)
+    // A mix brings the same songs again, in a list they stand twice on purpose
+    add(rest.isEndless ? withoutKnown(music.songs, songs) : songs)
+    rest = continuation ? { ...rest, continuation } : null
   } catch (error) {
     console.warn('No more songs', error)
   } finally {
@@ -129,11 +133,11 @@ async function extend() {
 
 /**
  * @param {Song[]} songs
- * @param {{ index?: number, title?: string, isShuffled?: boolean }} [options]
+ * @param {{ index?: number, title?: string, isShuffled?: boolean, rest?: Rest | null }} [options]
  */
-export function playSongs(songs, { index = 0, title = '', isShuffled = false } = {}) {
+export function playSongs(songs, { index = 0, title = '', isShuffled = false, rest: more = null } = {}) {
   list++
-  continuation = null
+  rest = more
   failures = 0
   retried = null
   original = [...songs]
@@ -145,14 +149,16 @@ export function playSongs(songs, { index = 0, title = '', isShuffled = false } =
 }
 
 /** The song, then similar ones without an end @param {Song} first */
-export const playMix = (first) => playSongs([first], { title: t('YouDesk.Mix') })
+export const playMix = (first) => playSongs([first], {
+  title: t('YouDesk.Mix'),
+  rest: { ask: (continuation) => continuation ? getMoreSongs(continuation) : getSongMix(first.videoId), continuation: null, isEndless: true }
+})
 
 /** The mix of an artist @param {import('./parse').Mix} mix @param {string} title */
 export async function playList(mix, title) {
-  const { songs, continuation: more } = await getMix(mix)
+  const { songs, continuation } = await getMix(mix)
   if (songs.length === 0) { return }
-  playSongs(songs, { title })
-  continuation = more
+  playSongs(songs, { title, rest: continuation ? { ask: getMoreSongs, continuation, isEndless: true } : null })
 }
 
 /** @param {Song} next @param {boolean} isLast */

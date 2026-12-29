@@ -47,7 +47,7 @@
         <button
           class="headerButton filled"
           type="button"
-          @click="playSongs(songs, { title: page.header.title })"
+          @click="playAll(false)"
         >
           <FontAwesomeIcon :icon="['fas', 'play']" />
           {{ t('YouDesk.Play') }}
@@ -55,7 +55,7 @@
         <button
           class="headerButton"
           type="button"
-          @click="playSongs(songs, { title: page.header.title, isShuffled: true })"
+          @click="playAll(true)"
         >
           <FontAwesomeIcon :icon="['fas', 'random']" />
           {{ t('YouDesk.Shuffle') }}
@@ -125,7 +125,7 @@
       </button>
     </div>
     <FtAutoLoadNextPageWrapper
-      v-if="continuation && !isLoading"
+      v-if="continuation && !isLoading && !isLoadingMore"
       :ahead="1"
       @load-next-page="loadMore"
     />
@@ -179,6 +179,7 @@ const page = shallowRef(null)
 const shelves = shallowRef([])
 const continuation = ref(null)
 const isLoading = ref(false)
+const isLoadingMore = ref(false)
 const error = ref('')
 const isWhole = ref(false)
 
@@ -187,6 +188,7 @@ let run = 0
 async function load() {
   const current = ++run
   isLoading.value = true
+  isLoadingMore.value = false
   error.value = ''
   shelves.value = []
   continuation.value = null
@@ -209,10 +211,9 @@ watch(props, load, { immediate: true })
 
 async function loadMore() {
   const current = run
-  const token = continuation.value
-  continuation.value = null
+  isLoadingMore.value = true
   try {
-    const more = await (props.query ? searchMore : getMorePage)(token)
+    const more = await (props.query ? searchMore : getMorePage)(continuation.value)
     if (current !== run) { return }
     // The next songs of a list belong to the same shelf
     const [first, ...others] = more.shelves
@@ -220,9 +221,12 @@ async function loadMore() {
     shelves.value = first && !first.title && last && !last.isRow
       ? [...shelves.value.slice(0, -1), { ...last, items: [...last.items, ...first.items] }, ...others]
       : [...shelves.value, ...more.shelves]
-    if (more.shelves.length > 0) { continuation.value = more.continuation }
+    continuation.value = more.shelves.length > 0 ? more.continuation : null
   } catch (reason) {
     console.warn('No more music', reason)
+    if (current === run) { continuation.value = null }
+  } finally {
+    if (current === run) { isLoadingMore.value = false }
   }
 }
 
@@ -247,7 +251,23 @@ const songsOf = (shelf) => shelf.items.filter(({ type }) => type === 'song')
 const isSongs = (shelf) => songsOf(shelf).length === shelf.items.length && !shelf.items[0].picture.includes('i.ytimg.com')
 const hasCards = (shelf) => props.id !== '' && !shelf.isRow && songsOf(shelf).length === 0
 /** The list of an album or a playlist, or the best songs of an artist */
-const songs = computed(() => songsOf(shelves.value.find(shelf => !shelf.isRow) ?? { items: [] }))
+const songShelf = computed(() => shelves.value.find(shelf => !shelf.isRow) ?? { items: [] })
+const songs = computed(() => songsOf(songShelf.value))
+
+/** A long list comes in parts, and it plays to its end also when the page shows only the first ones @param {import('./parse').Shelf} shelf */
+function restOf(shelf) {
+  if (!continuation.value || shelf.isRow || shelf !== shelves.value.at(-1)) { return null }
+  return {
+    continuation: continuation.value,
+    ask: async (token) => {
+      const { shelves: [next], continuation: following } = await getMorePage(token)
+      return { songs: next ? songsOf(next) : [], continuation: next ? following : null }
+    }
+  }
+}
+
+/** @param {boolean} isShuffled */
+const playAll = (isShuffled) => playSongs(songs.value, { title: page.value.header.title, isShuffled, rest: restOf(songShelf.value) })
 
 /**
  * @param {import('./parse').Shelf} shelf
@@ -256,7 +276,7 @@ const songs = computed(() => songsOf(shelves.value.find(shelf => !shelf.isRow) ?
 function play(shelf, item) {
   if (page.value.header) {
     const list = songsOf(shelf)
-    playSongs(list, { index: list.indexOf(item), title: page.value.header.title })
+    playSongs(list, { index: list.indexOf(item), title: page.value.header.title, rest: restOf(shelf) })
   } else {
     playMix(item)
   }
