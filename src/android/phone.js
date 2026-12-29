@@ -5,7 +5,7 @@ import { loadShort } from '../renderer/helpers/api/load-short'
 import { prepareFirstShort } from '../renderer/helpers/api/shorts'
 import { getAccountFeed } from '../renderer/helpers/api/shorts-feed'
 import store from '../renderer/store/index'
-import { send } from './bridge'
+import { listen, send } from './bridge'
 import { isVideoOpen, pageRoute } from './navigation'
 import { isMusicShown, music } from './music/player'
 import './phone.css'
@@ -31,6 +31,20 @@ export function prepareShorts() {
 // A tall short fills the screen. The size of a video is not known to CSS
 document.addEventListener('loadedmetadata', ({ target }) => {
   target.classList.toggle('tall', target.videoHeight > target.videoWidth * 1.5)
+}, true)
+
+const SHORT = '.ftVideoPlayer.short video.player'
+let isAppShown = true
+
+// A short stops when the phone is locked, a long video and music go on
+listen('shown', (isShown) => {
+  isAppShown = isShown
+  if (!isShown) { document.querySelector(SHORT)?.pause() }
+})
+
+// One that was still loading then would start by itself. The play button of the lock screen goes on from a later second
+document.addEventListener('play', ({ target }) => {
+  if (!isAppShown && target.matches(SHORT) && target.currentTime < 0.5) { target.pause() }
 }, true)
 
 const isDark = (element) => getComputedStyle(element).getPropertyValue('--menu-color').trim() !== '#fff'

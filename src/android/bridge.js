@@ -6,14 +6,14 @@
 const native = window.phonetubeAndroid
 /** @type {Map<number, {resolve: (result: any) => void, reject: (error: Error) => void}>} */
 const waiting = new Map()
-/** @type {Record<string, (data: any) => void>} */
+/** @type {Record<string, ((data: any) => void)[]>} */
 const listeners = {}
 let lastId = 0
 
 native.onmessage = ({ data }) => {
   const { id, event, data: eventData, result, error } = JSON.parse(data)
   if (event) {
-    listeners[event]?.(eventData)
+    listeners[event]?.forEach(listener => listener(eventData))
     return
   }
 
@@ -48,5 +48,5 @@ export function ask(name, parameters) {
  * @param {(data: any) => void} listener
  */
 export function listen(event, listener) {
-  listeners[event] = listener
+  (listeners[event] ??= []).push(listener)
 }
