@@ -77,12 +77,12 @@ body {
 }
 
 #app .logoFull {
-  aspect-ratio: 125 / 20;
+  aspect-ratio: 106 / 20;
 }
 
 #app .topNav .logo {
   block-size: 22px;
-  inline-size: 137.5px;
+  inline-size: 116.6px;
 }
 
 #app .topNav .country {
