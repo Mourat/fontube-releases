@@ -69,6 +69,8 @@ export function answer(url, body, range) {
       return json({ device_code: 'offline', user_code: 'TEST-CODE', verification_url: 'https://www.google.com/device', interval: 5, expires_in: 1800 })
     }
     if (pathname === '/o/oauth2/token') { return json({ error: 'authorization_pending' }) }
+    // The only three that YouTube has. Any other name is a 404
+    if (/\/like\/(?:like|dislike|removelike)$/.test(pathname)) { return json({}) }
     if (pathname.endsWith('/reel_watch_sequence')) {
       const { continuation, context } = JSON.parse(body)
       return json(context.client.clientName === 'WEB' ? sequence(continuation) : accountSequence(continuation))
