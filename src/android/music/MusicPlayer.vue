@@ -61,12 +61,6 @@
       ref="full"
       class="musicFull"
     >
-      <div class="backdrop">
-        <img
-          :src="resizePicture(song.picture, 120)"
-          alt=""
-        >
-      </div>
       <header>
         <button
           class="roundButton"
@@ -76,10 +70,6 @@
         >
           <FontAwesomeIcon :icon="['fas', 'angle-down']" />
         </button>
-        <span
-          class="listName"
-          dir="auto"
-        >{{ music.title }}</span>
         <button
           class="roundButton"
           type="button"
@@ -93,6 +83,7 @@
         <img
           :key="song.picture"
           class="largeCover"
+          :class="{ wide: song.picture.includes('i.ytimg.com') }"
           :src="resizePicture(song.picture, 1080)"
           alt=""
         >
@@ -110,6 +101,24 @@
         >
           {{ song.artist }}
         </button>
+        <div class="songChips">
+          <button
+            class="songChip"
+            type="button"
+            @click="send('share', { text: `https://music.youtube.com/watch?v=${song.videoId}` })"
+          >
+            <FontAwesomeIcon :icon="['fas', 'share-alt']" />
+            {{ $t('YouDesk.Share') }}
+          </button>
+          <button
+            class="songChip"
+            type="button"
+            @click="playMix(song)"
+          >
+            <FontAwesomeIcon :icon="['fas', 'tower-broadcast']" />
+            {{ $t('YouDesk.Mix') }}
+          </button>
+        </div>
         <input
           class="seek"
           type="range"
@@ -190,25 +199,65 @@
       ref="queue"
       class="musicQueue"
     >
-      <button
-        class="queueHead"
-        type="button"
-        @click="isQueueOpen = false"
-      >
-        {{ $t('YouDesk.Up next') }}
-        <FontAwesomeIcon :icon="['fas', 'angle-down']" />
-      </button>
-      <div
-        ref="queueList"
-        class="queueList"
-      >
-        <MusicItem
-          v-for="(item, index) in music.songs"
-          :key="index"
-          :item="{ ...item, number: '', subtitle: item.artist }"
-          :is-current="index === music.index"
-          @play="playAt(index)"
-        />
+      <div class="queueSong">
+        <button
+          class="barOpen"
+          type="button"
+          :aria-label="$t('YouDesk.Open player')"
+          @click="isQueueOpen = false"
+        >
+          <img
+            class="cover"
+            :src="resizePicture(song.picture, 144)"
+            alt=""
+          >
+          <span class="texts">
+            <span
+              class="title"
+              dir="auto"
+            >{{ song.title }}</span>
+            <span
+              class="subtitle"
+              dir="auto"
+            >{{ song.artist }}</span>
+          </span>
+        </button>
+        <button
+          class="barButton"
+          type="button"
+          :aria-label="playLabel"
+          @click="togglePlay"
+        >
+          <FontAwesomeIcon :icon="['fas', isGoing ? 'pause' : 'play']" />
+        </button>
+      </div>
+      <div class="queueSheet">
+        <button
+          class="queueHead"
+          type="button"
+          @click="isQueueOpen = false"
+        >
+          <span>{{ $t('YouDesk.Up next') }}</span>
+        </button>
+        <p
+          v-if="music.title"
+          class="queueFrom"
+        >
+          {{ $t('YouDesk.Playing from') }}
+          <b dir="auto">{{ music.title }}</b>
+        </p>
+        <div
+          ref="queueList"
+          class="queueList"
+        >
+          <MusicItem
+            v-for="(item, index) in music.songs"
+            :key="index"
+            :item="{ ...item, number: '', subtitle: item.artist }"
+            :is-current="index === music.index"
+            @play="playAt(index)"
+          />
+        </div>
       </div>
     </div>
   </Transition>
@@ -225,12 +274,14 @@ import MusicItem from './MusicItem.vue'
 import SongMenu from './SongMenu.vue'
 
 import { formatDurationAsTimestamp } from '../../renderer/helpers/utils'
+import { ask, send } from '../bridge'
 import { closeWithBack } from '../navigation'
 import { pullDownToClose } from '../sheets'
 import { pageAddress, songOfMenu } from './addresses'
+import { mainColor } from './cover-color'
 import { resizePicture } from './parse'
 import {
-  closeMusic, hasNext, isGoing, isMusicShown, music, playAt, playNext, playPrevious, seek, song, togglePlay, toggleRepeat, toggleShuffle
+  closeMusic, hasNext, isGoing, isMusicShown, music, playAt, playMix, playNext, playPrevious, seek, song, togglePlay, toggleRepeat, toggleShuffle
 } from './player'
 
 const { t } = useI18n()
@@ -243,6 +294,26 @@ const shownPosition = computed(() => wanted.value ?? music.position)
 const progress = computed(() => music.duration ? music.position / music.duration : 0)
 /** A song that loads starts by itself */
 const playLabel = computed(() => isGoing.value ? t('YouDesk.Pause') : t('YouDesk.Play'))
+
+const COLOR_SIZE = 32
+
+/** The background takes the main colour of the cover. Asked for by the app: a page may not read the pixels of another site */
+watch(() => song.value?.picture, async (picture) => {
+  if (!picture) { return }
+  let color = { hue: 0, saturation: 0 }
+  try {
+    const { type, body } = await ask('fetch', { method: 'GET', url: resizePicture(picture, 60), headers: {} })
+    const image = new Image()
+    image.src = `data:${type.split(';')[0]};base64,${body}`
+    await image.decode()
+    const canvas = new OffscreenCanvas(COLOR_SIZE, COLOR_SIZE).getContext('2d')
+    canvas.drawImage(image, 0, 0, COLOR_SIZE, COLOR_SIZE)
+    color = mainColor(canvas.getImageData(0, 0, COLOR_SIZE, COLOR_SIZE).data)
+  } catch (error) {
+    console.warn('No colour of the cover', error)
+  }
+  if (picture === song.value?.picture) { document.documentElement.style.setProperty('--cover-color', `${color.hue} ${color.saturation}%`) }
+}, { immediate: true })
 
 function finishSeek() {
   seek(wanted.value)

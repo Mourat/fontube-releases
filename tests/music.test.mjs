@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
+import { mainColor } from '../src/android/music/cover-color.js'
 import { parseMusicPage, parseQueue, resizePicture } from '../src/android/music/parse.js'
 import { nextIndex, shuffleAfter, unshuffle, withoutKnown } from '../src/android/music/queue.js'
 import { musicPage, musicQueue, musicSearch } from './offline/music.mjs'
@@ -64,6 +65,15 @@ test('order of the queue', () => {
   assert.deepEqual(unshuffle([...shuffled, added], songs), [...songs, added])
   assert.deepEqual([nextIndex(3, 4, 'off'), nextIndex(3, 4, 'all'), nextIndex(1, 4, 'one', true), nextIndex(1, 4, 'one')], [-1, 0, 1, 2])
   assert.deepEqual(withoutKnown(songs, [songs[0], added, added]), [added])
+})
+
+test('colour of a cover: a small strong part wins, a grey cover stays grey', () => {
+  const pixels = (...parts) => parts.flatMap(([count, ...color]) => Array.from({ length: count }, () => [...color, 255]).flat())
+  assert.deepEqual(mainColor(pixels([95, 130, 135, 140], [5, 176, 32, 36])), { hue: 358, saturation: 56 })
+  assert.deepEqual(mainColor(pixels([100, 128, 128, 128])), { hue: 0, saturation: 0 })
+  assert.deepEqual(mainColor(pixels([100, 140, 135, 130])), { hue: 0, saturation: 0 })
+  assert.equal(mainColor(pixels([60, 20, 40, 200], [40, 20, 60, 30])).hue, 233)
+  assert.equal(mainColor([]).saturation, 0)
 })
 
 test('size of a cover', () => {

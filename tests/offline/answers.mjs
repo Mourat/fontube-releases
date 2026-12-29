@@ -359,6 +359,9 @@ function writtenComment(path, { commentText = '' }) {
 // --- Files
 
 function picture(pathname) {
+  // A real cover, to see its colour in the player of the music
+  if (process.env.OFFLINE_COVER && !pathname.startsWith('/vi')) { return { headers: { 'Content-Type': 'image/jpeg' }, body: readFileSync(process.env.OFFLINE_COVER) } }
+
   const number = Number(pathname.match(/test(?:vid|sho)(\d{4})/)?.[1]) || 0
   const isUpright = pathname.includes('oardefault')
   // As YouTube: a small grey picture where a short has no upright one
