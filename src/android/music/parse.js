@@ -14,6 +14,7 @@
  * @property {string} picture
  * @property {string | undefined} artistId
  * @property {string | undefined} albumId
+ * @property {string | undefined} album its name, when the line below the title has it
  * @property {string} number of a track in an album
  */
 
@@ -176,13 +177,15 @@ function parseItem(name, item) {
       // In an album this column is empty
       // "Song • Queen" in a search: the name is not always a link
       artist: (([first, second]) => second ?? first)(getText(others[0]).split(' • ')),
+      // On the page of an artist: title, artist, plays, album, without links
+      album: columns.length === 4 ? getText(columns[3]) : undefined,
       menu: item.menu
     }
   )
 }
 
 /** @returns {Song | Page | null} */
-function parseEntry(endpoint, { title, runs, picture, number = '', artist, menu }) {
+function parseEntry(endpoint, { title, runs, picture, number = '', artist, album, menu }) {
   const byline = parseByline(runs)
   if (endpoint?.watchEndpoint?.videoId) {
     const links = findAll(menu, ['browseEndpoint']).map(([, { browseId }]) => browseId)
@@ -194,6 +197,7 @@ function parseEntry(endpoint, { title, runs, picture, number = '', artist, menu 
       artist: byline.artistId ? byline.artist : artist ?? byline.artist,
       artistId: byline.artistId ?? links.find(isArtistId),
       albumId: byline.albumId ?? links.find(isAlbumId),
+      album: byline.album ?? album,
       picture,
       number
     }
@@ -221,6 +225,7 @@ function parseByline(runs = []) {
     artist: artists.map(run => run.text).join(', ') || (shown[0] ?? ''),
     artistId: artists.length > 0 ? idOf(artists[0]) : undefined,
     albumId: runs.map(idOf).find(isAlbumId),
+    album: runs.find(run => isAlbumId(idOf(run)))?.text,
     subtitle: shown.join(' • '),
     duration
   }

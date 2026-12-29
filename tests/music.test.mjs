@@ -4,6 +4,7 @@ import { test } from 'node:test'
 import { mainColor } from '../src/android/music/cover-color.js'
 import { parseMusicPage, parseQueue, resizePicture } from '../src/android/music/parse.js'
 import { nextIndex, shuffleAfter, swipeStep, unshuffle, withoutKnown } from '../src/android/music/queue.js'
+import { findSong, listsWithSong, ownSongs } from '../src/android/music/search-order.js'
 import { musicPage, musicQueue, musicSearch } from './offline/music.mjs'
 
 test('home: shelves of playlists, and the moods', () => {
@@ -48,6 +49,37 @@ test('search: the best answer first, everything in one list', () => {
   assert.deepEqual([best.title, best.artist, best.duration], ['queen', 'Artist 1', '5:55'])
   assert.deepEqual([artist.isArtist, album.browseId], [true, 'MPREb_1'])
   assert.deepEqual([song.artist, song.albumId], ['Artist 2', 'MPREb_2'])
+})
+
+test('order of a search: the artist, then the album and the playlists with the song', async () => {
+  const [{ items }] = parseMusicPage(musicSearch({ query: 'Song 1 (Official Video)' })).shelves
+  const found = findSong('song 1', items)
+  assert.deepEqual([found.song, found.artist], [items[0], items[1]])
+
+  const asked = []
+  const lists = await Array.fromAsync(listsWithSong(found, items, async (browseId) => {
+    asked.push(browseId)
+    return parseMusicPage(musicPage({ browseId }))
+  }))
+  // The album is known from the search, "Song 41" in the playlist "Live" is another song
+  assert.deepEqual(lists.map(({ title }) => title), ['Album 1', 'Greatest hits'])
+  assert.deepEqual(asked, ['UCartist1', 'VLPLlive', 'VLPLhits'])
+})
+
+test('order of a search: the artist alone, and what has no artist, stay as they are', () => {
+  const artist = { type: 'page', isArtist: true, browseId: 'UC1', title: 'Queen' }
+  const song = { type: 'song', videoId: '1', title: 'Bohemian Rhapsody', artist: 'Queen' }
+  assert.equal(findSong('queen', [artist, song]), null)
+  assert.equal(findSong('queen bohemian rhapsody', [artist, song]).song, song)
+  assert.equal(findSong('bohemian', [song]), null)
+  assert.equal(findSong('nothing', []), null)
+})
+
+test('search in the own playlists', () => {
+  const songs = [{ title: 'Ёлка', artist: 'Queen' }, { title: 'Феникс', artist: 'BEARWOLF' }]
+  assert.deepEqual(ownSongs('феникс', songs), [songs[1]])
+  assert.deepEqual(ownSongs('queen елк', songs), [songs[0]])
+  assert.deepEqual(ownSongs('!', songs), [])
 })
 
 test('mix: songs with artist and length', () => {

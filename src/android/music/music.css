@@ -96,6 +96,11 @@
   padding-inline: 16px;
 }
 
+/* A picture, two lines of a title and one below */
+.cardRow.filling {
+  min-block-size: 228px;
+}
+
 .cardGrid {
   display: grid;
   gap: 16px;

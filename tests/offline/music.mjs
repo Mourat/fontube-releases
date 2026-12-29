@@ -53,7 +53,7 @@ export function musicPage({ browseId = '', params, continuation }) {
     return twoColumns(
       header(301, `Playlist ${browseId.slice(8) || 'all'}`, null, ['Playlist', ' • ', '2026'], ['24 songs', ' • ', '2 hours']),
       sections([{ musicPlaylistShelfRenderer: { contents: [
-        ...range(20, 41).map(song),
+        ...range(20, browseId === 'VLPLhits' ? 1 : 41).map(song),
         { continuationItemRenderer: { continuationEndpoint: { continuationCommand: { token: `more:${browseId}` } } } }
       ] } }])
     )
@@ -62,7 +62,8 @@ export function musicPage({ browseId = '', params, continuation }) {
   if (browseId.startsWith('UC')) {
     return oneColumn(sections([
       { musicShelfRenderer: { title: text('Top songs'), contents: range(5).map(song), bottomText: text('Show all'), bottomEndpoint: page('VLOLAKall') } },
-      shelf('Albums', range(8).map(album), 'MPADUCartist')
+      shelf('Albums', range(8).map(album), 'MPADUCartist'),
+      shelf('Playlists by the artist', [['Live', 'VLPLlive'], ['Greatest hits', 'VLPLhits']].map(([title, id], i) => card(310 + i, title, ['Playlist'], page(id))))
     ]), { header: { musicImmersiveHeaderRenderer: {
       title: text(`Artist ${browseId.slice(8)}`),
       thumbnail: picture(400),

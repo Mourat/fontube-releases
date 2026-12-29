@@ -129,7 +129,8 @@
           {{ t('YouDesk.Show all') }}
         </RouterLink>
       </div>
-      <div :class="shelf.isRow ? (isSongs(shelf) ? 'songColumns' : 'cardRow') : hasCards(shelf) ? 'cardGrid' : 'rowList'">
+      <!-- The cards that come later must not move the results below -->
+      <div :class="[shelf.isRow ? (isSongs(shelf) ? 'songColumns' : 'cardRow') : hasCards(shelf) ? 'cardGrid' : 'rowList', { filling: shelf.isFilling }]">
         <MusicItem
           v-for="(item, number) in shelf.items"
           :key="number"
@@ -183,6 +184,7 @@ import { getMorePage, getMusicPage, searchMore, searchMusic } from './api'
 import { resizePicture } from './parse'
 import { playList, playMix, playSongs } from './player'
 import { loadPlaylistsOnce, songsOf as songsOfPlaylist } from './playlists'
+import { findSong, listsWithSong, ownSongs } from './search-order'
 
 const HOME = 'FEmusic_home'
 
@@ -237,6 +239,7 @@ async function load() {
     page.value = answer
     shelves.value = answer.shelves
     continuation.value = answer.continuation
+    if (props.query && !props.kind) { orderSearch(current) }
   } catch (reason) {
     console.error(reason)
     if (current === run) { error.value = offline.network.online ? `${t('YouDesk.YouTube Music does not answer')}: ${reason.message}` : t('YouDesk.No internet') }
@@ -244,6 +247,45 @@ async function load() {
   if (current === run) { isLoading.value = false }
 }
 watch(props, load, { immediate: true })
+
+/** @param {number} current */
+async function orderSearch(current) {
+  const [all, ...others] = shelves.value
+  const shelf = (title, items, more) => ({ title, strapline: '', items, isRow: false, more: null, ...more })
+  const own = ownSongs(props.query, [...new Map(Object.values(offline.playlists).flatMap(songsOfPlaylist).map(song => [song.videoId, song])).values()])
+  const ownShelf = own.length > 0 ? [shelf(t('YouDesk.In your playlists'), own)] : []
+  const found = all ? findSong(props.query, all.items) : null
+  if (!found) {
+    if (own.length > 0) { shelves.value = [...ownShelf, ...all ? [{ ...all, title: t('YouDesk.Search results') }] : [], ...others] }
+    return
+  }
+
+  const { artist } = found
+  const lists = shelf(t('YouDesk.Lists with the song'), [], { isRow: true, isFilling: true })
+  shelves.value = [
+    ...ownShelf,
+    shelf(t('YouDesk.Artist'), [artist]),
+    lists,
+    { ...all, title: t('YouDesk.Search results'), items: all.items.filter(item => item !== artist) },
+    ...others
+  ]
+  const replace = (shelfNow, change) => { shelves.value = shelves.value.map(one => one.title === shelfNow.title ? { ...one, ...change } : one) }
+  const items = []
+  try {
+    for await (const list of listsWithSong(found, all.items, getMusicPage)) {
+      if (current !== run) { return }
+      items.push(list)
+      replace(lists, { items: [...items] })
+    }
+    if (!artist.picture) {
+      const { header } = await getMusicPage(artist.browseId)
+      if (current === run && header) { replace({ title: t('YouDesk.Artist') }, { items: [{ ...artist, picture: header.picture }] }) }
+    }
+  } catch (reason) {
+    console.warn('The lists with the song did not come', reason)
+  }
+  if (current === run) { shelves.value = shelves.value.filter(one => one.title !== lists.title || items.length > 0) }
+}
 
 const isHome = computed(() => !props.id && !props.query && !props.params)
 const isSignedIn = computed(() => store.getters.getSignedIn)
@@ -297,7 +339,7 @@ const chips = computed(() => {
 
 /** @param {import('./parse').Shelf} shelf */
 const songsOf = (shelf) => shelf.items.filter(({ type }) => type === 'song')
-const isSongs = (shelf) => songsOf(shelf).length === shelf.items.length && !shelf.items[0].picture.includes('i.ytimg.com')
+const isSongs = (shelf) => shelf.items.length > 0 && songsOf(shelf).length === shelf.items.length && !shelf.items[0].picture.includes('i.ytimg.com')
 const hasCards = (shelf) => props.id !== '' && !shelf.isRow && songsOf(shelf).length === 0
 /** The list of an album or a playlist, or the best songs of an artist */
 const songShelf = computed(() => shelves.value.find(shelf => !shelf.isRow) ?? { items: [] })
