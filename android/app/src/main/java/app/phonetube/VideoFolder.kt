@@ -133,7 +133,7 @@ class VideoFolder : DocumentsProvider() {
 
     override fun openDocument(documentId: String, mode: String, signal: CancellationSignal?): ParcelFileDescriptor {
         if (mode != "r" || documentId !in videos()) throw FileNotFoundException(documentId)
-        Dubbing.prepare(context!!, documentId)
+        // The Russian track is not started here: Android kills an app that works hard and is open only for its folder
         return ParcelFileDescriptor.open(join(context!!, documentId, signal), ParcelFileDescriptor.MODE_READ_ONLY)
     }
 }
