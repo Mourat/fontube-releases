@@ -21,10 +21,16 @@ import android.media.session.MediaSession
 import android.media.session.PlaybackState
 import android.net.wifi.WifiManager
 import android.os.Build
+import android.os.Bundle
 import android.os.PowerManager
+import android.os.SystemClock
 import androidx.core.content.ContextCompat
 import org.json.JSONObject
 import kotlin.concurrent.thread
+
+private const val BACK = "back"
+private const val FORWARD = "forward"
+private const val SKIP = 10.0
 
 /** Keeps the app alive while a video plays, and shows it on the lock screen and in the notifications. */
 class PlaybackService : Service() {
@@ -32,6 +38,8 @@ class PlaybackService : Service() {
         /** From the buttons of Android to the page: the action and the second for "seekto" */
         var onAction: ((String, Double) -> Unit)? = null
         private var state: JSONObject? = null
+        /** When the position in the state was right */
+        private var stateTime = 0L
         private var running: PlaybackService? = null
 
         /** A TV plays, and the volume in the state is that of the TV */
@@ -48,6 +56,7 @@ class PlaybackService : Service() {
         /** @param newState as src/android/media.js sends it, null when no video is open */
         fun show(context: Context, newState: JSONObject?) {
             state = newState
+            stateTime = SystemClock.elapsedRealtime()
             val service = running
             when {
                 newState == null -> service?.end()
@@ -89,6 +98,7 @@ class PlaybackService : Service() {
                 override fun onSkipToNext() = send("nexttrack")
                 override fun onSkipToPrevious() = send("previoustrack")
                 override fun onSeekTo(position: Long) = send("seekto", position / 1000.0)
+                override fun onCustomAction(action: String, extras: Bundle?) = skip(action)
             })
             setSessionActivity(PendingIntent.getActivity(this@PlaybackService, 0, Intent(this@PlaybackService, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
             isActive = true
@@ -105,8 +115,25 @@ class PlaybackService : Service() {
 
     private fun send(action: String, seconds: Double = 0.0) { onAction?.invoke(action, seconds) }
 
+    /** The second that plays now: the page sends it only when it changes by itself */
+    private fun position(s: JSONObject): Double {
+        val passed = if (s.optBoolean("playing")) (SystemClock.elapsedRealtime() - stateTime) / 1000.0 * s.optDouble("speed", 1.0) else 0.0
+        return s.optDouble("position", 0.0) + passed
+    }
+
+    private fun skip(action: String) {
+        val s = state ?: return
+        if (!s.has("duration")) return
+        val target = (position(s) + if (action == BACK) -SKIP else SKIP).coerceIn(0.0, s.getDouble("duration"))
+        // At once, so that the next press counts from here
+        s.put("position", target)
+        stateTime = SystemClock.elapsedRealtime()
+        send("seekto", target)
+        update()
+    }
+
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        intent?.action?.let(::send)
+        intent?.action?.let { if (it == BACK || it == FORWARD) skip(it) else send(it) }
         update()
         if (state == null) end()
         return START_NOT_STICKY
@@ -134,23 +161,29 @@ class PlaybackService : Service() {
         if ("seekto" in actions && s.has("duration")) allowed = allowed or PlaybackState.ACTION_SEEK_TO
         if ("nexttrack" in actions) allowed = allowed or PlaybackState.ACTION_SKIP_TO_NEXT
         if ("previoustrack" in actions) allowed = allowed or PlaybackState.ACTION_SKIP_TO_PREVIOUS
+        // Android gives the swipes over its player to no app, so there are two buttons
+        val skips = if (allowed and PlaybackState.ACTION_SEEK_TO != 0L && "stopcast" !in actions) listOf(
+            Triple(BACK, R.drawable.ic_replay_10, R.string.back_10), Triple(FORWARD, R.drawable.ic_forward_10, R.string.forward_10)
+        ) else emptyList()
         session.setPlaybackState(PlaybackState.Builder().setActions(allowed).setState(
             if (playing) PlaybackState.STATE_PLAYING else PlaybackState.STATE_PAUSED,
-            (s.optDouble("position", 0.0) * 1000).toLong(), if (playing) s.optDouble("speed", 1.0).toFloat() else 0f
-        ).build())
+            (position(s) * 1000).toLong(), if (playing) s.optDouble("speed", 1.0).toFloat() else 0f
+        ).apply { skips.forEach { (action, icon, label) -> addCustomAction(action, getString(label), icon) } }.build())
 
-        val buttons = listOfNotNull(
+        // Since Android 13 the player takes the buttons from the session, before that from here
+        val main = listOfNotNull(
             if ("previoustrack" in actions) button("previoustrack", android.R.drawable.ic_media_previous, R.string.previous) else null,
             if (playing) button("pause", android.R.drawable.ic_media_pause, R.string.pause) else button("play", android.R.drawable.ic_media_play, R.string.play),
             if ("nexttrack" in actions) button("nexttrack", android.R.drawable.ic_media_next, R.string.next) else null,
             if ("stopcast" in actions) button("stopcast", android.R.drawable.ic_menu_close_clear_cancel, R.string.stop_casting) else null
         )
+        val buttons = main + skips.map { (action, icon, label) -> button(action, icon, label) }
         val notification = Notification.Builder(this, "playback")
             .setSmallIcon(R.drawable.ic_notification).setLargeIcon(picture)
             .setContentTitle(s.optString("title")).setContentText(s.optString("artist"))
             .setContentIntent(session.controller.sessionActivity).setOngoing(playing)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
-            .setStyle(Notification.MediaStyle().setMediaSession(session.sessionToken).setShowActionsInCompactView(*buttons.indices.take(3).toIntArray()))
+            .setStyle(Notification.MediaStyle().setMediaSession(session.sessionToken).setShowActionsInCompactView(*main.indices.take(3).toIntArray()))
             .apply { buttons.forEach(::addAction) }.build()
 
         if (Build.VERSION.SDK_INT >= 29) startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)

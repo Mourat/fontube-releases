@@ -77,7 +77,25 @@
           @clear="clearLastSuggestionQuery"
           @remove="removeSearchHistoryEntryInDbAndCache"
         />
+        <button
+          v-if="isAndroid && route.path.startsWith('/music')"
+          class="listenOpen navButton"
+          type="button"
+          :aria-label="t('YouDesk.Recognise song')"
+          @click="openListening"
+        >
+          <FontAwesomeIcon
+            class="navIcon"
+            :icon="['fas', 'microphone']"
+          />
+        </button>
       </div>
+      <component
+        :is="ListenSheet"
+        v-if="isListening"
+        @close="isListening = false"
+        @found="searchHeard"
+      />
     </div>
     <AccountMenu class="side end" />
   </nav>
@@ -104,6 +122,7 @@ const { t } = useI18n()
 
 const isAndroid = process.env.IS_ANDROID
 const tv = process.env.IS_ANDROID ? require('../../../android/cast') : null
+const ListenSheet = process.env.IS_ANDROID ? require('../../../android/music/ListenSheet.vue').default : null
 const route = useRoute()
 const router = useRouter()
 
@@ -189,6 +208,20 @@ const searchInput = useTemplateRef('searchInput')
 
 /** @type {import('vue').ComputedRef<any>} */
 const searchSettings = computed(() => store.getters.getSearchSettings)
+
+const isListening = ref(false)
+
+function openListening() {
+  // The keyboard would lie over the sheet
+  searchInput.value.blur()
+  isListening.value = true
+}
+
+/** @param {string} text the song that was recognised */
+function searchHeard(text) {
+  isListening.value = false
+  goToSearch(text, {})
+}
 
 /**
  * @param {string} queryText

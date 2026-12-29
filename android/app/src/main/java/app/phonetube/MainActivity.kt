@@ -10,6 +10,7 @@ import android.content.res.Configuration
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.util.Base64
 import android.util.Rational
 import android.view.KeyEvent
@@ -53,6 +54,9 @@ class MainActivity : Activity() {
     private lateinit var offline: Offline
     /** The search for TVs that waits for the answer to Android's question */
     private var search: Int? = null
+    private val microphone = Microphone()
+    /** The message that waits for the permission */
+    private var hearing: Int? = null
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -122,6 +126,7 @@ class MainActivity : Activity() {
         offline.stop()
         turning.disable()
         page.destroy()
+        microphone.stop()
         requests.shutdownNow()
         super.onDestroy()
     }
@@ -165,6 +170,13 @@ class MainActivity : Activity() {
             "offlineLoad" -> inBackground(id) { offline.load(message.getString("file"), message.getString("url")) }
             "offlineFolder" -> inBackground(id) { VideoFolder.open(this) }
             "offlineRemove" -> inBackground(id) { message.getJSONArray("files").let { files -> offline.remove(List(files.length(), files::getString)) } }
+            "listen" -> if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) startListening(id) else {
+                hearing = id
+                requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), 3)
+            }
+            "heard" -> inBackground(id) { microphone.read(message.getInt("seconds")) }
+            "listenEnd" -> microphone.stop()
+            "linkSettings" -> openLinkSettings()
             "castFind" -> findTvs(id)
             "castLink" -> inBackground(id) { cast.link(message.getString("code")) }
             "castConnect" -> inBackground(id) {
@@ -218,7 +230,13 @@ class MainActivity : Activity() {
     override fun onRequestPermissionsResult(code: Int, names: Array<out String>, results: IntArray) {
         super.onRequestPermissionsResult(code, names, results)
         if (code == 2) search?.let { id -> inBackground(id, ::findBoth) }.also { search = null }
+        if (code == 3) hearing?.let { id ->
+            if (results.firstOrNull() == PackageManager.PERMISSION_GRANTED) startListening(id) else answer(id, Result.success(false))
+        }.also { hearing = null }
     }
+
+    /** Answers false when the user does not allow the microphone */
+    private fun startListening(id: Int) = inBackground(id) { microphone.start(); true }
 
     // #endregion
     // #region Screen
@@ -366,6 +384,13 @@ class MainActivity : Activity() {
         Intent.ACTION_VIEW -> intent.dataString
         Intent.ACTION_SEND -> intent.getStringExtra(Intent.EXTRA_TEXT)?.let { Regex("""https://\S+""").find(it)?.value }
         else -> null
+    }
+
+    /** Only the user may let an app open the links of a site that is not its own */
+    private fun openLinkSettings() {
+        val app = Uri.fromParts("package", packageName, null)
+        if (Build.VERSION.SDK_INT >= 31 && runCatching { startActivity(Intent(Settings.ACTION_APP_OPEN_BY_DEFAULT_SETTINGS, app)) }.isSuccess) return
+        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, app))
     }
 
     private fun openOutside(url: Uri) {

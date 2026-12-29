@@ -168,6 +168,17 @@ body {
   position: static;
 }
 
+#app .topNav .searchContainer:has(.listenOpen) {
+  align-items: center;
+  display: flex;
+  padding-block-start: 0;
+  padding-inline-end: 0;
+}
+
+#app .topNav .searchContainer:has(.listenOpen) .searchInput {
+  flex: 1;
+}
+
 #app .topNav .ft-input-component.search .ft-input {
   background-color: var(--tonal-color);
   block-size: 32px;

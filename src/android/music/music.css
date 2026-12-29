@@ -856,3 +856,35 @@
 }
 
 /* #endregion */
+
+/* #region The song around */
+
+.listenSheet {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-block: 24px 16px;
+  text-align: center;
+}
+
+.listenButton {
+  background-color: var(--primary-color);
+  block-size: 88px;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 32px;
+  inline-size: 88px;
+}
+
+.listenButton.listening {
+  animation: listening 1.4s ease-out infinite;
+}
+
+@keyframes listening {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary-color) 45%, transparent); }
+  to { box-shadow: 0 0 0 28px transparent; }
+}
+
+/* #endregion */

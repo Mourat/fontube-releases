@@ -44,6 +44,12 @@
         />
       </div>
     </div>
+    <FtFlexBox v-if="isAndroid">
+      <FtButton
+        :label="t('YouDesk.Open YouTube links here')"
+        @click="openLinkSettings"
+      />
+    </FtFlexBox>
     <div class="switchGrid">
       <FtSelect
         :placeholder="t('Settings.General Settings.Preferred API Backend.Preferred API Backend')"
@@ -183,6 +189,8 @@ const currentInvidiousInstanceInputRef = useTemplateRef('currentInvidiousInstanc
 const USING_ELECTRON = !!process.env.IS_ELECTRON
 const SUPPORTS_LOCAL_API = !!process.env.SUPPORTS_LOCAL_API
 const IS_MAC = process.platform === 'darwin'
+const isAndroid = process.env.IS_ANDROID
+const openLinkSettings = () => require('../../../android/bridge').send('linkSettings')
 
 const { t } = useI18n()
 const router = useRouter()
