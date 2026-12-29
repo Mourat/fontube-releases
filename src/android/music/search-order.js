@@ -1,5 +1,5 @@
 /**
- * The order of a search (owner's wish): the artist of the song, the lists that have it, then everything else.
+ * The order of a search (owner's wish): the song itself, its artist, the lists that have it, then everything else.
  * This file has no imports, so that the tests can use it without a build.
  */
 
@@ -16,6 +16,9 @@ function words(text) {
 /** @param {string} text @param {string} part */
 const has = (text, part) => words(part).trim() !== '' && words(text).includes(words(part))
 
+/** @param {import('./parse').Song} a @param {import('./parse').Song} b */
+export const isSameSong = (a, b) => a.videoId === b.videoId || (words(a.title) === words(b.title) && words(a.artist) === words(b.artist))
+
 /**
  * The song that was searched for, and its artist
  * @param {string} query
@@ -26,10 +29,12 @@ export function findSong(query, items) {
   const [first] = items
   const songs = items.filter(({ type }) => type === 'song')
   // "Queen Bohemian Rhapsody" may have the artist as the best answer, and "Queen" alone asks for no song
-  const song = first?.type === 'song'
+  const best = first?.type === 'song'
     ? first
     : first?.isArtist && songs.find(({ title }) => has(query, title) && words(title) !== words(first.title))
-  if (!song) { return null }
+  if (!best) { return null }
+  // The track with its cover rather than the video of the same song
+  const song = songs.find(other => isSameSong(other, best) && !other.picture.includes('i.ytimg.com')) ?? best
 
   const id = song.artistId ?? songs.find(({ artist, artistId }) => artistId && words(artist) === words(song.artist))?.artistId
   const artist = items.find(({ isArtist, browseId, title }) => isArtist && (id ? browseId === id : words(title) === words(song.artist)))

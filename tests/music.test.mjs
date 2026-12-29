@@ -68,10 +68,13 @@ test('order of a search: the artist, then the album and the playlists with the s
 
 test('order of a search: the artist alone, and what has no artist, stay as they are', () => {
   const artist = { type: 'page', isArtist: true, browseId: 'UC1', title: 'Queen' }
-  const song = { type: 'song', videoId: '1', title: 'Bohemian Rhapsody', artist: 'Queen' }
+  const song = { type: 'song', videoId: '1', title: 'Bohemian Rhapsody', artist: 'Queen', picture: 'https://yt3.googleusercontent.com/1' }
   assert.equal(findSong('queen', [artist, song]), null)
   assert.equal(findSong('queen bohemian rhapsody', [artist, song]).song, song)
   assert.equal(findSong('bohemian', [song]), null)
+  // The track with a cover wins over the video
+  const video = { ...song, videoId: '2', title: 'Bohemian Rhapsody (Official Video)', picture: 'https://i.ytimg.com/vi/2/hq.jpg' }
+  assert.equal(findSong('bohemian', [video, artist, song]).song, song)
   assert.equal(findSong('nothing', []), null)
 })
 

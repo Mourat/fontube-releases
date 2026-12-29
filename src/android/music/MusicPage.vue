@@ -184,7 +184,7 @@ import { getMorePage, getMusicPage, searchMore, searchMusic } from './api'
 import { resizePicture } from './parse'
 import { playList, playMix, playSongs } from './player'
 import { loadPlaylistsOnce, songsOf as songsOfPlaylist } from './playlists'
-import { findSong, listsWithSong, ownSongs } from './search-order'
+import { findSong, isSameSong, listsWithSong, ownSongs } from './search-order'
 
 const HOME = 'FEmusic_home'
 
@@ -260,13 +260,15 @@ async function orderSearch(current) {
     return
   }
 
-  const { artist } = found
+  const { song, artist } = found
+  const isOwn = own.some(other => isSameSong(other, song))
   const lists = shelf(t('YouDesk.Lists with the song'), [], { isRow: true, isFilling: true })
   shelves.value = [
     ...ownShelf,
+    ...isOwn ? [] : [shelf(t('YouDesk.Best match'), [song])],
     shelf(t('YouDesk.Artist'), [artist]),
     lists,
-    { ...all, title: t('YouDesk.Search results'), items: all.items.filter(item => item !== artist) },
+    { ...all, title: t('YouDesk.Search results'), items: all.items.filter(item => item !== artist && (isOwn || item !== song)) },
     ...others
   ]
   const replace = (shelfNow, change) => { shelves.value = shelves.value.map(one => one.title === shelfNow.title ? { ...one, ...change } : one) }
