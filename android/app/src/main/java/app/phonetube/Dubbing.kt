@@ -1,0 +1,231 @@
+package app.phonetube
+
+import android.content.Context
+import android.media.MediaCodec
+import android.media.MediaCodecInfo
+import android.media.MediaExtractor
+import android.media.MediaFormat
+import android.media.MediaMuxer
+import android.os.CancellationSignal
+import android.util.Log
+import java.io.Closeable
+import java.io.File
+import java.nio.ByteOrder
+import java.util.concurrent.Executors
+
+/**
+ * Other players know no voice beside a video, only tracks of sound. So the Russian voice and the quiet original become one
+ * more track, as in a dubbed film. It is made once, some three minutes for an hour of video.
+ */
+object Dubbing {
+    /** As the player of the app has it: `voiceOverOriginalVolume` in the settings */
+    private const val ORIGINAL = 0.15f
+    private const val BITRATE = 128_000
+    private const val WAIT = 10_000L
+    private val later = Executors.newSingleThreadExecutor()
+
+    private fun file(context: Context, id: String) = Offline.file(context, "video-$id.russian.m4a")
+
+    /** After the voice was loaded, so that nobody has to wait for it in the file manager */
+    fun prepare(context: Context, id: String) = later.execute {
+        runCatching { track(context, id, null) }.onFailure { Log.w("PhoneTube", "No Russian track for $id", it) }
+    }
+
+    /** @return the track, null for a video without a voice */
+    @Synchronized
+    fun track(context: Context, id: String, signal: CancellationSignal?): File? {
+        val voice = Offline.file(context, "video-$id.mp3")
+        val track = file(context, id)
+        if (!voice.exists()) return null
+        if (track.exists() && track.lastModified() >= voice.lastModified()) return track
+
+        val unfinished = File(context.cacheDir, "${track.name}.part")
+        try {
+            mix(Offline.file(context, "video-$id.sound.mp4"), voice, unfinished, signal)
+            // The user may have removed the video meanwhile
+            return if (voice.exists() && unfinished.renameTo(track)) track else null
+        } finally {
+            unfinished.delete()
+        }
+    }
+
+    private fun mix(original: File, voice: File, into: File, signal: CancellationSignal?) {
+        Sound(original).use { sound ->
+            Sound(voice).use { speech ->
+                // The first piece tells the real rate, the file may name half of it
+                var piece = sound.read() ?: error("The original has no sound")
+                Track(into, sound.rate, sound.channels).use { track ->
+                    val russian = Resampled(speech, sound.rate)
+                    while (true) {
+                        signal?.throwIfCanceled()
+                        for (i in piece.indices step sound.channels) {
+                            val spoken = russian.next()
+                            for (j in i until minOf(i + sound.channels, piece.size)) {
+                                piece[j] = (piece[j] * ORIGINAL + spoken).toInt().coerceIn(-32768, 32767).toShort()
+                            }
+                        }
+                        track.write(piece)
+                        piece = sound.read() ?: break
+                    }
+                    track.finish()
+                }
+            }
+        }
+    }
+
+    /** The sound of a file, decoded piece by piece */
+    private class Sound(file: File) : Closeable {
+        private val source = MediaExtractor()
+        private val decoder: MediaCodec
+        private val info = MediaCodec.BufferInfo()
+        private var isFed = false
+        private var isOver = false
+        var rate: Int
+            private set
+        var channels: Int
+            private set
+
+        init {
+            source.setDataSource(file.path)
+            source.selectTrack(0)
+            val format = source.getTrackFormat(0)
+            rate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
+            channels = format.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+            decoder = MediaCodec.createDecoderByType(format.getString(MediaFormat.KEY_MIME)!!)
+            decoder.configure(format, null, null, 0)
+            decoder.start()
+        }
+
+        /** @return the samples of all channels in turn, null at the end */
+        fun read(): ShortArray? {
+            while (!isOver) {
+                // All that it takes, so that it never waits for the next one
+                while (!isFed) {
+                    val input = decoder.dequeueInputBuffer(0)
+                    if (input < 0) break
+                    val size = source.readSampleData(decoder.getInputBuffer(input)!!, 0)
+                    isFed = size < 0
+                    decoder.queueInputBuffer(input, 0, maxOf(size, 0), maxOf(source.sampleTime, 0), if (isFed) MediaCodec.BUFFER_FLAG_END_OF_STREAM else 0)
+                    source.advance()
+                }
+                val output = decoder.dequeueOutputBuffer(info, WAIT)
+                if (output == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                    rate = decoder.outputFormat.getInteger(MediaFormat.KEY_SAMPLE_RATE)
+                    channels = decoder.outputFormat.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+                } else if (output >= 0) {
+                    val samples = ShortArray(info.size / 2)
+                    // From the offset to the limit
+                    decoder.getOutputBuffer(output)!!.order(ByteOrder.nativeOrder()).asShortBuffer().get(samples)
+                    decoder.releaseOutputBuffer(output, false)
+                    isOver = info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0
+                    if (samples.isNotEmpty()) return samples
+                }
+            }
+            return null
+        }
+
+        override fun close() {
+            decoder.release()
+            source.release()
+        }
+    }
+
+    /** A voice as one channel in another rate, silent after its end */
+    private class Resampled(private val sound: Sound, private val rate: Int) {
+        private var piece: ShortArray? = ShortArray(0)
+        private var place = 0
+        private var before = 0f
+        private var after = 0f
+        private var position = 1.0
+
+        // shortcut: straight lines between the samples, a real filter when a voice sounds harsh
+        fun next(): Float {
+            while (position >= 1) {
+                before = after
+                after = read()
+                position--
+            }
+            val sample = before + (after - before) * position.toFloat()
+            position += sound.rate.toDouble() / rate
+            return sample
+        }
+
+        private fun read(): Float {
+            if (place >= (piece ?: return 0f).size) {
+                piece = sound.read()
+                place = 0
+            }
+            val samples = piece ?: return 0f
+            var sum = 0f
+            val end = minOf(place + sound.channels, samples.size)
+            for (i in place until end) sum += samples[i]
+            val count = end - place
+            place = end
+            return sum / count
+        }
+    }
+
+    /** An AAC file with one track */
+    private class Track(file: File, private val rate: Int, private val channels: Int) : Closeable {
+        private val muxer = MediaMuxer(file.path, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
+        private val encoder = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC)
+        private val info = MediaCodec.BufferInfo()
+        private var track = -1
+        private var written = 0L
+
+        init {
+            encoder.configure(MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, rate, channels).apply {
+                setInteger(MediaFormat.KEY_BIT_RATE, BITRATE)
+                setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.CodecProfileLevel.AACObjectLC)
+            }, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+            encoder.start()
+        }
+
+        fun write(samples: ShortArray) {
+            var from = 0
+            while (from < samples.size) {
+                val input = encoder.dequeueInputBuffer(0)
+                if (input < 0) { drain(WAIT); continue }
+                val buffer = encoder.getInputBuffer(input)!!.order(ByteOrder.nativeOrder()).asShortBuffer()
+                val count = minOf(buffer.remaining() / channels * channels, samples.size - from)
+                buffer.put(samples, from, count)
+                encoder.queueInputBuffer(input, 0, count * 2, written * 1_000_000 / rate, 0)
+                written += count / channels
+                from += count
+                drain(0)
+            }
+        }
+
+        fun finish() {
+            var input = encoder.dequeueInputBuffer(0)
+            while (input < 0) { drain(WAIT); input = encoder.dequeueInputBuffer(0) }
+            encoder.queueInputBuffer(input, 0, 0, written * 1_000_000 / rate, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
+            while (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM == 0) drain(WAIT)
+            muxer.stop()
+        }
+
+        /** Writes what the encoder has ready */
+        private fun drain(wait: Long) {
+            while (true) {
+                val output = encoder.dequeueOutputBuffer(info, wait)
+                if (output == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                    track = muxer.addTrack(encoder.outputFormat)
+                    muxer.start()
+                } else if (output >= 0) {
+                    // The muxer has the description of the sound from the format
+                    if (info.size > 0 && info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG == 0) {
+                        muxer.writeSampleData(track, encoder.getOutputBuffer(output)!!, info)
+                    }
+                    encoder.releaseOutputBuffer(output, false)
+                    if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) return
+                } else return
+            }
+        }
+
+        override fun close() {
+            encoder.release()
+            // It complains when nothing was written, and would hide the real error
+            runCatching { muxer.release() }
+        }
+    }
+}

@@ -9,6 +9,7 @@ import android.database.MatrixCursor
 import android.graphics.Point
 import android.media.MediaCodec
 import android.media.MediaExtractor
+import android.media.MediaFormat
 import android.media.MediaMuxer
 import android.os.CancellationSignal
 import android.os.ParcelFileDescriptor
@@ -16,14 +17,16 @@ import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import android.provider.DocumentsContract.Root
 import android.provider.DocumentsProvider
+import android.util.Log
 import org.json.JSONObject
 import java.io.File
 import java.io.FileNotFoundException
+import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 
 /**
  * Shows the saved videos as a folder in the file manager of Android. They stay in the storage of the app, and only reading is
- * possible: PhoneTube keeps the list. Picture and sound are apart there, so they are joined when somebody opens a video.
+ * possible: PhoneTube keeps the list. Picture and sound are apart there, so they are joined when somebody opens a video. A voice-over is a track of its own.
  */
 class VideoFolder : DocumentsProvider() {
     companion object {
@@ -91,7 +94,7 @@ class VideoFolder : DocumentsProvider() {
     private fun MatrixCursor.addVideo(id: String, video: JSONObject) {
         val title = video.optString("title").replace(Regex("""[\\/:*?"<>|\p{Cntrl}]"""), " ").trim().take(120).ifEmpty { id }
         newRow().add(Document.COLUMN_DOCUMENT_ID, id).add(Document.COLUMN_DISPLAY_NAME, "$title.mp4")
-            .add(Document.COLUMN_MIME_TYPE, "video/mp4").add(Document.COLUMN_SIZE, video.optLong("size"))
+            .add(Document.COLUMN_MIME_TYPE, "video/mp4").add(Document.COLUMN_SIZE, listOf("video.mp4", "sound.mp4", "russian.m4a").sumOf { part(id, it).length() })
             .add(Document.COLUMN_LAST_MODIFIED, part(id, "video.mp4").lastModified())
             .add(Document.COLUMN_FLAGS, if (part(id, "jpg").exists()) Document.FLAG_SUPPORTS_THUMBNAIL else 0)
     }
@@ -104,10 +107,52 @@ class VideoFolder : DocumentsProvider() {
         return ParcelFileDescriptor.open(join(documentId, signal), ParcelFileDescriptor.MODE_READ_ONLY)
     }
 
+    /**
+     * The muxer turns every track on, and some players then play both sounds at once. So the sounds become a group of which one
+     * is played, and only the first is on. Places in the header of a track ("tkhd"): ISO/IEC 14496-12, 8.3.2.
+     */
+    private fun markMainSound(video: File) = RandomAccessFile(video, "rw").use { file ->
+        /** Begin and end of each */
+        fun boxes(from: Long, to: Long, name: String): List<Pair<Long, Long>> {
+            val found = mutableListOf<Pair<Long, Long>>()
+            var at = from
+            while (at < to) {
+                file.seek(at)
+                val short = file.readInt().toLong() and 0xffffffffL
+                val type = ByteArray(4).also(file::readFully).decodeToString()
+                // 1: the size follows the name
+                val size = if (short == 1L) file.readLong() else short
+                check(size >= 8) { "Not a box" }
+                if (type == name) found += at to at + size
+                at += size
+            }
+            return found
+        }
+
+        val (moov, end) = boxes(0, file.length(), "moov").single()
+        boxes(moov + 8, end, "trak").drop(1).forEachIndexed { i, (track, trackEnd) ->
+            val header = boxes(track + 8, trackEnd, "tkhd").single().first
+            file.seek(header + 8)
+            val isLong = file.readByte() == 1.toByte()
+            // 1: on, 2: part of the film
+            file.write(byteArrayOf(0, 0, if (i == 0) 3 else 2))
+            file.seek(header + if (isLong) 54 else 42)
+            file.writeShort(1)
+        }
+    }
+
     /** Only the last one is kept: it takes as much space as the video. A reader that has the old one open can finish */
     @Synchronized
     private fun join(id: String, signal: CancellationSignal?): File {
-        val parts = listOf(part(id, "video.mp4"), part(id, "sound.mp4"))
+        val russian = try {
+            Dubbing.track(context!!, id, signal)
+        } catch (error: Exception) {
+            signal?.throwIfCanceled()
+            Log.w("PhoneTube", "No Russian track for $id", error)
+            null
+        }
+        // Russian first: a player without a choice of tracks takes that one
+        val parts = listOfNotNull(part(id, "video.mp4"), russian, part(id, "sound.mp4"))
         val joined = File(joinedFolder(context!!), "$id.mp4")
         if (joined.exists() && parts.all { it.lastModified() <= joined.lastModified() }) return joined
 
@@ -119,7 +164,7 @@ class VideoFolder : DocumentsProvider() {
             val tracks = sources.mapIndexed { i, source ->
                 source.setDataSource(parts[i].path)
                 source.selectTrack(0)
-                muxer.addTrack(source.getTrackFormat(0))
+                muxer.addTrack(source.getTrackFormat(0).apply { if (parts[i] == russian) setString(MediaFormat.KEY_LANGUAGE, "rus") })
             }
             muxer.start()
             // Far more than the largest picture of a 4K video takes
@@ -135,6 +180,7 @@ class VideoFolder : DocumentsProvider() {
                 source.advance()
             }
             muxer.stop()
+            if (russian != null) markMainSound(unfinished)
         } catch (error: Exception) {
             unfinished.delete()
             // The only failure that the file manager expects

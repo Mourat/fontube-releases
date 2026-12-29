@@ -186,6 +186,8 @@ async function loadVoice(item) {
         item.extras = [...new Set([...item.extras ?? [], 'voice'])]
         item.isVoiceLive = isLive
         keepList()
+        // For other players, see Dubbing.kt
+        send('offlineDub', { video: item.id })
       }
     })
     item.voiceState = result === 'ready' ? undefined : result

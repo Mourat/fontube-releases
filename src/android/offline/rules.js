@@ -39,11 +39,11 @@ export const withoutMark = (title) => isMusicTitle(title) ? title.slice(MARK.len
 /** One video can be kept as a video and as a song @param {Pick<Item, 'id' | 'kind'>} item */
 export const keyOf = ({ kind, id }) => `${kind}-${id}`
 
-/** @param {Pick<Item, 'id' | 'kind'>} item @param {'video' | 'sound' | 'picture' | 'author' | 'voice'} part */
-export const fileOf = (item, part) => `${keyOf(item)}.${{ video: 'video.mp4', sound: 'sound.mp4', picture: 'jpg', author: 'author.jpg', voice: 'mp3' }[part]}`
+/** @param {Pick<Item, 'id' | 'kind'>} item @param {'video' | 'sound' | 'picture' | 'author' | 'voice' | 'russian'} part */
+export const fileOf = (item, part) => `${keyOf(item)}.${{ video: 'video.mp4', sound: 'sound.mp4', picture: 'jpg', author: 'author.jpg', voice: 'mp3', russian: 'russian.m4a' }[part]}`
 
 /** @param {Pick<Item, 'id' | 'kind'>} item */
-export const filesOf = (item) => ['video', 'sound', 'picture', 'author', 'voice'].map(part => fileOf(item, part))
+export const filesOf = (item) => ['video', 'sound', 'picture', 'author', 'voice', 'russian'].map(part => fileOf(item, part))
 
 /** The files that belong to nothing that is ready @param {string[]} files @param {Item[]} items */
 export function findOrphans(files, items) {
