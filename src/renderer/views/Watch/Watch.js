@@ -356,6 +356,12 @@ export default defineComponent({
         !this.isHiddenVideo(this.forbiddenTitles, this.channelsHiddenIdSet, video)
       )
     },
+    endScreenVideos: function () {
+      if (this.hideRecommendedVideos) { return [] }
+
+      return this.recommendedVideos.filter(video => video.videoId && !video.isUpcoming && !video.premiere &&
+        !this.isHiddenVideo(this.forbiddenTitles, this.channelsHiddenIdSet, video)).slice(0, 12)
+    },
     startTimeSeconds: function () {
       if (this.isLoading || this.isLive) {
         return null

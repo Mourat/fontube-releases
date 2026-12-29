@@ -1137,7 +1137,7 @@ body {
 /* ::after is as large as the page of the video, and would take the touches of the page below */
 .watchLayer.mini::before,
 .watchLayer.mini::after,
-#app .mini :is(.infoArea, .sidebarArea, .shaka-controls-container, .shaka-text-container, .skippedSegmentsWrapper) {
+#app .mini :is(.infoArea, .sidebarArea, .shaka-controls-container, .shaka-text-container, .skippedSegmentsWrapper, .endScreen) {
   display: none;
 }
 
@@ -1225,7 +1225,7 @@ body {
 }
 
 /* Android shows the whole app in its small window: only the picture is left */
-.pictureInPicture #app :is(.topNav, .sideNav, .infoArea, .sidebarArea, .shaka-controls-container, .miniControls, .shortsPanel, .shortsNavigation),
+.pictureInPicture #app :is(.topNav, .sideNav, .infoArea, .sidebarArea, .shaka-controls-container, .endScreen, .miniControls, .shortsPanel, .shortsNavigation),
 .pictureInPicture #app .app:has(.watchLayer) > .routerView {
   display: none !important;
 }

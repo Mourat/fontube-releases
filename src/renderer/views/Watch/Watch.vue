@@ -74,6 +74,7 @@
           :can-translate="canTranslate"
           :current-playback-rate="currentPlaybackRate"
           :delay-load-until-unix="adEndTimeUnixMs"
+          :next-videos="endScreenVideos"
           class="videoPlayer"
           @error="handlePlayerError"
           @loaded="handleVideoLoaded"
