@@ -1282,6 +1282,8 @@ YouDesk:
   Waits for internet: "No internet. The downloads go on when it is back."
   No downloads: "Nothing here yet. Press \"Download\" below a video, and it will play without the internet."
   No file manager: "This phone has no app that can open the folder"
+  Preparing file: "Preparing the video for other players, the folder opens soon"
+  Russian track: "Making the Russian sound track"
   Remove from downloads: "Remove from the phone"
   Cancel download: "Cancel the download"
   Saved with voice: "The voice-over by Yandex is kept with the video. If there is no translation yet, the app orders one."

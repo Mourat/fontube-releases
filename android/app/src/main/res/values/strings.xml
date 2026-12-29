@@ -12,4 +12,5 @@
     <string name="channel_saving">Saving for offline</string>
     <string name="channel_translating">Waiting for a translation</string>
     <string name="channel_translated">Finished translations</string>
+    <string name="russian_track_waiting">The Russian sound track is still being made. Until then the videos open with the original sound.</string>
 </resources>

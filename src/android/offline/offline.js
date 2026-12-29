@@ -65,6 +65,8 @@ export const ready = (async () => {
   canKeep = true
   const orphans = findOrphans(Object.keys(sizes), items.value)
   if (orphans.length > 0) { await ask('offlineRemove', { files: orphans }) }
+  // Those that the app did not finish the last time
+  items.value.filter(item => item.extras?.includes('voice') && !sizes[fileOf(item, 'russian')]).forEach(dub)
 })().catch(error => console.error('The saved videos could not be read', error))
 
 /** After the settings are there */
@@ -103,8 +105,8 @@ async function work() {
     await save(item)
     if (offline.isRefused) { break }
   }
-  send('saving', {})
   isWorking = false
+  endNotice()
 }
 
 /** @param {Item} item */
@@ -159,6 +161,20 @@ function handleError(item, error) {
   if (error instanceof SourceError || item.tries >= TRIES) { Object.assign(item, { state: 'failed', error: error.message }) }
 }
 
+let dubs = 0
+/** The Russian track for other players, see Dubbing.kt. Without the notice Android may stop the app in the middle @param {Item} item */
+async function dub(item) {
+  dubs++
+  send('saving', { title: i18n.global.t('YouDesk.Russian track'), text: item.title })
+  await ask('offlineDub', { video: item.id }).catch(error => console.error('No Russian track', item.id, error))
+  dubs--
+  endNotice()
+}
+
+function endNotice() {
+  if (!isWorking && dubs === 0) { send('saving', {}) }
+}
+
 /** The videos whose voice is on its way @type {Set<string>} */
 const voices = new Set()
 
@@ -186,8 +202,7 @@ async function loadVoice(item) {
         item.extras = [...new Set([...item.extras ?? [], 'voice'])]
         item.isVoiceLive = isLive
         keepList()
-        // For other players, see Dubbing.kt
-        send('offlineDub', { video: item.id })
+        dub(item)
       }
     })
     item.voiceState = result === 'ready' ? undefined : result

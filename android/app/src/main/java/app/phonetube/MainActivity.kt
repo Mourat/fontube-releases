@@ -168,8 +168,11 @@ class MainActivity : Activity() {
             "offlineList" -> inBackground(id) { offline.writeList(message.getString("list")) }
             "offlineAppend" -> inBackground(id) { offline.append(message.getString("file"), message.getString("data")) }
             "offlineLoad" -> inBackground(id) { offline.load(message.getString("file"), message.getString("url")) }
-            "offlineDub" -> Dubbing.prepare(applicationContext, message.getString("video"))
-            "offlineFolder" -> inBackground(id) { VideoFolder.open(this) }
+            "offlineDub" -> Dubbing.prepare(applicationContext, message.getString("video")) { runOnUiThread { answer(id, Result.success(null)) } }
+            "offlineFolder" -> inBackground(id) {
+                VideoFolder.prepare(applicationContext, message.getString("video"))
+                VideoFolder.open(this)
+            }
             "offlineRemove" -> inBackground(id) { message.getJSONArray("files").let { files -> offline.remove(List(files.length(), files::getString)) } }
             "listen" -> if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) startListening(id) else {
                 hearing = id

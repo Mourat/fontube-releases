@@ -6,16 +6,18 @@ import android.media.MediaCodecInfo
 import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.media.MediaMuxer
-import android.os.CancellationSignal
 import android.util.Log
 import java.io.Closeable
 import java.io.File
 import java.nio.ByteOrder
+import java.util.Collections
+import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.Executors
+import kotlin.concurrent.thread
 
 /**
  * Other players know no voice beside a video, only tracks of sound. So the Russian voice and the quiet original become one
- * more track, as in a dubbed film. It is made once, some three minutes for an hour of video.
+ * more track, as in a dubbed film. It is made once, in the background.
  */
 object Dubbing {
     /** As the player of the app has it: `voiceOverOriginalVolume` in the settings */
@@ -24,32 +26,42 @@ object Dubbing {
     private const val WAIT = 10_000L
     private val later = Executors.newSingleThreadExecutor()
 
-    private fun file(context: Context, id: String) = Offline.file(context, "video-$id.russian.m4a")
+    /** Videos that got no track, until the next start of the app */
+    private val failed = Collections.synchronizedSet(mutableSetOf<String>())
 
-    /** After the voice was loaded, so that nobody has to wait for it in the file manager */
-    fun prepare(context: Context, id: String) = later.execute {
-        runCatching { track(context, id, null) }.onFailure { Log.w("PhoneTube", "No Russian track for $id", it) }
+    private fun voice(context: Context, id: String) = Offline.file(context, "video-$id.mp3")
+
+    /** @return the track, null when there is none or not yet. Never waits: a player that opens a video stands still meanwhile */
+    fun ready(context: Context, id: String): File? = Offline.file(context, "video-$id.russian.m4a")
+        .takeIf { it.exists() && it.lastModified() >= voice(context, id).lastModified() }
+
+    fun isExpected(context: Context, id: String) = voice(context, id).exists() && ready(context, id) == null && id !in failed
+
+    /** @param then in the same background thread, also without a track */
+    fun prepare(context: Context, id: String, then: () -> Unit = {}) = later.execute {
+        if (isExpected(context, id)) {
+            runCatching { make(context, id) }.onFailure {
+                Log.w("PhoneTube", "No Russian track for $id", it)
+                failed += id
+            }
+            VideoFolder.tellOfChange(context)
+        }
+        runCatching(then).onFailure { Log.w("PhoneTube", "Nothing ready for the folder: $id", it) }
     }
 
-    /** @return the track, null for a video without a voice */
-    @Synchronized
-    fun track(context: Context, id: String, signal: CancellationSignal?): File? {
-        val voice = Offline.file(context, "video-$id.mp3")
-        val track = file(context, id)
-        if (!voice.exists()) return null
-        if (track.exists() && track.lastModified() >= voice.lastModified()) return track
-
+    private fun make(context: Context, id: String) {
+        val track = Offline.file(context, "video-$id.russian.m4a")
         val unfinished = File(context.cacheDir, "${track.name}.part")
         try {
-            mix(Offline.file(context, "video-$id.sound.mp4"), voice, unfinished, signal)
+            mix(Offline.file(context, "video-$id.sound.mp4"), voice(context, id), unfinished)
             // The user may have removed the video meanwhile
-            return if (voice.exists() && unfinished.renameTo(track)) track else null
+            check(!voice(context, id).exists() || unfinished.renameTo(track)) { "The track was not kept" }
         } finally {
             unfinished.delete()
         }
     }
 
-    private fun mix(original: File, voice: File, into: File, signal: CancellationSignal?) {
+    private fun mix(original: File, voice: File, into: File) {
         Sound(original).use { sound ->
             Sound(voice).use { speech ->
                 // The first piece tells the real rate, the file may name half of it
@@ -57,7 +69,6 @@ object Dubbing {
                 Track(into, sound.rate, sound.channels).use { track ->
                     val russian = Resampled(speech, sound.rate)
                     while (true) {
-                        signal?.throwIfCanceled()
                         for (i in piece.indices step sound.channels) {
                             val spoken = russian.next()
                             for (j in i until minOf(i + sound.channels, piece.size)) {
@@ -96,8 +107,21 @@ object Dubbing {
             decoder.start()
         }
 
+        // Each sound has a thread: a call of MediaCodec mostly waits, and one after another they take three times as long
+        private val pieces = ArrayBlockingQueue<Result<ShortArray?>>(64)
+        private val worker = thread(name = "Dubbing") {
+            try {
+                do {
+                    val piece = runCatching(::decode)
+                    pieces.put(piece)
+                } while (piece.getOrNull() != null)
+            } catch (_: InterruptedException) { /* closed before its end */ }
+        }
+
         /** @return the samples of all channels in turn, null at the end */
-        fun read(): ShortArray? {
+        fun read(): ShortArray? = pieces.take().getOrThrow()
+
+        private fun decode(): ShortArray? {
             while (!isOver) {
                 // All that it takes, so that it never waits for the next one
                 while (!isFed) {
@@ -125,6 +149,8 @@ object Dubbing {
         }
 
         override fun close() {
+            worker.interrupt()
+            worker.join()
             decoder.release()
             source.release()
         }
@@ -205,9 +231,12 @@ object Dubbing {
         }
 
         /** Writes what the encoder has ready */
-        private fun drain(wait: Long) {
+        private fun drain(firstWait: Long) {
+            var wait = firstWait
             while (true) {
                 val output = encoder.dequeueOutputBuffer(info, wait)
+                // Waiting for one more each time made it several times slower
+                wait = 0
                 if (output == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
                     track = muxer.addTrack(encoder.outputFormat)
                     muxer.start()
