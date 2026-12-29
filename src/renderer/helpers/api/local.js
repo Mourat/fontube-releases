@@ -2,7 +2,7 @@ import { ClientType, Constants, Innertube, Misc, Mixins, Parser, Platform, Playe
 import Autolinker from 'autolinker'
 import { parseLooseJSON } from 'bgutils-js/utils'
 
-import { forgetSession, getKeptSession, keepSession } from './kept-session'
+import { askWithSession, keepSession } from './kept-session'
 import { SEARCH_CHAR_LIMIT } from '../../../constants'
 import { PlayerCache } from './PlayerCache'
 import {
@@ -631,23 +631,13 @@ function createWatchNextRequestBody(videoId) {
  * }>}
  */
 export async function getLocalVideoInfo(id) {
-  const kept = process.env.IS_ANDROID && getKeptSession()
-  if (kept) {
-    try {
-      const video = await requestVideoInfo(id, kept)
-      if (video.info.playability_status.status === 'LOGIN_REQUIRED') { forgetSession() }
-      return video
-    } catch (error) {
-      console.warn('The kept session does not work any more', error)
-      forgetSession()
-    }
-  }
+  if (process.env.IS_ANDROID) { return await askWithSession(session => requestVideoInfo(id, session)) }
   return await requestVideoInfo(id)
 }
 
 /**
  * @param {string} id
- * @param {ReturnType<typeof getKeptSession>} [session]
+ * @param {object | null} [session] from `kept-session.js`
  * @returns {ReturnType<typeof getLocalVideoInfo>}
  */
 async function requestVideoInfo(id, session) {

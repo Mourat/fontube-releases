@@ -20,6 +20,8 @@ const STEP_WAIT = 500
 const FEW = 3
 /** Each is a request, and an address that sends many is blocked */
 const FAILURES = 3
+/** In milliseconds, before each new try when YouTube refuses. It often does so for a moment only, after many songs in a short time */
+const REFUSED_WAITS = [5000, 15_000]
 
 /** @typedef {import('./parse').Song} Song */
 
@@ -56,6 +58,8 @@ let rest = null
 let failures = 0
 /** The song that was loaded once more after an error */
 let retried = null
+/** In a row. Only a song that plays ends a real block, so then each song is asked for once */
+let refusals = 0
 /** Belongs to one list: the answers for an earlier one are dropped */
 let list = 0
 
@@ -71,7 +75,7 @@ async function open(index, position = 0, wait = 0) {
   const { videoId } = song.value
   try {
     if (!await playSound(videoId, position, wait)) { return }
-    failures = 0
+    failures = refusals = 0
   } catch (error) {
     if (song.value?.videoId === videoId) { handleError(error) }
     return
@@ -97,6 +101,11 @@ function handleError(error) {
     return
   }
 
+  if (error.isBlocked && refusals < REFUSED_WAITS.length) {
+    open(music.index, music.position, REFUSED_WAITS[refusals++])
+    return
+  }
+
   closeSound()
   music.isLoading = music.isPlaying = false
   if (error.isBlocked) {
@@ -106,6 +115,12 @@ function handleError(error) {
   } else {
     showToast(`${t('YouDesk.Song does not play')}: ${error.message}`)
   }
+}
+
+/** A song that the user chooses has all its tries again */
+function resetTries() {
+  retried = null
+  if (refusals < REFUSED_WAITS.length) { refusals = 0 }
 }
 
 /** @param {Song[]} songs */
@@ -141,7 +156,7 @@ export function playSongs(songs, { index = 0, title = '', isShuffled = false, re
   list++
   rest = more
   failures = 0
-  retried = null
+  resetTries()
   original = [...songs]
   music.title = title
   music.isShuffled = isShuffled
@@ -192,13 +207,13 @@ export function togglePlay() {
 
 /** @param {number} index */
 export function playAt(index) {
-  retried = null
+  resetTries()
   open(index)
 }
 
 /** One song on or back: a user who looks for a song passes over several @param {number} index */
 function step(index) {
-  retried = null
+  resetTries()
   open(index, 0, STEP_WAIT)
 }
 

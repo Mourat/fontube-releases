@@ -2,6 +2,7 @@ import { ref } from 'vue'
 
 import store from '../store/index'
 import { invidiousGetVideoInformation } from './api/invidious'
+import { isRefused } from './api/kept-session'
 import { getLocalVideoInfo } from './api/local'
 import { getPreloadedShort, preloadShort } from './api/shorts'
 
@@ -26,8 +27,8 @@ export async function loadPreview(id) {
   if (!getPreloadedShort(id)) { preloadShort(id, getLocalVideoInfo) }
   const { info, adEndTimeUnixMs = 0 } = await getPreloadedShort(id)
 
-  const { status, reason } = info.playability_status
-  if (status === 'LOGIN_REQUIRED' && /bot|sign in$/i.test(reason)) { refusedUntil = Date.now() + 60 * 60 * 1000 }
+  const { status } = info.playability_status
+  if (isRefused(info.playability_status)) { refusedUntil = Date.now() + 60 * 60 * 1000 }
   if (status !== 'OK' || info.basic_info.is_live) { return null }
 
   // The only format with picture and sound in one file, 360p

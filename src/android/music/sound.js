@@ -8,6 +8,7 @@ import { computed, markRaw } from 'vue'
 
 import store from '../../renderer/store/index'
 import { convertInvidiousToLocalFormat, generateInvidiousDashManifestLocally, invidiousGetVideoInformation } from '../../renderer/helpers/api/invidious'
+import { isRefused } from '../../renderer/helpers/api/kept-session'
 import { getLocalVideoInfo } from '../../renderer/helpers/api/local'
 import { getSabrData, getSabrFormats, hasSabr } from '../../renderer/helpers/player/sabr-start'
 import { buildFormatId, createMediaSegmentIndex, MANIFEST_TYPE_SABR } from '../../renderer/helpers/player/SabrManifestParser'
@@ -17,7 +18,7 @@ import { loudnessGain, setGain } from '../../renderer/helpers/player/sound'
 /** YouTube's addresses live for six hours */
 const KEPT_TIME = 3600_000
 
-/** YouTube does not give this song. `isBlocked`: it gives nothing at all to this address */
+/** YouTube does not give this song. `isBlocked`: it gives nothing at all now, to this session or to this address */
 export class SongError extends Error {
   constructor(message, isBlocked) {
     super(message)
@@ -54,7 +55,7 @@ async function loadSound(id) {
 
   const { info, poToken, clientInfo } = await getLocalVideoInfo(id)
   const { status, reason } = info.playability_status
-  if (status !== 'OK' || !hasSabr(info)) { throw new SongError(reason ?? status, status === 'LOGIN_REQUIRED') }
+  if (status !== 'OK' || !hasSabr(info)) { throw new SongError(reason ?? status, isRefused(info.playability_status)) }
 
   const { duration, formats } = getSabrFormats(info)
   const sounds = formats.filter(({ width, isDrc, isVoiceBoost }) => !width && !isDrc && !isVoiceBoost)
