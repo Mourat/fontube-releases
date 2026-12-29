@@ -8,6 +8,15 @@
         <button
           class="listItem songAction"
           type="button"
+          @click="choose(openInPlayer)"
+        >
+          {{ t('YouDesk.Open in player') }}
+        </button>
+      </li>
+      <li v-if="item.kind === 'video' && item.state === 'done'">
+        <button
+          class="listItem songAction"
+          type="button"
           @click="choose(showFolder)"
         >
           {{ t('YouDesk.Show in folder') }}
@@ -63,9 +72,14 @@ const props = defineProps({
 const emit = defineEmits(['close'])
 const { t } = useI18n()
 
+/** @param {import('./rules').Item} item */
+async function openInPlayer({ id }) {
+  if (!await ask('offlinePlay', { video: id })) { showToast(t('YouDesk.No player')) }
+}
+
 /** Android can open a folder, but not mark a file in it */
 async function showFolder() {
-  if (!await ask('offlineFolder', { video: props.item.id })) { showToast(t('YouDesk.No file manager')) }
+  if (!await ask('offlineFolder')) { showToast(t('YouDesk.No file manager')) }
 }
 
 /** @param {(item: import('./rules').Item) => void} act */

@@ -168,13 +168,14 @@ class MainActivity : Activity() {
             "offlineList" -> inBackground(id) { offline.writeList(message.getString("list")) }
             "offlineAppend" -> inBackground(id) { offline.append(message.getString("file"), message.getString("data")) }
             "offlineLoad" -> inBackground(id) { offline.load(message.getString("file"), message.getString("url")) }
-            "offlineDub" -> message.getString("video").let { video ->
-                Dubbing.prepare(applicationContext, video, message.optDouble("seconds", 0.0), { runOnUiThread { tell("dub", JSONObject().put("video", video).put("percent", it)) } }) {
-                    val isReady = Dubbing.ready(this, video) != null
+            "offlineFilm" -> message.getString("video").let { video ->
+                Dubbing.prepare(applicationContext, video, message.optDouble("seconds", 0.0), { runOnUiThread { tell("film", JSONObject().put("video", video).put("percent", it)) } }) {
+                    val isReady = Dubbing.isReady(this, video)
                     runOnUiThread { answer(id, Result.success(isReady)) }
                 }
             }
-            "offlineFolder" -> answer(id, runCatching { VideoFolder.show(applicationContext, message.getString("video")) })
+            "offlineFolder" -> answer(id, runCatching { VideoFolder.open(this) })
+            "offlinePlay" -> answer(id, runCatching { VideoFolder.play(this, message.getString("video")) })
             "offlineRemove" -> inBackground(id) { message.getJSONArray("files").let { files -> offline.remove(List(files.length(), files::getString)) } }
             "listen" -> if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) startListening(id) else {
                 hearing = id

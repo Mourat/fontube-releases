@@ -36,8 +36,8 @@ export const offline = reactive({
   isRefused: false,
   /** Part of the present file */
   progress: 0,
-  /** The Russian tracks for other players by the id of the video: ready in percent, or -1 when it did not work @type {Record<string, number>} */
-  dubs: {}
+  /** The files for other players by the id of the video: ready in percent, or -1 when it did not work @type {Record<string, number>} */
+  films: {}
 })
 
 const items = computed(() => Object.values(offline.items))
@@ -57,7 +57,7 @@ export function keepList() {
 }
 
 export const ready = (async () => {
-  const { list, sizes, network } = await ask('offlineRead')
+  const { list, sizes, films, network } = await ask('offlineRead')
   offline.network = network
   if (list) {
     const kept = JSON.parse(list)
@@ -68,8 +68,8 @@ export const ready = (async () => {
   const orphans = findOrphans(Object.keys(sizes), items.value)
   if (orphans.length > 0) { await ask('offlineRemove', { files: orphans }) }
   // Those that the app did not finish the last time
-  items.value.filter(item => item.extras?.includes('voice')).forEach(item => {
-    if (sizes[fileOf(item, 'russian')]) { offline.dubs[item.id] = 100 } else { dub(item) }
+  items.value.filter(({ kind, state }) => kind === 'video' && state === 'done').forEach(item => {
+    if (films.includes(item.id)) { offline.films[item.id] = 100 } else { makeFilm(item) }
   })
 })().catch(error => console.error('The saved videos could not be read', error))
 
@@ -142,6 +142,7 @@ async function save(item) {
     if (isStopped) { throw new Error('Stopped') }
     Object.assign(item, saved, { state: 'done', error: undefined, tries: undefined })
     refusals = 0
+    if (item.kind === 'video') { makeFilm(item) }
     if (needsVoice(item)) { loadVoice(item) }
   } catch (error) {
     item.state = 'waiting'
@@ -165,32 +166,32 @@ function handleError(item, error) {
   if (error instanceof SourceError || item.tries >= TRIES) { Object.assign(item, { state: 'failed', error: error.message }) }
 }
 
-let dubs = 0
-/** The Russian track for other players, see Dubbing.kt. Without the notice Android may stop the app in the middle @param {Item} item */
-async function dub(item) {
-  dubs++
-  offline.dubs[item.id] = 0
-  tellDub(item)
-  const isReady = await ask('offlineDub', { video: item.id, seconds: item.duration }).catch(error => console.error('No Russian track', item.id, error))
-  offline.dubs[item.id] = isReady ? 100 : -1
-  dubs--
+let films = 0
+/** The file for other players, with the Russian track when there is a voice: Film.kt, Dubbing.kt @param {Item} item */
+async function makeFilm(item) {
+  films++
+  offline.films[item.id] = 0
+  tellFilm(item)
+  const isReady = await ask('offlineFilm', { video: item.id, seconds: item.duration }).catch(error => console.error('No file for other players', item.id, error))
+  offline.films[item.id] = isReady ? 100 : -1
+  films--
   endNotice()
 }
 
-/** @param {Item} item */
-function tellDub(item) {
+/** The track takes minutes, and without the notice Android may stop the app meanwhile @param {Item} item */
+function tellFilm(item) {
   // A download has the notice for itself
-  if (!isWorking) { send('saving', { title: i18n.global.t('YouDesk.Russian track'), text: item.title, progress: offline.dubs[item.id] }) }
+  if (!isWorking && item.extras?.includes('voice')) { send('saving', { title: i18n.global.t('YouDesk.Russian track'), text: item.title, progress: offline.films[item.id] }) }
 }
 
-listen('dub', ({ video, percent }) => {
-  offline.dubs[video] = percent
+listen('film', ({ video, percent }) => {
+  offline.films[video] = percent
   const item = getSaved('video', video)
-  if (item) { tellDub(item) }
+  if (item) { tellFilm(item) }
 })
 
 function endNotice() {
-  if (!isWorking && dubs === 0) { send('saving', {}) }
+  if (!isWorking && films === 0) { send('saving', {}) }
 }
 
 /** The videos whose voice is on its way @type {Set<string>} */
@@ -220,7 +221,7 @@ async function loadVoice(item) {
         item.extras = [...new Set([...item.extras ?? [], 'voice'])]
         item.isVoiceLive = isLive
         keepList()
-        dub(item)
+        makeFilm(item)
       }
     })
     item.voiceState = result === 'ready' ? undefined : result

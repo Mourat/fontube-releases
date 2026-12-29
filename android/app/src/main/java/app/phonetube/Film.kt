@@ -1,67 +1,133 @@
 package app.phonetube
 
-import android.os.CancellationSignal
 import java.io.ByteArrayOutputStream
 import java.io.Closeable
 import java.io.DataOutputStream
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
+import java.io.RandomAccessFile
 import java.nio.Buffer
 import java.nio.ByteBuffer
 import java.nio.channels.FileChannel
 
 /**
- * Joins a picture and its sounds into one mp4 (ISO/IEC 14496-12). MediaMuxer does it too, but one frame after another: an hour of
- * video took a minute, and the player stood still. Here the frames are copied in large pieces, only the tables are new.
+ * Makes the file of a saved video one that every player can open (ISO/IEC 14496-12), without a second copy of the picture.
+ * The file begins with START, which hides the video as it was loaded: to other players it is only data ("mdat"), the app itself
+ * reads it from `video()` on. finish() puts the sounds and one table of all frames ("moov") behind it. It only adds to the file,
+ * so that a player that has it open is not disturbed.
  * Reads what a download brings (fragments, "moof") and what MediaMuxer writes for a sound (tables, "stbl"), each with one track.
  */
 object Film {
     /** Of the times that belong to the whole film */
     private const val SCALE = 1000L
+    private val TYPE = bytes { box("ftyp") { writeBytes("isom"); writeInt(0x200); writeBytes("isomiso2mp41mp42") } }
+    /** Its last 8 bytes are the size of the video with its header, 0 until all of it is there */
+    private val START = TYPE + bytes { writeInt(1); writeBytes("mdat"); writeLong(0) }
 
-    /** @param tracks the picture and then the sounds. Only the first sound is on: some players play all that are, at once */
-    fun join(tracks: List<File>, russian: File?, into: File, signal: CancellationSignal?) {
-        val sources = mutableListOf<Source>()
-        try {
-            tracks.forEach { sources += Source(it) }
-            // In the order of time, as a player reads them
-            val pieces = sources.flatMap { it.pieces }.sortedBy { it.start }
-            var size = 0L
-            pieces.forEach { it.place = size; size += it.size }
+    fun start(video: File) = video.writeBytes(START)
 
-            FileOutputStream(into).channel.use { out ->
-                val type = bytes { box("ftyp") { writeBytes("isom"); writeInt(0x200); writeBytes("isomiso2mp41mp42") } }
-                val head = { begin: Long -> bytes { movie(sources, tracks.indexOf(russian), begin) } }
-                // The places of the frames depend on the size of the tables, the size not on the places
-                val begin = type.size + head(0).size + 16L
-                out.writeAll(type + head(begin) + bytes { writeInt(1); writeBytes("mdat"); writeLong(size + 16) })
-                for (piece in pieces) {
-                    signal?.throwIfCanceled()
-                    var done = 0L
-                    while (done < piece.size) {
-                        val count = piece.file.transferTo(piece.offset + done, piece.size - done, out)
-                        check(count > 0) { "The file ends too early" }
-                        done += count
-                    }
-                }
+    /** Where the video as it was loaded begins and ends */
+    fun video(file: File): Pair<Long, Long> = RandomAccessFile(file, "r").use { it.video() ?: (0L to it.length()) }
+
+    /** @return null for a video that was saved before the files began with START */
+    private fun RandomAccessFile.video(): Pair<Long, Long>? {
+        val start = ByteArray(START.size)
+        if (length() < start.size) return null
+        seek(0); readFully(start)
+        val size = ByteBuffer.wrap(start).getLong(START.size - 8)
+        if (!start.copyOf(START.size - 8).contentEquals(START.copyOf(START.size - 8))) return null
+        return START.size.toLong() to if (size == 0L) length() else TYPE.size + size
+    }
+
+    /** Name, begin and end of the whole boxes */
+    private fun RandomAccessFile.boxes(from: Long): List<Triple<String, Long, Long>> {
+        val found = mutableListOf<Triple<String, Long, Long>>()
+        var at = from
+        while (at + 8 <= length()) {
+            seek(at)
+            val size = readInt().toLong() and 0xffffffffL
+            val name = ByteArray(4).also(::readFully).decodeToString()
+            if (size < 8 || at + size > length()) break
+            found += Triple(name, at, at + size)
+            at += size
+        }
+        return found
+    }
+
+    /** @return how many tracks other players see, 0 when the file is not finished */
+    fun tracks(video: File): Int = if (!video.exists()) 0 else RandomAccessFile(video, "r").use { file ->
+        val (name, from, to) = file.video()?.let { file.boxes(it.second).lastOrNull() } ?: return 0
+        if (name != "moov") return 0
+        val table = ByteArray((to - from).toInt())
+        file.seek(from); file.readFully(table)
+        Box("moov", ByteBuffer.wrap(table), 8).boxes().count { it.name == "trak" }
+    }
+
+    /** @param russian comes before the original: a player without a choice of tracks takes the first one */
+    @Synchronized
+    fun finish(video: File, sound: File, russian: File?) {
+        if (RandomAccessFile(video, "r").use { it.video() } == null) {
+            val changed = File(video.path + ".part")
+            FileOutputStream(changed).use { out -> out.write(START); FileInputStream(video).use { out.channel.append(it.channel) } }
+            check(changed.renameTo(video)) { "The video was not changed" }
+        }
+        RandomAccessFile(video, "rw").use { file ->
+            val (from, to) = file.video()!!
+            file.seek(START.size - 8L); file.writeLong(to - TYPE.size)
+            val known = file.boxes(to)
+            // The phone may have gone off in the middle
+            file.setLength(known.lastOrNull()?.third ?: to)
+            // The original sound is the first that comes behind the video, and stays
+            val soundAt = known.firstOrNull()?.second ?: file.add(sound)
+            // shortcut: the track of a former voice stays in the file unused, make the file anew when that takes too much space
+            val russianAt = russian?.let { file.add(it) }
+
+            val sources = mutableListOf<Source>()
+            try {
+                sources += Source(video, from, to)
+                if (russian != null) sources += Source(russian, shift = russianAt!! + 8)
+                sources += Source(sound, shift = soundAt + 8)
+                file.seek(file.length())
+                file.write(bytes { movie(sources, if (russian == null) -1 else 1) })
+            } finally {
+                sources.forEach(Closeable::close)
             }
-        } finally {
-            sources.forEach(Closeable::close)
+            file.fd.sync()
+            // Only now the former table is no longer one
+            known.filter { it.first == "moov" }.forEach { file.seek(it.second + 4); file.writeBytes("free") }
         }
     }
 
-    private fun DataOutputStream.movie(sources: List<Source>, russian: Int, begin: Long) = box("moov") {
+    /** A whole file as data at the end @return its place */
+    private fun RandomAccessFile.add(sound: File): Long {
+        val at = length()
+        seek(at)
+        writeInt((sound.length() + 8).toInt()); writeBytes("mdat")
+        FileInputStream(sound).use { channel.append(it.channel) }
+        return at
+    }
+
+    private fun FileChannel.append(from: FileChannel) {
+        var done = 0L
+        while (done < from.size()) {
+            val count = from.transferTo(done, from.size() - done, this)
+            check(count > 0) { "The file ends too early" }
+            done += count
+        }
+    }
+
+    private fun DataOutputStream.movie(sources: List<Source>, russian: Int) = box("moov") {
         box("mvhd") {
             writeInt(0); writeLong(0); writeInt(SCALE.toInt()); writeInt(sources.maxOf { it.milliseconds }.toInt())
             writeInt(0x10000); writeShort(0x100); write(ByteArray(10))
             for (value in intArrayOf(0x10000, 0, 0, 0, 0x10000, 0, 0, 0, 0x40000000)) writeInt(value)
             write(ByteArray(24)); writeInt(sources.size + 1)
         }
-        sources.forEachIndexed { i, source -> track(source, i, i == russian, begin) }
+        sources.forEachIndexed { i, source -> track(source, i, i == russian) }
     }
 
-    private fun DataOutputStream.track(source: Source, i: Int, isRussian: Boolean, begin: Long) = box("trak") {
+    private fun DataOutputStream.track(source: Source, i: Int, isRussian: Boolean) = box("trak") {
         val isSound = i > 0
         box("tkhd") {
             // 1: on, 2: part of the film
@@ -83,12 +149,12 @@ object Film {
             write(source.handler.all())
             box("minf") {
                 source.information.filter { it.name != "stbl" }.forEach { write(it.all()) }
-                box("stbl") { tables(source, begin) }
+                box("stbl") { tables(source) }
             }
         }
     }
 
-    private fun DataOutputStream.tables(source: Source, begin: Long) {
+    private fun DataOutputStream.tables(source: Source) {
         write(source.description.all())
         box("stts") { writeInt(0); runs(source.durations) }
         if (source.shifts.any { it != 0 }) box("ctts") {
@@ -102,7 +168,7 @@ object Film {
             writeInt(0); writeInt(changes.size)
             changes.forEach { writeInt(it + 1); writeInt(source.pieces[it].count); writeInt(1) }
         }
-        box("co64") { writeInt(0); writeInt(source.pieces.size); source.pieces.forEach { writeLong(begin + it.place) } }
+        box("co64") { writeInt(0); writeInt(source.pieces.size); source.pieces.forEach { writeLong(it.place) } }
     }
 
     /** Equal values that follow each other: their count and the value */
@@ -119,10 +185,8 @@ object Film {
         writeInt(content.size + 8); writeBytes(name); write(content)
     }
 
-    private fun FileChannel.writeAll(data: ByteArray) = ByteBuffer.wrap(data).let { while (it.hasRemaining()) write(it) }
-
-    /** Frames that lie together in a file. @property start in seconds @property place in the new file, from the begin of the frames */
-    private class Piece(val file: FileChannel, val offset: Long, val size: Long, val start: Double, val count: Int, var place: Long = 0)
+    /** Frames that lie together @property place in the finished file */
+    private class Piece(val place: Long, val count: Int)
 
     /** A list without an object for each of some hundred thousand frames */
     private class Numbers {
@@ -166,8 +230,8 @@ object Film {
 
     private fun ByteBuffer.unsigned(at: Int) = getInt(at).toLong() and 0xffffffffL
 
-    /** A file with one track */
-    private class Source(file: File) : Closeable {
+    /** One track, in a part of a file @param shift from the places in this file to those in the finished one */
+    private class Source(file: File, private val from: Long = 0, to: Long = file.length(), private val shift: Long = 0) : Closeable {
         private val channel = FileInputStream(file).channel
         private val movie: Box
         private val media: Box
@@ -193,11 +257,11 @@ object Film {
             try {
                 var found: Box? = null
                 val fragments = mutableListOf<Pair<Long, Box>>()
-                var at = 0L
-                while (at + 8 <= channel.size()) {
-                    val head = read(at, minOf(16, channel.size() - at).toInt())
-                    val size = when (val short = head.unsigned(0)) { 0L -> channel.size() - at; 1L -> head.getLong(8); else -> short }
-                    check(size >= 8 && at + size <= channel.size()) { "Not a whole mp4" }
+                var at = from
+                while (at + 8 <= to) {
+                    val head = read(at, minOf(16, to - at).toInt())
+                    val size = when (val short = head.unsigned(0)) { 0L -> to - at; 1L -> head.getLong(8); else -> short }
+                    check(size >= 8 && at + size <= to) { "Not a whole mp4" }
                     when (ByteArray(4) { head.get(4 + it) }.decodeToString()) {
                         "moov" -> found = Box("moov", read(at, size.toInt()), 8)
                         "moof" -> fragments += at to Box("moof", read(at, size.toInt()), 8)
@@ -245,7 +309,7 @@ object Film {
                 val head = part["tfhd"].body
                 val given = head.getInt(0)
                 var at = 8
-                val base = if (given and 1 != 0) head.getLong(at).also { at += 8 } else offset
+                val base = if (given and 1 != 0) (from + head.getLong(at)).also { at += 8 } else offset
                 if (given and 2 != 0) at += 4
                 for (i in 0..2) if (given and (8 shl i) != 0) { usual[i] = head.getInt(at); at += 4 }
 
@@ -262,7 +326,6 @@ object Film {
                     val read = { run.getInt(next).also { next += 4 } }
                     if (has and 1 != 0) place = base + read()
                     val first = if (has and 4 != 0) read() else null
-                    val start = length.toDouble() / scale
                     var total = 0L
                     for (i in 0 until count) {
                         val duration = if (has and 0x100 != 0) read() else usual[0]
@@ -272,7 +335,7 @@ object Film {
                         add(duration, size, if (has and 0x800 != 0) read() else 0, flags and 0x10000 == 0)
                         total += size
                     }
-                    if (count > 0) pieces += Piece(channel, place, total, start, count)
+                    if (count > 0) pieces += Piece(place + shift, count)
                     place += total
                 }
             }
@@ -292,15 +355,11 @@ object Film {
             for (i in 0 until places.getInt(4)) {
                 if (run + 1 < runs.getInt(4) && runs.getInt(8 + (run + 1) * 12) <= i + 1) run++
                 val count = runs.getInt(12 + run * 12)
-                val start = length.toDouble() / scale
-                var total = 0L
                 repeat(count) {
-                    val size = if (same != 0) same else lengths.getInt(12 + frame * 4)
-                    add(times.next(), size, 0, true)
-                    total += size
+                    add(times.next(), if (same != 0) same else lengths.getInt(12 + frame * 4), 0, true)
                     frame++
                 }
-                pieces += Piece(channel, if (isLong) places.getLong(8 + i * 8) else places.unsigned(8 + i * 4), total, start, count)
+                pieces += Piece(from + shift + if (isLong) places.getLong(8 + i * 8) else places.unsigned(8 + i * 4), count)
             }
         }
 

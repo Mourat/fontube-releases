@@ -14,11 +14,8 @@ import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import android.provider.DocumentsContract.Root
 import android.provider.DocumentsProvider
-import android.util.Log
 import org.json.JSONObject
-import java.io.File
 import java.io.FileNotFoundException
-import kotlin.concurrent.thread
 
 /**
  * Shows the saved videos as a folder in the file manager of Android. They stay in the storage of the app, and only reading is
@@ -37,26 +34,8 @@ class VideoFolder : DocumentsProvider() {
 
         private fun authority(context: Context) = "${context.packageName}.videos"
 
-        /** The folder says so meanwhile */
-        @Volatile private var isJoining = false
-
-        /**
-         * The file is made while the user looks for it: a player shows nothing while it waits, and so would the folder
-         * @return false when the phone has no file manager for it
-         */
-        fun show(context: Context, id: String): Boolean {
-            isJoining = true
-            thread {
-                runCatching { join(context, id, null) }.onFailure { Log.w("PhoneTube", "Nothing ready for the folder: $id", it) }
-                isJoining = false
-                tellOfChange(context)
-                // Once more when the Russian track is there
-                Dubbing.prepare(context, id) { join(context, id, null) }
-            }
-            return open(context)
-        }
-
-        private fun open(context: Context): Boolean = MANAGERS.any { manager ->
+        /** @return false when the phone has no file manager for it */
+        fun open(context: Context): Boolean = MANAGERS.any { manager ->
             val intent = Intent(Intent.ACTION_VIEW)
                 .setDataAndType(DocumentsContract.buildRootUri(authority(context), FOLDER), Root.MIME_TYPE_ITEM)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -64,37 +43,19 @@ class VideoFolder : DocumentsProvider() {
             try { context.startActivity(intent); true } catch (_: ActivityNotFoundException) { false }
         }
 
+        /** In the player that the user has chosen in Android @return false when the phone has none */
+        fun play(context: Context, id: String): Boolean {
+            val intent = Intent(Intent.ACTION_VIEW)
+                .setDataAndType(DocumentsContract.buildDocumentUri(authority(context), id), "video/mp4")
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+            return try { context.startActivity(intent); true } catch (_: ActivityNotFoundException) { false }
+        }
+
         /** The file manager keeps what it has read until it hears of a change */
         fun tellOfChange(context: Context) =
             context.contentResolver.notifyChange(DocumentsContract.buildChildDocumentsUri(authority(context), FOLDER), null)
 
-        private fun joinedFolder(context: Context) = File(context.cacheDir, "joined").apply { mkdirs() }
-
-        fun forgetJoined(context: Context, name: String) { File(joinedFolder(context), name).delete() }
-
         private fun part(context: Context, id: String, part: String) = Offline.file(context, "video-$id.$part")
-
-        /** Only the last one is kept: it takes as much space as the video. A reader that has the old one open can finish */
-        @Synchronized
-        private fun join(context: Context, id: String, signal: CancellationSignal?): File {
-            val russian = Dubbing.ready(context, id)
-            // Russian first: a player without a choice of tracks takes that one
-            val parts = listOfNotNull(part(context, id, "video.mp4"), russian, part(context, id, "sound.mp4"))
-            val joined = File(joinedFolder(context), "$id.mp4")
-            if (joined.exists() && parts.all { it.lastModified() <= joined.lastModified() }) return joined
-
-            joinedFolder(context).listFiles()?.forEach(File::delete)
-            val unfinished = File(joined.path + ".part")
-            try {
-                Film.join(parts, russian, unfinished, signal)
-            } catch (error: Exception) {
-                unfinished.delete()
-                // The only failure that the file manager expects
-                throw FileNotFoundException("$id was not joined: $error")
-            }
-            check(unfinished.renameTo(joined)) { "The joined video was not kept" }
-            return joined
-        }
     }
 
     override fun onCreate() = true
@@ -127,14 +88,8 @@ class VideoFolder : DocumentsProvider() {
         MatrixCursor(projection ?: COLUMNS).apply {
             val videos = videos()
             videos.forEach { (id, video) -> addVideo(id, video) }
-            val info = when {
-                isJoining -> R.string.file_waiting
-                videos.keys.any { Dubbing.isExpected(context!!, it) } -> R.string.russian_track_waiting
-                else -> null
-            }
-            extras = Bundle().apply {
-                putBoolean(DocumentsContract.EXTRA_LOADING, isJoining)
-                if (info != null) putString(DocumentsContract.EXTRA_INFO, context!!.getString(info))
+            if (videos.keys.any { Dubbing.isExpected(context!!, it) }) {
+                extras = Bundle().apply { putString(DocumentsContract.EXTRA_INFO, context!!.getString(R.string.russian_track_waiting)) }
             }
             setNotificationUri(context!!.contentResolver, DocumentsContract.buildChildDocumentsUri(authority(context!!), FOLDER))
         }
@@ -142,7 +97,7 @@ class VideoFolder : DocumentsProvider() {
     private fun MatrixCursor.addVideo(id: String, video: JSONObject) {
         val title = video.optString("title").replace(Regex("""[\\/:*?"<>|\p{Cntrl}]"""), " ").trim().take(120).ifEmpty { id }
         newRow().add(Document.COLUMN_DOCUMENT_ID, id).add(Document.COLUMN_DISPLAY_NAME, "$title.mp4")
-            .add(Document.COLUMN_MIME_TYPE, "video/mp4").add(Document.COLUMN_SIZE, listOf("video.mp4", "sound.mp4", "russian.m4a").sumOf { part(id, it).length() })
+            .add(Document.COLUMN_MIME_TYPE, "video/mp4").add(Document.COLUMN_SIZE, part(id, "video.mp4").length())
             .add(Document.COLUMN_LAST_MODIFIED, part(id, "video.mp4").lastModified())
             .add(Document.COLUMN_FLAGS, if (part(id, "jpg").exists()) Document.FLAG_SUPPORTS_THUMBNAIL else 0)
     }
@@ -153,6 +108,8 @@ class VideoFolder : DocumentsProvider() {
     override fun openDocument(documentId: String, mode: String, signal: CancellationSignal?): ParcelFileDescriptor {
         if (mode != "r" || documentId !in videos()) throw FileNotFoundException(documentId)
         // The Russian track is not started here: Android kills an app that works hard and is open only for its folder
-        return ParcelFileDescriptor.open(join(context!!, documentId, signal), ParcelFileDescriptor.MODE_READ_ONLY)
+        val video = part(documentId, "video.mp4")
+        if (Film.tracks(video) == 0) Film.finish(video, part(documentId, "sound.mp4"), null)
+        return ParcelFileDescriptor.open(video, ParcelFileDescriptor.MODE_READ_ONLY)
     }
 }

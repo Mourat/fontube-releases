@@ -31,31 +31,45 @@ object Dubbing {
 
     private fun voice(context: Context, id: String) = Offline.file(context, "video-$id.mp3")
 
-    /** @return the track, null when there is none or not yet. Never waits: a player that opens a video stands still meanwhile */
-    fun ready(context: Context, id: String): File? = Offline.file(context, "video-$id.russian.m4a")
-        .takeIf { it.exists() && it.lastModified() >= voice(context, id).lastModified() }
+    private fun video(context: Context, id: String) = Offline.file(context, "video-$id.video.mp4")
 
-    fun isExpected(context: Context, id: String) = voice(context, id).exists() && ready(context, id) == null && id !in failed
+    /** Other players can open the video, and find the Russian track in it when there is a voice */
+    fun isReady(context: Context, id: String): Boolean {
+        val voice = voice(context, id)
+        val video = video(context, id)
+        return Film.tracks(video) >= (if (voice.exists()) 3 else 2) && video.lastModified() >= voice.lastModified()
+    }
+
+    fun isExpected(context: Context, id: String) = voice(context, id).exists() && id !in failed && !isReady(context, id)
 
     /** @param seconds the length of the video, only for the progress @param onProgress in percent, for every 10 s of the sound @param then in the same background thread, also without a track */
     fun prepare(context: Context, id: String, seconds: Double = 0.0, onProgress: (Int) -> Unit = {}, then: () -> Unit = {}) = later.execute {
-        if (isExpected(context, id)) {
+        if (!isReady(context, id)) {
             runCatching { make(context, id) { if (seconds > 0) onProgress((it * 100 / seconds).toInt().coerceAtMost(99)) } }.onFailure {
-                Log.w("PhoneTube", "No Russian track for $id", it)
+                Log.w("PhoneTube", "The file for other players has no Russian track: $id", it)
                 failed += id
             }
             VideoFolder.tellOfChange(context)
         }
-        runCatching(then).onFailure { Log.w("PhoneTube", "Nothing ready for the folder: $id", it) }
+        then()
     }
 
     private fun make(context: Context, id: String, onProgress: (Double) -> Unit) {
+        val sound = Offline.file(context, "video-$id.sound.mp4")
+        // At once with the original sound alone, the Russian track takes minutes
+        if (Film.tracks(video(context, id)) == 0) Film.finish(video(context, id), sound, null)
+        if (!voice(context, id).exists()) return
         val track = Offline.file(context, "video-$id.russian.m4a")
+        if (track.exists() && track.lastModified() >= voice(context, id).lastModified()) {
+            Film.finish(video(context, id), sound, track)
+            track.delete()
+            return
+        }
         val unfinished = File(context.cacheDir, "${track.name}.part")
         try {
-            mix(Offline.file(context, "video-$id.sound.mp4"), voice(context, id), unfinished, onProgress)
+            mix(sound, voice(context, id), unfinished, onProgress)
             // The user may have removed the video meanwhile
-            check(!voice(context, id).exists() || unfinished.renameTo(track)) { "The track was not kept" }
+            if (voice(context, id).exists()) Film.finish(video(context, id), sound, unfinished)
         } finally {
             unfinished.delete()
         }

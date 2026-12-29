@@ -125,10 +125,12 @@ const percentText = (part) => new Intl.NumberFormat(locale.value, { style: 'perc
 
 /** The app plays the voice beside the video, other players need it as a track in the file @param {import('./rules').Item} item */
 function fileStateOf(item) {
-  const isExpected = item.extras?.includes('voice') || item.voiceState === 'waiting'
-  const percent = isExpected ? offline.dubs[item.id] ?? 0 : 100
+  const hasVoice = item.extras?.includes('voice')
+  const isVoiceComing = !hasVoice && item.voiceState === 'waiting'
+  const percent = isVoiceComing ? 0 : offline.films[item.id] ?? 0
   if (percent === 100) { return t('YouDesk.File ready') }
-  return percent < 0 ? t('YouDesk.File without track') : t('YouDesk.File track progress', { percent: percentText(percent / 100) })
+  if (percent < 0) { return hasVoice ? t('YouDesk.File without track') : t('YouDesk.File failed') }
+  return hasVoice || isVoiceComing ? t('YouDesk.File track progress', { percent: percentText(percent / 100) }) : t('YouDesk.File preparing')
 }
 
 /** @param {import('./rules').Item} item */
