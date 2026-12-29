@@ -163,6 +163,7 @@ class MainActivity : Activity() {
             "offlineList" -> inBackground(id) { offline.writeList(message.getString("list")) }
             "offlineAppend" -> inBackground(id) { offline.append(message.getString("file"), message.getString("data")) }
             "offlineLoad" -> inBackground(id) { offline.load(message.getString("file"), message.getString("url")) }
+            "offlineFolder" -> inBackground(id) { VideoFolder.open(this) }
             "offlineRemove" -> inBackground(id) { message.getJSONArray("files").let { files -> offline.remove(List(files.length(), files::getString)) } }
             "castFind" -> findTvs(id)
             "castLink" -> inBackground(id) { cast.link(message.getString("code")) }

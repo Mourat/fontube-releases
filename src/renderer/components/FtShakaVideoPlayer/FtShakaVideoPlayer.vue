@@ -200,6 +200,7 @@ import { MANIFEST_TYPE_SABR } from '../../helpers/player/SabrManifestParser.js'
 import { rememberFormats } from '../../helpers/player/sabr-start'
 import { setupSabrScheme } from '../../helpers/player/SabrSchemePlugin.js'
 import { differentQuality } from '../../helpers/player/shown-quality.js'
+import { followBarSwipe } from '../../../android/bar-swipe'
 import { followDoubleTap } from '../../../android/double-tap'
 
 const props = defineProps({
@@ -2958,7 +2959,10 @@ onMounted(async () => {
     vrCanvas.value
   )
 
-  if (process.env.IS_ANDROID && !props.isShort) { followDoubleTap(container.value, handleTaps) }
+  if (process.env.IS_ANDROID && !props.isShort) {
+    followDoubleTap(container.value, handleTaps)
+    followBarSwipe(container.value)
+  }
 
   // This has to be called after creating the UI, so that the player uses the UI's UITextDisplayer
   // otherwise it uses the browsers native captions which get displayed underneath the UI controls

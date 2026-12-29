@@ -51,6 +51,17 @@
             </intent-filter>
         </activity>
 
+        <!-- The permission belongs to Android: only its file manager can look in -->
+        <provider
+            android:name=".VideoFolder"
+            android:authorities="${applicationId}.videos"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
         <receiver android:name=".UpdateReceiver" android:exported="false" />
         <service
             android:name=".PlaybackService"

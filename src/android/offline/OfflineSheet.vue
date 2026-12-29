@@ -4,6 +4,15 @@
     @click="emit('close')"
   >
     <ul class="list">
+      <li v-if="item.kind === 'video' && item.state === 'done'">
+        <button
+          class="listItem songAction"
+          type="button"
+          @click="choose(showFolder)"
+        >
+          {{ t('YouDesk.Show in folder') }}
+        </button>
+      </li>
       <li v-if="item.state === 'failed'">
         <button
           class="listItem songAction"
@@ -31,6 +40,8 @@ import { useI18n } from 'vue-i18n'
 
 import FtPrompt from '../../renderer/components/FtPrompt/FtPrompt.vue'
 
+import { showToast } from '../../renderer/helpers/utils'
+import { ask } from '../bridge'
 import { removeItem, retryItem } from './offline'
 
 const props = defineProps({
@@ -42,6 +53,11 @@ const props = defineProps({
 })
 const emit = defineEmits(['close'])
 const { t } = useI18n()
+
+/** Android can open a folder, but not mark a file in it */
+async function showFolder() {
+  if (!await ask('offlineFolder')) { showToast(t('YouDesk.No file manager')) }
+}
 
 /** @param {(item: import('./rules').Item) => void} act */
 function choose(act) {

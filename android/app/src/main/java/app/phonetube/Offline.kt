@@ -28,6 +28,9 @@ class Offline(context: Context, private val tell: (JSONObject) -> Unit) {
             return File(folder(context), name)
         }
 
+        /** What the page has written last */
+        fun list(context: Context) = file(context, LIST).takeIf(File::exists)?.let { JSONObject(it.readText()) }
+
         /** @param range the header of the request. The player asks for one piece after another */
         fun answer(context: Context, name: String, range: String?): WebResourceResponse {
             val file = runCatching { file(context, name) }.getOrNull()?.takeIf(File::exists)
@@ -93,6 +96,7 @@ class Offline(context: Context, private val tell: (JSONObject) -> Unit) {
         val next = file(context, "$LIST.new")
         FileOutputStream(next).use { it.write(text.toByteArray()); it.fd.sync() }
         check(next.renameTo(file(context, LIST))) { "The list was not saved" }
+        VideoFolder.tellOfChange(context)
     }
 
     fun append(name: String, data: String) = FileOutputStream(file(context, name), true).use { it.write(Base64.decode(data, Base64.NO_WRAP)) }
@@ -104,5 +108,8 @@ class Offline(context: Context, private val tell: (JSONObject) -> Unit) {
         file(context, name).writeBytes(answer.body)
     }
 
-    fun remove(names: List<String>) = names.forEach { file(context, it).delete() }
+    fun remove(names: List<String>) {
+        names.forEach { file(context, it).delete() }
+        VideoFolder.forgetJoined(context)
+    }
 }
