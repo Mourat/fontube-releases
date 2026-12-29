@@ -50,7 +50,7 @@ class PlaybackService : Service() {
             state = newState
             val service = running
             when {
-                newState == null -> service?.stopSelf()
+                newState == null -> service?.end()
                 service != null -> service.update()
                 // Android allows the start only while the app is on the screen. It is there when a video starts
                 newState.optBoolean("playing") -> runCatching { context.startForegroundService(Intent(context, PlaybackService::class.java)) }
@@ -93,6 +93,14 @@ class PlaybackService : Service() {
             setSessionActivity(PendingIntent.getActivity(this@PlaybackService, 0, Intent(this@PlaybackService, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
             isActive = true
         }
+        // Already here: a stop may come before onStartCommand, and Android closes the app when a service ends without its notification
+        update()
+    }
+
+    /** At once not the running one: a video that starts before onDestroy needs a new service */
+    private fun end() {
+        if (running === this) running = null
+        stopSelf()
     }
 
     private fun send(action: String, seconds: Double = 0.0) { onAction?.invoke(action, seconds) }
@@ -100,7 +108,7 @@ class PlaybackService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         intent?.action?.let(::send)
         update()
-        if (state == null) stopSelf()
+        if (state == null) end()
         return START_NOT_STICKY
     }
 
@@ -180,10 +188,10 @@ class PlaybackService : Service() {
     }
 
     /** The app was swiped away: its page is gone, so nothing plays any more */
-    override fun onTaskRemoved(intent: Intent?) = stopSelf()
+    override fun onTaskRemoved(intent: Intent?) = end()
 
     override fun onDestroy() {
-        running = null
+        if (running === this) running = null
         unregisterReceiver(unplugged)
         awake.release()
         wifi.release()

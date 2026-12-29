@@ -24,7 +24,7 @@ class TranslationService : Service() {
             state = newState
             val service = running
             when {
-                !newState.has("title") -> service?.stopSelf()
+                !newState.has("title") -> service?.end()
                 service != null -> service.update()
                 // Android allows the start only while the app is on the screen. Without it the page still waits as long as it lives
                 else -> runCatching { context.startForegroundService(Intent(context, TranslationService::class.java)) }
@@ -57,11 +57,18 @@ class TranslationService : Service() {
         channel(this, "translating", R.string.channel_translating, NotificationManager.IMPORTANCE_LOW)
         // As long as the page waits, see MAX_TIME in src/main/voice-over-orders.js
         awake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "phonetube:translation").apply { acquire(2 * 60 * 60 * 1000L) }
+        // Already here, and end() as it is: see PlaybackService
+        update()
+    }
+
+    private fun end() {
+        if (running === this) running = null
+        stopSelf()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         update()
-        if (!state.has("title")) stopSelf()
+        if (!state.has("title")) end()
         return START_NOT_STICKY
     }
 
@@ -73,13 +80,13 @@ class TranslationService : Service() {
     }
 
     /** Android ends this kind of service after some hours */
-    override fun onTimeout(startId: Int, type: Int) = stopSelf()
+    override fun onTimeout(startId: Int, type: Int) = end()
 
     /** The app was swiped away, and the page that waited with it */
-    override fun onTaskRemoved(intent: Intent?) = stopSelf()
+    override fun onTaskRemoved(intent: Intent?) = end()
 
     override fun onDestroy() {
-        running = null
+        if (running === this) running = null
         if (awake.isHeld) awake.release()
         super.onDestroy()
     }
