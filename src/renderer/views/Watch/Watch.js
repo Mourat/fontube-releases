@@ -37,6 +37,7 @@ import {
   parseLocalWatchNextVideo
 } from '../../helpers/api/local'
 import { preloadShort, takePreloadedShort } from '../../helpers/api/shorts'
+import { takePreparedVideo } from '../../helpers/prepare-video'
 import { loadShort } from '../../helpers/api/load-short'
 import { getSabrData, getSabrFormats, hasSabr, loadSabrStart } from '../../helpers/player/sabr-start'
 import {
@@ -625,7 +626,7 @@ export default defineComponent({
 
       const run = this.loadRun
       try {
-        const videoInfo = await (takePreloadedShort(this.videoId) ?? getLocalVideoInfo(this.videoId))
+        const videoInfo = await (takePreparedVideo(this.videoId) ?? takePreloadedShort(this.videoId) ?? getLocalVideoInfo(this.videoId))
         if (run !== this.loadRun) { return }
 
         const { info: result, poToken, clientInfo, adEndTimeUnixMs, contentDisclosures } = videoInfo

@@ -8,6 +8,13 @@
       watched: addWatchedStyle,
       notInterested: isNotInterested
     }"
+    @pointerdown="startHold"
+    @pointermove="moveHold"
+    @pointerup="stopHold"
+    @pointercancel="stopHold"
+    @pointerleave="stopHold"
+    @dragstart="stopHold"
+    @contextmenu="onContextMenu"
   >
     <div
       v-if="showGrabBar"
@@ -46,6 +53,13 @@
         :video-id="id"
         :silent="appearance !== 'result'"
       />
+      <div
+        v-if="prepared"
+        class="preparedMark"
+        role="status"
+      >
+        {{ prepared.isReady ? t('YouDesk.Ready') : t('YouDesk.Preparing') }}
+      </div>
       <div
         v-if="isLive || isUpcoming || isStation || (displayDuration !== '' && displayDuration !== '0:00')"
         class="videoDuration"
@@ -362,6 +376,8 @@ import {
   debounce
 } from '../../helpers/utils.js'
 import { canMarkNotInterested, markNotInterested, setInPlaylist } from '../../helpers/api/account'
+import { loadVideo } from '../../helpers/api/load-video'
+import { preparedVideos, prepareVideo } from '../../helpers/prepare-video'
 import { deArrowData, deArrowThumbnail } from '../../helpers/sponsorblock.js'
 import thumbnailPlaceholder from '../../assets/img/thumbnail_placeholder.svg'
 
@@ -962,6 +978,54 @@ if (process.env.IS_ANDROID) {
   onBeforeUnmount(() => forget())
 }
 
+const prepared = computed(() => preparedVideos.get(id.value))
+
+/** @type {{ timer: number, x: number, y: number } | null} */
+let hold = null
+let wasHeld = false
+
+/** @param {Element} target */
+function canPrepare(target) {
+  return process.env.SUPPORTS_LOCAL_API && backendPreference.value === 'local' &&
+    !isLive.value && !isUpcoming.value && !isStation.value && !target.closest('button, [role="button"], input')
+}
+
+/** A long press prepares the video in the background */
+function startHold({ button, target, clientX: x, clientY: y }) {
+  wasHeld = false
+  if (process.env.IS_ANDROID || button !== 0 || !canPrepare(target)) { return }
+  stopHold()
+  hold = { timer: setTimeout(prepare, 500), x, y }
+}
+
+function moveHold({ clientX, clientY }) {
+  if (hold && Math.hypot(clientX - hold.x, clientY - hold.y) > 10) { stopHold() }
+}
+
+function stopHold() {
+  clearTimeout(hold?.timer)
+  hold = null
+}
+
+onBeforeUnmount(stopHold)
+
+async function prepare() {
+  wasHeld = true
+  try {
+    await prepareVideo(id.value, loadVideo)
+  } catch (error) {
+    console.warn('The video could not be prepared', error)
+    showToast(t('YouDesk.The video could not be prepared'))
+  }
+}
+
+function onContextMenu(event) {
+  // The long press of Android, which vibrates in the same moment
+  if (!process.env.IS_ANDROID) { return }
+  event.preventDefault()
+  if (canPrepare(event.target)) { prepare() }
+}
+
 const displayDuration = computed(() => {
   if (useDeArrowTitles.value && (duration.value === '' || duration.value === '0:00') && deArrowCache.value?.videoDuration) {
     return formatDurationAsTimestamp(deArrowCache.value.videoDuration)
@@ -1082,6 +1146,13 @@ const disableChannelLinks = computed(() => store.getters.getDisableChannelLinks)
  * @param {PointerEvent} event
  */
 function handleWatchPageLinkClick(event) {
+  // The end of a long press
+  if (wasHeld) {
+    wasHeld = false
+    event.preventDefault()
+    return
+  }
+
   if (externalPlayerIsDefaultViewingMode.value) {
     event.preventDefault()
     handleExternalPlayer()
@@ -1457,7 +1528,7 @@ function removeFromPlaylist() {
  */
 function onDragStart(event) {
   // Prevent drag event except links
-  if (event.target.tagName !== 'A') {
+  if (process.env.IS_ANDROID || event.target.tagName !== 'A') {
     event.preventDefault()
     event.stopPropagation()
   }

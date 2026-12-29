@@ -76,6 +76,7 @@ $grid-mode-grab-bar-padding: 1em;
     .thumbnailLink,
     .videoWatched,
     .videoDuration,
+    .preparedMark,
     .externalPlayerIcon,
     .playlistIcons,
     .watchedProgressBar,
@@ -115,6 +116,21 @@ $grid-mode-grab-bar-padding: 1em;
       font-size: 12px;
       line-height: 18px;
       margin: 8px;
+      padding-inline: 4px;
+      pointer-events: none;
+    }
+
+    .preparedMark {
+      place-self: flex-end start;
+      background-color: rgb(0 0 0 / 80%);
+      border-radius: 4px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 18px;
+      margin-block-end: 8px;
+      margin-inline-start: 8px;
+      padding-block: 1px;
       padding-inline: 4px;
       pointer-events: none;
     }

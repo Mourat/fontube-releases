@@ -87,6 +87,7 @@ export function rememberFormats(track) {
  * Loads the first seconds before there is a player. The player then sends these requests no more.
  * Does nothing when it is not clear what the player will choose.
  * @param {{ info: import('youtubei.js').IParsedResponse, poToken: string, clientInfo: object }} video
+ * @returns {Promise<true | undefined>} true: loaded
  */
 export async function loadSabrStart({ info, poToken, clientInfo }) {
   if (started.has(info) || !poToken || info.playability_status.status !== 'OK' || info.basic_info.is_live || !hasSabr(info)) { return }
@@ -108,4 +109,5 @@ export async function loadSabrStart({ info, poToken, clientInfo }) {
     const index = await createMediaSegmentIndex(format, stream, { getDuration: () => duration }, engine)
     await requestEarly(session, index.get(0).getUris()[0], ids)
   }))
+  return true
 }
