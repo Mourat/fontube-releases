@@ -151,10 +151,13 @@ function parseCard(card) {
   return [first, ...findAll(card.contents, ITEMS).map(([name, item]) => parseItem(name, item))]
 }
 
+/** An official music video, not a track with its cover */
+const isClip = (item) => findAll(item, ['musicVideoType'])[0]?.[1] === 'MUSIC_VIDEO_TYPE_OMV'
+
 /** @returns {Song | Page | null} */
 function parseItem(name, item) {
   if (name === 'musicTwoRowItemRenderer') {
-    return parseEntry(item.navigationEndpoint, { title: getText(item.title), runs: item.subtitle?.runs, picture: getPicture(item), menu: item.menu })
+    return parseEntry(item.navigationEndpoint, { title: getText(item.title), runs: item.subtitle?.runs, picture: getPicture(item), menu: item.menu, isClip: isClip(item) })
   }
 
   const columns = item.flexColumns?.map(column => column.musicResponsiveListItemFlexColumnRenderer?.text) ?? []
@@ -179,13 +182,14 @@ function parseItem(name, item) {
       artist: (([first, second]) => second ?? first)(getText(others[0]).split(' • ')),
       // On the page of an artist: title, artist, plays, album, without links
       album: columns.length === 4 ? getText(columns[3]) : undefined,
-      menu: item.menu
+      menu: item.menu,
+      isClip: isClip(item)
     }
   )
 }
 
 /** @returns {Song | Page | null} */
-function parseEntry(endpoint, { title, runs, picture, number = '', artist, album, menu }) {
+function parseEntry(endpoint, { title, runs, picture, number = '', artist, album, menu, isClip }) {
   const byline = parseByline(runs)
   if (endpoint?.watchEndpoint?.videoId) {
     const links = findAll(menu, ['browseEndpoint']).map(([, { browseId }]) => browseId)
@@ -198,6 +202,7 @@ function parseEntry(endpoint, { title, runs, picture, number = '', artist, album
       artistId: byline.artistId ?? links.find(isArtistId),
       albumId: byline.albumId ?? links.find(isAlbumId),
       album: byline.album ?? album,
+      clipId: isClip ? endpoint.watchEndpoint.videoId : undefined,
       picture,
       number
     }

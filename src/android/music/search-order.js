@@ -20,6 +20,21 @@ const has = (text, part) => words(part).trim() !== '' && words(text).includes(wo
 export const isSameSong = (a, b) => a.videoId === b.videoId || (words(a.title) === words(b.title) && words(a.artist) === words(b.artist))
 
 /**
+ * A track with its cover has no video of its own, but the same page often has the music video of the song too
+ * @template {{ items: (import('./parse').Song | import('./parse').Page)[] }} T
+ * @param {T[]} shelves
+ * @returns {T[]}
+ */
+export function withClips(shelves) {
+  const nameOf = ({ title, artist }) => `${words(title)}|${words(artist)}`
+  const clips = new Map(shelves.flatMap(({ items }) => items).filter(({ clipId }) => clipId).map(song => [nameOf(song), song.clipId]))
+  return shelves.map(shelf => ({
+    ...shelf,
+    items: shelf.items.map(item => item.type === 'song' && !item.clipId && clips.has(nameOf(item)) ? { ...item, clipId: clips.get(nameOf(item)) } : item)
+  }))
+}
+
+/**
  * The song that was searched for, and its artist
  * @param {string} query
  * @param {(import('./parse').Song | import('./parse').Page)[]} items in the order of YouTube

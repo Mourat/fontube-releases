@@ -11,11 +11,14 @@ const card = (number, title, subtitle, navigationEndpoint) => ({ musicTwoRowItem
 } })
 const page = browseId => ({ browseEndpoint: { browseId } })
 
-const row = (number, columns, { index, hasPicture = true, link } = {}) => ({ musicResponsiveListItemRenderer: {
+const row = (number, columns, { index, hasPicture = true, link, isClip } = {}) => ({ musicResponsiveListItemRenderer: {
   ...hasPicture && { thumbnail: picture(number) },
   ...index && { index: text(String(index)) },
   flexColumns: columns.map(column => ({ musicResponsiveListItemFlexColumnRenderer: { text: column } })),
-  ...link ? { navigationEndpoint: link } : { playlistItemData: { videoId: songId(number) }, menu: menu(number) }
+  ...link ? { navigationEndpoint: link } : { playlistItemData: { videoId: songId(number) }, ...!isClip && { menu: menu(number) } },
+  ...isClip && { overlay: { musicItemThumbnailOverlayRenderer: { content: { musicPlayButtonRenderer: { playNavigationEndpoint: { watchEndpoint: {
+    videoId: songId(number), watchEndpointMusicSupportedConfigs: { watchEndpointMusicConfig: { musicVideoType: 'MUSIC_VIDEO_TYPE_OMV' } }
+  } } } } } } }
 } })
 const song = number => row(number, [text(`Song ${number}`), text([`Artist ${number}`, `UCartist${number}`]), text(`${number} M plays`)])
 const album = number => card(200 + number, `Album ${number}`, ['Album', ' • ', '1975'], page(`MPREb_${number}`))
@@ -92,7 +95,8 @@ export function musicSearch({ query, params }) {
   } }, ...[
     row(401, [text('Artist 1'), text('Artist • 158 M')], { link: page('UCartist1') }),
     row(201, [text('Album 1'), text('Album', ' • ', ['Artist 1', 'UCartist1'], ' • ', '2018')], { link: page('MPREb_1') }),
-    ...range(20, 2).map(number => row(number, [text(`Song ${number}`), text('Song', ' • ', [`Artist ${number}`, `UCartist${number}`], ' • ', [`Album ${number}`, `MPREb_${number}`], ' • ', '1:00')]))
+    ...range(20, 2).map(number => row(number, [text(`Song ${number}`), text('Song', ' • ', [`Artist ${number}`, `UCartist${number}`], ' • ', [`Album ${number}`, `MPREb_${number}`], ' • ', '1:00')], { isClip: number % 5 === 0 })),
+    row(31, [text(query), text('Video', ' • ', ['Artist 1', 'UCartist1'], ' • ', '9 M views', ' • ', '5:59')], { isClip: true })
   ].map(item => ({ itemSectionRenderer: { contents: [item] } }))]
   return { contents: { tabbedSearchResultsRenderer: { tabs: [{ tabRenderer: { content: sections(query === 'nothing' ? [] : params ? items.slice(3) : items) } }] } } }
 }

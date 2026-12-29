@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { mainColor } from '../src/android/music/cover-color.js'
 import { parseMusicPage, parseQueue, resizePicture } from '../src/android/music/parse.js'
 import { nextIndex, shuffleAfter, swipeStep, unshuffle, withoutKnown } from '../src/android/music/queue.js'
-import { findSong, listsWithSong, ownSongs } from '../src/android/music/search-order.js'
+import { findSong, listsWithSong, ownSongs, withClips } from '../src/android/music/search-order.js'
 import { musicPage, musicQueue, musicSearch } from './offline/music.mjs'
 
 test('home: shelves of playlists, and the moods', () => {
@@ -120,4 +120,12 @@ test('swipe over the cover', () => {
 test('size of a cover', () => {
   assert.equal(resizePicture('https://yt3.googleusercontent.com/a=w226-h226-l90-rj', 1080), 'https://yt3.googleusercontent.com/a=w1080-h1080-l90-rj')
   assert.equal(resizePicture('https://i.ytimg.com/vi/a/hq.jpg', 1080), 'https://i.ytimg.com/vi/a/hq.jpg')
+})
+
+test('songs with a music video', () => {
+  const [{ items }] = withClips(parseMusicPage(musicSearch({ query: 'Phoenix' })).shelves)
+  const clipOf = (id) => items.find(({ videoId }) => videoId === id).clipId
+  assert.equal(clipOf('testvid0005'), 'testvid0005', 'YouTube says it')
+  assert.equal(clipOf('testvid0004'), undefined)
+  assert.equal(clipOf('testvid0001'), 'testvid0031', 'the track with its cover gets the video of the same song')
 })

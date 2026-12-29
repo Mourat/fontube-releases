@@ -991,6 +991,8 @@ export async function generateInvidiousDashManifestLocally(formats) {
 }
 
 export function convertInvidiousToLocalFormat(format) {
+  // Invidious gives only the size
+  const [width, height] = format.size?.split('x').map(Number) ?? [format.width, format.height]
   const [initStart, initEnd] = format.init.split('-')
   const [indexStart, indexEnd] = format.index.split('-')
 
@@ -1006,8 +1008,8 @@ export function convertInvidiousToLocalFormat(format) {
     itag: format.itag,
     mimeType: format.type,
     bitrate: format.bitrate,
-    width: format.width,
-    height: format.height,
+    width,
+    height,
     initRange: {
       start: initStart,
       end: initEnd

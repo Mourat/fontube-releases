@@ -206,6 +206,16 @@
   min-inline-size: 0;
 }
 
+.titleLine {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+}
+
+.musicItem .clipMark {
+  font-size: 15px;
+}
+
 .musicItem .title,
 .musicItem .subtitle,
 .barOpen .title,
@@ -567,7 +577,7 @@
 }
 
 .largeCover {
-  transition: translate 0.3s cubic-bezier(0.2, 0, 0, 1);
+  transition: translate 0.3s cubic-bezier(0.2, 0, 0, 1), opacity 0.6s ease;
 
   /* One whole page to the side, with the space around the cover */
   translate: calc(var(--side) * (100cqi + 64px) + var(--swiped)) 0;
@@ -579,6 +589,7 @@
 
 /* All in one place. The empty square keeps the buttons where they are when a song has a wide picture */
 .largeCover,
+.clipPlace,
 .coverPlace::before {
   aspect-ratio: 1;
   border-radius: 12px;
@@ -590,7 +601,8 @@
 }
 
 /* The picture of a video */
-.largeCover.wide {
+.largeCover.wide,
+.clipPlace.wide {
   aspect-ratio: 16 / 9;
   inline-size: 100%;
 }
@@ -695,7 +707,8 @@
   position: relative;
 }
 
-.playButton.waiting::after {
+.playButton.waiting::after,
+.clipButton.waiting::after {
   animation: music-wait 1s linear infinite;
   border: 3px solid transparent;
   border-block-start-color: #fff;
@@ -703,6 +716,80 @@
   content: '';
   inset: -7px;
   position: absolute;
+}
+
+.clipButton.waiting::after {
+  inset: 0;
+}
+
+/* The video of the song from top to bottom, dark behind the buttons */
+.clip {
+  block-size: 100%;
+  inline-size: 100%;
+  inset: 0;
+  object-fit: cover;
+  opacity: 0;
+  position: absolute;
+  transition: opacity 0.6s ease;
+  z-index: -1;
+}
+
+.clip.isShown {
+  opacity: 1;
+}
+
+.hasClip::after {
+  background-image: linear-gradient(rgb(0 0 0 / 50%), transparent 18% 40%, rgb(0 0 0 / 75%) 66%, rgb(0 0 0 / 90%));
+  content: '';
+  inset: 0;
+  position: absolute;
+  z-index: -1;
+}
+
+.hasClip .largeCover {
+  opacity: 0;
+}
+
+/* As large as the cover, the button stands in its corner */
+.clipPlace {
+  display: grid;
+  place-items: end;
+  pointer-events: none;
+}
+
+.clipButton {
+  background: none;
+  block-size: 52px;
+  border: 0;
+  color: #fff;
+  display: grid;
+  filter: drop-shadow(0 0 3px rgb(0 0 0 / 60%));
+  font-size: 26px;
+  inline-size: 48px;
+  place-items: center;
+  pointer-events: auto;
+  position: relative;
+}
+
+.clipButton[aria-pressed='true'] .clipMark {
+  background-color: rgb(255 255 255 / 30%);
+}
+
+.clipMark {
+  block-size: 1em;
+  border: 0.09em solid;
+  border-radius: 0.22em;
+  box-sizing: border-box;
+  display: inline-grid;
+  flex: none;
+  inline-size: 0.8em;
+  place-items: center;
+}
+
+.clipMark svg {
+  block-size: 0.66em;
+  fill: currentcolor;
+  inline-size: 0.66em;
 }
 
 @keyframes music-wait {

@@ -49,21 +49,9 @@ export async function openForTv(id) {
   if (!chosen) { throw new Error('Nothing that every TV plays') }
 
   const opened = { id, folder: String(++count), ids: chosen.map(buildFormatId), request: getRequest(source, chosen.map(buildFormatId)), left: NEW_SESSIONS }
-  opened.tracks = await Promise.all(chosen.map(async (format, i) => {
-    const stream = { type: i === 0 ? 'audio' : 'video', originalId: opened.ids[i], mimeType: format.mimeType.split(';', 1)[0] }
-    let init
-    const engine = {
-      request: (_type, { uris: [uri] }) => ({
-        promise: load(opened, uri, 0, format.indexRange.end).then((data) => {
-          init = data.slice(Number(format.initRange.start), Number(format.initRange.end) + 1)
-          return { data }
-        })
-      })
-    }
-    const index = await createMediaSegmentIndex(format, stream, { getDuration: () => duration }, engine)
-    const pieces = Array.from({ length: index.getNumReferences() }, (_, n) => index.get(n))
-    return { type: stream.mimeType, format, pieces, init, kept: new Map() }
-  }))
+  opened.tracks = await Promise.all(chosen.map(async (format, i) => ({
+    ...await readTrack(format, opened.ids[i], i === 0 ? 'audio' : 'video', duration, (...place) => load(opened, ...place)), kept: new Map()
+  })))
   opened.list = dashList(opened.folder, duration, opened.tracks.map(({ format, pieces }) => ({
     format, times: [...pieces.map(piece => piece.startTime), pieces.at(-1).endTime]
   })))
@@ -73,8 +61,36 @@ export async function openForTv(id) {
   return { path: `${opened.folder}.mpd`, duration, title, artist: author }
 }
 
-/** @returns {(uri: string, start: number, end: number) => Promise<ArrayBuffer | Uint8Array>} */
-function getRequest({ info, poToken, clientInfo }, ids) {
+/**
+ * What a player needs first, and where the pieces are
+ * @param {object} format
+ * @param {string} id of the format
+ * @param {'audio' | 'video'} type
+ * @param {number} duration in seconds
+ * @param {ReturnType<typeof getRequest>} request
+ */
+export async function readTrack(format, id, type, duration, request) {
+  const stream = { type, originalId: id, mimeType: format.mimeType.split(';', 1)[0] }
+  let init
+  const engine = {
+    request: (_type, { uris: [uri] }) => ({
+      promise: request(uri, 0, format.indexRange.end).then((data) => {
+        init = data.slice(Number(format.initRange.start), Number(format.initRange.end) + 1)
+        return { data }
+      })
+    })
+  }
+  const index = await createMediaSegmentIndex(format, stream, { getDuration: () => duration }, engine)
+  return { type: stream.mimeType, format, pieces: Array.from({ length: index.getNumReferences() }, (_, n) => index.get(n)), init }
+}
+
+/**
+ * Single pieces, outside of any player
+ * @param {Source} source
+ * @param {[string, string]} ids of the formats, sound and picture
+ * @returns {(uri: string, start: number, end: number) => Promise<ArrayBuffer | Uint8Array>}
+ */
+export function getRequest({ info, poToken, clientInfo }, ids) {
   if (hasSabr(info)) {
     const session = createSabrSession(getSabrData(info, poToken, clientInfo))
     return async (uri) => (await requestForTv(session, uri, ids)).data

@@ -185,7 +185,7 @@ import { colorOfCover } from './cover'
 import { resizePicture } from './parse'
 import { playList, playMix, playSongs } from './player'
 import { loadPlaylistsOnce, songsOf as songsOfPlaylist } from './playlists'
-import { findSong, isSameSong, listsWithSong, ownSongs } from './search-order'
+import { findSong, isSameSong, listsWithSong, ownSongs, withClips } from './search-order'
 
 const HOME = 'FEmusic_home'
 
@@ -240,7 +240,7 @@ async function load() {
     const answer = await (props.query ? searchMusic(props.query, props.kind) : getMusicPage(props.id || HOME, props.params))
     if (current !== run) { return }
     page.value = answer
-    shelves.value = answer.shelves
+    shelves.value = withClips(answer.shelves)
     continuation.value = answer.continuation
     if (props.query) { props.kind ? tint(null) : orderSearch(current) }
   } catch (reason) {
@@ -266,7 +266,8 @@ onBeforeUnmount(() => {
 async function orderSearch(current) {
   const [all, ...others] = shelves.value
   const shelf = (title, items, more) => ({ title, strapline: '', items, isRow: false, more: null, ...more })
-  const own = ownSongs(props.query, [...new Map(Object.values(offline.playlists).flatMap(songsOfPlaylist).map(song => [song.videoId, song])).values()])
+  const ownItems = ownSongs(props.query, [...new Map(Object.values(offline.playlists).flatMap(songsOfPlaylist).map(song => [song.videoId, song])).values()])
+  const [{ items: own }] = withClips([{ items: ownItems }, ...shelves.value])
   const ownShelf = own.length > 0 ? [shelf(t('YouDesk.In your playlists'), own)] : []
   const found = all ? findSong(props.query, all.items) : null
   tint(own[0] ?? found?.song ?? null)

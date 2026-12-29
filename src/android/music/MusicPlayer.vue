@@ -60,7 +60,13 @@
       v-if="isMusicShown && music.isOpen"
       ref="full"
       class="musicFull"
+      :class="{ hasClip: clip.isShown }"
     >
+      <MusicClip
+        v-if="hasClip && clip.isWanted"
+        :key="song.videoId"
+        :song="song"
+      />
       <header>
         <button
           class="roundButton"
@@ -98,6 +104,22 @@
           alt=""
           draggable="false"
         >
+        <div
+          v-if="hasClip"
+          class="clipPlace"
+          :class="{ wide: song.picture.includes('i.ytimg.com') && !clip.isShown }"
+        >
+          <button
+            class="clipButton"
+            :class="{ waiting: clip.isWanted && !clip.isShown }"
+            type="button"
+            :aria-label="$t('YouDesk.Show clip')"
+            :aria-pressed="clip.isWanted"
+            @click="clip.isWanted = !clip.isWanted"
+          >
+            <ClipMark />
+          </button>
+        </div>
       </div>
       <div class="controls">
         <h2 dir="auto">
@@ -281,6 +303,8 @@ import { computed, ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
+import ClipMark from './ClipMark.vue'
+import MusicClip from './MusicClip.vue'
 import MusicItem from './MusicItem.vue'
 import SongMenu from './SongMenu.vue'
 
@@ -289,6 +313,7 @@ import { send } from '../bridge'
 import { closeWithBack } from '../navigation'
 import { pullDownToClose } from '../sheets'
 import { pageAddress, songOfMenu } from './addresses'
+import { clip, hasClip } from './clip'
 import { colorOfCover } from './cover'
 import { resizePicture } from './parse'
 import { nextIndex, swipeStep } from './queue'

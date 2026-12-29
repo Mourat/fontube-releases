@@ -35,10 +35,17 @@
         ><FontAwesomeIcon :icon="stateIcon" /></span>
       </span>
       <span class="texts">
-        <span
-          class="title"
-          dir="auto"
-        >{{ item.title }}</span>
+        <span class="titleLine">
+          <span
+            class="title"
+            dir="auto"
+          >{{ item.title }}</span>
+          <ClipMark
+            v-if="item.clipId && !isCard"
+            role="img"
+            :aria-label="$t('YouDesk.Has clip')"
+          />
+        </span>
         <span
           class="subtitle"
           dir="auto"
@@ -65,6 +72,8 @@
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
+
+import ClipMark from './ClipMark.vue'
 
 import { pageAddress, songOfMenu } from './addresses'
 import { resizePicture } from './parse'

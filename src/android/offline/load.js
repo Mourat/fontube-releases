@@ -22,8 +22,8 @@ export class SourceError extends Error {
   }
 }
 
-/** @param {string} id */
-async function getSource(id) {
+/** @param {string} id @returns {Promise<import('../relay').Source>} */
+export async function getSource(id) {
   if (store.getters.getBackendPreference !== 'invidious') {
     const source = await getLocalVideoInfo(id)
     const { playability_status: playability, basic_info: basic } = source.info

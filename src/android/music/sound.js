@@ -27,7 +27,7 @@ export class SongError extends Error {
   }
 }
 
-/** @typedef {{ uri: string, type: string, sabrData?: object, loudness?: number }} Sound */
+/** @typedef {{ uri: string, type: string, sabrData?: object, loudness?: number, source?: import('../relay').Source }} Sound */
 
 /** @type {Map<string, { time: number, sound: Promise<Sound> }>} */
 const prepared = new Map()
@@ -45,6 +45,9 @@ export function prepareSound(id) {
   return sound
 }
 
+/** What YouTube has said about a song that is ready to play. Nothing for a saved one @param {string} id */
+export const getSource = async (id) => (await prepared.get(id)?.sound)?.source
+
 /** @returns {Promise<Sound>} */
 async function loadSound(id) {
   const saved = getSaved('song', id)
@@ -52,9 +55,13 @@ async function loadSound(id) {
 
   if (store.getters.getBackendPreference === 'invidious') {
     const { adaptiveFormats } = await invidiousGetVideoInformation(id)
-    const formats = adaptiveFormats.filter(({ type }) => type.startsWith('audio/'))
-      .map(format => convertInvidiousToLocalFormat({ ...format, bitrate: parseInt(format.bitrate) }))
-    return { uri: `data:application/dash+xml;charset=UTF-8,${encodeURIComponent(await generateInvidiousDashManifestLocally(formats))}`, type: 'application/dash+xml' }
+    const all = adaptiveFormats.map(format => convertInvidiousToLocalFormat({ ...format, bitrate: parseInt(format.bitrate) }))
+    const formats = all.filter(format => format.mime_type.startsWith('audio/'))
+    return {
+      uri: `data:application/dash+xml;charset=UTF-8,${encodeURIComponent(await generateInvidiousDashManifestLocally(formats))}`,
+      type: 'application/dash+xml',
+      source: { info: { streaming_data: { adaptive_formats: all } } }
+    }
   }
 
   const { info, poToken, clientInfo } = await getLocalVideoInfo(id)
@@ -74,6 +81,7 @@ async function loadSound(id) {
     uri: `data:${MANIFEST_TYPE_SABR},${encodeURIComponent(JSON.stringify({ duration, formats: [audio, video], captions: [], chapters: [], storyboards: [] }))}`,
     type: MANIFEST_TYPE_SABR,
     sabrData,
+    source: { info, poToken, clientInfo },
     loudness: info.player_config?.audio_config?.loudness_db ?? info.streaming_data.adaptive_formats.find(format => format.itag === audio.itag)?.loudness_db
   }
 }

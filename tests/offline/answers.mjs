@@ -309,10 +309,11 @@ function videoPage(id) {
     // Without sound, unlike the real one
     formatStreams: [{ itag: '18', type: 'video/mp4; codecs="avc1.42001E, mp4a.40.2"', size: '640x360', qualityLabel: '360p', bitrate: '60000', fps: 12, url: source(isShort ? 'upright.mp4' : 'wide.mp4').url }],
     adaptiveFormats: [
+      // An even number has the rate of a picture that stands still, see clip-rules.js
       // The same file each time: the address shows which quality the player asks for
       ...[[135, 480, 854, 40_000], [136, 720, 1280, 60_000], [137, 1080, 1920, 90_000], [264, 1440, 2560, 120_000]].map(([itag, short, long, bitrate]) => {
         const { url, ...places } = source(isShort ? 'upright.mp4' : 'wide.mp4')
-        return { itag, type: 'video/mp4; codecs="avc1.64001f"', bitrate: String(bitrate), size: isShort ? `${short}x${long}` : `${long}x${short}`, fps: 12, qualityLabel: `${short}p`, url: `${url}&itag=${itag}`, ...places }
+        return { itag, type: 'video/mp4; codecs="avc1.64001f"', bitrate: String(bitrate * (Number(id.slice(7)) % 2 ? 10 : 1)), size: isShort ? `${short}x${long}` : `${long}x${short}`, fps: 12, qualityLabel: `${short}p`, url: `${url}&itag=${itag}`, ...places }
       }),
       { itag: 140, type: 'audio/mp4; codecs="mp4a.40.2"', bitrate: '32000', audioQuality: 'AUDIO_QUALITY_MEDIUM', audioSampleRate: 44100, audioChannels: 2, ...source('sound.m4a') }
     ]
