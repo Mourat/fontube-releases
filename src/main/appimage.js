@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, symlinkSync,
 import path from 'path'
 
 /** The same as `desktopName` in package.json: the desktop finds the entry of a window by it */
-const DESKTOP_NAME = 'tivitube.desktop'
+const DESKTOP_NAME = 'desktube.desktop'
 
 /**
  * The entry of the applications menu. The desktop takes the icon of the window from it.
@@ -17,12 +17,12 @@ export function desktopEntry(appImage, icon) {
 
   return `[Desktop Entry]
 Type=Application
-Name=TiviTube
+Name=DeskTube
 Exec="${exec}" %U
 TryExec=${text(appImage)}
 Icon=${text(icon)}
 StartupWMClass=${path.basename(DESKTOP_NAME, '.desktop')}
-MimeType=x-scheme-handler/tivitube;
+MimeType=x-scheme-handler/desktube;
 Categories=AudioVideo;Video;Player;
 Terminal=false
 `
@@ -70,11 +70,11 @@ export function registerAppImage(userData, appImage = runningAppImage()) {
     if (!existsSync(file) && existsSync(path.join('/usr/share/applications', DESKTOP_NAME))) { return }
 
     // The desktop keeps the picture of a known path, so a new icon needs a new name
-    const icon = path.join(userData, 'tivitube.png')
+    const icon = path.join(userData, 'desktube.png')
     if (!existsSync(icon)) { writeFileSync(icon, readFileSync(path.join(__dirname, '../_icons/iconColor.png'))) }
 
     // GNOME keeps the first path it saw until the next login, so the entry names a link that never moves
-    const link = path.join(userData, 'TiviTube.AppImage')
+    const link = path.join(userData, 'DeskTube.AppImage')
     rmSync(link, { force: true })
     symlinkSync(appImage, link)
 

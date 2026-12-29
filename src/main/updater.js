@@ -11,8 +11,8 @@ import { registerAppImage, runningAppImage } from './appimage.js'
 
 const run = promisify(execFile)
 
-const LATEST_RELEASE = 'https://api.github.com/repos/Mourat/tivitube-releases/releases/latest'
-const DOWNLOAD_PAGE = 'https://github.com/Mourat/tivitube-releases/releases/latest'
+const LATEST_RELEASE = 'https://api.github.com/repos/Mourat/desktube-releases/releases/latest'
+const DOWNLOAD_PAGE = 'https://github.com/Mourat/desktube-releases/releases/latest'
 const FIRST_CHECK = 5_000
 const NEXT_CHECK = 6 * 60 * 60 * 1000
 
@@ -119,8 +119,8 @@ async function lookForUpdate() {
 
 /** Whether this copy came from the deb. It also needs a way to ask for the password */
 function isDeb() {
-  return process.platform === 'linux' && process.execPath === '/opt/TiviTube/tivitube' &&
-    existsSync('/var/lib/dpkg/info/tivitube.list') && existsSync('/usr/bin/pkexec')
+  return process.platform === 'linux' && process.execPath === '/opt/DeskTube/desktube' &&
+    existsSync('/var/lib/dpkg/info/desktube.list') && existsSync('/usr/bin/pkexec')
 }
 
 /** @returns {string | null} what the update replaces, null when it cannot (a portable exe, an app that runs from its dmg) */
@@ -178,14 +178,14 @@ async function prepare(file, target) {
 
   // In the same folder, because a file cannot be moved to another disk in one step
   const extension = path.extname(target)
-  const fresh = path.join(path.dirname(target), `.tivitube-update${extension}`)
+  const fresh = path.join(path.dirname(target), `.desktube-update${extension}`)
   await rm(fresh, { recursive: true, force: true })
 
   if (process.platform === 'darwin') {
-    const disk = await mkdtemp(path.join(tmpdir(), 'tivitube-update-'))
+    const disk = await mkdtemp(path.join(tmpdir(), 'desktube-update-'))
     await run('hdiutil', ['attach', file, '-nobrowse', '-readonly', '-mountpoint', disk])
     try {
-      await run('ditto', [path.join(disk, 'TiviTube.app'), fresh])
+      await run('ditto', [path.join(disk, 'DeskTube.app'), fresh])
     } finally {
       await run('hdiutil', ['detach', disk, '-force'])
       await rm(disk, { recursive: true, force: true })
@@ -215,7 +215,7 @@ async function prepare(file, target) {
  * @param {string} version
  */
 export function pathAfterUpdate(file, version) {
-  const renamed = path.join(path.dirname(file), path.basename(file).replace(`-${version}`, '').replace(/^YouDesk\b/, 'TiviTube'))
+  const renamed = path.join(path.dirname(file), path.basename(file).replace(`-${version}`, '').replace(/^YouDesk\b/, 'DeskTube'))
   return existsSync(renamed) ? file : renamed
 }
 
@@ -226,7 +226,7 @@ export function pathAfterUpdate(file, version) {
  * @param {string} newPath
  */
 export function replaceApp(fresh, old, newPath) {
-  const aside = path.join(path.dirname(old), `.tivitube-old${path.extname(old)}`)
+  const aside = path.join(path.dirname(old), `.desktube-old${path.extname(old)}`)
   rmSync(aside, { recursive: true, force: true })
   renameSync(old, aside)
   try {

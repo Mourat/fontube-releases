@@ -11,13 +11,13 @@ const sha256 = createHash('sha256').update('new').digest('hex')
 const release = tag => ({
   tag_name: tag,
   assets: [
-    { name: 'TiviTube-0.1.10-mac-intel.dmg', digest: 'sha256:0', browser_download_url: 'wrong' },
-    { name: 'TiviTube-0.1.10-linux.AppImage', digest: `sha256:${sha256}`, browser_download_url: 'right' }
+    { name: 'DeskTube-0.1.10-mac-intel.dmg', digest: 'sha256:0', browser_download_url: 'wrong' },
+    { name: 'DeskTube-0.1.10-linux.AppImage', digest: `sha256:${sha256}`, browser_download_url: 'right' }
   ]
 })
 
 function folder(t) {
-  const path = mkdtempSync(join(tmpdir(), 'tivitube-updater-'))
+  const path = mkdtempSync(join(tmpdir(), 'desktube-updater-'))
   t.after(() => rmSync(path, { recursive: true }))
   return path
 }
@@ -57,12 +57,12 @@ test('replaces the app, or leaves the old one in its place', t => {
 })
 
 test('takes the version and the earlier name out of the file name, unless that place is taken', () => {
-  assert.equal(pathAfterUpdate('/a/TiviTube-0.1.43-linux.AppImage', '0.1.43'), '/a/TiviTube-linux.AppImage')
-  assert.equal(pathAfterUpdate('/a/YouDesk.app', '0.1.43'), '/a/TiviTube.app')
+  assert.equal(pathAfterUpdate('/a/DeskTube-0.1.43-linux.AppImage', '0.1.43'), '/a/DeskTube-linux.AppImage')
+  assert.equal(pathAfterUpdate('/a/YouDesk.app', '0.1.43'), '/a/DeskTube.app')
   assert.equal(pathAfterUpdate('/a/My tube.AppImage', '0.1.43'), '/a/My tube.AppImage')
 
-  const path = mkdtempSync(join(tmpdir(), 'tivitube-updater-'))
-  writeFileSync(join(path, 'TiviTube.app'), '')
+  const path = mkdtempSync(join(tmpdir(), 'desktube-updater-'))
+  writeFileSync(join(path, 'DeskTube.app'), '')
   assert.equal(pathAfterUpdate(join(path, 'YouDesk.app'), '0.1.43'), join(path, 'YouDesk.app'))
   rmSync(path, { recursive: true })
 })

@@ -13,18 +13,18 @@ test('quotes the path of the AppImage for the applications menu', () => {
   assert.ok(lines.includes('Exec="/home/a b/100%% \\\\$x.AppImage" %U'))
   assert.ok(lines.includes('TryExec=/home/a b/100% $x.AppImage'))
   assert.ok(lines.includes('Icon=/home/a b/icon.png'))
-  assert.ok(lines.includes('StartupWMClass=tivitube'))
+  assert.ok(lines.includes('StartupWMClass=desktube'))
 })
 
-test('keeps the path in the menu when the AppImage gets another name', { skip: existsSync('/usr/share/applications/tivitube.desktop') }, () => {
-  const folder = mkdtempSync(join(tmpdir(), 'tivitube-test-'))
+test('keeps the path in the menu when the AppImage gets another name', { skip: existsSync('/usr/share/applications/desktube.desktop') }, () => {
+  const folder = mkdtempSync(join(tmpdir(), 'desktube-test-'))
   const { XDG_DATA_HOME } = process.env
   process.env.XDG_DATA_HOME = folder
   try {
-    writeFileSync(join(folder, 'tivitube.png'), '')
+    writeFileSync(join(folder, 'desktube.png'), '')
     const entries = ['/a/App-1.AppImage', '/a/App.AppImage'].map(appImage => {
       registerAppImage(folder, appImage)
-      assert.equal(readlinkSync(join(folder, 'TiviTube.AppImage')), appImage)
+      assert.equal(readlinkSync(join(folder, 'DeskTube.AppImage')), appImage)
       return readFileSync(join(folder, 'applications', readdirSync(join(folder, 'applications'))[0]), 'utf-8')
     })
     assert.equal(entries[0], entries[1])
@@ -35,7 +35,7 @@ test('keeps the path in the menu when the AppImage gets another name', { skip: e
 })
 
 test('hides a changed entry for a moment, so that the desktop reads it again', async () => {
-  const folder = mkdtempSync(join(tmpdir(), 'tivitube test-'))
+  const folder = mkdtempSync(join(tmpdir(), 'desktube test-'))
   const file = join(folder, 'app.desktop')
   try {
     writeFileSync(file, 'old\n')
