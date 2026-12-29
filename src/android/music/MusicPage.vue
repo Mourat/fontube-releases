@@ -165,7 +165,7 @@
 
 <script setup>
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { computed, ref, shallowRef, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
@@ -181,6 +181,7 @@ import { showToast } from '../../renderer/helpers/utils'
 import { offline } from '../offline/offline'
 import { isNamingPlaylist, pageAddress } from './addresses'
 import { getMorePage, getMusicPage, searchMore, searchMusic } from './api'
+import { colorOfCover } from './cover'
 import { resizePicture } from './parse'
 import { playList, playMix, playSongs } from './player'
 import { loadPlaylistsOnce, songsOf as songsOfPlaylist } from './playlists'
@@ -233,13 +234,15 @@ async function load() {
   isWhole.value = false
   // The moods stay while their page loads
   if (props.id || props.query) { page.value = null }
+  // From one search to the next the colour changes without a flash
+  if (!props.query) { tint(null) }
   try {
     const answer = await (props.query ? searchMusic(props.query, props.kind) : getMusicPage(props.id || HOME, props.params))
     if (current !== run) { return }
     page.value = answer
     shelves.value = answer.shelves
     continuation.value = answer.continuation
-    if (props.query && !props.kind) { orderSearch(current) }
+    if (props.query) { props.kind ? tint(null) : orderSearch(current) }
   } catch (reason) {
     console.error(reason)
     if (current === run) { error.value = offline.network.online ? `${t('YouDesk.YouTube Music does not answer')}: ${reason.message}` : t('YouDesk.No internet') }
@@ -248,6 +251,17 @@ async function load() {
 }
 watch(props, load, { immediate: true })
 
+/** The page takes the colour of the song that was found (owner's wish) @param {import('./parse').Song | null} song */
+async function tint(song) {
+  const current = run
+  const color = song?.picture ? await colorOfCover(song.picture) : null
+  if (current === run) { document.documentElement.style.setProperty('--search-tint', color ? `hsl(${color} 50% / 24%)` : 'transparent') }
+}
+onBeforeUnmount(() => {
+  run++
+  document.documentElement.style.removeProperty('--search-tint')
+})
+
 /** @param {number} current */
 async function orderSearch(current) {
   const [all, ...others] = shelves.value
@@ -255,6 +269,7 @@ async function orderSearch(current) {
   const own = ownSongs(props.query, [...new Map(Object.values(offline.playlists).flatMap(songsOfPlaylist).map(song => [song.videoId, song])).values()])
   const ownShelf = own.length > 0 ? [shelf(t('YouDesk.In your playlists'), own)] : []
   const found = all ? findSong(props.query, all.items) : null
+  tint(own[0] ?? found?.song ?? null)
   if (!found) {
     if (own.length > 0) { shelves.value = [...ownShelf, ...all ? [{ ...all, title: t('YouDesk.Search results') }] : [], ...others] }
     return

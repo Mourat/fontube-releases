@@ -7,6 +7,8 @@
 
   /* Of the cover, from MusicPlayer.vue. The lightness of each place is that of the app */
   --cover-color: 0 0%;
+
+  transition: --search-tint 0.6s ease;
 }
 
 /* The colours of the player. Registered, because only then the browser can blend from one cover to the next */
@@ -34,6 +36,13 @@
   initial-value: #333;
 }
 
+/* Of the song that a search has found. So pale that the texts stay readable on it, in the light and the dark theme */
+@property --search-tint {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
 /* #region Lists */
 
 .hasMusic #app .app > .routerView {
@@ -41,7 +50,12 @@
 }
 
 .musicPage {
+  background-image: linear-gradient(var(--search-tint), transparent 480px);
   padding-block-end: 16px;
+}
+
+#app .topNav:not(.searchOpen) {
+  background-image: linear-gradient(var(--search-tint), var(--search-tint));
 }
 
 #app .musicPage .chips {

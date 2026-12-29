@@ -285,11 +285,11 @@ import MusicItem from './MusicItem.vue'
 import SongMenu from './SongMenu.vue'
 
 import { formatDurationAsTimestamp } from '../../renderer/helpers/utils'
-import { ask, send } from '../bridge'
+import { send } from '../bridge'
 import { closeWithBack } from '../navigation'
 import { pullDownToClose } from '../sheets'
 import { pageAddress, songOfMenu } from './addresses'
-import { mainColor } from './cover-color'
+import { colorOfCover } from './cover'
 import { resizePicture } from './parse'
 import { nextIndex, swipeStep } from './queue'
 import {
@@ -307,24 +307,11 @@ const progress = computed(() => music.duration ? music.position / music.duration
 /** A song that loads starts by itself */
 const playLabel = computed(() => isGoing.value ? t('YouDesk.Pause') : t('YouDesk.Play'))
 
-const COLOR_SIZE = 32
-
-/** The background takes the main colour of the cover. Asked for by the app: a page may not read the pixels of another site */
+/** The background takes the main colour of the cover */
 watch(() => song.value?.picture, async (picture) => {
   if (!picture) { return }
-  let color = { hue: 0, saturation: 0 }
-  try {
-    const { type, body } = await ask('fetch', { method: 'GET', url: resizePicture(picture, 60), headers: {} })
-    const image = new Image()
-    image.src = `data:${type.split(';')[0]};base64,${body}`
-    await image.decode()
-    const canvas = new OffscreenCanvas(COLOR_SIZE, COLOR_SIZE).getContext('2d')
-    canvas.drawImage(image, 0, 0, COLOR_SIZE, COLOR_SIZE)
-    color = mainColor(canvas.getImageData(0, 0, COLOR_SIZE, COLOR_SIZE).data)
-  } catch (error) {
-    console.warn('No colour of the cover', error)
-  }
-  if (picture === song.value?.picture) { document.documentElement.style.setProperty('--cover-color', `${color.hue} ${color.saturation}%`) }
+  const color = await colorOfCover(picture)
+  if (picture === song.value?.picture) { document.documentElement.style.setProperty('--cover-color', color) }
 }, { immediate: true })
 
 /** The cover with the ones at both sides of it. The keys stay with the songs, so a new song slides in, with the buttons too */
