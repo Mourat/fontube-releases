@@ -174,10 +174,7 @@ class MainActivity : Activity() {
                     runOnUiThread { answer(id, Result.success(isReady)) }
                 }
             }
-            "offlineFolder" -> inBackground(id) {
-                VideoFolder.prepare(applicationContext, message.getString("video"))
-                VideoFolder.open(this)
-            }
+            "offlineFolder" -> answer(id, runCatching { VideoFolder.show(applicationContext, message.getString("video")) })
             "offlineRemove" -> inBackground(id) { message.getJSONArray("files").let { files -> offline.remove(List(files.length(), files::getString)) } }
             "listen" -> if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) startListening(id) else {
                 hearing = id

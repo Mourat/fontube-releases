@@ -14,9 +14,11 @@ import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import android.provider.DocumentsContract.Root
 import android.provider.DocumentsProvider
+import android.util.Log
 import org.json.JSONObject
 import java.io.File
 import java.io.FileNotFoundException
+import kotlin.concurrent.thread
 
 /**
  * Shows the saved videos as a folder in the file manager of Android. They stay in the storage of the app, and only reading is
@@ -35,8 +37,26 @@ class VideoFolder : DocumentsProvider() {
 
         private fun authority(context: Context) = "${context.packageName}.videos"
 
-        /** @return false when the phone has no file manager for it */
-        fun open(context: Context): Boolean = MANAGERS.any { manager ->
+        /** The folder says so meanwhile */
+        @Volatile private var isJoining = false
+
+        /**
+         * The file is made while the user looks for it: a player shows nothing while it waits, and so would the folder
+         * @return false when the phone has no file manager for it
+         */
+        fun show(context: Context, id: String): Boolean {
+            isJoining = true
+            thread {
+                runCatching { join(context, id, null) }.onFailure { Log.w("PhoneTube", "Nothing ready for the folder: $id", it) }
+                isJoining = false
+                tellOfChange(context)
+                // Once more when the Russian track is there
+                Dubbing.prepare(context, id) { join(context, id, null) }
+            }
+            return open(context)
+        }
+
+        private fun open(context: Context): Boolean = MANAGERS.any { manager ->
             val intent = Intent(Intent.ACTION_VIEW)
                 .setDataAndType(DocumentsContract.buildRootUri(authority(context), FOLDER), Root.MIME_TYPE_ITEM)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -50,16 +70,9 @@ class VideoFolder : DocumentsProvider() {
 
         private fun joinedFolder(context: Context) = File(context.cacheDir, "joined").apply { mkdirs() }
 
-        fun forgetJoined(context: Context) { joinedFolder(context).listFiles()?.forEach(File::delete) }
+        fun forgetJoined(context: Context, name: String) { File(joinedFolder(context), name).delete() }
 
         private fun part(context: Context, id: String, part: String) = Offline.file(context, "video-$id.$part")
-
-        /** Before the user chooses the video in the folder: a player shows nothing while it waits */
-        fun prepare(context: Context, id: String) {
-            join(context, id, null)
-            // Once more when the Russian track is there
-            Dubbing.prepare(context, id) { join(context, id, null) }
-        }
 
         /** Only the last one is kept: it takes as much space as the video. A reader that has the old one open can finish */
         @Synchronized
@@ -70,7 +83,7 @@ class VideoFolder : DocumentsProvider() {
             val joined = File(joinedFolder(context), "$id.mp4")
             if (joined.exists() && parts.all { it.lastModified() <= joined.lastModified() }) return joined
 
-            forgetJoined(context)
+            joinedFolder(context).listFiles()?.forEach(File::delete)
             val unfinished = File(joined.path + ".part")
             try {
                 Film.join(parts, russian, unfinished, signal)
@@ -114,8 +127,14 @@ class VideoFolder : DocumentsProvider() {
         MatrixCursor(projection ?: COLUMNS).apply {
             val videos = videos()
             videos.forEach { (id, video) -> addVideo(id, video) }
-            if (videos.keys.any { Dubbing.isExpected(context!!, it) }) {
-                extras = Bundle().apply { putString(DocumentsContract.EXTRA_INFO, context!!.getString(R.string.russian_track_waiting)) }
+            val info = when {
+                isJoining -> R.string.file_waiting
+                videos.keys.any { Dubbing.isExpected(context!!, it) } -> R.string.russian_track_waiting
+                else -> null
+            }
+            extras = Bundle().apply {
+                putBoolean(DocumentsContract.EXTRA_LOADING, isJoining)
+                if (info != null) putString(DocumentsContract.EXTRA_INFO, context!!.getString(info))
             }
             setNotificationUri(context!!.contentResolver, DocumentsContract.buildChildDocumentsUri(authority(context!!), FOLDER))
         }

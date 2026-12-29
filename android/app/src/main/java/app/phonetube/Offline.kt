@@ -109,7 +109,10 @@ class Offline(context: Context, private val tell: (JSONObject) -> Unit) {
     }
 
     fun remove(names: List<String>) {
-        names.forEach { file(context, it).delete() }
-        VideoFolder.forgetJoined(context)
+        names.forEach {
+            file(context, it).delete()
+            // The copy for other players, see VideoFolder.kt
+            if (it.endsWith(".video.mp4")) VideoFolder.forgetJoined(context, it.removePrefix("video-").removeSuffix(".video.mp4") + ".mp4")
+        }
     }
 }

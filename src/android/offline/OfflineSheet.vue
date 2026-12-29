@@ -65,11 +65,7 @@ const { t } = useI18n()
 
 /** Android can open a folder, but not mark a file in it */
 async function showFolder() {
-  // Picture and sound are joined first, for a long video this takes a while
-  const slow = setTimeout(() => showToast(t('YouDesk.Preparing file'), 5000), 500)
-  const isOpen = await ask('offlineFolder', { video: props.item.id })
-  clearTimeout(slow)
-  if (!isOpen) { showToast(t('YouDesk.No file manager')) }
+  if (!await ask('offlineFolder', { video: props.item.id })) { showToast(t('YouDesk.No file manager')) }
 }
 
 /** @param {(item: import('./rules').Item) => void} act */

@@ -12,5 +12,6 @@
     <string name="channel_saving">Saving for offline</string>
     <string name="channel_translating">Waiting for a translation</string>
     <string name="channel_translated">Finished translations</string>
+    <string name="file_waiting">Preparing the file, this takes a few seconds.</string>
     <string name="russian_track_waiting">The Russian sound track is not ready yet, PhoneTube makes it while the app is open. Until then the videos open with the original sound.</string>
 </resources>
