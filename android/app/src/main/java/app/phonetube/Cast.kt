@@ -25,6 +25,14 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 
+/** The Wi-Fi (or cable) itself, also while a VPN is on */
+fun wifiOf(context: Context): Network? = context.getSystemService(ConnectivityManager::class.java).let { manager ->
+    @Suppress("DEPRECATION")
+    manager.allNetworks.find { network ->
+        manager.getNetworkCapabilities(network)?.run { !hasTransport(NetworkCapabilities.TRANSPORT_VPN) && (hasTransport(NetworkCapabilities.TRANSPORT_WIFI) || hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) } == true
+    }
+}
+
 /**
  * The phone as the remote of a TV, the way the YouTube app does it: the TV loads the video from YouTube itself.
  * A TV is found on the Wi-Fi (DIAL) or by the code on its screen. Both lead to its "lounge", a channel of YouTube that
@@ -133,12 +141,7 @@ class Cast(private val context: Context, private val tell: (String, Any) -> Unit
         JSONObject().put("id", it.id).put("name", it.name).put("screen", it.screenId)
     }).toString()).apply()
 
-    private fun wifi(): Network? = context.getSystemService(ConnectivityManager::class.java).let { manager ->
-        @Suppress("DEPRECATION")
-        manager.allNetworks.find { network ->
-            manager.getNetworkCapabilities(network)?.run { !hasTransport(NetworkCapabilities.TRANSPORT_VPN) && (hasTransport(NetworkCapabilities.TRANSPORT_WIFI) || hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) } == true
-        }
-    }
+    private fun wifi() = wifiOf(context)
 
     private class LanAnswer(val status: Int, val headers: Map<String, String>, val body: String)
 

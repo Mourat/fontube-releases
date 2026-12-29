@@ -37,6 +37,7 @@
           class="videoPlayer"
           @loaded="handleVideoLoaded"
           @timeupdate="updateCurrentChapter"
+          @ended="handlePlayerEnded"
           @skip-to-next="handleSkipToNext"
           @skip-to-prev="handleSkipToPrev"
         />

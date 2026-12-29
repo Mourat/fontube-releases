@@ -19,6 +19,7 @@ import android.media.MediaMetadata
 import android.media.VolumeProvider
 import android.media.session.MediaSession
 import android.media.session.PlaybackState
+import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.PowerManager
 import androidx.core.content.ContextCompat
@@ -59,6 +60,7 @@ class PlaybackService : Service() {
 
     private lateinit var session: MediaSession
     private lateinit var awake: PowerManager.WakeLock
+    private lateinit var wifi: WifiManager.WifiLock
     private var pictureUrl = ""
     private var picture: Bitmap? = null
     private var remoteVolume: VolumeProvider? = null
@@ -76,6 +78,8 @@ class PlaybackService : Service() {
             NotificationChannel("playback", getString(R.string.channel_playback), NotificationManager.IMPORTANCE_LOW).apply { setShowBadge(false) }
         )
         awake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "phonetube:playback").apply { setReferenceCounted(false) }
+        @Suppress("DEPRECATION")
+        wifi = applicationContext.getSystemService(WifiManager::class.java).createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "phonetube:relay").apply { setReferenceCounted(false) }
         registerReceiver(unplugged, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY))
         session = MediaSession(this, "PhoneTube").apply {
             setCallback(object : MediaSession.Callback() {
@@ -106,8 +110,10 @@ class PlaybackService : Service() {
         val actions = s.optJSONArray("actions")?.let { list -> List(list.length(), list::getString) } ?: emptyList()
 
         val onTv = s.has("volume")
-        // The TV plays without the phone
-        if (playing && !onTv) awake.acquire(6 * 60 * 60 * 1000L) else awake.release()
+        // Most TVs play without the phone, but one with Google Cast takes the video from it (Relay.kt), also ahead while it is paused
+        val relays = s.optBoolean("relay")
+        if (relays) wifi.acquire() else wifi.release()
+        if (relays || (playing && !onTv)) awake.acquire(6 * 60 * 60 * 1000L) else awake.release()
         loadPicture(s.optString("picture"))
         updateVolume(if (hasRemoteVolume) s.optInt("volume") else null)
 
@@ -180,6 +186,7 @@ class PlaybackService : Service() {
         running = null
         unregisterReceiver(unplugged)
         awake.release()
+        wifi.release()
         session.release()
         super.onDestroy()
     }

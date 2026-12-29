@@ -1896,6 +1896,7 @@ export default defineComponent({
           .catch(error => console.warn('The start of the video did not load', error))
       }
       this.sabrData = getSabrData(videoInfo, poToken, clientInfo)
+      if (process.env.IS_ANDROID && !this.isShort) { require('../../../android/relay').offerVideo(this.videoId, { info: videoInfo, poToken, clientInfo }) }
 
       /** @type {import('../../helpers/player/SabrManifestParser').SabrManifest} */
       const sabrManifest = {
@@ -1945,6 +1946,11 @@ export default defineComponent({
           for (const format of audioFormats) {
             this.generateAudioTrackFieldInvidious(format, languageNames)
           }
+        }
+
+        if (process.env.IS_ANDROID) {
+          const { title, author } = result
+          require('../../../android/relay').offerVideo(this.videoId, { info: { basic_info: { title, author }, streaming_data: { adaptive_formats: formats } } })
         }
 
         const manifest = await generateInvidiousDashManifestLocally(formats)

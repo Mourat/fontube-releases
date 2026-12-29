@@ -15,7 +15,7 @@ let last = ''
 /** While a TV plays: its volume @type {{ volume: number } | null} */
 let remote = null
 
-/** @param {{ volume: number } | null} value */
+/** @param {{ volume: number, relay: boolean } | null} value */
 export function setRemote(value) {
   remote = value
   update()

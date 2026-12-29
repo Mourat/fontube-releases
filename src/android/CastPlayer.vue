@@ -73,7 +73,7 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import { formatDurationAsTimestamp } from '../renderer/helpers/utils'
-import { cast, disconnectTv, isCastOpen, playOnTv, seekOnTv, setTvVolume, togglePlayOnTv } from './cast'
+import { cast, disconnectTv, isCastOpen, playOnTv, seekOnTv, setEndedListener, setTvVolume, togglePlayOnTv } from './cast'
 import { setRemote } from './media'
 
 /** In the place of the player while a TV plays the video. It has the functions that the page of a video calls */
@@ -95,7 +95,7 @@ const props = defineProps({
     default: false
   }
 })
-const emit = defineEmits(['loaded', 'timeupdate', 'skip-to-next', 'skip-to-prev'])
+const emit = defineEmits(['loaded', 'timeupdate', 'ended', 'skip-to-next', 'skip-to-prev'])
 
 /** Where the finger is on the bar @type {import('vue').Ref<number | null>} */
 const dragged = ref(null)
@@ -125,7 +125,7 @@ const actions = {
 }
 
 watch(() => [cast.playing, cast.volume, cast.duration, cast.position], () => {
-  setRemote({ volume: cast.volume })
+  setRemote({ volume: cast.volume, relay: cast.relay })
   session.playbackState = cast.playing || cast.loading ? 'playing' : 'paused'
   session.setPositionState({ duration: cast.duration || undefined, position: cast.position })
 }, { immediate: true })
@@ -133,9 +133,11 @@ watch(() => [cast.playing, cast.volume, cast.duration, cast.position], () => {
 onMounted(() => {
   Object.entries(actions).forEach(([name, action]) => session.setActionHandler(name, action))
   if (cast.video !== props.videoId) { playOnTv(props.videoId, props.startTime ?? 0) }
+  setEndedListener(() => emit('ended'))
   emit('loaded')
 })
 onBeforeUnmount(() => {
+  setEndedListener(null)
   Object.keys(actions).forEach(name => session.setActionHandler(name, null))
   setRemote(null)
   session.playbackState = 'none'

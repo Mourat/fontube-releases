@@ -27,6 +27,7 @@ import androidx.webkit.JavaScriptReplyProxy
 import androidx.webkit.WebViewCompat
 import org.json.JSONObject
 import java.util.concurrent.Executors
+import kotlin.concurrent.thread
 
 private const val LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK"
 
@@ -46,6 +47,7 @@ class MainActivity : Activity() {
     private var shape = Rational(16, 9)
     private lateinit var turning: Turning
     private lateinit var cast: Cast
+    private lateinit var googleCast: GoogleCast
     /** The search for TVs that waits for the answer to Android's question */
     private var search: Int? = null
 
@@ -60,6 +62,9 @@ class MainActivity : Activity() {
         updater = Updater(this)
         turning = Turning(this)
         cast = Cast(this) { event, data -> runOnUiThread { tell(event, data) } }
+        googleCast = GoogleCast(this, { event, data -> runOnUiThread { tell(event, data) } }) { id, path ->
+            runOnUiThread { tell("piece", JSONObject().put("id", id).put("path", path)) }
+        }
         root.addView(page)
         setContentView(root)
 
@@ -108,6 +113,7 @@ class MainActivity : Activity() {
     override fun onDestroy() {
         PlaybackService.onAction = null
         PlaybackService.show(this, null)
+        googleCast.stop()
         TranslationService.show(this, JSONObject())
         turning.disable()
         page.destroy()
@@ -150,12 +156,21 @@ class MainActivity : Activity() {
             "translated" -> TranslationService.tellEnd(this, message)
             "castFind" -> findTvs(id)
             "castLink" -> inBackground(id) { cast.link(message.getString("code")) }
-            "castConnect" -> inBackground(id) { cast.connectTo(message.getString("tv")) }
+            "castConnect" -> inBackground(id) {
+                val tv = message.getString("tv")
+                val isGoogle = googleCast.knows(tv)
+                cast.stop()
+                googleCast.stop()
+                JSONObject().put("name", if (isGoogle) googleCast.connectTo(tv) else cast.connectTo(tv)).put("relay", isGoogle)
+            }
+            "castLoad" -> googleCast.load(message)
+            "piece" -> googleCast.answer(message)
             "castPlay" -> cast.play(message.getString("video"), message.optDouble("position", 0.0))
             "castCommand" -> message.getJSONObject("values").let { values ->
-                cast.command(message.getString("command"), values.keys().asSequence().associateWith(values::getString))
+                if (googleCast.isConnected) googleCast.command(message.getString("command"), values)
+                else cast.command(message.getString("command"), values.keys().asSequence().associateWith(values::getString))
             }
-            "castStop" -> cast.stop()
+            "castStop" -> { cast.stop(); googleCast.stop() }
             "turn" -> turning.videoOpen = message.getBoolean("on")
             "update" -> inBackground(id) { updater.install(message.getString("url")) }
         }
@@ -181,12 +196,17 @@ class MainActivity : Activity() {
         if (Build.VERSION.SDK_INT >= 37 && checkSelfPermission(LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED) {
             search = id
             requestPermissions(arrayOf(LOCAL_NETWORK), 2)
-        } else inBackground(id) { cast.find() }
+        } else inBackground(id, ::findBoth)
+    }
+
+    private fun findBoth() {
+        val other = thread { runCatching { googleCast.find() } }
+        try { cast.find() } finally { other.join() }
     }
 
     override fun onRequestPermissionsResult(code: Int, names: Array<out String>, results: IntArray) {
         super.onRequestPermissionsResult(code, names, results)
-        if (code == 2) search?.let { id -> inBackground(id) { cast.find() } }.also { search = null }
+        if (code == 2) search?.let { id -> inBackground(id, ::findBoth) }.also { search = null }
     }
 
     // #endregion

@@ -887,8 +887,27 @@ const EARLY_TIMEOUT = 30_000
  * @param {[string, string]} formatIds of the sound and of the picture
  * @returns {Promise<shaka.extern.Response>}
  */
-export function requestEarly(session, uri, [audioFormatId, videoFormatId]) {
-  const { promise } = startRequest(
+export function requestEarly(session, uri, formatIds) {
+  const { promise } = startAlone(session, uri, formatIds, [])
+  session.early.set(uri, promise)
+  return promise
+}
+
+/**
+ * A piece for a TV that takes the video from the phone. No player says what it has, so only the other track is left out of the answer
+ * @param {SabrSession} session
+ * @param {string} uri
+ * @param {[string, string]} formatIds of the sound and of the picture
+ * @returns {Promise<shaka.extern.Response>}
+ */
+export function requestForTv(session, uri, formatIds) {
+  const url = new URL(uri)
+  const other = formatIds[url.pathname === 'audio' ? 1 : 0]
+  return startAlone(session, uri, formatIds, url.searchParams.has('init') ? [] : [createFullBufferRange(formatIdFromString(other))]).promise
+}
+
+function startAlone(session, uri, [audioFormatId, videoFormatId], bufferedRanges) {
+  return startRequest(
     session,
     uri,
     { uris: [uri], retryParameters: { timeout: EARLY_TIMEOUT } },
@@ -897,7 +916,7 @@ export function requestEarly(session, uri, [audioFormatId, videoFormatId]) {
     {
       audioFormatId: formatIdFromString(audioFormatId),
       videoFormatId: formatIdFromString(videoFormatId),
-      bufferedRanges: [],
+      bufferedRanges,
       // As the player says before it has measured anything, see getPlayerConfig()
       bandwidthEstimate: 1e12,
       playbackRate: 1,
@@ -907,8 +926,6 @@ export function requestEarly(session, uri, [audioFormatId, videoFormatId]) {
       enableVoiceBoost: false
     }
   )
-  session.early.set(uri, promise)
-  return promise
 }
 
 /**

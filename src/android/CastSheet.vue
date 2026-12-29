@@ -16,6 +16,9 @@
             @change="setTvVolume(Number($event.target.value))"
           >
         </label>
+        <p v-if="cast.relay">
+          {{ $t('YouDesk.Through the phone note') }}
+        </p>
         <button
           class="castAction"
           type="button"
@@ -36,7 +39,7 @@
           <FontAwesomeIcon :icon="['fas', 'yt-tv']" />
           <span>
             {{ tv.name }}
-            <small v-if="connecting === tv.id">{{ $t('YouDesk.TV connecting') }}</small>
+            <small v-if="connecting === tv.id || tv.isGoogle">{{ connecting === tv.id ? $t('YouDesk.TV connecting') : $t('YouDesk.Through the phone') }}</small>
           </span>
         </button>
         <p
@@ -115,7 +118,7 @@ async function connect(id) {
     isCastOpen.value = false
   } catch (reason) {
     console.error('The TV did not connect', reason)
-    error.value = t('YouDesk.TV does not answer')
+    error.value = tvs.value.find(tv => tv.id === id)?.isGoogle ? t('YouDesk.TV with Google Cast does not answer') : t('YouDesk.TV does not answer')
   } finally {
     connecting.value = null
   }
