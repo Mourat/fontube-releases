@@ -111,8 +111,13 @@ const playlists = computed(() => Object.values(offline.playlists).filter(({ isOf
 /** @param {import('./rules').Item} item */
 function voiceOf(item) {
   if (item.extras?.includes('voice')) { return t('YouDesk.Has voice') }
-  if (item.voiceState === 'waiting') { return t('YouDesk.Voice waiting') }
-  return item.voiceState === 'failed' ? t('YouDesk.Voice failed') : ''
+  switch (item.voiceState) {
+    case 'waiting': return t('YouDesk.Voice waiting')
+    case 'failed': return t('YouDesk.Voice failed')
+    case 'russian': return t('YouDesk.Voice not needed')
+    // It can be added in the menu
+    default: return t('YouDesk.No voice')
+  }
 }
 
 /** @param {number} part */
@@ -120,7 +125,8 @@ const percentText = (part) => new Intl.NumberFormat(locale.value, { style: 'perc
 
 /** The app plays the voice beside the video, other players need it as a track in the file @param {import('./rules').Item} item */
 function fileStateOf(item) {
-  const percent = item.extras?.includes('voice') ? offline.dubs[item.id] ?? 0 : 100
+  const isExpected = item.extras?.includes('voice') || item.voiceState === 'waiting'
+  const percent = isExpected ? offline.dubs[item.id] ?? 0 : 100
   if (percent === 100) { return t('YouDesk.File ready') }
   return percent < 0 ? t('YouDesk.File without track') : t('YouDesk.File track progress', { percent: percentText(percent / 100) })
 }

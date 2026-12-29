@@ -1198,6 +1198,8 @@ YouDesk:
   Has voice: "с озвучкой"
   Voice waiting: "озвучка готовится"
   Voice failed: "озвучка не скачалась"
+  No voice: "без озвучки"
+  Voice not needed: "на русском языке"
   File for players: "Файл для других плееров: {state}"
   File ready: "готов"
   File track progress: "русская дорожка {percent}"

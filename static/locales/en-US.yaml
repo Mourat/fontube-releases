@@ -1292,6 +1292,8 @@ YouDesk:
   Has voice: "with voice-over"
   Voice waiting: "voice-over on its way"
   Voice failed: "no voice-over came"
+  No voice: "no voice-over"
+  Voice not needed: "in Russian"
   File for players: "File for other players: {state}"
   File ready: "ready"
   File track progress: "Russian track {percent}"
