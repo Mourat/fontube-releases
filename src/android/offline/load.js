@@ -2,6 +2,7 @@
 
 import { buildSabrFormat, EnabledTrackTypes } from 'googlevideo/utils'
 
+import i18n from '../../renderer/i18n/index'
 import store from '../../renderer/store/index'
 import { convertInvidiousToLocalFormat, invidiousGetVideoInformation } from '../../renderer/helpers/api/invidious'
 import { isRefused } from '../../renderer/helpers/api/kept-session'
@@ -9,10 +10,13 @@ import { getLocalVideoInfo } from '../../renderer/helpers/api/local'
 import { createStream, getAudioFormat, getVideoFormats } from '../../renderer/helpers/downloads'
 import { getSabrData, hasSabr } from '../../renderer/helpers/player/sabr-start'
 import { ask, toBase64 } from '../bridge'
+import { chooseCaptions, readCues } from './captions'
 import { chooseFormat, fileOf } from './rules'
 
 /** Each piece is a message to the Android part */
 const PIECE = 1024 * 1024
+/** In milliseconds, after YouTube did not give the subtitles */
+const CAPTIONS_WAIT = 5000
 
 /** `isBlocked`: YouTube gives nothing at all now, to this session or to this address */
 export class SourceError extends Error {
@@ -34,6 +38,7 @@ export async function getSource(id) {
 
   const result = await invidiousGetVideoInformation(id)
   const info = {
+    captions: { caption_tracks: result.captions?.map(caption => ({ base_url: new URL(caption.url, store.getters.getCurrentInvidiousInstanceUrl).href, name: { text: caption.label }, language_code: caption.language_code })) },
     basic_info: { title: result.title, author: result.author, channel_id: result.authorId, short_description: result.description, duration: result.lengthSeconds },
     streaming_data: { adaptive_formats: result.adaptiveFormats.map(format => convertInvidiousToLocalFormat({ ...format, bitrate: parseInt(format.bitrate) })) }
   }
@@ -126,6 +131,10 @@ export async function loadItem(item, opened, { onProgress, onStart }) {
     throw error
   }
 
+  const extras = await loadExtras(item)
+  const captionsState = isVideo ? await loadCaptions(item, info) : undefined
+  if (isVideo && !['none', 'failed'].includes(captionsState)) { extras.push('captions') }
+
   return {
     author: item.author || basic.author,
     authorId: item.authorId ?? basic.channel_id,
@@ -134,7 +143,8 @@ export async function loadItem(item, opened, { onProgress, onStart }) {
     loudness: info.player_config?.audio_config?.loudness_db ?? known[formats.indexOf(sound)].loudness_db,
     size: written,
     length: basic.duration,
-    extras: await loadExtras(item),
+    extras,
+    captionsState,
     // Seldom known
     voiceState: sound.language?.startsWith('ru') ? 'russian' : undefined,
     tracks: chosen.map((format) => {
@@ -142,6 +152,42 @@ export async function loadItem(item, opened, { onProgress, onStart }) {
       return { mimeType, bitrate, width, height, frameRate: fps, audioSampleRate, init: `${init.start}-${init.end}`, index: `${index.start}-${index.end}` }
     })
   }
+}
+
+/**
+ * One after another: YouTube soon refuses many at once
+ * @param {import('./rules').Item} item
+ * @param {object} info
+ * @returns {Promise<import('./rules').Item['captionsState']>}
+ */
+export async function loadCaptions(item, info) {
+  const { locale, t } = i18n.global
+  const chosen = chooseCaptions(info.captions, locale.value ?? locale)
+  const kept = []
+  for (const { url, label, language, translation } of chosen) {
+    const load = async () => {
+      const response = await fetch(url)
+      if (!response.ok) { throw new Error(`Answer ${response.status}`) }
+      const cues = readCues(await response.text())
+      if (cues.length === 0) { throw new Error('No subtitles came') }
+      return cues
+    }
+    try {
+      const cues = await load().catch(async () => {
+        await new Promise(resolve => setTimeout(resolve, CAPTIONS_WAIT))
+        return load()
+      })
+      kept.push({ label: translation ? t('Video.Player.TranslatedCaptionTemplate', { language: translation, originalLanguage: label }) : label, language, cues })
+    } catch (error) {
+      console.warn('Not kept: subtitles', language, item.id, error)
+    }
+  }
+  if (kept.length === 0) { return chosen.length === 0 ? 'none' : 'failed' }
+
+  const file = fileOf(item, 'captions')
+  await ask('offlineRemove', { files: [file] })
+  await ask('offlineAppend', { file, data: await toBase64([JSON.stringify(kept)]) })
+  return kept.length < chosen.length ? 'partial' : undefined
 }
 
 /** The video plays without them too */

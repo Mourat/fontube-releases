@@ -649,7 +649,12 @@ export default defineComponent({
       this.manifestSrc = saved.manifestOf(video)
       this.manifestMimeType = MANIFEST_TYPE_DASH
       this.updateTitle()
-      this.isLoading = false
+      // The player takes them only at its start
+      saved.captionsOf(video).then((captions) => {
+        if (video.id !== this.videoId) { return }
+        this.captions = captions
+        this.isLoading = false
+      })
 
       if (saved.offline.network.online && !this.hideRecommendedVideos) {
         getTvRecommendations(this.videoId)

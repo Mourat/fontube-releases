@@ -83,3 +83,23 @@ test('the voice of a saved video', async () => {
   assert.deepEqual(await run([{ canOrder: true }, { hasFailed: true }]), ['failed', 'order with sound'])
   assert.deepEqual(await run([{ url: 'x', language: 'ru' }]), ['russian'])
 })
+
+test('the subtitles of a saved video', async () => {
+  const { chooseCaptions, readCues, toVtt } = await import('../src/android/offline/captions.js')
+  const track = (language, kind) => ({ base_url: `https://x/t?lang=${language}&kind=${kind}`, name: { text: language }, language_code: language, kind })
+  const translations = ['de', 'ru'].map(code => ({ language_code: code, language_name: { text: code } }))
+  const choose = (tracks, locale = 'ru') => chooseCaptions({ caption_tracks: tracks, translation_languages: translations }, locale)
+    .map(({ url, language }) => [language, new URL(url).searchParams.get('kind'), new URL(url).searchParams.get('tlang')])
+
+  assert.deepEqual(choose([track('de', ''), track('en', 'asr')]), [['ru', 'asr', 'ru'], ['en', 'asr', null]], 'translated from the language of the video')
+  assert.deepEqual(choose([track('en', 'asr'), track('en-GB', ''), track('ru', '')]), [['ru', '', null], ['en-GB', '', null]], 'those of a person first')
+  assert.deepEqual(choose([track('ru', 'asr')]), [['ru', 'asr', null]], 'a Russian video needs one')
+  assert.deepEqual(choose([track('en', 'asr')], 'xx'), [['en', 'asr', null]])
+  assert.deepEqual(chooseCaptions(undefined, 'ru'), [])
+
+  const srt = '1\r\n00:00:01,000 --> 00:00:05,000\r\nOne <i>two</i>\r\n\r\n2\r\n00:00:03,500 --> 01:00:06,000\r\nA &lt;b&gt; &amp; c\r\nd\r\n\r\n3\r\n01:00:07,000 --> 01:00:08,000\r\n \r\n'
+  const cues = readCues(srt)
+  assert.deepEqual(cues, [[1000, 3500, 'One two'], [3500, 3606000, 'A <b> & c\nd']])
+  assert.deepEqual(readCues(toVtt(cues)), cues)
+  assert.deepEqual(readCues('WEBVTT\nKind: captions\n\n00:01.000 --> 00:02.000 align:start\nx'), [[1000, 2000, 'x']])
+})

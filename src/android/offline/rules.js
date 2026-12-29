@@ -15,6 +15,7 @@
  * @property {number} [height] the most lines that the user wants
  * @property {'off' | 'yandex' | 'live'} [voice] the voice-over that the user wants
  * @property {'waiting' | 'russian' | 'failed'} [voiceState] nothing when it is there, or was not asked for yet
+ * @property {'waiting' | 'none' | 'partial' | 'failed'} [captionsState] nothing when all are there, or were not asked for yet
  * @property {boolean} [isVoiceLive] the kept one has live voices
  * @property {number} [duration] in seconds
  * @property {number} [length] in whole seconds, as YouTube tells it
@@ -39,11 +40,11 @@ export const withoutMark = (title) => isMusicTitle(title) ? title.slice(MARK.len
 /** One video can be kept as a video and as a song @param {Pick<Item, 'id' | 'kind'>} item */
 export const keyOf = ({ kind, id }) => `${kind}-${id}`
 
-/** @param {Pick<Item, 'id' | 'kind'>} item @param {'video' | 'sound' | 'picture' | 'author' | 'voice' | 'russian'} part */
-export const fileOf = (item, part) => `${keyOf(item)}.${{ video: 'video.mp4', sound: 'sound.mp4', picture: 'jpg', author: 'author.jpg', voice: 'mp3', russian: 'russian.m4a' }[part]}`
+/** @param {Pick<Item, 'id' | 'kind'>} item @param {'video' | 'sound' | 'picture' | 'author' | 'voice' | 'russian' | 'captions'} part */
+export const fileOf = (item, part) => `${keyOf(item)}.${{ video: 'video.mp4', sound: 'sound.mp4', picture: 'jpg', author: 'author.jpg', voice: 'mp3', russian: 'russian.m4a', captions: 'captions.json' }[part]}`
 
 /** @param {Pick<Item, 'id' | 'kind'>} item */
-export const filesOf = (item) => ['video', 'sound', 'picture', 'author', 'voice', 'russian'].map(part => fileOf(item, part))
+export const filesOf = (item) => ['video', 'sound', 'picture', 'author', 'voice', 'russian', 'captions'].map(part => fileOf(item, part))
 
 /** The files that belong to nothing that is ready @param {string[]} files @param {Item[]} items */
 export function findOrphans(files, items) {

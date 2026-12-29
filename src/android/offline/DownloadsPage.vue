@@ -120,6 +120,18 @@ function voiceOf(item) {
   }
 }
 
+/** @param {import('./rules').Item} item */
+function captionsOf(item) {
+  switch (item.captionsState) {
+    case 'waiting': return t('YouDesk.Captions waiting')
+    case 'failed': return t('YouDesk.Captions failed')
+    case 'partial': return t('YouDesk.Captions partial')
+    case 'none': return t('YouDesk.Captions none')
+    // They can be added in the menu
+    default: return item.extras?.includes('captions') ? t('YouDesk.Has captions') : t('YouDesk.No captions')
+  }
+}
+
 /** @param {number} part */
 const percentText = (part) => new Intl.NumberFormat(locale.value, { style: 'percent' }).format(part)
 
@@ -137,7 +149,7 @@ function fileStateOf(item) {
 function stateOf(item) {
   switch (item.state) {
     case 'done':
-      return [sizeText(item.size, locale.value), voiceOf(item)].filter(Boolean).join(' • ')
+      return [sizeText(item.size, locale.value), voiceOf(item), captionsOf(item)].filter(Boolean).join(' • ')
     case 'loading':
       return `${t('YouDesk.Downloading')} ${percentText(offline.progress)}`
     case 'failed':

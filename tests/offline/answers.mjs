@@ -121,6 +121,7 @@ export function answer(url, body, range) {
 
   if (hostname === 'offline.test') {
     if (resource === 'videos') { return json(process.env.OFFLINE_REFUSED ? { error: 'YouTube refused' } : videoPage(id)) }
+    if (resource === 'captions') { return { headers: { 'Content-Type': 'text/vtt' }, body: captions(searchParams.get('lang')) } }
     if (resource === 'comments') { return json(comments(searchParams.get('continuation'))) }
     if (resource === 'search' && id !== 'suggestions') { return json(numbers(Number(searchParams.get('page')) || 1).map(video)) }
   }
@@ -287,6 +288,13 @@ function video(number) {
   }
 }
 
+/** Every 4 seconds, with a pause of one second */
+function captions(language) {
+  const word = language === 'ru' ? 'Строка' : 'Line'
+  const time = seconds => `00:00:${String(seconds).padStart(2, '0')}.000`
+  return ['WEBVTT', ...Array.from({ length: 14 }, (_, i) => `${time(i * 4 + 1)} --> ${time(i * 4 + 4)} align:start\n${word} <c>${i + 1}</c> &amp; more`)].join('\n\n')
+}
+
 function videoPage(id) {
   const isShort = id.startsWith(shortId('').slice(0, 7))
   const paragraphs = Array.from({ length: 12 }, (_, index) => `Line ${index + 1} of the description.`)
@@ -305,7 +313,8 @@ function videoPage(id) {
     recommendedVideos: numbers(2).map(video).map(item => ({ ...item, published: new Date(item.published * 1000).toISOString() })),
     isFamilyFriendly: true,
     isListed: true,
-    captions: [],
+    // Those that end with a 4 have none
+    captions: id.endsWith('4') ? [] : [['English (auto-generated)', 'en'], ['Русский', 'ru']].map(([label, language]) => ({ label, language_code: language, url: `/api/v1/captions/${id}?lang=${language}` })),
     // Without sound, unlike the real one
     formatStreams: [{ itag: '18', type: 'video/mp4; codecs="avc1.42001E, mp4a.40.2"', size: '640x360', qualityLabel: '360p', bitrate: '60000', fps: 12, url: source(isShort ? 'upright.mp4' : 'wide.mp4').url }],
     adaptiveFormats: [

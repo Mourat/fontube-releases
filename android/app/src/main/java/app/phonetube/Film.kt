@@ -10,6 +10,7 @@ import java.io.RandomAccessFile
 import java.nio.Buffer
 import java.nio.ByteBuffer
 import java.nio.channels.FileChannel
+import java.util.Locale
 
 /**
  * Makes the file of a saved video one that every player can open (ISO/IEC 14496-12), without a second copy of the picture.
@@ -19,6 +20,14 @@ import java.nio.channels.FileChannel
  * Reads what a download brings (fragments, "moof") and what MediaMuxer writes for a sound (tables, "stbl"), each with one track.
  */
 object Film {
+    const val SOUND = "soun"
+    const val TEXT = "sbtl"
+
+    /** In milliseconds */
+    class Cue(val from: Int, val to: Int, val text: String)
+    /** @property cues in their order, never two at once */
+    class Captions(val label: String, val language: String, val cues: List<Cue>)
+
     /** Of the times that belong to the whole film */
     private const val SCALE = 1000L
     private val TYPE = bytes { box("ftyp") { writeBytes("isom"); writeInt(0x200); writeBytes("isomiso2mp41mp42") } }
@@ -55,13 +64,104 @@ object Film {
         return found
     }
 
-    /** @return how many tracks other players see, 0 when the file is not finished */
-    fun tracks(video: File): Int = if (!video.exists()) 0 else RandomAccessFile(video, "r").use { file ->
-        val (name, from, to) = file.video()?.let { file.boxes(it.second).lastOrNull() } ?: return 0
-        if (name != "moov") return 0
+    /** @return the kinds of the tracks that other players see, none when the file is not finished */
+    fun tracks(video: File): List<String> = if (!video.exists()) emptyList() else RandomAccessFile(video, "r").use { file ->
+        val (_, table) = file.table() ?: return emptyList()
+        table.boxes().filter { it.name == "trak" }.map(::kind)
+    }
+
+    private fun kind(track: Box) = track["mdia"]["hdlr"].body.run { ByteArray(4) { get(8 + it) }.decodeToString() }
+
+    /** The present table of a finished file and its place */
+    private fun RandomAccessFile.table(): Pair<Long, Box>? {
+        val (name, from, to) = video()?.let { boxes(it.second).lastOrNull() } ?: return null
+        if (name != "moov") return null
         val table = ByteArray((to - from).toInt())
-        file.seek(from); file.readFully(table)
-        Box("moov", ByteBuffer.wrap(table), 8).boxes().count { it.name == "trak" }
+        seek(from); readFully(table)
+        return from to Box(name, ByteBuffer.wrap(table), 8)
+    }
+
+    /** Puts the subtitles behind a finished file, in place of those that it has. Its time stays: that tells whether the voice is the present one */
+    @Synchronized
+    fun addCaptions(video: File, all: List<Captions>) {
+        val time = video.lastModified()
+        RandomAccessFile(video, "rw").use { file ->
+            val (from, table) = file.table() ?: error("The file is not finished")
+            val (tracks, others) = table.boxes().filter { it.name != "trak" || kind(it) != TEXT }.partition { it.name == "trak" }
+            var place = file.length() + 8
+            val samples = all.map(::samples)
+            file.seek(file.length())
+            file.write(bytes { box("mdat") { samples.forEach { (data) -> write(data) } } })
+            file.write(bytes {
+                box("moov") {
+                    // The number of the next track is at the end
+                    others.forEach { if (it.name == "mvhd") { write(it.all().dropLast(4).toByteArray()); writeInt(tracks.size + all.size + 1) } else write(it.all()) }
+                    tracks.forEach { write(it.all()) }
+                    all.forEachIndexed { i, captions ->
+                        text(captions, samples[i].second, place, tracks.size + i + 1, tracks.first())
+                        place += samples[i].first.size
+                    }
+                }
+            })
+            file.fd.sync()
+            file.seek(from + 4); file.writeBytes("free")
+        }
+        video.setLastModified(time)
+    }
+
+    /** @return the texts as they lie in the file, and the size and duration of each. An empty one stands for a pause */
+    private fun samples(captions: Captions): Pair<ByteArray, List<Pair<Int, Int>>> {
+        val found = mutableListOf<Pair<Int, Int>>()
+        val data = bytes {
+            var at = 0
+            for (cue in captions.cues) {
+                if (cue.from > at) { writeShort(0); found += 2 to cue.from - at }
+                val text = cue.text.toByteArray()
+                writeShort(text.size); write(text)
+                found += text.size + 2 to cue.to - cue.from
+                at = cue.to
+            }
+        }
+        return data to found
+    }
+
+    /** Three letters of 5 bits */
+    private fun language(name: String) = name.fold(0) { all, letter -> all shl 5 or (letter - '`') } shl 16
+
+    /** A track of text (3GPP TS 26.245), the usual one in an mp4. It is off until the user wants it */
+    private fun DataOutputStream.text(captions: Captions, samples: List<Pair<Int, Int>>, place: Long, number: Int, picture: Box) = box("trak") {
+        val duration = samples.sumOf { it.second }
+        box("tkhd") {
+            writeInt(2); writeLong(0); writeInt(number); writeInt(0); writeInt(duration); writeLong(0)
+            // As large as the picture. Of the tracks of a group one is shown
+            write(picture["tkhd"].tail(52).also { it[2] = 0; it[3] = 2 })
+        }
+        box("mdia") {
+            val language = runCatching { Locale.forLanguageTag(captions.language).isO3Language }.getOrNull()?.takeIf { Regex("[a-z]{3}").matches(it) } ?: "und"
+            box("mdhd") { writeInt(0); writeLong(0); writeInt(SCALE.toInt()); writeInt(duration); writeInt(language(language)) }
+            box("hdlr") { writeLong(0); writeBytes(TEXT); write(ByteArray(12)); write(captions.label.toByteArray()); writeByte(0) }
+            box("minf") {
+                box("nmhd") { writeInt(0) }
+                write(picture["mdia"]["minf"]["dinf"].all())
+                box("stbl") {
+                    box("stsd") {
+                        writeInt(0); writeInt(1)
+                        box("tx3g") {
+                            writeInt(0); writeInt(1); writeInt(0)
+                            // In the middle, at the bottom, without a background
+                            writeByte(1); writeByte(-1); writeInt(0); writeLong(0)
+                            // All of the text in the first font, 18 high, white
+                            writeInt(0); writeShort(1); writeByte(0); writeByte(18); writeInt(-1)
+                            box("ftab") { writeShort(1); writeShort(1); writeByte(10); writeBytes("Sans-Serif") }
+                        }
+                    }
+                    box("stts") { writeInt(0); writeInt(samples.size); samples.forEach { writeInt(1); writeInt(it.second) } }
+                    box("stsz") { writeInt(0); writeInt(0); writeInt(samples.size); samples.forEach { writeInt(it.first) } }
+                    box("stsc") { writeInt(0); writeInt(1); writeInt(1); writeInt(samples.size); writeInt(1) }
+                    box("co64") { writeInt(0); writeInt(1); writeLong(place) }
+                }
+            }
+        }
     }
 
     /** @param russian comes before the original: a player without a choice of tracks takes the first one */
@@ -143,8 +243,7 @@ object Film {
         box("mdia") {
             box("mdhd") {
                 writeInt(0); writeLong(0); writeInt(source.scale); writeInt(source.length.toInt())
-                // Three letters of 5 bits
-                if (isRussian) writeInt("rus".fold(0) { all, letter -> all shl 5 or (letter - '`') } shl 16) else write(source.mediaHead.tail(4))
+                if (isRussian) writeInt(language("rus")) else write(source.mediaHead.tail(4))
             }
             write(source.handler.all())
             box("minf") {

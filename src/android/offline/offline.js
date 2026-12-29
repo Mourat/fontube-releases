@@ -11,7 +11,8 @@ import store from '../../renderer/store/index'
 import { orderTranslation, translateVideo } from '../../main/yandex'
 import { ask, listen, send } from '../bridge'
 import { takeOffered } from '../relay'
-import { loadItem, SourceError } from './load'
+import { toVtt } from './captions'
+import { getSource, loadCaptions, loadItem, SourceError } from './load'
 import { fileOf, filesOf, findOrphans, keyOf, mayLoad, nextItem, savedList, wantedSongs } from './rules'
 import { fetchVoice, needsVoice } from './voice'
 
@@ -61,7 +62,10 @@ export const ready = (async () => {
   offline.network = network
   if (list) {
     const kept = JSON.parse(list)
-    Object.values(kept.items).forEach(item => { if (item.state === 'loading') { item.state = 'waiting' } })
+    Object.values(kept.items).forEach(item => {
+      if (item.state === 'loading') { item.state = 'waiting' }
+      if (item.captionsState === 'waiting') { item.captionsState = undefined }
+    })
     Object.assign(offline, kept)
   }
   canKeep = true
@@ -240,6 +244,38 @@ export function addVoice(item) {
   item.voiceState = 'waiting'
   keepList()
   if (isAllowed.value) { loadVoice(item) }
+}
+
+/** For a video that was saved without them. Asks YouTube once for the page of the video @param {Item} item */
+export async function addCaptions(item) {
+  item.captionsState = 'waiting'
+  let state = 'failed'
+  try {
+    state = await loadCaptions(item, (await getSource(item.id)).info)
+  } catch (error) {
+    console.error('No subtitles for a saved video', item.id, error)
+  }
+  // Removed meanwhile
+  if (getSaved('video', item.id) !== item) { return ask('offlineRemove', { files: [fileOf(item, 'captions')] }) }
+  item.captionsState = state
+  if (!['none', 'failed'].includes(state)) {
+    item.extras = [...new Set([...item.extras ?? [], 'captions'])]
+    makeFilm(item)
+  }
+  keepList()
+}
+
+/** @param {Item} item @returns {Promise<{ url: string, label: string, language: string, mimeType: string }[]>} for the player */
+export async function captionsOf(item) {
+  if (!item.extras?.includes('captions')) { return [] }
+  try {
+    /** @type {import('./captions').Captions[]} */
+    const kept = await (await fetch(ADDRESS + fileOf(item, 'captions'))).json()
+    return kept.map(({ label, language, cues }) => ({ url: `data:text/vtt;charset=utf-8,${encodeURIComponent(toVtt(cues))}`, label, language, mimeType: 'text/vtt' }))
+  } catch (error) {
+    console.error('The subtitles could not be read', item.id, error)
+    return []
+  }
 }
 
 function retry() {

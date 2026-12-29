@@ -109,7 +109,7 @@ class VideoFolder : DocumentsProvider() {
         if (mode != "r" || documentId !in videos()) throw FileNotFoundException(documentId)
         // The Russian track is not started here: Android kills an app that works hard and is open only for its folder
         val video = part(documentId, "video.mp4")
-        if (Film.tracks(video) == 0) Film.finish(video, part(documentId, "sound.mp4"), null)
+        if (Film.tracks(video).isEmpty()) Film.finish(video, part(documentId, "sound.mp4"), null)
         return ParcelFileDescriptor.open(video, ParcelFileDescriptor.MODE_READ_ONLY)
     }
 }

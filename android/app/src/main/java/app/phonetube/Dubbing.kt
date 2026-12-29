@@ -7,6 +7,7 @@ import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.media.MediaMuxer
 import android.util.Log
+import org.json.JSONArray
 import java.io.Closeable
 import java.io.File
 import java.nio.ByteOrder
@@ -33,14 +34,28 @@ object Dubbing {
 
     private fun video(context: Context, id: String) = Offline.file(context, "video-$id.video.mp4")
 
-    /** Other players can open the video, and find the Russian track in it when there is a voice */
-    fun isReady(context: Context, id: String): Boolean {
-        val voice = voice(context, id)
-        val video = video(context, id)
-        return Film.tracks(video) >= (if (voice.exists()) 3 else 2) && video.lastModified() >= voice.lastModified()
+    /** As src/android/offline/captions.js keeps them */
+    private fun captions(context: Context, id: String): List<Film.Captions> {
+        val all = Offline.file(context, "video-$id.captions.json").takeIf(File::exists)?.let { JSONArray(it.readText()) } ?: return emptyList()
+        return List(all.length(), all::getJSONObject).map { one ->
+            val cues = one.getJSONArray("cues")
+            Film.Captions(one.getString("label"), one.getString("language"), List(cues.length(), cues::getJSONArray).map { Film.Cue(it.getInt(0), it.getInt(1), it.getString(2)) })
+        }
     }
 
-    fun isExpected(context: Context, id: String) = voice(context, id).exists() && id !in failed && !isReady(context, id)
+    /** Other players find the original sound in the video, and the Russian track when there is a voice */
+    private fun hasSounds(context: Context, id: String): Boolean {
+        val voice = voice(context, id)
+        val video = video(context, id)
+        return Film.tracks(video).count { it == Film.SOUND } >= (if (voice.exists()) 2 else 1) && video.lastModified() >= voice.lastModified()
+    }
+
+    private fun hasCaptions(context: Context, id: String) = runCatching { captions(context, id).size }.getOrDefault(0) == Film.tracks(video(context, id)).count { it == Film.TEXT }
+
+    /** Other players can open the video with all that was loaded for it */
+    fun isReady(context: Context, id: String) = hasSounds(context, id) && hasCaptions(context, id)
+
+    fun isExpected(context: Context, id: String) = voice(context, id).exists() && id !in failed && !hasSounds(context, id)
 
     /** @param seconds the length of the video, only for the progress @param onProgress in percent, for every 10 s of the sound @param then in the same background thread, also without a track */
     fun prepare(context: Context, id: String, seconds: Double = 0.0, onProgress: (Int) -> Unit = {}, then: () -> Unit = {}) = later.execute {
@@ -56,12 +71,15 @@ object Dubbing {
 
     private fun make(context: Context, id: String, onProgress: (Double) -> Unit) {
         val sound = Offline.file(context, "video-$id.sound.mp4")
+        val isDubbed = hasSounds(context, id)
         // At once with the original sound alone, the Russian track takes minutes
-        if (Film.tracks(video(context, id)) == 0) Film.finish(video(context, id), sound, null)
-        if (!voice(context, id).exists()) return
+        if (Film.tracks(video(context, id)).isEmpty()) Film.finish(video(context, id), sound, null)
+        addCaptions(context, id)
+        if (isDubbed || !voice(context, id).exists()) return
         val track = Offline.file(context, "video-$id.russian.m4a")
         if (track.exists() && track.lastModified() >= voice(context, id).lastModified()) {
             Film.finish(video(context, id), sound, track)
+            addCaptions(context, id)
             track.delete()
             return
         }
@@ -69,10 +87,19 @@ object Dubbing {
         try {
             mix(sound, voice(context, id), unfinished, onProgress)
             // The user may have removed the video meanwhile
-            if (voice(context, id).exists()) Film.finish(video(context, id), sound, unfinished)
+            if (voice(context, id).exists()) {
+                Film.finish(video(context, id), sound, unfinished)
+                addCaptions(context, id)
+            }
         } finally {
             unfinished.delete()
         }
+    }
+
+    /** The video is worth more than its subtitles: an error in them stops nothing */
+    private fun addCaptions(context: Context, id: String) {
+        if (!hasCaptions(context, id)) runCatching { Film.addCaptions(video(context, id), captions(context, id)) }
+            .onFailure { Log.w("PhoneTube", "The file for other players has no subtitles: $id", it) }
     }
 
     private fun mix(original: File, voice: File, into: File, onProgress: (Double) -> Unit) {
