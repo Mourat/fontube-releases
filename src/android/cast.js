@@ -7,8 +7,9 @@ import { computed, reactive, ref } from 'vue'
 
 import i18n from '../renderer/i18n/index'
 import { showToast } from '../renderer/helpers/utils'
+import store from '../renderer/store/index'
 import { ask, listen, send } from './bridge'
-import { openForTv } from './relay'
+import { forgetVideo, forgetVoice, openForTv, setVoice } from './relay'
 
 export const cast = reactive({
   /** Name of the TV that is connected @type {string | null} */
@@ -30,6 +31,9 @@ export const tvs = computed(() => [...lists.value.tvs, ...lists.value.castTvs.ma
 export const isCastOpen = ref(false)
 /** The video that the TV was asked for. What it played before is still on its way */
 let wanted = ''
+let loads = 0
+/** Yandex is asked for the voice. The TV waits a little, or it would begin twice @type {Promise<void> | null} */
+let voiceComes = null
 let heard = { position: 0, time: 0 }
 /** The player of Google Cast forgets a video that has ended or failed */
 let isOver = false
@@ -60,7 +64,10 @@ listen('cast', (answer) => {
     wanted = ''
     hear(state)
     if (event) { isOver = true }
-    if (event === 'failed') { showToast(i18n.global.t('App.TV cannot play')) }
+    if (event === 'failed') {
+      forgetVideo()
+      showToast(i18n.global.t('App.TV cannot play'))
+    }
     if (event === 'ended') { onEnded?.() }
   }
 })
@@ -75,6 +82,7 @@ setInterval(() => {
 /** @param {string} id one of `tvs` */
 export async function connectTv(id) {
   cast.volume = -1
+  forgetVoice()
   const { name, relay } = await ask('castConnect', { tv: id })
   hear({ tv: name, relay, video: '', playing: false, loading: true, position: 0, duration: 0 })
 }
@@ -97,19 +105,41 @@ export function playOnTv(video, position) {
 }
 
 async function playThroughPhone(video, position) {
+  const mine = ++loads
   // The one before, while the new one is on its way
   command('pause')
   try {
-    const media = await openForTv(video)
-    if (cast.tv === null || cast.video !== video) { return }
+    let media = await openForTv(video)
+    if (voiceComes) {
+      await voiceComes
+      if (mine === loads) { media = await openForTv(video) }
+    }
+    // The voice can come while the video opens, and asks for it again
+    if (cast.tv === null || mine !== loads) { return }
     send('castLoad', { video, position, picture: `https://i.ytimg.com/vi/${video}/hqdefault.jpg`, ...media })
   } catch (error) {
     console.error('The TV gets no video', error)
-    if (cast.tv === null || cast.video !== video) { return }
+    if (cast.tv === null || mine !== loads) { return }
     isOver = true
     hear({ loading: false })
     showToast(i18n.global.t('App.TV cannot play'))
   }
+}
+
+export function expectTvVoice() {
+  const wait = voiceComes = new Promise(resolve => setTimeout(resolve, 4000)).then(() => { if (voiceComes === wait) { voiceComes = null } })
+}
+
+/**
+ * Yandex' voice for a video that goes through the phone
+ * @param {string} video
+ * @param {string | null} url null: only the original
+ */
+export async function setTvVoice(video, url) {
+  const isNew = await setVoice(video, url, { original: store.getters.getVoiceOverOriginalVolume / 100, spoken: store.getters.getVoiceOverVolume / 100 })
+  voiceComes = null
+  // The TV knows one sound for each video, so it loads the video again
+  if (isNew && cast.tv !== null && cast.relay && cast.video === video && !isOver) { playOnTv(video, cast.position) }
 }
 
 const command = (command, values = {}) => send('castCommand', { command, values })

@@ -10,6 +10,7 @@ import android.util.Log
 import org.json.JSONArray
 import java.io.Closeable
 import java.io.File
+import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.Collections
 import java.util.concurrent.ArrayBlockingQueue
@@ -128,7 +129,7 @@ object Dubbing {
     }
 
     /** The sound of a file, decoded piece by piece */
-    private class Sound(file: File) : Closeable {
+    class Sound(file: File, from: Double = 0.0) : Closeable {
         private val source = MediaExtractor()
         private val decoder: MediaCodec
         private val info = MediaCodec.BufferInfo()
@@ -142,6 +143,7 @@ object Dubbing {
         init {
             source.setDataSource(file.path)
             source.selectTrack(0)
+            if (from > 0) source.seekTo((from * 1_000_000).toLong(), MediaExtractor.SEEK_TO_CLOSEST_SYNC)
             val format = source.getTrackFormat(0)
             rate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
             channels = format.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
@@ -200,7 +202,7 @@ object Dubbing {
     }
 
     /** A voice as one channel in another rate, silent after its end */
-    private class Resampled(private val sound: Sound, private val rate: Int) {
+    class Resampled(private val sound: Sound, private val rate: Int) {
         private var piece: ShortArray? = ShortArray(0)
         private var place = 0
         private var before = 0f
@@ -235,11 +237,33 @@ object Dubbing {
     }
 
     /** An AAC file with one track */
-    private class Track(file: File, private val rate: Int, private val channels: Int) : Closeable {
+    private class Track(file: File, rate: Int, channels: Int) : Encoder(rate, channels) {
         private val muxer = MediaMuxer(file.path, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
+        private var track = -1
+
+        override fun onFormat(format: MediaFormat) {
+            track = muxer.addTrack(format)
+            muxer.start()
+        }
+
+        override fun onFrame(data: ByteBuffer, info: MediaCodec.BufferInfo) = muxer.writeSampleData(track, data, info)
+
+        override fun finish() {
+            super.finish()
+            muxer.stop()
+        }
+
+        override fun close() {
+            super.close()
+            // It complains when nothing was written, and would hide the real error
+            runCatching { muxer.release() }
+        }
+    }
+
+    /** Samples to AAC */
+    abstract class Encoder(private val rate: Int, private val channels: Int) : Closeable {
         private val encoder = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC)
         private val info = MediaCodec.BufferInfo()
-        private var track = -1
         private var written = 0L
         val seconds get() = written.toDouble() / rate
 
@@ -250,6 +274,9 @@ object Dubbing {
             }, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
             encoder.start()
         }
+
+        protected open fun onFormat(format: MediaFormat) {}
+        protected abstract fun onFrame(data: ByteBuffer, info: MediaCodec.BufferInfo)
 
         fun write(samples: ShortArray) {
             var from = 0
@@ -266,28 +293,26 @@ object Dubbing {
             }
         }
 
-        fun finish() {
+        open fun finish() {
             var input = encoder.dequeueInputBuffer(0)
             while (input < 0) { drain(WAIT); input = encoder.dequeueInputBuffer(0) }
             encoder.queueInputBuffer(input, 0, 0, written * 1_000_000 / rate, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
             while (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM == 0) drain(WAIT)
-            muxer.stop()
         }
 
-        /** Writes what the encoder has ready */
-        private fun drain(firstWait: Long) {
+        /** Hands over what the encoder has ready */
+        protected fun drain(firstWait: Long) {
             var wait = firstWait
             while (true) {
                 val output = encoder.dequeueOutputBuffer(info, wait)
                 // Waiting for one more each time made it several times slower
                 wait = 0
                 if (output == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
-                    track = muxer.addTrack(encoder.outputFormat)
-                    muxer.start()
+                    onFormat(encoder.outputFormat)
                 } else if (output >= 0) {
-                    // The muxer has the description of the sound from the format
+                    // The description of the sound is in the format too
                     if (info.size > 0 && info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG == 0) {
-                        muxer.writeSampleData(track, encoder.getOutputBuffer(output)!!, info)
+                        onFrame(encoder.getOutputBuffer(output)!!, info)
                     }
                     encoder.releaseOutputBuffer(output, false)
                     if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) return
@@ -295,10 +320,6 @@ object Dubbing {
             }
         }
 
-        override fun close() {
-            encoder.release()
-            // It complains when nothing was written, and would hide the real error
-            runCatching { muxer.release() }
-        }
+        override fun close() = encoder.release()
     }
 }

@@ -29,6 +29,8 @@ private const val PLAYER = "CC1AD845"
 private const val ME = "sender-0"
 private const val DEVICE = "receiver-0"
 private const val SPACE = "urn:x-cast:com.google.cast."
+/** Milliseconds */
+private const val LEFT = 4000
 
 /**
  * TVs with Google Cast built in (Android TV, Google TV, Chromecast). Nothing has to be installed there: the player of the TV takes the
@@ -52,7 +54,8 @@ class GoogleCast(private val context: Context, private val tell: (String, Any) -
         var media = -1
         var oldMedia = -1
         var loadRequest = -1
-        var state = "LOADING"
+        @Volatile var state = "LOADING"
+        @Volatile var stateSince = 0L
         var position = 0.0
         var duration = 0.0
         var volume = -1
@@ -137,9 +140,11 @@ class GoogleCast(private val context: Context, private val tell: (String, Any) -
             throw e
         }
         thread(name = "google-cast-ping") {
+            var second = 0
             while (s.isOpen) {
-                runCatching { send(s, DEVICE, "tp.heartbeat", JSONObject().put("type", "PING")) }
-                Thread.sleep(5000)
+                if (second++ % 5 == 0) runCatching { send(s, DEVICE, "tp.heartbeat", JSONObject().put("type", "PING")) }
+                if (hasLeft(s)) leave(s)
+                Thread.sleep(1000)
             }
         }
         return tv.name
@@ -224,6 +229,18 @@ class GoogleCast(private val context: Context, private val tell: (String, Any) -
         runCatching { s.socket.close() }
     }
 
+    /**
+     * "Back" or "Home" on the remote of the TV closes the picture and nobody hears of it (Shield, 2026-12-30): the player stays, says
+     * "BUFFERING" from then on and asks for nothing. One that really waits has a question open.
+     * shortcut: not seen when the video was paused before. Then only "play" on the phone shows it
+     */
+    private fun hasLeft(s: Session) = s.state == "BUFFERING" && (System.nanoTime() - s.stateSince) / 1_000_000 > LEFT && s.relay.quiet > LEFT
+
+    private fun leave(s: Session) {
+        runCatching { send(s, DEVICE, "receiver", JSONObject().put("type", "STOP").put("sessionId", s.playerId), numbered = true) }
+        lose(s)
+    }
+
     /** The TV went away by itself */
     private fun lose(s: Session) {
         if (!s.isOpen) return
@@ -293,6 +310,7 @@ class GoogleCast(private val context: Context, private val tell: (String, Any) -
             s.media = media
             s.position = status.optDouble("currentTime", s.position)
             status.optJSONObject("media")?.optDouble("duration", 0.0)?.takeIf { it > 0 }?.let { s.duration = it }
+            if (s.state != state) s.stateSince = System.nanoTime()
             s.state = state
         }
         when {

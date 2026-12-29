@@ -27,6 +27,11 @@ class Relay(private val ask: (Int, String) -> Unit) {
     private val sockets = ConcurrentHashMap.newKeySet<Socket>()
     private val waiting = ConcurrentHashMap<Int, CompletableFuture<JSONObject>>()
     private val lastId = AtomicInteger()
+    private val open = AtomicInteger()
+    @Volatile private var lastUse = System.nanoTime()
+
+    /** How long the TV has not asked for anything, in milliseconds. 0 while it waits for a piece */
+    val quiet get() = if (open.get() > 0) 0 else (System.nanoTime() - lastUse) / 1_000_000
 
     init {
         thread(name = "relay") {
@@ -58,22 +63,27 @@ class Relay(private val ask: (Int, String) -> Unit) {
         val input = BufferedInputStream(socket.getInputStream())
         while (true) {
             val request = read(input) ?: return
-            val answer = when {
-                request.method == "OPTIONS" -> JSONObject().put("status", 204)
-                request.method !in listOf("GET", "HEAD") || !request.path.startsWith("/$key/") -> JSONObject().put("status", 404)
-                else -> piece(request.path.removePrefix("/$key/"))
-            }
-            val body = if (answer.has("body")) Base64.decode(answer.getString("body"), Base64.NO_WRAP) else ByteArray(0)
-            val status = answer.optInt("status", 200)
-            socket.getOutputStream().run {
-                write(("HTTP/1.1 $status ${if (status < 300) "OK" else "Error"}\r\nContent-Length: ${body.size}\r\n" +
-                    (if (answer.has("type")) "Content-Type: ${answer.getString("type")}\r\n" else "") +
-                    // The player of the TV is a web page of Google
-                    "Access-Control-Allow-Origin: *\r\nAccess-Control-Allow-Headers: *\r\nAccess-Control-Allow-Methods: GET, HEAD\r\n" +
-                    "Cache-Control: no-store\r\n\r\n").toByteArray())
-                if (request.method != "HEAD") write(body)
-                flush()
-            }
+            open.incrementAndGet()
+            try { serve(request, socket) } finally { lastUse = System.nanoTime(); open.decrementAndGet() }
+        }
+    }
+
+    private fun serve(request: Request, socket: Socket) {
+        val answer = when {
+            request.method == "OPTIONS" -> JSONObject().put("status", 204)
+            request.method !in listOf("GET", "HEAD") || !request.path.startsWith("/$key/") -> JSONObject().put("status", 404)
+            else -> piece(request.path.removePrefix("/$key/"))
+        }
+        val body = if (answer.has("body")) Base64.decode(answer.getString("body"), Base64.NO_WRAP) else ByteArray(0)
+        val status = answer.optInt("status", 200)
+        socket.getOutputStream().run {
+            write(("HTTP/1.1 $status ${if (status < 300) "OK" else "Error"}\r\nContent-Length: ${body.size}\r\n" +
+                (if (answer.has("type")) "Content-Type: ${answer.getString("type")}\r\n" else "") +
+                // The player of the TV is a web page of Google
+                "Access-Control-Allow-Origin: *\r\nAccess-Control-Allow-Headers: *\r\nAccess-Control-Allow-Methods: GET, HEAD\r\n" +
+                "Cache-Control: no-store\r\n\r\n").toByteArray())
+            if (request.method != "HEAD") write(body)
+            flush()
         }
     }
 

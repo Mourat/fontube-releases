@@ -27,6 +27,7 @@ import android.window.OnBackInvokedDispatcher
 import androidx.webkit.JavaScriptReplyProxy
 import androidx.webkit.WebViewCompat
 import org.json.JSONObject
+import java.io.File
 import java.util.concurrent.Executors
 import kotlin.concurrent.thread
 
@@ -38,6 +39,7 @@ class MainActivity : Activity() {
     private lateinit var page: PageView
     private lateinit var tokens: TokenMaker
     private lateinit var updater: Updater
+    @Volatile private var tvVoice: TvVoice? = null
     private val requests = Executors.newFixedThreadPool(6)
 
     private var toPage: JavaScriptReplyProxy? = null
@@ -122,6 +124,7 @@ class MainActivity : Activity() {
         PlaybackService.onAction = null
         PlaybackService.show(this, null)
         googleCast.stop()
+        tvVoice?.close()
         listOf("translating", "saving").forEach { WorkService.show(this, it, JSONObject()) }
         offline.stop()
         turning.disable()
@@ -194,6 +197,25 @@ class MainActivity : Activity() {
                 JSONObject().put("name", if (isGoogle) googleCast.connectTo(tv) else cast.connectTo(tv)).put("relay", isGoogle)
             }
             "castLoad" -> googleCast.load(message)
+            "castVoice" -> inBackground(id) {
+                val file = File.createTempFile("fortv", ".mp3", cacheDir)
+                if (message.has("data")) file.writeBytes(Base64.decode(message.getString("data"), Base64.NO_WRAP)) else Net.fetch("GET", message.getString("url"), emptyMap(), null).let {
+                    check(it.status == 200) { "Answer ${it.status}" }
+                    file.writeBytes(it.body)
+                }
+                val old = tvVoice
+                tvVoice = TvVoice(file, message.getDouble("original").toFloat(), message.getDouble("spoken").toFloat())
+                old?.close()
+            }
+            "castMix" -> inBackground(id) {
+                val piece = File.createTempFile("fortv", ".mp4", cacheDir)
+                try {
+                    piece.writeBytes(Base64.decode(message.getString("data"), Base64.NO_WRAP))
+                    Base64.encodeToString(tvVoice!!.mix(piece, message.getDouble("from"), message.getDouble("to"), message.getBoolean("last")), Base64.NO_WRAP)
+                } finally {
+                    piece.delete()
+                }
+            }
             "piece" -> googleCast.answer(message)
             "castPlay" -> cast.play(message.getString("video"), message.optDouble("position", 0.0))
             "castCommand" -> message.getJSONObject("values").let { values ->

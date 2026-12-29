@@ -127,8 +127,9 @@
           <span>{{ commentCountText }}</span>
         </button>
         <VoiceOver
-          v-if="canTranslate && !isCasting"
+          v-if="canTranslate"
           ref="voiceOver"
+          :is-casting="isCasting"
           :is-short="isShort"
           :video-id="id"
           :duration="lengthSeconds"
@@ -323,7 +324,7 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
-  /** A TV plays the video, so there is no sound here to lay a voice over */
+  /** A TV plays the video */
   isCasting: {
     type: Boolean,
     default: false
@@ -636,7 +637,7 @@ async function rate(status) {
   likeStatus.value = to
 
   try {
-    await setLikeStatus(props.id, from, to)
+    await setLikeStatus(props.id, to)
   } catch (error) {
     console.error(error)
     likeStatus.value = from

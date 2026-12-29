@@ -4,7 +4,8 @@
  *
  *   node tests/offline/google-tv.mjs <serial of the emulator>
  *
- * Enter "gone" switches the TV off, "home" closes the player with the remote of the TV. Needs `adb` and `ffmpeg`, and the certificate of android.mjs.
+ * Enter "gone" switches the TV off, "home" closes the player with the remote of the TV,
+ * "back" leaves it as a Shield does: it says that it loads, and asks for nothing. Needs `adb` and `ffmpeg`, and the certificate of android.mjs.
  */
 import { execFile, execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
@@ -13,6 +14,8 @@ import { createServer } from 'node:tls'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 
+/** What the TV got to hear, for a look at the voice-over */
+const SOUND = '/tmp/fontube-tv.wav'
 const SPACE = 'urn:x-cast:com.google.cast.'
 const PORT = 18009
 const folder = fileURLToPath(new URL('../../.tmp/offline/', import.meta.url))
@@ -72,7 +75,7 @@ async function load({ media, currentTime, requestId }) {
   adb('forward', `tcp:${PORT}`, `tcp:${url.port}`)
   url.host = `127.0.0.1:${PORT}`
   const started = Date.now()
-  const { stderr } = await promisify(execFile)('ffmpeg', ['-hide_banner', '-nostats', '-i', url.href, '-map', '0', '-stats', '-f', 'null', '-'], { timeout: 120_000 }).catch(error => ({ stderr: String(error) }))
+  const { stderr } = await promisify(execFile)('ffmpeg', ['-hide_banner', '-nostats', '-i', url.href, '-map', '0', '-stats', '-f', 'null', '-', '-map', '0:a', '-y', SOUND], { timeout: 120_000 }).catch(error => ({ stderr: String(error) }))
   console.log('TV decoded', Date.now() - started, 'ms', stderr.split('\n').filter(line => /Stream #0|error|invalid|frame=/i.test(line)).map(line => line.trim().split('\r').at(-1)).join('\n   '))
   const strange = await fetch(url.origin + '/other/1.mpd').then(({ status }) => status)
   console.log('TV asks without the key:', strange)
@@ -113,5 +116,6 @@ createServer({ key: readFileSync(`${folder}key.pem`), cert: readFileSync(`${fold
 
 createInterface({ input: process.stdin }).on('line', (line) => {
   if (line === 'gone') { connection?.destroy() }
+  if (line === 'back') { change({ state: 'BUFFERING' }) }
   if (line === 'home') { isOpen = false; tellDevice() }
 })
