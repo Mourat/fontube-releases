@@ -1,4 +1,4 @@
-package app.phonetube
+package app.fontube
 
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -32,7 +32,7 @@ import kotlin.concurrent.thread
 
 private const val LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK"
 
-/** The one screen: the pages of PhoneTube, and what they need from Android. The other side of the messages is src/android/bridge.js. */
+/** The one screen: the pages of FonTube, and what they need from Android. The other side of the messages is src/android/bridge.js. */
 class MainActivity : Activity() {
     private lateinit var root: FrameLayout
     private lateinit var page: PageView
@@ -91,7 +91,7 @@ class MainActivity : Activity() {
             }
         }
         page.webChromeClient = Chrome()
-        WebViewCompat.addWebMessageListener(page, "phonetubeAndroid", setOf(YOUTUBE)) { _, message, _, isMainFrame, reply ->
+        WebViewCompat.addWebMessageListener(page, "fontubeAndroid", setOf(YOUTUBE)) { _, message, _, isMainFrame, reply ->
             if (isMainFrame) {
                 toPage = reply
                 receive(JSONObject(message.data!!))
@@ -320,7 +320,7 @@ class MainActivity : Activity() {
     /** The page closes what is open or goes back. Without anything left there the app goes to the background, where the sound goes on. */
     private fun goBack() {
         fullscreen?.let { return it.second.onCustomViewHidden() }
-        page.evaluateJavascript("window.phonetubeBack?.() ?? false") { if (it != "true") moveTaskToBack(true) }
+        page.evaluateJavascript("window.fontubeBack?.() ?? false") { if (it != "true") moveTaskToBack(true) }
     }
 
     @Deprecated("Used before Android 13")

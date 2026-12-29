@@ -4,18 +4,19 @@ plugins {
     id("com.android.application")
 }
 
-val appVersion = providers.gradleProperty("phonetube.version").get()
+val appVersion = providers.gradleProperty("fontube.version").get()
 
 // Not in the repository: without it the release build is not signed.
 val signing = Properties().apply { rootProject.file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use(::load) }
 
 android {
-    namespace = "app.phonetube"
+    namespace = "app.fontube"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
 
     defaultConfig {
+        // Android knows an installed app by this id: a new one would lose the sign-in, the saved videos and the updates
         applicationId = "app.phonetube"
         minSdk = 26
         targetSdk = 37

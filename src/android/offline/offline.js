@@ -16,7 +16,7 @@ import { getSource, loadCaptions, loadItem, SourceError } from './load'
 import { fileOf, filesOf, findOrphans, keyOf, mayLoad, nextItem, savedList, wantedSongs } from './rules'
 import { fetchVoice, needsVoice } from './voice'
 
-const ADDRESS = 'https://www.youtube.com/phonetube/offline/'
+const ADDRESS = 'https://www.youtube.com/fontube/offline/'
 /** In milliseconds, between two files */
 const PAUSE = 15_000
 /** In milliseconds, after YouTube refuses. A block lasts for hours, and then the next start of the app goes on */

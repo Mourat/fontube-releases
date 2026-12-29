@@ -4,13 +4,13 @@ const webpack = require('webpack')
 const config = require('./webpack.renderer.config')
 
 const android = (name) => path.join(__dirname, '../src/android', name)
-const version = readFileSync(path.join(__dirname, '../android/gradle.properties'), 'utf8').match(/^phonetube\.version=(.+)$/m)[1]
+const version = readFileSync(path.join(__dirname, '../android/gradle.properties'), 'utf8').match(/^fontube\.version=(.+)$/m)[1]
 
 /** The pages for the Android app: those of the desktop app, with src/android in the place of Electron */
 
 config.name = 'android'
 config.entry = { renderer: [android('ftElectron.js'), path.join(__dirname, '../src/renderer/main.js')] }
-config.output.path = path.join(__dirname, '../dist/android/phonetube')
+config.output.path = path.join(__dirname, '../dist/android/fontube')
 // Else the old styles stay in the package
 config.output.clean = true
 config.output.copy = [

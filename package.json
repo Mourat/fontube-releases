@@ -1,7 +1,7 @@
 {
   "name": "youdesk",
   "productName": "YouDesk",
-  "displayName": "PhoneTube",
+  "displayName": "FonTube",
   "desktopName": "youdesk.desktop",
   "description": "A desktop YouTube client with tabs, based on FreeTube",
   "version": "0.1.30",
@@ -13,7 +13,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Mourat/phonetube-releases.git"
+    "url": "git+https://github.com/Mourat/fontube-releases.git"
   },
   "scripts": {
     "build": "pnpm run pack && pnpm run build-release:x64",

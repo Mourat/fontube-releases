@@ -3,7 +3,7 @@ import test from 'node:test'
 
 import { newerRelease } from '../src/android/update.js'
 
-const release = (tag, name = 'PhoneTube.apk') => ({ tag_name: tag, assets: [{ name, browser_download_url: 'https://github.com/file' }] })
+const release = (tag, name = 'FonTube.apk') => ({ tag_name: tag, assets: [{ name, browser_download_url: 'https://github.com/file' }] })
 
 test('only a newer version with a file for Android is offered', () => {
   assert.deepEqual(newerRelease(release('v0.10.0'), '0.9.9'), { version: '0.10.0', url: 'https://github.com/file' })

@@ -1,4 +1,4 @@
-package app.phonetube
+package app.fontube
 
 import android.content.Context
 import android.net.ConnectivityManager
@@ -322,7 +322,7 @@ class Cast(private val context: Context, private val tell: (String, Any) -> Unit
         s.commands = 0
         s.lastEvent = 0
         val (status, text) = request("bc/bind?RID=${s.request}&VER=8&CVER=1&auth_failure_option=send_error", mapOf(
-            "app" to "android-phone-13.14.55", "mdx-version" to "3", "name" to "PhoneTube", "id" to me, "device" to "REMOTE_CONTROL",
+            "app" to "android-phone-13.14.55", "mdx-version" to "3", "name" to "FonTube", "id" to me, "device" to "REMOTE_CONTROL",
             "capabilities" to "que,dsdtr,atp", "pairing_type" to "cast", "ui" to "false", "theme" to "cl", "loungeIdToken" to s.tv.token
         ))
         if (status != 200) throw IOException("YouTube answered $status")

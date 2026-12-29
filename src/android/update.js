@@ -1,4 +1,4 @@
-const LATEST_RELEASE = 'https://api.github.com/repos/Mourat/phonetube-releases/releases/latest'
+const LATEST_RELEASE = 'https://api.github.com/repos/Mourat/fontube-releases/releases/latest'
 
 /** @returns {Promise<{version: string, url: string} | null>} the newer release. Android checks the signature of the file */
 export async function findRelease() {

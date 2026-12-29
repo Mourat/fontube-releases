@@ -100,7 +100,7 @@ new MutationObserver((records) => {
       }
       if (!isSheet(node) || sheets.has(node)) { continue }
       sheets.add(node)
-      pullDownToClose(getCard(node), window.phonetubeBack)
+      pullDownToClose(getCard(node), window.fontubeBack)
     }
   }
 }).observe(document.documentElement, { childList: true, subtree: true })

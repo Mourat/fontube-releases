@@ -135,7 +135,7 @@ const pageTitle = computed(() => {
 
 function goBack() {
   // The same as the button of the phone
-  if (!window.phonetubeBack()) { router.replace('/home') }
+  if (!window.fontubeBack()) { router.replace('/home') }
 }
 
 const showSearchContainer = ref(true)

@@ -1,4 +1,4 @@
-package app.phonetube
+package app.fontube
 
 import android.content.Context
 import android.media.MediaCodec
@@ -61,7 +61,7 @@ object Dubbing {
     fun prepare(context: Context, id: String, seconds: Double = 0.0, onProgress: (Int) -> Unit = {}, then: () -> Unit = {}) = later.execute {
         if (!isReady(context, id)) {
             runCatching { make(context, id) { if (seconds > 0) onProgress((it * 100 / seconds).toInt().coerceAtMost(99)) } }.onFailure {
-                Log.w("PhoneTube", "The file for other players has no Russian track: $id", it)
+                Log.w("FonTube", "The file for other players has no Russian track: $id", it)
                 failed += id
             }
             VideoFolder.tellOfChange(context)
@@ -99,7 +99,7 @@ object Dubbing {
     /** The video is worth more than its subtitles: an error in them stops nothing */
     private fun addCaptions(context: Context, id: String) {
         if (!hasCaptions(context, id)) runCatching { Film.addCaptions(video(context, id), captions(context, id)) }
-            .onFailure { Log.w("PhoneTube", "The file for other players has no subtitles: $id", it) }
+            .onFailure { Log.w("FonTube", "The file for other players has no subtitles: $id", it) }
     }
 
     private fun mix(original: File, voice: File, into: File, onProgress: (Double) -> Unit) {

@@ -69,7 +69,7 @@ window.ftElectron = {
   generatePoToken: async (videoId, context, initialAttestationData, ytConfig) => {
     tokenScript ??= (await (await fetch('botGuardScript.js')).text()).replace(/export\{(\w+) as default\};?/, ';window.makeToken=$1;')
     return await ask('token', {
-      script: `(async()=>{const answer=(data)=>phonetubeToken.postMessage(JSON.stringify(data));try{${tokenScript}
+      script: `(async()=>{const answer=(data)=>fontubeToken.postMessage(JSON.stringify(data));try{${tokenScript}
         answer({token:await window.makeToken("${videoId}",${context},${initialAttestationData},${ytConfig})})}catch(error){answer({error:String(error)})}})()`
     })
   },

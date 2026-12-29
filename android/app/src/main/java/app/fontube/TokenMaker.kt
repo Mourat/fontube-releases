@@ -1,4 +1,4 @@
-package app.phonetube
+package app.fontube
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -71,7 +71,7 @@ class TokenMaker(private val context: Context) {
             view.measure(MeasureSpec.makeMeasureSpec(1920, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(1080, MeasureSpec.EXACTLY))
             view.layout(0, 0, 1920, 1080)
 
-            WebViewCompat.addWebMessageListener(view, "phonetubeToken", setOf(YOUTUBE)) { _, message, _: Uri, isMainFrame, _ ->
+            WebViewCompat.addWebMessageListener(view, "fontubeToken", setOf(YOUTUBE)) { _, message, _: Uri, isMainFrame, _ ->
                 if (isMainFrame) {
                     val answer = JSONObject(message.data!!)
                     val result = if (answer.has("token")) Result.success(answer.getString("token")) else Result.failure(Exception(answer.optString("error")))
@@ -98,7 +98,7 @@ class TokenMaker(private val context: Context) {
             val number = ++lastMint
             minting[number] = onDone
             view.evaluateJavascript(
-                "(async()=>{const answer=(data)=>phonetubeToken.postMessage(JSON.stringify({mint:$number,...data}));" +
+                "(async()=>{const answer=(data)=>fontubeToken.postMessage(JSON.stringify({mint:$number,...data}));" +
                     "try{answer({token:await mintToken(${JSONObject.quote(video)})})}catch(error){answer({error:String(error)})}})()", null
             )
             view.postDelayed({ minting.remove(number)?.invoke(Result.failure(Exception("The proof does not answer"))) }, 3_000)

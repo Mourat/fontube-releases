@@ -1,4 +1,4 @@
-package app.phonetube
+package app.fontube
 
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -19,7 +19,7 @@ import java.io.FileNotFoundException
 
 /**
  * Shows the saved videos as a folder in the file manager of Android. They stay in the storage of the app, and only reading is
- * possible: PhoneTube keeps the list. Picture and sound are apart there, so they are joined when somebody opens a video. A voice-over is a track of its own.
+ * possible: FonTube keeps the list. Picture and sound are apart there, so they are joined when somebody opens a video. A voice-over is a track of its own.
  */
 class VideoFolder : DocumentsProvider() {
     companion object {

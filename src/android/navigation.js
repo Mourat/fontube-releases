@@ -72,7 +72,7 @@ export function closeWithBack(close) {
 }
 
 /** Called by MainActivity.kt. False: nothing is left to close, and the app goes to the background */
-window.phonetubeBack = () => {
+window.fontubeBack = () => {
   if (document.querySelector('.prompt:not(.leavingSheet)')) {
     document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
   } else if (closers.length > 0) {

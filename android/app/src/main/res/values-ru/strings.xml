@@ -11,5 +11,5 @@
     <string name="channel_saving">Скачивание</string>
     <string name="channel_translating">Ожидание перевода</string>
     <string name="channel_translated">Готовые переводы</string>
-    <string name="russian_track_waiting">Русская дорожка ещё не готова: она готовится, когда открыт PhoneTube. Пока видео открываются с оригинальным звуком.</string>
+    <string name="russian_track_waiting">Русская дорожка ещё не готова: она готовится, когда открыт FonTube. Пока видео открываются с оригинальным звуком.</string>
 </resources>

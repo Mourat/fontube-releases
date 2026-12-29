@@ -1,4 +1,4 @@
-package app.phonetube
+package app.fontube
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -18,7 +18,7 @@ import java.io.FileNotFoundException
 const val YOUTUBE = "https://www.youtube.com"
 
 /** The pages of this app stand under YouTube's address, so their requests carry the headers of the site. The site itself is never opened. */
-const val PAGES = "$YOUTUBE/phonetube/"
+const val PAGES = "$YOUTUBE/fontube/"
 
 /** A web view that asks YouTube as a browser on a computer, for the pages of the site, and keeps playing when the app is not on the screen. */
 @SuppressLint("SetJavaScriptEnabled", "ViewConstructor")
@@ -90,7 +90,7 @@ open class PageClient(private val context: Context) : WebViewClient() {
         WebResourceResponse(answer.type.substringBefore(';').ifEmpty { "text/plain" }, "utf-8", answer.status, "Answer",
             mapOf("Access-Control-Allow-Origin" to "*"), ByteArrayInputStream(answer.body))
     } catch (error: Exception) {
-        Log.w("PhoneTube", "No answer from ${url.substringBefore('?')}", error)
+        Log.w("FonTube", "No answer from ${url.substringBefore('?')}", error)
         null
     }
 

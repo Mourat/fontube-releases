@@ -1,4 +1,4 @@
-package app.phonetube
+package app.fontube
 
 import android.content.Context
 import android.net.ConnectivityManager

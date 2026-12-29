@@ -46,7 +46,7 @@ export async function loadLocale(locale) {
 
   const response = await fetch(url)
   // The texts of FreeTube name FreeTube
-  const data = JSON.parse(await response.text(), (_, value) => typeof value === 'string' ? value.replaceAll('FreeTube', 'PhoneTube') : value)
+  const data = JSON.parse(await response.text(), (_, value) => typeof value === 'string' ? value.replaceAll('FreeTube', 'FonTube') : value)
   i18n.global.setLocaleMessage(locale, data)
 }
 

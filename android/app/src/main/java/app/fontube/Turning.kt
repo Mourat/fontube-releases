@@ -1,4 +1,4 @@
-package app.phonetube
+package app.fontube
 
 import android.app.Activity
 import android.content.pm.ActivityInfo

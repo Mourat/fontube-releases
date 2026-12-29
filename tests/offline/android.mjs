@@ -29,7 +29,7 @@ if (process.argv[2] === 'certificate') {
   mkdirSync(folder, { recursive: true })
   mkdirSync(file('../../android/app/src/debug/res/raw/'), { recursive: true })
   writeFileSync(`${folder}names`, `subjectAltName=${NAMES.map(name => `DNS:${name}`).join(',')}\nextendedKeyUsage=serverAuth\n`)
-  openssl('req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '365', '-subj', '/CN=PhoneTube offline tests', '-keyout', 'ca.key', '-out', trusted)
+  openssl('req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '365', '-subj', '/CN=FonTube offline tests', '-keyout', 'ca.key', '-out', trusted)
   openssl('req', '-newkey', 'rsa:2048', '-nodes', '-subj', '/CN=offline', '-keyout', 'key.pem', '-out', 'request')
   openssl('x509', '-req', '-in', 'request', '-CA', trusted, '-CAkey', 'ca.key', '-CAserial', 'serial', '-CAcreateserial', '-days', '365', '-extfile', 'names', '-out', 'cert.pem')
   // Nobody can make another certificate that the debug build trusts

@@ -1,4 +1,4 @@
-package app.phonetube
+package app.fontube
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -86,11 +86,11 @@ class PlaybackService : Service() {
         getSystemService(NotificationManager::class.java).createNotificationChannel(
             NotificationChannel("playback", getString(R.string.channel_playback), NotificationManager.IMPORTANCE_LOW).apply { setShowBadge(false) }
         )
-        awake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "phonetube:playback").apply { setReferenceCounted(false) }
+        awake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "fontube:playback").apply { setReferenceCounted(false) }
         @Suppress("DEPRECATION")
-        wifi = applicationContext.getSystemService(WifiManager::class.java).createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "phonetube:relay").apply { setReferenceCounted(false) }
+        wifi = applicationContext.getSystemService(WifiManager::class.java).createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "fontube:relay").apply { setReferenceCounted(false) }
         registerReceiver(unplugged, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY))
-        session = MediaSession(this, "PhoneTube").apply {
+        session = MediaSession(this, "FonTube").apply {
             setCallback(object : MediaSession.Callback() {
                 override fun onPlay() = send("play")
                 override fun onPause() = send("pause")

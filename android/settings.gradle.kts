@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "phonetube"
+rootProject.name = "fontube"
 include(":app")

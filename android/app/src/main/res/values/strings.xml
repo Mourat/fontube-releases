@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">PhoneTube</string>
+    <string name="app_name" translatable="false">FonTube</string>
     <string name="channel_playback">Playback</string>
     <string name="previous">Previous</string>
     <string name="play">Play</string>
@@ -12,5 +12,5 @@
     <string name="channel_saving">Saving for offline</string>
     <string name="channel_translating">Waiting for a translation</string>
     <string name="channel_translated">Finished translations</string>
-    <string name="russian_track_waiting">The Russian sound track is not ready yet, PhoneTube makes it while the app is open. Until then the videos open with the original sound.</string>
+    <string name="russian_track_waiting">The Russian sound track is not ready yet, FonTube makes it while the app is open. Until then the videos open with the original sound.</string>
 </resources>

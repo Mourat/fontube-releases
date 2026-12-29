@@ -1,4 +1,4 @@
-package app.phonetube
+package app.fontube
 
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -25,7 +25,7 @@ class Updater(private val context: Context) {
             c.connectTimeout = 15_000
             c.readTimeout = 30_000
             c.inputStream.use { input ->
-                session.openWrite("PhoneTube.apk", 0, -1).use { output ->
+                session.openWrite("FonTube.apk", 0, -1).use { output ->
                     val size = input.copyTo(output)
                     check(c.contentLengthLong < 0 || size == c.contentLengthLong) { "The file is not complete" }
                     session.fsync(output)

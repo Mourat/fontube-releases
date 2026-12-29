@@ -1,9 +1,9 @@
 /**
  * Messages between the page and the Android part of the app (MainActivity.kt).
- * `phonetubeAndroid` is there only for the page itself, not for the frame that runs YouTube's script.
+ * `fontubeAndroid` is there only for the page itself, not for the frame that runs YouTube's script.
  */
 
-const native = window.phonetubeAndroid
+const native = window.fontubeAndroid
 /** @type {Map<number, {resolve: (result: any) => void, reject: (error: Error) => void}>} */
 const waiting = new Map()
 /** @type {Record<string, ((data: any) => void)[]>} */

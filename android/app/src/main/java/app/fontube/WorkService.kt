@@ -1,4 +1,4 @@
-package app.phonetube
+package app.fontube
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -57,7 +57,7 @@ class WorkService : Service() {
         running = this
         channel(this, "translating", R.string.channel_translating, NotificationManager.IMPORTANCE_LOW)
         channel(this, "saving", R.string.channel_saving, NotificationManager.IMPORTANCE_LOW)
-        awake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "phonetube:work").apply { setReferenceCounted(false) }
+        awake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "fontube:work").apply { setReferenceCounted(false) }
         // Already here, and end() as it is: see PlaybackService
         update()
     }
