@@ -82,7 +82,9 @@ export function answer(url, body, range) {
       return json({ contents: [{ addToPlaylistRenderer: { playlists: [...PLAYLISTS].map(option) } }] })
     }
     if (pathname.endsWith('/playlist/create')) {
-      const { title, videoIds, privacyStatus } = JSON.parse(body)
+      const { title, videoIds, privacyStatus, context } = JSON.parse(body)
+      // The real one takes the token of a TV sign-in only from this client
+      if (context.client.clientName !== 'TVHTML5_SIMPLY_EMBEDDED_PLAYER') { return { status: 400 } }
       const id = `PLnew${PLAYLISTS.size}`
       console.log('new playlist', id, title, privacyStatus)
       PLAYLISTS.set(id, new Set(videoIds))

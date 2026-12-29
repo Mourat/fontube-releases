@@ -165,7 +165,7 @@ export const getMusicPlaylists = async (videoId) => (await askPlaylists(videoId)
  * @returns {Promise<string>} its id
  */
 export async function createPlaylist(title, videoIds) {
-  const [id] = findAll(await window.ftElectron.accountRequest('playlist/create', { title, videoIds, privacyStatus: 'PRIVATE' }), 'playlistId')
+  const [id] = findAll(await window.ftElectron.accountRequest('playlist/create', { title, privacyStatus: 'PRIVATE', ...videoIds.length > 0 && { videoIds } }), 'playlistId')
   if (!id) { throw new Error('YouTube did not name the new playlist') }
   return id
 }

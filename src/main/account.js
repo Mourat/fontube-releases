@@ -37,8 +37,9 @@ const ALLOWED_ENDPOINTS = [
   'reel/reel_watch_sequence', 'reel/reel_item_watch', 'feedback',
   'next'
 ]
-/** The TV app creates no playlists */
-const WEB_CLIENT = { clientName: 'WEB', clientVersion: '2.20260901.00.00', hl: 'en' }
+/** For new playlists: YouTube refuses them from the TV app, and the site takes no token of a TV sign-in */
+const EMBEDDED_CLIENT = { clientName: 'TVHTML5_SIMPLY_EMBEDDED_PLAYER', clientVersion: '2.0', hl: 'en' }
+const EMBEDDED_HEADERS = { 'X-Youtube-Client-Name': '85', 'X-Youtube-Client-Version': EMBEDDED_CLIENT.clientVersion }
 /** Endpoints that also answer without an account */
 const PUBLIC_ENDPOINTS = ['browse', 'next']
 
@@ -302,10 +303,11 @@ export async function accountRequest(endpoint, body) {
   const headers = await authorization()
   if (!headers.Authorization && !PUBLIC_ENDPOINTS.includes(endpoint)) { throw new Error('Not signed in') }
 
+  const isEmbedded = endpoint === 'playlist/create'
   const { ok, status, data } = await post(`${YOUTUBE}/youtubei/v1/${endpoint}?prettyPrint=false`, {
     ...body,
-    context: { client: { ...endpoint === 'playlist/create' ? WEB_CLIENT : CLIENT, gl: app.getLocaleCountryCode() || 'US' } }
-  }, headers)
+    context: { client: { ...isEmbedded ? EMBEDDED_CLIENT : CLIENT, gl: app.getLocaleCountryCode() || 'US' } }
+  }, { ...headers, ...isEmbedded && EMBEDDED_HEADERS })
   if (!ok) { throw new Error(`${endpoint} answered ${status}: ${data.error?.message ?? ''}`) }
 
   const newCountry = readCountry(data.responseContext?.visitorData)

@@ -132,7 +132,8 @@ export async function newMusicPlaylist(name, song) {
     return id
   } catch (error) {
     console.error(error)
-    showToast(t('YouDesk.Account error'))
+    // The number of the refusal: the installed app keeps no journal
+    showToast([t('YouDesk.Account error'), error.message.match(/answered (\d+)/)?.[1]].filter(Boolean).join(': '))
     return null
   }
 }
