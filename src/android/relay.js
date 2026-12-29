@@ -7,7 +7,7 @@ import { getLocalVideoInfo } from '../renderer/helpers/api/local'
 import { getSabrData, getSabrFormats, hasSabr } from '../renderer/helpers/player/sabr-start'
 import { buildFormatId, createMediaSegmentIndex } from '../renderer/helpers/player/SabrManifestParser'
 import { createSabrSession, requestForTv } from '../renderer/helpers/player/SabrSchemePlugin'
-import { listen, send } from './bridge'
+import { listen, send, toBase64 } from './bridge'
 import { chooseForTv, dashList } from './tv-list'
 
 /** Pieces of a track that are kept: a TV asks again when its connection breaks */
@@ -28,6 +28,15 @@ let count = 0
  * @param {Source} source
  */
 export function offerVideo(id, source) { offered = { id, source } }
+
+/** @param {string} id @returns {Source | null} */
+export const getOffered = (id) => offered?.id === id ? offered.source : null
+
+/** For a download, so that it needs no request of its own. Invidious tells the page less than a download needs @param {string} id */
+export function takeOffered(id) {
+  const source = getOffered(id)
+  return source && hasSabr(source.info) ? source : null
+}
 
 /**
  * @param {string} id
@@ -131,17 +140,10 @@ async function answer(path) {
   return { type: track.type, data }
 }
 
-const toBase64 = (data) => new Promise((resolve, reject) => {
-  const reader = new FileReader()
-  reader.onload = () => resolve(reader.result.slice(reader.result.indexOf(',') + 1))
-  reader.onerror = () => reject(reader.error)
-  reader.readAsDataURL(new Blob([data]))
-})
-
 listen('piece', async ({ id, path }) => {
   try {
     const result = await answer(path)
-    send('piece', result ? { answer: id, type: result.type, body: await toBase64(result.data) } : { answer: id, status: 404 })
+    send('piece', result ? { answer: id, type: result.type, body: await toBase64([result.data]) } : { answer: id, status: 404 })
   } catch (error) {
     console.error('The TV gets no piece', path, error)
     send('piece', { answer: id, status: 503 })

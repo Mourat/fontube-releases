@@ -163,6 +163,8 @@ const state = {
   // Off: each one is a full request, and many of them make YouTube block the address
   videoPreviews: false,
   smallWindow: true,
+  /** Only on a phone: also with the internet of the mobile operator */
+  downloadOverMobile: false,
   backendFallback: false,
   backendPreference: !process.env.SUPPORTS_LOCAL_API ? 'invidious' : 'local',
   barColor: false,

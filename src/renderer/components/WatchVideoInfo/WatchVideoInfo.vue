@@ -136,8 +136,13 @@
           :title="title"
           :sabr-data="sabrData"
         />
+        <OfflineButton
+          v-if="isAndroid && !isShort && !isLive && !isUpcoming && !isCasting"
+          :video="{ id, title, author: channelName, authorId: channelId, authorPicture: channelThumbnail, picture: videoThumbnail, published }"
+          :voice="voiceOver?.mode"
+        />
         <VideoDownload
-          v-if="sabrData"
+          v-else-if="!isAndroid && sabrData"
           class="download"
           :data-label="t('YouDesk.Download')"
           :video-id="id"
@@ -394,6 +399,8 @@ const dropdownPosition = computed(() => ({
   dropdownPositionY: props.isShort ? 'top' : 'bottom'
 }))
 
+const isAndroid = process.env.IS_ANDROID
+const OfflineButton = isAndroid ? require('../../../android/offline/OfflineButton.vue').default : null
 const voiceOver = useTemplateRef('voiceOver')
 
 defineExpose({ openVoiceOver: () => voiceOver.value?.open() })

@@ -14,6 +14,7 @@ import { getSabrData, getSabrFormats, hasSabr } from '../../renderer/helpers/pla
 import { buildFormatId, createMediaSegmentIndex, MANIFEST_TYPE_SABR } from '../../renderer/helpers/player/SabrManifestParser'
 import { createSabrSession, requestEarly, setupSabrScheme } from '../../renderer/helpers/player/SabrSchemePlugin'
 import { loudnessGain, setGain } from '../../renderer/helpers/player/sound'
+import { getSaved, manifestOf } from '../offline/offline'
 
 /** YouTube's addresses live for six hours */
 const KEPT_TIME = 3600_000
@@ -46,6 +47,9 @@ export function prepareSound(id) {
 
 /** @returns {Promise<Sound>} */
 async function loadSound(id) {
+  const saved = getSaved('song', id)
+  if (saved) { return { uri: manifestOf(saved), type: 'application/dash+xml', loudness: saved.loudness } }
+
   if (store.getters.getBackendPreference === 'invidious') {
     const { adaptiveFormats } = await invidiousGetVideoInformation(id)
     const formats = adaptiveFormats.filter(({ type }) => type.startsWith('audio/'))
@@ -125,7 +129,7 @@ export async function playSound(id, position = 0, wait = 0) {
   const current = ++run
   isOpen = false
   audio.pause()
-  if (wait > 0 && !prepared.has(id)) {
+  if (wait > 0 && !prepared.has(id) && !getSaved('song', id)) {
     await new Promise(resolve => setTimeout(resolve, wait))
     if (current !== run) { return false }
   }

@@ -19,6 +19,7 @@
       </li>
     </ul>
   </FtPrompt>
+  <PlaylistSheet />
 </template>
 
 <script setup>
@@ -28,8 +29,12 @@ import { useRouter } from 'vue-router'
 
 import FtPrompt from '../../renderer/components/FtPrompt/FtPrompt.vue'
 
-import { pageAddress, songOfMenu } from './addresses'
+import PlaylistSheet from './PlaylistSheet.vue'
+
+import { offline } from '../offline/offline'
+import { pageAddress, songOfMenu, songToAdd } from './addresses'
 import { addToQueue, music, playMix } from './player'
+import { changePlaylist } from './playlists'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -54,6 +59,10 @@ const actions = computed(() => {
     { label: t('YouDesk.Start mix'), act: () => playMix(song) },
     { label: t('YouDesk.Play next'), act: () => addToQueue(song, false) },
     { label: t('YouDesk.Add to queue'), act: () => addToQueue(song, true) },
+    { label: t('YouDesk.Add to playlist'), act: () => { songToAdd.value = song } },
+    ...offline.playlists[song.playlistId]?.songs.some(({ videoId }) => videoId === song.videoId)
+      ? [{ label: t('YouDesk.Remove from playlist'), act: () => changePlaylist(song.playlistId, song, false) }]
+      : [],
     ...song.artistId ? [{ label: t('YouDesk.Go to artist'), act: () => openPage(song.artistId) }] : [],
     ...song.albumId ? [{ label: t('YouDesk.Go to album'), act: () => openPage(song.albumId) }] : []
   ]

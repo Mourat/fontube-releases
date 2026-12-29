@@ -32,11 +32,13 @@ const ALLOWED_ENDPOINTS = [
   'browse',
   'like/like', 'like/removelike', 'like/dislike', 'like/removedislike',
   'subscription/subscribe', 'subscription/unsubscribe',
-  'playlist/get_add_to_playlist', 'browse/edit_playlist',
+  'playlist/get_add_to_playlist', 'playlist/create', 'browse/edit_playlist',
   'comment/create_comment', 'comment/create_comment_reply', 'comment/perform_comment_action',
   'reel/reel_watch_sequence', 'reel/reel_item_watch', 'feedback',
   'next'
 ]
+/** The TV app creates no playlists */
+const WEB_CLIENT = { clientName: 'WEB', clientVersion: '2.20260901.00.00', hl: 'en' }
 /** Endpoints that also answer without an account */
 const PUBLIC_ENDPOINTS = ['browse', 'next']
 
@@ -302,7 +304,7 @@ export async function accountRequest(endpoint, body) {
 
   const { ok, status, data } = await post(`${YOUTUBE}/youtubei/v1/${endpoint}?prettyPrint=false`, {
     ...body,
-    context: { client: { ...CLIENT, gl: app.getLocaleCountryCode() || 'US' } }
+    context: { client: { ...endpoint === 'playlist/create' ? WEB_CLIENT : CLIENT, gl: app.getLocaleCountryCode() || 'US' } }
   }, headers)
   if (!ok) { throw new Error(`${endpoint} answered ${status}: ${data.error?.message ?? ''}`) }
 

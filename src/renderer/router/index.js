@@ -86,6 +86,12 @@ const router = createRouter({
           props: ({ params: { id, query }, query: { params, kind } }) => ({ id, query, params, kind })
         }))
       : [],
+    ...process.env.IS_ANDROID
+      ? [
+          { path: '/downloads', meta: { title: 'Library' }, component: async () => require('../../android/offline/DownloadsPage.vue').default },
+          { path: '/music/playlist/:id', meta: { title: 'Music' }, props: true, component: async () => require('../../android/music/PlaylistPage.vue').default }
+        ]
+      : [],
     {
       path: '/library',
       meta: {

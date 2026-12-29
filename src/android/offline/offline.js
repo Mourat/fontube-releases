@@ -1,0 +1,204 @@
+/**
+ * Videos and songs that play without the internet. One after another is loaded with pauses, because YouTube blocks an address
+ * that asks for much at once. The files and the list lie in the storage of the app (Offline.kt).
+ */
+
+import { computed, reactive, watch } from 'vue'
+
+import i18n from '../../renderer/i18n/index'
+import router from '../../renderer/router/index'
+import store from '../../renderer/store/index'
+import { ask, listen, send } from '../bridge'
+import { takeOffered } from '../relay'
+import { loadItem, SourceError } from './load'
+import { fileOf, filesOf, findOrphans, keyOf, mayLoad, nextItem, savedList, wantedSongs } from './rules'
+
+const ADDRESS = 'https://www.youtube.com/phonetube/offline/'
+/** In milliseconds, between two files */
+const PAUSE = 15_000
+/** In milliseconds, after YouTube refuses. A block lasts for hours, and then the next start of the app goes on */
+const REFUSED_WAITS = [10, 30, 60, 120].map(minutes => minutes * 60_000)
+const TRIES = 2
+
+/** @typedef {import('./rules').Item} Item */
+/** @typedef {{ id: string, title: string, songs: import('../music/parse').Song[], isOffline: boolean, checked: number }} Playlist `checked`: when YouTube told its songs */
+
+export const offline = reactive({
+  network: { online: true, metered: false },
+  /** @type {Record<string, Item>} */
+  items: {},
+  /** The music playlists of the account @type {Record<string, Playlist>} */
+  playlists: {},
+  /** What the account does not know of the songs that were added here: the cover, the artist @type {Record<string, import('../music/parse').Song>} */
+  songs: {},
+  isRefused: false,
+  /** Part of the present file */
+  progress: 0
+})
+
+const items = computed(() => Object.values(offline.items))
+export const savedVideos = computed(() => items.value.filter(({ kind }) => kind === 'video').reverse())
+const isAllowed = computed(() => mayLoad(offline.network, store.getters.getDownloadOverMobile))
+/** Something waits for a better network */
+export const needsWifi = computed(() => !isAllowed.value && items.value.some(({ state }) => state === 'waiting'))
+
+/** False when the list could not be read: then it is not written over */
+let canKeep = false
+let writing = Promise.resolve()
+export function keepList() {
+  if (!canKeep) { return }
+  const { items, playlists, songs } = offline
+  const list = JSON.stringify({ items, playlists, songs })
+  writing = writing.then(() => ask('offlineList', { list })).catch(error => console.error('The list of the saved videos was not kept', error))
+}
+
+export const ready = (async () => {
+  const { list, sizes, network } = await ask('offlineRead')
+  offline.network = network
+  if (list) {
+    const kept = JSON.parse(list)
+    Object.values(kept.items).forEach(item => { if (item.state === 'loading') { item.state = 'waiting' } })
+    Object.assign(offline, kept)
+  }
+  canKeep = true
+  const orphans = findOrphans(Object.keys(sizes), items.value)
+  if (orphans.length > 0) { await ask('offlineRemove', { files: orphans }) }
+})().catch(error => console.error('The saved videos could not be read', error))
+
+/** After the settings are there */
+export async function startOffline() {
+  await ready
+  if (!offline.network.online && ['/', '/home'].includes(router.currentRoute.value.path)) { router.replace('/downloads') }
+  watch(isAllowed, (allowed) => { if (allowed) { work() } else { stop?.() } }, { immediate: true })
+}
+listen('network', network => { offline.network = network })
+
+let isWorking = false
+/** Ends the present file @type {(() => void) | null} */
+let stop = null
+let refusals = 0
+let retryTimer
+
+async function work() {
+  if (isWorking || offline.isRefused) { return }
+  isWorking = true
+  let isFirst = true
+  for (let item; isAllowed.value && (item = nextItem(items.value));) {
+    if (!isFirst) {
+      await new Promise(resolve => setTimeout(resolve, PAUSE))
+      // Taken away or changed meanwhile
+      item = isAllowed.value && nextItem(items.value)
+      if (!item) { break }
+    }
+    isFirst = false
+    await save(item)
+    if (offline.isRefused) { break }
+  }
+  send('saving', {})
+  isWorking = false
+}
+
+/** @param {Item} item */
+async function save(item) {
+  let isStopped = false
+  let abort = () => {}
+  stop = () => {
+    isStopped = true
+    abort()
+  }
+  const tell = () => send('saving', { title: i18n.global.t('YouDesk.Downloading'), text: item.title, progress: Math.round(offline.progress * 100) })
+
+  item.state = 'loading'
+  offline.progress = 0
+  tell()
+  try {
+    await ask('offlineRemove', { files: filesOf(item) })
+    const saved = await loadItem(item, item.tries ? null : takeOffered(item.id), {
+      onProgress: (part) => {
+        const isNews = Math.round(part * 100) !== Math.round(offline.progress * 100)
+        offline.progress = part
+        if (isNews) { tell() }
+      },
+      onStart: (abortLoading) => {
+        abort = abortLoading
+        if (isStopped) { abort() }
+      }
+    })
+    if (isStopped) { throw new Error('Stopped') }
+    Object.assign(item, saved, { state: 'done', error: undefined, tries: undefined })
+    refusals = 0
+  } catch (error) {
+    item.state = 'waiting'
+    await ask('offlineRemove', { files: filesOf(item) }).catch(() => {})
+    if (!isStopped) { handleError(item, error) }
+  } finally {
+    stop = null
+    keepList()
+  }
+}
+
+/** @param {Item} item @param {Error} error */
+function handleError(item, error) {
+  console.error('Not saved', item.id, error)
+  if (error instanceof SourceError && error.isBlocked) {
+    offline.isRefused = true
+    if (refusals < REFUSED_WAITS.length) { retryTimer = setTimeout(retry, REFUSED_WAITS[refusals++]) }
+    return
+  }
+  item.tries = (item.tries ?? 0) + 1
+  if (error instanceof SourceError || item.tries >= TRIES) { Object.assign(item, { state: 'failed', error: error.message }) }
+}
+
+function retry() {
+  clearTimeout(retryTimer)
+  offline.isRefused = false
+  work()
+}
+
+/** @param {Omit<Item, 'state'>} item */
+export function saveItem(item) {
+  offline.items[keyOf(item)] = { ...item, state: 'waiting' }
+  keepList()
+  work()
+}
+
+/** @param {Item} item */
+export function retryItem(item) {
+  Object.assign(item, { state: 'waiting', error: undefined, tries: undefined })
+  keepList()
+  retry()
+}
+
+/** @param {Item} item */
+export function removeItem(item) {
+  delete offline.items[keyOf(item)]
+  keepList()
+  // The one that is loading removes its files itself
+  if (item.state === 'loading') { stop?.() } else { ask('offlineRemove', { files: filesOf(item) }).catch(error => console.error(error)) }
+}
+
+/** After every change of a playlist: loads the songs that are missing, and removes those that no list needs */
+export function updateSongs() {
+  const wanted = wantedSongs(Object.values(offline.playlists))
+  items.value.filter(({ kind, id }) => kind === 'song' && !wanted.has(id)).forEach(removeItem)
+  for (const { videoId, title, artist, picture } of wanted.values()) {
+    const item = { id: videoId, kind: 'song', title, author: artist, picture }
+    offline.items[keyOf(item)] ??= { ...item, state: 'waiting' }
+  }
+  keepList()
+  work()
+}
+
+/** @param {'video' | 'song'} kind @param {string} id @returns {Item | undefined} */
+export const getItem = (kind, id) => offline.items[keyOf({ kind, id })]
+/** @param {'video' | 'song'} kind @param {string} id @returns {Item | undefined} only when all of it is here */
+export const getSaved = (kind, id) => getItem(kind, id)?.state === 'done' ? getItem(kind, id) : undefined
+
+/** @param {Item} item @param {'picture' | 'author' | 'voice'} part @returns {string} empty when it was not kept */
+export const addressOf = (item, part) => item.extras?.includes(part) ? ADDRESS + fileOf(item, part) : ''
+
+/** @param {Item} item */
+export function manifestOf(item) {
+  const tracks = item.tracks.map(track => ({ ...track, address: ADDRESS + fileOf(item, track.mimeType.startsWith('audio') ? 'sound' : 'video') }))
+  return `data:application/dash+xml;charset=UTF-8,${encodeURIComponent(savedList(item.duration, tracks))}`
+}

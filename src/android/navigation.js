@@ -16,6 +16,8 @@ export const pageRoute = shallowReactive({ ...pageLocation.value })
 export const videoRoute = shallowReactive({ ...pageLocation.value })
 export const hasVideo = ref(false)
 export const isVideoOpen = computed(() => isVideo(router.currentRoute.value))
+/** Music and videos are apart: neither shows its small player among the other */
+export const isMusicPage = computed(() => pageRoute.path.startsWith('/music') && !isVideoOpen.value)
 
 /** Place of the page in the history. The videos opened after it are above */
 let pagePosition = -1

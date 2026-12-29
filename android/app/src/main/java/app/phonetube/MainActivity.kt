@@ -50,6 +50,7 @@ class MainActivity : Activity() {
     private lateinit var turning: Turning
     private lateinit var cast: Cast
     private lateinit var googleCast: GoogleCast
+    private lateinit var offline: Offline
     /** The search for TVs that waits for the answer to Android's question */
     private var search: Int? = null
 
@@ -67,6 +68,7 @@ class MainActivity : Activity() {
         googleCast = GoogleCast(this, { event, data -> runOnUiThread { tell(event, data) } }) { id, path ->
             runOnUiThread { tell("piece", JSONObject().put("id", id).put("path", path)) }
         }
+        offline = Offline(this) { runOnUiThread { tell("network", it) } }
         root.addView(page)
         setContentView(root)
 
@@ -116,7 +118,8 @@ class MainActivity : Activity() {
         PlaybackService.onAction = null
         PlaybackService.show(this, null)
         googleCast.stop()
-        TranslationService.show(this, JSONObject())
+        listOf("translating", "saving").forEach { WorkService.show(this, it, JSONObject()) }
+        offline.stop()
         turning.disable()
         page.destroy()
         requests.shutdownNow()
@@ -151,11 +154,16 @@ class MainActivity : Activity() {
             "bars" -> showBarIcons(dark = message.getBoolean("darkIcons"))
             "playback" -> showPlayback(message.optJSONObject("state"))
             "pip" -> startPip()
-            "translating" -> {
+            "translating", "saving" -> {
                 if (message.has("title")) askForNotifications()
-                TranslationService.show(this, message)
+                WorkService.show(this, message.getString("name"), message)
             }
-            "translated" -> TranslationService.tellEnd(this, message)
+            "translated" -> WorkService.tellEnd(this, message)
+            "offlineRead" -> inBackground(id, offline::read)
+            "offlineList" -> inBackground(id) { offline.writeList(message.getString("list")) }
+            "offlineAppend" -> inBackground(id) { offline.append(message.getString("file"), message.getString("data")) }
+            "offlineLoad" -> inBackground(id) { offline.load(message.getString("file"), message.getString("url")) }
+            "offlineRemove" -> inBackground(id) { message.getJSONArray("files").let { files -> offline.remove(List(files.length(), files::getString)) } }
             "castFind" -> findTvs(id)
             "castLink" -> inBackground(id) { cast.link(message.getString("code")) }
             "castConnect" -> inBackground(id) {
@@ -185,7 +193,7 @@ class MainActivity : Activity() {
 
     private fun answer(id: Int, result: Result<Any?>) {
         val message = JSONObject().put("id", id)
-        result.fold({ message.put("result", it ?: JSONObject.NULL) }, { message.put("error", it.message ?: it.javaClass.simpleName) })
+        result.fold({ message.put("result", if (it == null || it == Unit) JSONObject.NULL else it) }, { message.put("error", it.message ?: it.javaClass.simpleName) })
         toPage?.postMessage(message.toString())
     }
 

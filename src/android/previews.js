@@ -3,6 +3,7 @@
 import { watch } from 'vue'
 
 import { listen } from './bridge'
+import { isMusicShown } from './music/player'
 import { hasVideo, pageRoute } from './navigation'
 
 /** Each preview is a request to YouTube, so a list that only pauses for a moment starts none */
@@ -31,7 +32,7 @@ function isOnScreen(picture, part) {
 
 function choose() {
   // hasMusic: MusicPlayer.vue
-  if (hasVideo.value || document.documentElement.classList.contains('hasMusic') || !isAppShown || navigator.connection?.saveData) { return }
+  if (hasVideo.value || isMusicShown.value || !isAppShown || navigator.connection?.saveData) { return }
   const onScreen = [...pictures.keys()].filter(picture => pictures.get(picture).canOpen() && isOnScreen(picture, 1))
   onScreen.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)
   // In a short window no picture may be whole: the current one goes on

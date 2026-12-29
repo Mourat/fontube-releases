@@ -6,6 +6,7 @@
     <string name="pause">Пауза</string>
     <string name="next">Следующее</string>
     <string name="stop_casting">Остановить трансляцию</string>
+    <string name="channel_saving">Скачивание</string>
     <string name="channel_translating">Ожидание перевода</string>
     <string name="channel_translated">Готовые переводы</string>
 </resources>

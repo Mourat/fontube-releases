@@ -37,6 +37,7 @@ import {
   parseLocalWatchNextVideo
 } from '../../helpers/api/local'
 import { preloadShort, takePreloadedShort } from '../../helpers/api/shorts'
+import { getTvRecommendations } from '../../helpers/api/account'
 import { takePreparedVideo } from '../../helpers/prepare-video'
 import { loadShort } from '../../helpers/api/load-short'
 import { getSabrData, getSabrFormats, hasSabr, loadSabrStart } from '../../helpers/player/sabr-start'
@@ -76,6 +77,7 @@ const UNAVAILABLE_VIDEO_THUMBNAILS = {
 }
 
 const tv = process.env.IS_ANDROID ? require('../../../android/cast') : null
+const saved = process.env.IS_ANDROID ? require('../../../android/offline/offline') : null
 
 export default defineComponent({
   name: 'Watch',
@@ -619,7 +621,47 @@ export default defineComponent({
       }
     },
 
+    /** A video that is kept on the phone, see src/android/offline. @returns {boolean} false: this one is not */
+    showSavedVideo() {
+      const video = saved?.getSaved('video', this.videoId)
+      // A TV cannot reach the files of the phone
+      if (!video || this.isCasting) { return false }
+
+      this.playabilityStatus = 'OK'
+      this.videoTitle = video.title
+      this.channelId = video.authorId
+      this.channelName = video.author
+      this.channelThumbnail = saved.addressOf(video, 'author')
+      this.thumbnail = saved.addressOf(video, 'picture')
+      this.videoPublished = video.published
+      this.videoDescription = video.description
+      this.videoLengthSeconds = video.duration
+      this.loudness = video.loudness
+      this.isFamilyFriendly = true
+      this.isLive = false
+      this.legacyFormats = []
+
+      const chapters = this.hideChapters ? [] : this.extractChaptersFromDescription(video.description)
+      if (chapters.length > 0) { this.addChaptersEndSeconds(chapters, video.duration) }
+      this.videoChapters = chapters
+      this.videoChaptersKind = 'chapters'
+
+      this.manifestSrc = saved.manifestOf(video)
+      this.manifestMimeType = MANIFEST_TYPE_DASH
+      this.updateTitle()
+      this.isLoading = false
+
+      if (saved.offline.network.online && !this.hideRecommendedVideos) {
+        getTvRecommendations(this.videoId)
+          .then(videos => { if (video.id === this.videoId) { this.recommendedVideos = videos } })
+          .catch(error => console.warn('No recommendations', error))
+      }
+      return true
+    },
+
     getVideoInformationLocal: async function () {
+      if (this.showSavedVideo()) { return }
+
       if (this.firstLoad) {
         this.isLoading = true
       }
@@ -1100,6 +1142,8 @@ export default defineComponent({
     },
 
     getVideoInformationInvidious: function () {
+      if (this.showSavedVideo()) { return }
+
       if (this.firstLoad) {
         this.isLoading = true
       }
@@ -1437,7 +1481,8 @@ export default defineComponent({
      * @param {number} currentTime
      */
     reportToAccount(currentTime) {
-      if (!this.$store.getters.getSignedIn) { return }
+      // Without it YouTube does not take the time. shortcut: a video from the phone is not in the history of the account
+      if (!this.$store.getters.getSignedIn || !this.signatureTimestamp) { return }
 
       const last = this.reportedProgress?.videoId === this.videoId ? this.reportedProgress.time : null
       const wasSeekedBack = last !== null && currentTime < last

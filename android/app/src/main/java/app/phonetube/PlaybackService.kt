@@ -182,7 +182,10 @@ class PlaybackService : Service() {
         picture = null
         if (!url.startsWith("https://")) return
         thread {
-            val loaded = runCatching { Net.fetch("GET", url, emptyMap(), null).body.let { BitmapFactory.decodeByteArray(it, 0, it.size) } }.getOrNull() ?: return@thread
+            val loaded = runCatching {
+                if (url.startsWith(Offline.ADDRESS)) BitmapFactory.decodeFile(Offline.file(this, url.substringAfterLast('/')).path)
+                else Net.fetch("GET", url, emptyMap(), null).body.let { BitmapFactory.decodeByteArray(it, 0, it.size) }
+            }.getOrNull() ?: return@thread
             ContextCompat.getMainExecutor(this).execute { if (url == pictureUrl && running === this) { picture = loaded; update() } }
         }
     }

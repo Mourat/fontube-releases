@@ -36,7 +36,7 @@ export function getVideoFormats(formats) {
 }
 
 /** @param {import('googlevideo/shared-types').SabrFormat[]} formats */
-function getAudioFormat(formats) {
+export function getAudioFormat(formats) {
   const audio = formats.filter(format => format.hasAudio && !format.hasVideo && isMp4(format))
   const original = audio.filter(format => format.isOriginal)
   return (original.length > 0 ? original : audio).sort((a, b) => b.bitrate - a.bitrate)[0]
@@ -72,7 +72,7 @@ export async function loadSound(videoId, sabrData) {
  * @param {string} videoId
  * @param {import('../views/Watch/Watch').SabrData} sabrData
  */
-function createStream(videoId, sabrData) {
+export function createStream(videoId, sabrData) {
   return new SabrStream({
     videoId,
     // Without this wrapper the browser refuses the call

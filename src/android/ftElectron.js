@@ -17,6 +17,15 @@ let openUrl = nothing
 /** The code of YouTube's token script, read once */
 let tokenScript = null
 
+/** @param {string} videoId @returns {{ url?: string, mode?: 'yandex' | 'live' }} */
+function getSavedVoice(videoId) {
+  // Later: it needs the pages
+  const { addressOf, getSaved } = require('./offline/offline')
+  const saved = getSaved('video', videoId)
+  const url = saved && addressOf(saved, 'voice')
+  return url ? { url, mode: saved.voice } : {}
+}
+
 window.ftElectron = {
   /** After a TV the phone waits for the person */
   startPausedOnce: () => { startsPaused = true },
@@ -68,9 +77,13 @@ window.ftElectron = {
   startYandexSignIn: yandex.startYandexSignIn,
   finishYandexSignIn: yandex.finishYandexSignIn,
   signOutOfYandex: async () => yandex.signOutOfYandex(),
-  translateVideo: yandex.translateVideo,
+  /** The voice that was kept with a video needs no Yandex */
+  translateVideo: async (videoId, ...details) => {
+    const { url, mode } = getSavedVoice(videoId)
+    return url ? { url, language: 'en', isLive: mode === 'live', needsAccount: false } : await yandex.translateVideo(videoId, ...details)
+  },
   orderTranslation: yandex.orderTranslation,
-  getTranslationOrder: async (videoId) => yandex.getTranslationOrder(videoId),
+  getTranslationOrder: async (videoId) => getSavedVoice(videoId).mode ?? yandex.getTranslationOrder(videoId),
 
   checkForUpdate: async () => {
     update = await findRelease()

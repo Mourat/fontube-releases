@@ -5,7 +5,7 @@ import { computed, shallowReactive, watch } from 'vue'
 import i18n from '../../renderer/i18n/index'
 import { showToast } from '../../renderer/helpers/utils'
 import { setMusic } from '../media'
-import { hasVideo, pageRoute } from '../navigation'
+import { hasVideo, isMusicPage, pageRoute } from '../navigation'
 import { getMix, getMoreSongs, getSongMix } from './api'
 import { nextIndex, shuffleAfter, unshuffle, withoutKnown } from './queue'
 import {
@@ -31,6 +31,8 @@ export const music = shallowReactive({
   index: 0,
   /** The name of the album or the list */
   title: '',
+  /** The page of the list, empty for a mix */
+  from: '',
   isOpen: false,
   isPlaying: false,
   isLoading: false,
@@ -150,15 +152,16 @@ async function extend() {
 
 /**
  * @param {Song[]} songs
- * @param {{ index?: number, title?: string, isShuffled?: boolean, rest?: Rest | null }} [options]
+ * @param {{ index?: number, title?: string, from?: string, isShuffled?: boolean, rest?: Rest | null }} [options]
  */
-export function playSongs(songs, { index = 0, title = '', isShuffled = false, rest: more = null } = {}) {
+export function playSongs(songs, { index = 0, title = '', from = '', isShuffled = false, rest: more = null } = {}) {
   list++
   rest = more
   failures = 0
   resetTries()
   original = [...songs]
   music.title = title
+  music.from = from
   music.isShuffled = isShuffled
   // Any song can be the first one then
   music.songs = isShuffled ? shuffleAfter(songs, -1) : [...songs]
@@ -287,8 +290,10 @@ watch([hasVideo, () => pageRoute.path.startsWith('/shorts')], ([isVideo, isShort
   }
 }, { flush: 'sync' })
 
-/** While a video is open, Android shows that one */
-export const isMusicShown = computed(() => !!song.value && !hasVideo.value && !pageRoute.path.startsWith('/shorts'))
+/** While a video is open, Android shows that one. In the music it is hidden, see WatchLayer.vue */
+export const isMusicShown = computed(() => !!song.value && (!hasVideo.value || isMusicPage.value) && !pageRoute.path.startsWith('/shorts'))
+/** The music goes on in the other parts of the app, and Android has its buttons */
+export const isBarShown = computed(() => isMusicShown.value && isMusicPage.value)
 
 const actions = {
   play: () => { if (!music.isPlaying) { togglePlay() } },

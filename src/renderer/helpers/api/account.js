@@ -1,7 +1,8 @@
 import i18n from '../../i18n/index'
 import { calculatePublishedDate, escapeHTML } from '../utils'
+import { isMusicTitle } from '../../../android/offline/rules'
 import { checkDeleted, commentRequest, deleteRequest, parseCreated, replyRequest } from './comment-writing'
-import { parseAddToPlaylist, parseFeedbackTokens, parseLikeStatus, parseNotInterested, parsePlaylistInfo, parseTvPage } from './tv-parser'
+import { findAll, parseAddToPlaylist, parseFeedbackTokens, parseLikeStatus, parseNotInterested, parsePlaylistInfo, parseTvPage } from './tv-parser'
 
 /** The pages of YouTube's TV app. Those above the line need an account. */
 export const TV_PAGES = {
@@ -66,6 +67,8 @@ function convert(data) {
     video.published = calculatePublishedDate(video.publishedText, video.liveNow, video.isUpcoming)
   })
   page.playlists.forEach(playlist => { playlist.dataSource = 'local' })
+  // They have their place in the music
+  if (process.env.IS_ANDROID) { page.playlists = page.playlists.filter(({ title }) => !isMusicTitle(title)) }
 
   return page
 }
@@ -146,7 +149,25 @@ export async function setInPlaylist(playlistId, videoId, added) {
  * @returns {Promise<{playlistId: string, title: string, added: boolean}[]>}
  */
 export async function getPlaylistsForVideo(videoId) {
-  return parseAddToPlaylist(await window.ftElectron.accountRequest('playlist/get_add_to_playlist', { videoIds: [videoId] }))
+  const playlists = await askPlaylists(videoId)
+  return process.env.IS_ANDROID ? playlists.filter(({ title }) => !isMusicTitle(title)) : playlists
+}
+
+const askPlaylists = async (videoId) => parseAddToPlaylist(await window.ftElectron.accountRequest('playlist/get_add_to_playlist', { videoIds: [videoId] }))
+
+/** The same for the playlists of music @param {string} videoId */
+export const getMusicPlaylists = async (videoId) => (await askPlaylists(videoId)).filter(({ title }) => isMusicTitle(title))
+
+/**
+ * Nobody else sees the new playlist
+ * @param {string} title
+ * @param {string[]} videoIds
+ * @returns {Promise<string>} its id
+ */
+export async function createPlaylist(title, videoIds) {
+  const [id] = findAll(await window.ftElectron.accountRequest('playlist/create', { title, videoIds, privacyStatus: 'PRIVATE' }), 'playlistId')
+  if (!id) { throw new Error('YouTube did not name the new playlist') }
+  return id
 }
 
 /**

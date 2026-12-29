@@ -15,6 +15,40 @@
         {{ chip.title }}
       </button>
     </nav>
+    <section
+      v-if="isHome"
+      class="musicShelf"
+    >
+      <div class="shelfHead">
+        <h2>{{ t('YouDesk.My playlists') }}</h2>
+        <button
+          v-if="isSignedIn"
+          class="shelfMore"
+          type="button"
+          @click="isNamingPlaylist = true"
+        >
+          {{ t('YouDesk.New playlist') }}
+        </button>
+      </div>
+      <SignInHint v-if="!isSignedIn && ownPlaylists.length === 0" />
+      <div
+        v-else-if="ownPlaylists.length > 0"
+        class="cardRow"
+      >
+        <MusicItem
+          v-for="playlist in ownPlaylists"
+          :key="playlist.to"
+          :item="playlist"
+          is-card
+        />
+      </div>
+      <p
+        v-else
+        class="offlineNote"
+      >
+        {{ t('YouDesk.No music playlists') }}
+      </p>
+    </section>
     <header
       v-if="page?.header"
       class="musicHeader"
@@ -44,14 +78,10 @@
         v-if="songs.length > 0"
         class="headerButtons"
       >
-        <button
-          class="headerButton filled"
-          type="button"
-          @click="playAll(false)"
-        >
-          <FontAwesomeIcon :icon="['fas', 'play']" />
-          {{ t('YouDesk.Play') }}
-        </button>
+        <PlayButton
+          :from="id"
+          @play="playAll(false)"
+        />
         <button
           class="headerButton"
           type="button"
@@ -141,12 +171,18 @@ import { useRouter } from 'vue-router'
 import FtAutoLoadNextPageWrapper from '../../renderer/components/FtAutoLoadNextPageWrapper.vue'
 import FtLoader from '../../renderer/components/FtLoader/FtLoader.vue'
 import MusicItem from './MusicItem.vue'
+import PlayButton from './PlayButton.vue'
+import SignInHint from './SignInHint.vue'
+
+import store from '../../renderer/store/index'
 
 import { showToast } from '../../renderer/helpers/utils'
-import { pageAddress } from './addresses'
+import { offline } from '../offline/offline'
+import { isNamingPlaylist, pageAddress } from './addresses'
 import { getMorePage, getMusicPage, searchMore, searchMusic } from './api'
 import { resizePicture } from './parse'
 import { playList, playMix, playSongs } from './player'
+import { loadPlaylistsOnce, songsOf as songsOfPlaylist } from './playlists'
 
 const HOME = 'FEmusic_home'
 
@@ -203,11 +239,24 @@ async function load() {
     continuation.value = answer.continuation
   } catch (reason) {
     console.error(reason)
-    if (current === run) { error.value = `${t('YouDesk.YouTube Music does not answer')}: ${reason.message}` }
+    if (current === run) { error.value = offline.network.online ? `${t('YouDesk.YouTube Music does not answer')}: ${reason.message}` : t('YouDesk.No internet') }
   }
   if (current === run) { isLoading.value = false }
 }
 watch(props, load, { immediate: true })
+
+const isHome = computed(() => !props.id && !props.query && !props.params)
+const isSignedIn = computed(() => store.getters.getSignedIn)
+const ownPlaylists = computed(() => Object.values(offline.playlists).map((playlist) => ({
+  type: 'page',
+  to: `/music/playlist/${playlist.id}`,
+  title: playlist.title,
+  subtitle: playlist.songs.length > 0 ? t('YouDesk.Song count', { count: playlist.songs.length }) : '',
+  picture: songsOfPlaylist(playlist)[0]?.picture ?? ''
+})))
+watch([isHome, isSignedIn], ([home, signedIn]) => {
+  if (home && signedIn && offline.network.online) { loadPlaylistsOnce() }
+}, { immediate: true })
 
 async function loadMore() {
   const current = run
@@ -267,7 +316,7 @@ function restOf(shelf) {
 }
 
 /** @param {boolean} isShuffled */
-const playAll = (isShuffled) => playSongs(songs.value, { title: page.value.header.title, isShuffled, rest: restOf(songShelf.value) })
+const playAll = (isShuffled) => playSongs(songs.value, { title: page.value.header.title, from: props.id, isShuffled, rest: restOf(songShelf.value) })
 
 /**
  * @param {import('./parse').Shelf} shelf
@@ -276,7 +325,7 @@ const playAll = (isShuffled) => playSongs(songs.value, { title: page.value.heade
 function play(shelf, item) {
   if (page.value.header) {
     const list = songsOf(shelf)
-    playSongs(list, { index: list.indexOf(item), title: page.value.header.title, rest: restOf(shelf) })
+    playSongs(list, { index: list.indexOf(item), title: page.value.header.title, from: props.id, rest: restOf(shelf) })
   } else {
     playMix(item)
   }

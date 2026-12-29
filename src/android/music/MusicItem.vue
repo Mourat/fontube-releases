@@ -6,7 +6,7 @@
     <component
       :is="item.type === 'page' ? RouterLink : 'button'"
       class="main"
-      :to="item.type === 'page' ? pageAddress(item) : undefined"
+      :to="item.type === 'page' ? item.to ?? pageAddress(item) : undefined"
       :type="item.type === 'page' ? undefined : 'button'"
       :aria-current="isActive ? 'true' : null"
       @click="item.type === 'song' && (isActive ? togglePlay() : emit('play'))"
@@ -42,7 +42,11 @@
         <span
           class="subtitle"
           dir="auto"
-        >{{ [item.subtitle, item.type === 'song' && !isCard ? item.duration : ''].filter(Boolean).join(' • ') }}</span>
+        ><FontAwesomeIcon
+          v-if="item.type === 'song' && getSaved('song', item.videoId)"
+          class="savedMark"
+          :icon="['fas', 'yt-download']"
+        />{{ [item.subtitle, item.type === 'song' && !isCard ? item.duration : ''].filter(Boolean).join(' • ') }}</span>
       </span>
     </component>
     <button
@@ -65,6 +69,7 @@ import { RouterLink } from 'vue-router'
 import { pageAddress, songOfMenu } from './addresses'
 import { resizePicture } from './parse'
 import { isGoing, song, togglePlay } from './player'
+import { getSaved } from '../offline/offline'
 
 const props = defineProps({
   /** @type {import('vue').PropType<import('./parse').Song | import('./parse').Page>} */

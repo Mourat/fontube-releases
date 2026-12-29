@@ -55,6 +55,7 @@ open class PageClient(private val context: Context) : WebViewClient() {
     override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
         val url = request.url.toString()
         return when {
+            url.startsWith(Offline.ADDRESS) -> Offline.answer(context, request.url.lastPathSegment!!, request.requestHeaders["Range"])
             url.startsWith(PAGES) -> asset(request.url.path!!.removePrefix("/"))
             request.method != "GET" -> null
             // The way of a browser that opens a page. Its cookies are not kept

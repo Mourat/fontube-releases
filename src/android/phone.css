@@ -1831,3 +1831,136 @@ body {
     animation: none !important;
   }
 }
+
+/* #region Saved videos */
+
+#app .offlineNote {
+  color: var(--secondary-text-color);
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0;
+  padding-block: 8px;
+  padding-inline: 16px;
+}
+
+.downloadsPage h1,
+.downloadsPage h2 {
+  font-size: 24px;
+  line-height: 32px;
+  margin: 0;
+  padding-block: 12px;
+  padding-inline: 16px;
+}
+
+.downloadsPage h2 {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.savedPlaylist {
+  align-items: center;
+  color: inherit;
+  display: flex;
+  gap: 16px;
+  min-block-size: 56px;
+  padding-inline: 16px;
+  text-decoration: none;
+}
+
+.savedPlaylist svg {
+  block-size: 24px;
+  flex: none;
+  inline-size: 24px;
+}
+
+.savedPlaylist .savedTitle {
+  flex: 1;
+}
+
+.savedVideo {
+  display: flex;
+}
+
+.savedMain {
+  color: inherit;
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  min-inline-size: 0;
+  padding-block: 8px;
+  padding-inline-start: 16px;
+  text-decoration: none;
+}
+
+.savedPicture {
+  align-self: start;
+  aspect-ratio: 16 / 9;
+  background-color: var(--tonal-color);
+  border-radius: 8px;
+  flex: none;
+  inline-size: 160px;
+  overflow: hidden;
+  position: relative;
+}
+
+.savedPicture img {
+  block-size: 100%;
+  inline-size: 100%;
+  object-fit: cover;
+}
+
+.savedLength {
+  background-color: rgb(0 0 0 / 60%);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  inset-block-end: 6px;
+  inset-inline-end: 6px;
+  line-height: 18px;
+  padding-inline: 4px;
+  position: absolute;
+}
+
+.savedTexts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.savedTitle {
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  font-size: 14px;
+  font-weight: 500;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  line-height: 20px;
+  overflow: hidden;
+}
+
+.savedText {
+  color: var(--secondary-text-color);
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.savedMore {
+  background: none;
+  block-size: 48px;
+  border: 0;
+  color: inherit;
+  flex: none;
+  font-size: 16px;
+  inline-size: 48px;
+}
+
+/* #endregion */
+
+/* A small video waits here while the user is in the music */
+#app .watchLayer.mini.away {
+  visibility: hidden;
+}

@@ -57,7 +57,7 @@
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
         <service
-            android:name=".TranslationService"
+            android:name=".WorkService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
     </application>

@@ -7,6 +7,7 @@
     <string name="pause">Pause</string>
     <string name="next">Next</string>
     <string name="stop_casting">Stop casting</string>
+    <string name="channel_saving">Saving for offline</string>
     <string name="channel_translating">Waiting for a translation</string>
     <string name="channel_translated">Finished translations</string>
 </resources>

@@ -177,7 +177,10 @@ onMounted(async () => {
     }
 
     dataReady.value = true
-    if (process.env.IS_ANDROID) { require('../android/phone').prepareShorts() }
+    if (process.env.IS_ANDROID) {
+      require('../android/phone').prepareShorts()
+      require('../android/phone').startSaving()
+    }
   })
 
   if (route.path === '/') {

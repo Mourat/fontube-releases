@@ -3,7 +3,7 @@
     v-if="isShown"
     ref="layer"
     class="watchLayer"
-    :class="{ mini: !isVideoOpen, flying: isFlying, atTop: isAtTop, atStart: isAtStart }"
+    :class="{ mini: !isVideoOpen, flying: isFlying, atTop: isAtTop, atStart: isAtStart, away: isMusicPage }"
   >
     <Watch ref="watch" />
     <div
@@ -52,7 +52,7 @@ import { send } from './bridge'
 import { cast, togglePlayOnTv } from './cast'
 import { followDrag } from './drag'
 import { setSmallWindow } from './media'
-import { hasVideo, isVideoOpen, shrinkVideo, videoRoute } from './navigation'
+import { hasVideo, isMusicPage, isVideoOpen, shrinkVideo, videoRoute } from './navigation'
 
 watchChange(() => store.getters.getSmallWindow, setSmallWindow, { immediate: true })
 
@@ -90,6 +90,9 @@ function togglePlay() {
   const video = getVideo()
   if (video?.paused) { video.play() } else { video?.pause() }
 }
+
+// Nobody could stop a video that is not seen
+watchChange(isMusicPage, (isAway) => { if (isAway) { getVideo()?.pause() } })
 
 const FLIGHT = 250
 /** The part of the way where the page of the video fades. Measured in the YouTube app */

@@ -81,8 +81,6 @@ const { t } = useI18n()
 const root = useTemplateRef('root')
 const isOpen = usePopup(root)
 
-defineExpose({ open: () => { isOpen.value = true } })
-
 const { state, start, stop } = useVoiceOver(() => props.getVideo(), () => props.title, () => props.sabrData)
 
 /**
@@ -90,6 +88,8 @@ const { state, start, stop } = useVoiceOver(() => props.getVideo(), () => props.
  * @type {import('vue').Ref<'off' | 'yandex' | 'live'>}
  */
 const mode = ref('off')
+
+defineExpose({ mode, open: () => { isOpen.value = true } })
 
 watch(() => props.videoId, async (videoId) => {
   mode.value = 'off'

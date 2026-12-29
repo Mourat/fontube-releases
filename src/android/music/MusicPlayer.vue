@@ -1,6 +1,6 @@
 <template>
   <div
-    v-if="isMusicShown"
+    v-if="isBarShown"
     class="musicBar"
   >
     <button
@@ -293,7 +293,7 @@ import { mainColor } from './cover-color'
 import { resizePicture } from './parse'
 import { nextIndex, swipeStep } from './queue'
 import {
-  closeMusic, hasNext, isGoing, isMusicShown, music, playAt, playMix, playNext, playPrevious, playSongBefore, seek, song, togglePlay, toggleRepeat, toggleShuffle
+  closeMusic, hasNext, isBarShown, isGoing, isMusicShown, music, playAt, playMix, playNext, playPrevious, playSongBefore, seek, song, togglePlay, toggleRepeat, toggleShuffle
 } from './player'
 
 const { t } = useI18n()
@@ -415,7 +415,7 @@ watch(queue, (element) => {
   queueList.value.querySelector('.isCurrent')?.scrollIntoView({ block: 'center' })
 })
 
-watch(isMusicShown, isShown => document.documentElement.classList.toggle('hasMusic', isShown), { immediate: true })
+watch(isBarShown, isShown => document.documentElement.classList.toggle('hasMusic', isShown), { immediate: true })
 </script>
 
 <style src="./music.css" />

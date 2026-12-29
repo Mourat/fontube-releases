@@ -77,6 +77,14 @@
           @change="updateSmallWindow"
         />
         <FtToggleSwitch
+          v-if="isAndroid"
+          :label="t('YouDesk.Download over mobile')"
+          :compact="true"
+          :default-value="downloadOverMobile"
+          :tooltip="t('YouDesk.Download over mobile hint')"
+          @change="updateDownloadOverMobile"
+        />
+        <FtToggleSwitch
           :label="t('Settings.Player Settings.Display Play Button In Video Player')"
           :compact="true"
           :default-value="displayVideoPlayButton"
@@ -385,6 +393,14 @@ function updateVideoPreviews(value) {
 }
 
 const smallWindow = computed(() => store.getters.getSmallWindow)
+const downloadOverMobile = computed(() => store.getters.getDownloadOverMobile)
+
+/**
+ * @param {boolean} value
+ */
+function updateDownloadOverMobile(value) {
+  store.dispatch('updateDownloadOverMobile', value)
+}
 
 /**
  * @param {boolean} value

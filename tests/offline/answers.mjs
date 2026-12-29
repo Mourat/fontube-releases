@@ -77,9 +77,17 @@ export function answer(url, body, range) {
     if (pathname.endsWith('/get_add_to_playlist')) {
       const [videoId] = JSON.parse(body).videoIds
       const option = ([playlistId, videos]) => ({ playlistAddToOptionRenderer: {
-        playlistId, title: { simpleText: `Playlist ${playlistId}` }, containsSelectedVideos: videos.has(videoId) ? 'ALL' : 'NONE'
+        playlistId, title: { simpleText: titleOfList(playlistId) }, containsSelectedVideos: videos.has(videoId) ? 'ALL' : 'NONE'
       } })
       return json({ contents: [{ addToPlaylistRenderer: { playlists: [...PLAYLISTS].map(option) } }] })
+    }
+    if (pathname.endsWith('/playlist/create')) {
+      const { title, videoIds, privacyStatus } = JSON.parse(body)
+      const id = `PLnew${PLAYLISTS.size}`
+      console.log('new playlist', id, title, privacyStatus)
+      PLAYLISTS.set(id, new Set(videoIds))
+      TITLES_OF_LISTS.set(id, title)
+      return json({ playlistId: id })
     }
     if (pathname.endsWith('/edit_playlist')) {
       const { playlistId, actions: [{ addedVideoId, removedVideoId }] } = JSON.parse(body)
@@ -143,6 +151,9 @@ const shortId = number => `testsho${String(number).padStart(4, '0')}`
 const AD = { command: { reelWatchEndpoint: { videoId: 'testshoAdAd', adClientParams: { isAd: true } } } }
 /** Those of the made-up account, with their videos */
 const PLAYLISTS = new Map(['WL', 'PLtest1', 'PLtest2'].map(id => [id, new Set()]))
+/** Of those that the app has made */
+const TITLES_OF_LISTS = new Map()
+const titleOfList = id => TITLES_OF_LISTS.get(id) ?? `Playlist ${id}`
 
 const pick = (list, number) => list[number % list.length]
 
@@ -155,8 +166,19 @@ function tvPage({ browseId = '', continuation = `${browseId}:1` }) {
     return { items: [...PLAYLISTS.keys()].map(id => ({ tileRenderer: {
       contentType: 'TILE_CONTENT_TYPE_PLAYLIST',
       onSelectCommand: { browseEndpoint: { browseId: `VL${id}` } },
-      metadata: { tileMetadataRenderer: { title: { simpleText: `Playlist ${id}` } } }
+      metadata: { tileMetadataRenderer: { title: { simpleText: titleOfList(id) } } }
     } })) }
+  }
+
+  if (TITLES_OF_LISTS.has(topic.slice(2))) {
+    const id = topic.slice(2)
+    return {
+      entityMetadataRenderer: { title: { simpleText: titleOfList(id) } },
+      items: [...PLAYLISTS.get(id)].map((videoId, index) => {
+        const { tileRenderer } = tile(index + 1, false)
+        return { tileRenderer: { ...tileRenderer, onSelectCommand: { watchEndpoint: { videoId } } } }
+      })
+    }
   }
 
   if (topic.startsWith('VL')) {

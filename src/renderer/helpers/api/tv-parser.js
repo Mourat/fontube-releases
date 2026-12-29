@@ -176,7 +176,7 @@ function findToken(object, skipShelves) {
   return null
 }
 
-function findAll(object, key) {
+export function findAll(object, key) {
   if (object === null || typeof object !== 'object') { return [] }
   return Object.entries(object).flatMap(([name, value]) => name === key ? [value] : findAll(value, key))
 }

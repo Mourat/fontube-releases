@@ -18,6 +18,14 @@
         {{ $t('YouDesk.Sign in') }}
       </RouterLink>
     </header>
+    <RouterLink
+      v-if="isAndroid"
+      class="menuRow"
+      to="/downloads"
+    >
+      <FontAwesomeIcon :icon="['fas', 'yt-download']" />
+      {{ $t('YouDesk.Downloads') }}
+    </RouterLink>
     <section
       v-for="{ path, title, items } in shelves"
       :key="path"

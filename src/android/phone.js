@@ -7,6 +7,8 @@ import { getAccountFeed } from '../renderer/helpers/api/shorts-feed'
 import store from '../renderer/store/index'
 import { listen, send } from './bridge'
 import { isVideoOpen, pageRoute } from './navigation'
+import { checkPlaylists } from './music/playlists'
+import { startOffline } from './offline/offline'
 import { isMusicShown, music } from './music/player'
 import './phone.css'
 import './sheets'
@@ -18,6 +20,12 @@ export { default as MusicPlayer } from './music/MusicPlayer.vue'
 
 /** The first page comes first */
 const SHORTS_DELAY = 3000
+
+/** After the settings and the account are there */
+export async function startSaving() {
+  await startOffline()
+  await checkPlaylists()
+}
 
 /** One request more at each start, and the Shorts open at once */
 export function prepareShorts() {
