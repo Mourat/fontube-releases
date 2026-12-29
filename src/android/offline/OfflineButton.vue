@@ -35,19 +35,14 @@
         :key="lines"
       >
         <button
-          class="listItem songAction choice"
+          class="listItem songAction"
           type="button"
-          :aria-pressed="lines === usual"
           @click="save(lines)"
         >
           <span>{{ `${lines}p` }}<span
             v-if="size"
             class="savedText"
           > {{ size }}</span></span>
-          <FontAwesomeIcon
-            v-if="lines === usual"
-            :icon="['fas', 'check']"
-          />
         </button>
       </li>
     </ul>
@@ -74,10 +69,9 @@ import { getAudioFormat, getVideoFormats } from '../../renderer/helpers/download
 import { showToast } from '../../renderer/helpers/utils'
 import { getOffered } from '../relay'
 import { getItem, needsWifi, saveItem } from './offline'
-import { chooseFormat, linesOf } from './rules'
+import { linesOf } from './rules'
 import { sizeText } from './size'
 
-const LINES = 'offlineLines'
 const VOICE = 'offlineVoice'
 
 const props = defineProps({
@@ -125,10 +119,6 @@ const qualities = computed(() => {
     { lines: linesOf(format), size: format.contentLength ? sizeText(format.contentLength + sound, locale.value) : '' }
   ))
 })
-const usual = computed(() => {
-  const lines = Number(localStorage.getItem(LINES)) || 720
-  return pictures.value.length > 0 ? linesOf(chooseFormat(pictures.value, lines)) : lines
-})
 
 // Kept with each video until the user says no: without the internet it cannot be added
 const withVoice = ref(localStorage.getItem(VOICE) !== 'no')
@@ -141,7 +131,6 @@ function setVoice(value) {
 /** @param {number} height */
 function save(height) {
   isOpen.value = false
-  localStorage.setItem(LINES, height)
   // Yandex gives the ordinary voice where there are no live ones
   const voice = withVoice.value ? (props.voice === 'yandex' ? 'yandex' : 'live') : 'off'
   saveItem({ ...props.video, kind: 'video', height, voice })
