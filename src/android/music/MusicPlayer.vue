@@ -105,17 +105,16 @@
           draggable="false"
         >
         <div
-          v-if="hasClip"
+          v-if="hasClip && !clip.isShown"
           class="clipPlace"
-          :class="{ wide: song.picture.includes('i.ytimg.com') && !clip.isShown }"
+          :class="{ wide: song.picture.includes('i.ytimg.com') }"
         >
           <button
             class="clipButton"
-            :class="{ waiting: clip.isWanted && !clip.isShown }"
+            :class="{ waiting: clip.isWanted }"
             type="button"
             :aria-label="$t('YouDesk.Show clip')"
-            :aria-pressed="clip.isWanted"
-            @click="toggleClip"
+            @click="wantClip"
           >
             <ClipMark />
           </button>
@@ -313,7 +312,7 @@ import { send } from '../bridge'
 import { closeWithBack } from '../navigation'
 import { pullDownToClose } from '../sheets'
 import { pageAddress, songOfMenu } from './addresses'
-import { clip, hasClip, toggleClip } from './clip'
+import { clip, hasClip, wantClip } from './clip'
 import { colorOfCover } from './cover'
 import { resizePicture } from './parse'
 import { nextIndex, swipeStep } from './queue'

@@ -23,7 +23,7 @@ const COVER_TIME = 5000
 export const clip = shallowReactive({
   /** The song that has one */
   id: '',
-  /** For this song only */
+  /** For this song, until the player is closed */
   isWanted: false,
   isShown: false
 })
@@ -52,15 +52,12 @@ watch(() => music.isOpen && isClipGoing.value && !music.isLoading ? song.value.v
   if (await checked.get(id) && song.value?.videoId === id) { clip.id = id }
 })
 
-/** The song for which the clip was opened or closed already, so that it does not start again after a pause */
-let decided = ''
 /** Each try is several requests to YouTube, so after a failure only a press starts a clip */
 let hasFailed = false
 
-export function toggleClip() {
-  decided = song.value.videoId
+export function wantClip() {
   hasFailed = false
-  clip.isWanted = !clip.isWanted
+  clip.isWanted = true
 }
 
 export function failClip() {
@@ -68,18 +65,12 @@ export function failClip() {
   clip.isWanted = false
 }
 
-watch(() => song.value?.videoId, () => {
-  decided = ''
-  clip.isWanted = false
-})
+// The player opens with the cover each time (owner's wish)
+watch([() => song.value?.videoId, () => music.isOpen], () => { clip.isWanted = false })
 
 watch(() => store.getters.getClipAutoplay && music.isOpen && isClipGoing.value && !music.isLoading && hasClip.value ? song.value.videoId : '', (id, _, onCleanup) => {
-  if (!id || decided === id || hasFailed) { return }
-  const timer = setTimeout(() => {
-    if (decided === id) { return }
-    decided = id
-    clip.isWanted = true
-  }, COVER_TIME)
+  if (!id || hasFailed) { return }
+  const timer = setTimeout(() => { clip.isWanted = true }, COVER_TIME)
   onCleanup(() => clearTimeout(timer))
 })
 

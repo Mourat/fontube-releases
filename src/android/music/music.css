@@ -771,10 +771,6 @@
   position: relative;
 }
 
-.clipButton[aria-pressed='true'] .clipMark {
-  background-color: rgb(255 255 255 / 30%);
-}
-
 .clipMark {
   block-size: 1em;
   border: 0.09em solid;
