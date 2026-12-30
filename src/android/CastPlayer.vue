@@ -17,7 +17,7 @@
           :aria-label="$t('Close')"
           @click="shrink"
         />
-        <p>{{ $t('App.Plays on TV', { tv: cast.tv }) }}</p>
+        <p>{{ $t('App.Plays on TV', { tv: cast.tv }) }}{{ quality }}</p>
         <button
           type="button"
           :aria-label="$t('App.Cast')"
@@ -117,6 +117,8 @@ function seek(event) {
   seekOnTv(Number(event.target.value))
   dragged.value = null
 }
+
+const quality = computed(() => cast.quality > 0 ? ` · ${cast.quality >= 2160 ? '4K' : `${cast.quality}p`}` : '')
 
 const shrink = () => window.dispatchEvent(new Event('shrink-video'))
 

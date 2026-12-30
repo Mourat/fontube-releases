@@ -5,6 +5,7 @@
  *   node tests/offline/google-tv.mjs <serial of the emulator>
  *
  * Enter "gone" switches the TV off, "home" closes the player with the remote of the TV,
+ * "hd" makes it a TV without 4K,
  * "back" leaves it as a Shield does: it says that it loads, and asks for nothing. Needs `adb` and `ffmpeg`, and the certificate of android.mjs.
  */
 import { execFile, execFileSync } from 'node:child_process'
@@ -52,6 +53,8 @@ let connection = null
 let isOpen = false
 let volume = 0.3
 let lastMedia = 0
+/** "hd": refuses VP9 */
+let mode = ''
 /** @type {null | { id: number, media: object, state: string, position: number, since: number, idleReason?: string }} */
 let playing = null
 
@@ -67,13 +70,26 @@ function change(values, requestId = 0) {
   send('player-1', 'media', { type: 'MEDIA_STATUS', requestId, status: [{ mediaSessionId: id, playerState: state, currentTime: position, idleReason, media }] })
 }
 
+/** The way from this computer to the phone */
+function forward(address) {
+  const url = new URL(address)
+  adb('forward', `tcp:${PORT}`, `tcp:${url.port}`)
+  url.host = `127.0.0.1:${PORT}`
+  return url
+}
+
 async function load({ media, currentTime, requestId }) {
+  if (mode === 'hd') {
+    const list = await (await fetch(forward(media.contentId))).text()
+    if (list.includes('webm')) {
+      send('player-1', 'media', { type: 'LOAD_FAILED', requestId })
+      return
+    }
+  }
   playing = { id: ++lastMedia, media, state: 'BUFFERING', position: currentTime, since: Date.now() }
   const mine = playing
   change({}, requestId)
-  const url = new URL(media.contentId)
-  adb('forward', `tcp:${PORT}`, `tcp:${url.port}`)
-  url.host = `127.0.0.1:${PORT}`
+  const url = forward(media.contentId)
   const started = Date.now()
   const { stderr } = await promisify(execFile)('ffmpeg', ['-hide_banner', '-nostats', '-i', url.href, '-map', '0', '-stats', '-f', 'null', '-', '-map', '0:a', '-y', SOUND], { timeout: 120_000 }).catch(error => ({ stderr: String(error) }))
   console.log('TV decoded', Date.now() - started, 'ms', stderr.split('\n').filter(line => /Stream #0|error|invalid|frame=/i.test(line)).map(line => line.trim().split('\r').at(-1)).join('\n   '))
@@ -117,5 +133,6 @@ createServer({ key: readFileSync(`${folder}key.pem`), cert: readFileSync(`${fold
 createInterface({ input: process.stdin }).on('line', (line) => {
   if (line === 'gone') { connection?.destroy() }
   if (line === 'back') { change({ state: 'BUFFERING' }) }
+  if (line === 'hd') { mode = line }
   if (line === 'home') { isOpen = false; tellDevice() }
 })

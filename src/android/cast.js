@@ -9,13 +9,15 @@ import i18n from '../renderer/i18n/index'
 import { showToast } from '../renderer/helpers/utils'
 import store from '../renderer/store/index'
 import { ask, listen, send } from './bridge'
-import { forgetVideo, forgetVoice, openForTv, setVoice } from './relay'
+import { allow4k, forgetVideo, forgetVoice, gotEverything, openForTv, setVoice } from './relay'
 
 export const cast = reactive({
   /** Name of the TV that is connected @type {string | null} */
   tv: null,
   /** Whether the video goes through the phone */
   relay: false,
+  /** What goes to the TV, for example 2160. 0: nobody knows */
+  quality: 0,
   video: '',
   playing: false,
   loading: false,
@@ -26,8 +28,17 @@ export const cast = reactive({
 })
 
 const lists = ref({ tvs: [], castTvs: [] })
-/** `isGoogle`: found by Google Cast @type {import('vue').ComputedRef<{ id: string, name: string, isGoogle: boolean }[]>} */
-export const tvs = computed(() => [...lists.value.tvs, ...lists.value.castTvs.map(tv => ({ ...tv, isGoogle: true }))])
+/** Ids of TVs that did not play VP9. None of them tells it before */
+const HD_ONLY = 'tvsWithout4k'
+const hdOnly = ref(JSON.parse(localStorage.getItem(HD_ONLY)) ?? [])
+/**
+ * `isGoogle`: found by Google Cast. Such a TV is there twice, so that the person can choose less for a slow Wi-Fi
+ * @type {import('vue').ComputedRef<{ id: string, name: string, isGoogle?: boolean, is4k?: boolean }[]>}
+ */
+export const tvs = computed(() => [...lists.value.tvs, ...lists.value.castTvs.flatMap(tv => [
+  ...hdOnly.value.includes(tv.id) ? [] : [{ ...tv, name: `${tv.name} (4K)`, isGoogle: true, is4k: true }],
+  { ...tv, name: `${tv.name} (HD)`, isGoogle: true, is4k: false }
+])])
 export const isCastOpen = ref(false)
 /** The video that the TV was asked for. What it played before is still on its way */
 let wanted = ''
@@ -37,6 +48,10 @@ let voiceComes = null
 let heard = { position: 0, time: 0 }
 /** The player of Google Cast forgets a video that has ended or failed */
 let isOver = false
+/** Id of the TV while it may get 4K, and how far it came with the video */
+let tv4k = ''
+let start = 0
+let hasPlayed = false
 /** @type {(() => void) | null} */
 let onEnded = null
 
@@ -64,6 +79,11 @@ listen('cast', (answer) => {
     wanted = ''
     hear(state)
     if (event) { isOver = true }
+    if (cast.playing) { hasPlayed = true }
+    if (event === 'failed' && tv4k && cast.quality > 1080) {
+      leave4k()
+      return
+    }
     if (event === 'failed') {
       forgetVideo()
       showToast(i18n.global.t('App.TV cannot play'))
@@ -79,12 +99,29 @@ setInterval(() => {
   cast.position = cast.duration > 0 ? Math.min(position, cast.duration) : position
 }, 500)
 
-/** @param {string} id one of `tvs` */
-export async function connectTv(id) {
+/** The TV refused the video, so it gets the one that every TV plays */
+function leave4k() {
+  if (!hasPlayed && gotEverything()) {
+    hdOnly.value = [...hdOnly.value, tv4k]
+    localStorage.setItem(HD_ONLY, JSON.stringify(hdOnly.value))
+  }
+  tv4k = ''
+  allow4k(false)
+  showToast(i18n.global.t('App.TV without 4K'))
+  playOnTv(cast.video, hasPlayed ? cast.position : start)
+}
+
+/**
+ * @param {string} id one of `tvs`
+ * @param {boolean} [is4k]
+ */
+export async function connectTv(id, is4k = false) {
   cast.volume = -1
   forgetVoice()
+  allow4k(is4k)
+  tv4k = is4k ? id : ''
   const { name, relay } = await ask('castConnect', { tv: id })
-  hear({ tv: name, relay, video: '', playing: false, loading: true, position: 0, duration: 0 })
+  hear({ tv: name, relay, quality: 0, video: '', playing: false, loading: true, position: 0, duration: 0 })
 }
 
 /** The position stays: the phone goes on from there */
@@ -99,8 +136,9 @@ export function disconnectTv() {
  */
 export function playOnTv(video, position) {
   wanted = video
-  isOver = false
-  hear({ video, playing: false, loading: true, position, duration: 0 })
+  isOver = hasPlayed = false
+  start = position
+  hear({ video, playing: false, loading: true, position, duration: 0, quality: 0 })
   if (cast.relay) { playThroughPhone(video, position) } else { send('castPlay', { video, position }) }
 }
 
@@ -116,6 +154,7 @@ async function playThroughPhone(video, position) {
     }
     // The voice can come while the video opens, and asks for it again
     if (cast.tv === null || mine !== loads) { return }
+    cast.quality = media.quality
     send('castLoad', { video, position, picture: `https://i.ytimg.com/vi/${video}/hqdefault.jpg`, ...media })
   } catch (error) {
     console.error('The TV gets no video', error)

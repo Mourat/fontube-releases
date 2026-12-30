@@ -7,6 +7,7 @@ import { getLocalVideoInfo } from '../renderer/helpers/api/local'
 import { getSabrData, getSabrFormats, hasSabr } from '../renderer/helpers/player/sabr-start'
 import { buildFormatId, createMediaSegmentIndex } from '../renderer/helpers/player/SabrManifestParser'
 import { createSabrSession, requestForTv } from '../renderer/helpers/player/SabrSchemePlugin'
+import { qualityOf } from '../renderer/helpers/player/shown-quality'
 import { ask, listen, send, toBase64 } from './bridge'
 import { chooseForTv, dashList } from './tv-list'
 
@@ -25,6 +26,7 @@ let video = null
 let opening = null
 /** The video that has the Russian voice. The voice itself is in TvVoice.kt */
 let voiceOf = ''
+let is4k = false
 let count = 0
 
 /**
@@ -44,7 +46,7 @@ export function takeOffered(id) {
 
 /**
  * @param {string} id
- * @returns {Promise<{ path: string, duration: number, title?: string, artist?: string }>} what the TV has to load. Takes as long as YouTube lets the start wait
+ * @returns {Promise<{ path: string, duration: number, title?: string, artist?: string, quality: number }>} what the TV has to load. Takes as long as YouTube lets the start wait
  */
 export async function openForTv(id) {
   if (video?.id !== id) {
@@ -67,11 +69,20 @@ export async function openForTv(id) {
   video.list = dashList(video.folder, video.duration, video.tracks.map(({ format, pieces }) => ({
     format, times: [...pieces.map(piece => piece.startTime), pieces.at(-1).endTime]
   })))
-  return { path: `${video.folder}.mpd`, duration: video.duration, title: video.title, artist: video.author }
+  return { path: `${video.folder}.mpd`, duration: video.duration, title: video.title, artist: video.author, quality: qualityOf(picture.format.width, picture.format.height) }
 }
 
 /** The TV could not play it: the next try begins with a new session */
-export function forgetVideo() { video = null }
+export function forgetVideo() { video = opening = null }
+
+/** Whether the TV may get more than 1080p @param {boolean} value */
+export function allow4k(value) {
+  if (is4k !== value) { forgetVideo() }
+  is4k = value
+}
+
+/** Whether the TV got everything that it asked for. So it did not play for a reason of its own */
+export const gotEverything = () => !!video && !video.isBroken
 
 /**
  * The next `openForTv()` has this voice over the quiet original
@@ -99,7 +110,7 @@ export function forgetVoice() { voiceOf = '' }
 async function open(id) {
   const source = offered?.id === id ? offered.source : await getLocalVideoInfo(id)
   const { duration, formats } = getSabrFormats(source.info)
-  const chosen = source.info.basic_info?.is_live ? null : chooseForTv(formats)
+  const chosen = source.info.basic_info?.is_live ? null : chooseForTv(formats, is4k)
   if (!chosen) { throw new Error('Nothing that every TV plays') }
 
   const { title, author } = source.info.basic_info ?? {}
@@ -222,6 +233,7 @@ listen('piece', async ({ id, path }) => {
     send('piece', { answer: id, ...result ?? { status: 404 } })
   } catch (error) {
     console.error('The TV gets no piece', path, error)
+    if (video) { video.isBroken = true }
     send('piece', { answer: id, status: 503 })
   }
 })
