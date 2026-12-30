@@ -180,6 +180,7 @@ import { TheatreModeButton } from './player-components/TheatreModeButton.js'
 import { AutoplayToggle } from './player-components/AutoplayToggle.js'
 import { SkipButton } from './player-components/SkipButton.js'
 
+import { secondsToRetry } from '../../helpers/player/connection-loss'
 import { loudnessGain, releaseSound, setGain } from '../../helpers/player/sound.js'
 import { KeyboardShortcuts } from '../../../constants.js'
 import {
@@ -2777,6 +2778,26 @@ function keyboardShortcutHandler(event) {
 
 // #endregion keyboard shortcuts
 
+/** Pieces of the video that failed since the last one that was loaded */
+let failedTries = 0
+let failingSince = 0
+
+/**
+ * @param {shaka.util.Error} error
+ * @returns {boolean} whether the player tries again by itself
+ */
+function waitForConnection(error) {
+  // The patience ends only a while after the loaded part has run out
+  if (failedTries === 0 || !player.isBuffering()) { failingSince = Date.now() }
+
+  const seconds = secondsToRetry(error, failedTries, Date.now() - failingSince)
+  if (seconds === null || !player.retryStreaming(seconds)) { return false }
+
+  failedTries++
+  console.warn(`The connection is lost, next try in ${seconds} s`, error.data)
+  return true
+}
+
 let ignoreErrors = false
 
 /**
@@ -2807,6 +2828,8 @@ function handleError(error, context, details) {
     )
     return
   }
+
+  if (context === 'shaka error handler' && waitForConnection(error)) { return }
 
   logShakaError(error, context, props.videoId, details)
 
@@ -2990,6 +3013,7 @@ onMounted(async () => {
   })
 
   player.addEventListener('error', event => handleError(event.detail, 'shaka error handler'))
+  player.addEventListener('segmentappended', () => { failedTries = 0 })
 
   player.configure(getPlayerConfig(props.format, defaultQuality.value === 'auto'))
 
