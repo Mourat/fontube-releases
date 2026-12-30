@@ -18,7 +18,7 @@ import java.util.concurrent.Executors
 import kotlin.concurrent.thread
 
 /**
- * Other players know no voice beside a video, only tracks of sound. So the Russian voice and the quiet original become one
+ * Other players know no voice beside a video, only tracks of sound. So the voice and the quiet original become one
  * more track, as in a dubbed film. It is made once, in the background.
  */
 object Dubbing {
@@ -44,7 +44,7 @@ object Dubbing {
         }
     }
 
-    /** Other players find the original sound in the video, and the Russian track when there is a voice */
+    /** Other players find the original sound in the video, and the track of the voice when there is a voice */
     private fun hasSounds(context: Context, id: String): Boolean {
         val voice = voice(context, id)
         val video = video(context, id)
@@ -58,11 +58,11 @@ object Dubbing {
 
     fun isExpected(context: Context, id: String) = voice(context, id).exists() && id !in failed && !hasSounds(context, id)
 
-    /** @param seconds the length of the video, only for the progress @param onProgress in percent, for every 10 s of the sound @param then in the same background thread, also without a track */
-    fun prepare(context: Context, id: String, seconds: Double = 0.0, onProgress: (Int) -> Unit = {}, then: () -> Unit = {}) = later.execute {
+    /** @param seconds the length of the video, only for the progress @param language of the voice @param onProgress in percent, for every 10 s of the sound @param then in the same background thread, also without a track */
+    fun prepare(context: Context, id: String, seconds: Double, language: String, onProgress: (Int) -> Unit = {}, then: () -> Unit = {}) = later.execute {
         if (!isReady(context, id)) {
-            runCatching { make(context, id) { if (seconds > 0) onProgress((it * 100 / seconds).toInt().coerceAtMost(99)) } }.onFailure {
-                Log.w("FonTube", "The file for other players has no Russian track: $id", it)
+            runCatching { make(context, id, language) { if (seconds > 0) onProgress((it * 100 / seconds).toInt().coerceAtMost(99)) } }.onFailure {
+                Log.w("FonTube", "The file for other players has no track of the voice: $id", it)
                 failed += id
             }
             VideoFolder.tellOfChange(context)
@@ -70,16 +70,16 @@ object Dubbing {
         then()
     }
 
-    private fun make(context: Context, id: String, onProgress: (Double) -> Unit) {
+    private fun make(context: Context, id: String, language: String, onProgress: (Double) -> Unit) {
         val sound = Offline.file(context, "video-$id.sound.mp4")
         val isDubbed = hasSounds(context, id)
-        // At once with the original sound alone, the Russian track takes minutes
-        if (Film.tracks(video(context, id)).isEmpty()) Film.finish(video(context, id), sound, null)
+        // At once with the original sound alone, the track of the voice takes minutes
+        if (Film.tracks(video(context, id)).isEmpty()) Film.finish(video(context, id), sound)
         addCaptions(context, id)
         if (isDubbed || !voice(context, id).exists()) return
         val track = Offline.file(context, "video-$id.russian.m4a")
         if (track.exists() && track.lastModified() >= voice(context, id).lastModified()) {
-            Film.finish(video(context, id), sound, track)
+            Film.finish(video(context, id), sound, track, language)
             addCaptions(context, id)
             track.delete()
             return
@@ -89,7 +89,7 @@ object Dubbing {
             mix(sound, voice(context, id), unfinished, onProgress)
             // The user may have removed the video meanwhile
             if (voice(context, id).exists()) {
-                Film.finish(video(context, id), sound, unfinished)
+                Film.finish(video(context, id), sound, unfinished, language)
                 addCaptions(context, id)
             }
         } finally {
@@ -109,11 +109,11 @@ object Dubbing {
                 // The first piece tells the real rate, the file may name half of it
                 var piece = sound.read() ?: error("The original has no sound")
                 Track(into, sound.rate, sound.channels).use { track ->
-                    val russian = Resampled(speech, sound.rate)
+                    val voiced = Resampled(speech, sound.rate)
                     var told = 0.0
                     while (true) {
                         for (i in piece.indices step sound.channels) {
-                            val spoken = russian.next()
+                            val spoken = voiced.next()
                             for (j in i until minOf(i + sound.channels, piece.size)) {
                                 piece[j] = (piece[j] * ORIGINAL + spoken).toInt().coerceIn(-32768, 32767).toShort()
                             }

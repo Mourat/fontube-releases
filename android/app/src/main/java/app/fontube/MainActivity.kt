@@ -176,7 +176,7 @@ class MainActivity : Activity() {
             "offlineAppend" -> inBackground(id) { offline.append(message.getString("file"), message.getString("data")) }
             "offlineLoad" -> inBackground(id) { offline.load(message.getString("file"), message.getString("url")) }
             "offlineFilm" -> message.getString("video").let { video ->
-                Dubbing.prepare(applicationContext, video, message.optDouble("seconds", 0.0), { runOnUiThread { tell("film", JSONObject().put("video", video).put("percent", it)) } }) {
+                Dubbing.prepare(applicationContext, video, message.optDouble("seconds", 0.0), message.getString("language"), { runOnUiThread { tell("film", JSONObject().put("video", video).put("percent", it)) } }) {
                     val isReady = Dubbing.isReady(this, video)
                     runOnUiThread { answer(id, Result.success(isReady)) }
                 }

@@ -141,14 +141,10 @@ export function signOutOfYandex() {
   rmSync(accountFile(), { force: true })
 }
 
-/**
- * @param {string} videoId
- * @param {number} duration
- * @param {boolean} isLive live voices, not a live stream
- */
-export async function translateVideo(videoId, duration, isLive) {
-  const translation = await askYandex({ videoId, duration, isLive })
-  if (translation.url) { orders.remove(videoId) }
+/** @param {Omit<import('./voice-over-orders').Order, 'texts' | 'audio'>} video */
+export async function translateVideo(video) {
+  const translation = await askYandex(video)
+  if (translation.url) { orders.remove(video.videoId) }
   return translation
 }
 
@@ -162,7 +158,7 @@ const orders = createOrders(askYandex, {
 
 /** Waits until Yandex has the translation, also when the video is closed */
 export const orderTranslation = orders.add
-export const getTranslationOrder = orders.getMode
+export const getTranslationOrder = orders.getChoice
 
 function askYandex(video) {
   return translate(sessionFetch, { ...video, token: getAccount()?.token })

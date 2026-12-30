@@ -164,9 +164,9 @@ object Film {
         }
     }
 
-    /** @param russian comes before the original: a player without a choice of tracks takes the first one */
+    /** @param voice comes before the original: a player without a choice of tracks takes the first one */
     @Synchronized
-    fun finish(video: File, sound: File, russian: File?) {
+    fun finish(video: File, sound: File, voice: File? = null, language: String = "") {
         if (RandomAccessFile(video, "r").use { it.video() } == null) {
             val changed = File(video.path + ".part")
             FileOutputStream(changed).use { out -> out.write(START); FileInputStream(video).use { out.channel.append(it.channel) } }
@@ -181,15 +181,15 @@ object Film {
             // The original sound is the first that comes behind the video, and stays
             val soundAt = known.firstOrNull()?.second ?: file.add(sound)
             // shortcut: the track of a former voice stays in the file unused, make the file anew when that takes too much space
-            val russianAt = russian?.let { file.add(it) }
+            val voiceAt = voice?.let { file.add(it) }
 
             val sources = mutableListOf<Source>()
             try {
                 sources += Source(video, from, to)
-                if (russian != null) sources += Source(russian, shift = russianAt!! + 8)
+                if (voice != null) sources += Source(voice, shift = voiceAt!! + 8)
                 sources += Source(sound, shift = soundAt + 8)
                 file.seek(file.length())
-                file.write(bytes { movie(sources, if (russian == null) -1 else 1) })
+                file.write(bytes { movie(sources, language) })
             } finally {
                 sources.forEach(Closeable::close)
             }
@@ -217,17 +217,17 @@ object Film {
         }
     }
 
-    private fun DataOutputStream.movie(sources: List<Source>, russian: Int) = box("moov") {
+    private fun DataOutputStream.movie(sources: List<Source>, voice: String) = box("moov") {
         box("mvhd") {
             writeInt(0); writeLong(0); writeInt(SCALE.toInt()); writeInt(sources.maxOf { it.milliseconds }.toInt())
             writeInt(0x10000); writeShort(0x100); write(ByteArray(10))
             for (value in intArrayOf(0x10000, 0, 0, 0, 0x10000, 0, 0, 0, 0x40000000)) writeInt(value)
             write(ByteArray(24)); writeInt(sources.size + 1)
         }
-        sources.forEachIndexed { i, source -> track(source, i, i == russian) }
+        sources.forEachIndexed { i, source -> track(source, i, if (i == 1) voice else "") }
     }
 
-    private fun DataOutputStream.track(source: Source, i: Int, isRussian: Boolean) = box("trak") {
+    private fun DataOutputStream.track(source: Source, i: Int, voice: String) = box("trak") {
         val isSound = i > 0
         box("tkhd") {
             // 1: on, 2: part of the film
@@ -243,7 +243,7 @@ object Film {
         box("mdia") {
             box("mdhd") {
                 writeInt(0); writeLong(0); writeInt(source.scale); writeInt(source.length.toInt())
-                if (isRussian) writeInt(language("rus")) else write(source.mediaHead.tail(4))
+                if (voice.isNotEmpty()) writeInt(language(voice)) else write(source.mediaHead.tail(4))
             }
             write(source.handler.all())
             box("minf") {

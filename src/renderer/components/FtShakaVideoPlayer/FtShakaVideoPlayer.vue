@@ -2563,7 +2563,7 @@ function keyboardShortcutHandler(event) {
     return
   }
 
-  if (document.activeElement.classList.contains('ft-input') || event.altKey) {
+  if (document.activeElement.classList.contains('ft-input') || document.activeElement.tagName === 'SELECT' || event.altKey) {
     return
   }
 

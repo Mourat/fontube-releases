@@ -32,7 +32,7 @@ class TvVoice(private val voice: File, private val original: Float, private val 
     /** One encoder goes on from piece to piece, so nothing is heard where they meet */
     private var encoder: Frames? = null
     private var speech: Dubbing.Sound? = null
-    private var russian: Dubbing.Resampled? = null
+    private var voiced: Dubbing.Resampled? = null
     /** Places in the video, in samples: what was read, and what was given to the TV */
     private var read = 0L
     private var given = 0L
@@ -58,7 +58,7 @@ class TvVoice(private val voice: File, private val original: Float, private val 
         var place = 0
         for (i in mixed.indices step channels) {
             if (place >= samples.size) { samples = sound.read() ?: ShortArray(0); place = 0 }
-            val word = russian!!.next() * spoken
+            val word = voiced!!.next() * spoken
             for (channel in 0 until channels) {
                 val sample = if (place < samples.size) samples[place++].toInt() else 0
                 mixed[i + channel] = (sample * original + word).roundToInt().coerceIn(-32768, 32767).toShort()
@@ -80,7 +80,7 @@ class TvVoice(private val voice: File, private val original: Float, private val 
     private fun seek(start: Long, rate: Int, channels: Int) {
         stop()
         encoder = Frames(rate, channels)
-        speech = Dubbing.Sound(voice, start.toDouble() / rate).also { russian = Dubbing.Resampled(it, rate) }
+        speech = Dubbing.Sound(voice, start.toDouble() / rate).also { voiced = Dubbing.Resampled(it, rate) }
         read = start
         given = start
         early = EARLY
@@ -91,7 +91,7 @@ class TvVoice(private val voice: File, private val original: Float, private val 
         speech?.close()
         encoder = null
         speech = null
-        russian = null
+        voiced = null
     }
 
     @Synchronized

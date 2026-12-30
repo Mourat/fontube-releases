@@ -17,13 +17,14 @@ let openUrl = nothing
 /** The code of YouTube's token script, read once */
 let tokenScript = null
 
-/** @param {string} videoId @returns {{ url?: string, mode?: 'yandex' | 'live' }} */
+/** @param {string} videoId @returns {{ url: string, mode: 'yandex' | 'live', from: string, to: string } | null} */
 function getSavedVoice(videoId) {
   // Later: it needs the pages
   const { addressOf, getSaved } = require('./offline/offline')
+  const { voiceLanguageOf } = require('./offline/rules')
   const saved = getSaved('video', videoId)
   const url = saved && addressOf(saved, 'voice')
-  return url ? { url, mode: saved.isVoiceLive ? 'live' : 'yandex' } : {}
+  return url ? { url, mode: saved.isVoiceLive ? 'live' : 'yandex', from: saved.voiceFrom ?? '', to: voiceLanguageOf(saved) } : null
 }
 
 /** The kept voice that plays now */
@@ -90,14 +91,14 @@ window.ftElectron = {
   finishYandexSignIn: yandex.finishYandexSignIn,
   signOutOfYandex: async () => yandex.signOutOfYandex(),
   /** The voice that was kept with a video needs no Yandex */
-  translateVideo: async (videoId, duration, isLive) => {
-    const { url, mode } = getSavedVoice(videoId)
-    return url && (mode === 'live' || !isLive || !navigator.onLine)
-      ? { url: await loadSavedVoice(url), language: 'en', isLive: mode === 'live', needsAccount: false }
-      : await yandex.translateVideo(videoId, duration, isLive)
+  translateVideo: async (video) => {
+    const saved = getSavedVoice(video.videoId)
+    return saved && saved.to === video.to && saved.from === video.from && (saved.mode === 'live' || !video.isLive || !navigator.onLine)
+      ? { url: await loadSavedVoice(saved.url), language: '', isLive: saved.mode === 'live', needsAccount: false }
+      : await yandex.translateVideo(video)
   },
   orderTranslation: yandex.orderTranslation,
-  getTranslationOrder: async (videoId) => getSavedVoice(videoId).mode ?? yandex.getTranslationOrder(videoId),
+  getTranslationOrder: async (videoId) => getSavedVoice(videoId) ?? yandex.getTranslationOrder(videoId),
 
   checkForUpdate: async () => {
     update = await findRelease()
