@@ -67,6 +67,16 @@
           :tooltip="t('App.Auto like hint')"
           @change="updateAutoLike"
         />
+        <FtSlider
+          v-if="autoLike"
+          :label="t('App.Auto like percent')"
+          :default-value="autoLikePercent"
+          :min-value="5"
+          :max-value="95"
+          :step="5"
+          value-extension="%"
+          @change="updateAutoLikePercent"
+        />
         <FtToggleSwitch
           :label="isAndroid ? t('App.Video previews in the lists') : t('App.Video previews')"
           :compact="true"
@@ -166,16 +176,6 @@
         :step="1"
         value-extension="h"
         @change="updateDefaultAutoplayInterruptionIntervalHours"
-      />
-      <FtSlider
-        :label="t('App.Auto like percent')"
-        :default-value="autoLikePercent"
-        :min-value="5"
-        :max-value="95"
-        :step="5"
-        value-extension="%"
-        :disabled="!autoLike"
-        @change="updateAutoLikePercent"
       />
       <FtSlider
         :label="isAndroid ? t('App.Double tap to seek') : t('Settings.Player Settings.Fast-Forward / Rewind Interval')"
