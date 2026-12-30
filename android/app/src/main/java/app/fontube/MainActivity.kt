@@ -45,6 +45,9 @@ class MainActivity : Activity() {
     private var toPage: JavaScriptReplyProxy? = null
     private var fullscreen: Pair<View, WebChromeClient.CustomViewCallback>? = null
     private var insets = JSONObject()
+    /** Where the scroll bar begins and ends, and the height of what stays under the header */
+    private var barEnds = 0 to 0
+    private var pinned = 0
     private var address: String? = null
     private var playing = false
     /** Also into the small window, unless it is switched off in the settings */
@@ -159,6 +162,7 @@ class MainActivity : Activity() {
             "open" -> openOutside(Uri.parse(message.getString("url")))
             "share" -> startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, message.getString("text")), null))
             "awake" -> if (message.getBoolean("on")) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            "pinned" -> { pinned = (message.getInt("size") * resources.displayMetrics.density).toInt(); placeScrollBar() }
             "bars" -> showBarIcons(dark = message.getBoolean("darkIcons"))
             "playback" -> showPlayback(message.optJSONObject("state"))
             "pip" -> startPip()
@@ -287,12 +291,19 @@ class MainActivity : Activity() {
         (page.layoutParams as FrameLayout.LayoutParams).let {
             if (it.bottomMargin != keyboard) { it.bottomMargin = keyboard; page.requestLayout() }
         }
+        // The header and the bar of buttons, --bar-size and --nav-size in phone.css
+        val bar = (48 * scale).toInt()
+        barEnds = sides[0] + bar to if (keyboard > 0) 0 else sides[2] + bar
+        placeScrollBar()
         insets = JSONObject()
             .put("top", sides[0] / scale).put("right", sides[1] / scale)
             .put("bottom", if (keyboard > 0) 0 else sides[2] / scale).put("left", sides[3] / scale)
             .put("keyboard", keyboard > 0)
         tell("insets", insets)
     }
+
+    /** The padding of a WebView moves only its scroll bar */
+    private fun placeScrollBar() = page.setPadding(0, barEnds.first + pinned, 0, barEnds.second)
 
     private fun tellTheme(configuration: Configuration) =
         tell("theme", if (configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES) "dark" else "light")

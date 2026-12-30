@@ -135,6 +135,13 @@ const cacheAddress = (key) => new URL(`player-cache/${encodeURIComponent(key)}`,
 listen('address', url => openUrl(url))
 listen('theme', theme => { document.body.dataset.systemTheme = theme })
 listen('pip', active => { document.documentElement.classList.toggle('pictureInPicture', active) })
+// Android draws the scroll bar over the whole page. It has to begin under what stays in its place
+let pinned = 0
+addEventListener('scroll', () => {
+  const size = document.querySelector('#app .chips')?.offsetHeight ?? 0
+  if (size !== pinned) { send('pinned', { size: pinned = size }) }
+}, { passive: true })
+
 listen('insets', ({ keyboard, ...insets }) => {
   for (const [side, size] of Object.entries(insets)) { document.documentElement.style.setProperty(`--inset-${side}`, `${size}px`) }
   document.documentElement.classList.toggle('keyboardOpen', keyboard)
