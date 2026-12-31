@@ -36,6 +36,13 @@ export function prepareShorts() {
   }, SHORTS_DELAY)
 }
 
+// For the round handle of a short, see phone.css
+for (const type of ['play', 'pause']) {
+  document.addEventListener(type, ({ target }) => {
+    target.closest('.ftVideoPlayer')?.toggleAttribute('data-paused', type === 'pause')
+  }, { capture: true })
+}
+
 // A tall short fills the screen. The size of a video is not known to CSS
 document.addEventListener('loadedmetadata', ({ target }) => {
   target.classList.toggle('tall', target.videoHeight > target.videoWidth * 1.5)
