@@ -80,11 +80,6 @@ Subscriptions:
   All Subscription Tabs Hidden: Todas las pestañas de suscripciones están ocultas. Para ver contenido acá, por favor, desocultá algunas pestañas en la sección "{subsection}" en "{settingsSection}".
   Disabled Automatic Fetching: Has desactivado la recuperación automática de suscripciones. Actualizá las suscripciones para verlas acá.
   Error Channels: Canales con errores
-Trending:
-  Trending: 'Tendencias'
-  Gaming: Juegos
-  Trending Tabs: Lo más destacado
-  Sports: Deportes
 Playlists: 'Listas de reproducción'
 User Playlists:
   Your Playlists: 'Tus listas de reproducción'
@@ -195,8 +190,6 @@ Settings:
       End: 'Final'
       Hidden: Oculto
       Blur: Desenfocar
-    Region for Trending: 'Región para Tendencias'
-        #! List countries
     Check for Updates: Buscar actualizaciones
     System Default: Por defecto del Sistema
     External Link Handling:
@@ -204,7 +197,6 @@ Settings:
       External Link Handling: Manejo de Enlaces Externos
       Open Link: Abrir enlace
       Ask Before Opening Link: Preguntar antes de abrir el enlace
-    Open Deep Links In New Window: Abrir las URLs enviadas a FreeTube en una nueva ventana
     Auto Load Next Page:
       Label: Cargar automáticamente la próxima página
       Tooltip: Cargar automáticamente páginas y comentarios adicionales.
@@ -270,9 +262,6 @@ Settings:
       Catppuccin Frappe Lavender: Catppuccin Frappe Lavender
     Secondary Color Theme: 'Color secundario del tema'
         #* Main Color Theme
-    UI Scale: Escala de la interfaz de usuario
-    Disable Smooth Scrolling: Desactivar desplazamiento suave
-    Hide Side Bar Labels: Esconder las etiquetas de la barra lateral
     Hide FreeTube Header Logo: Ocultar el logo de FreeTube del encabezado
   Player Settings:
     Player Settings: 'Configuraciones del reproductor'
@@ -281,7 +270,6 @@ Settings:
     Autoplay Videos: 'Iniciar videos automáticamente'
     Autoplay Playlists: 'Reproducción automática de videos de la lista de reproducción'
     Enable Theatre Mode by Default: 'Habilitar modo cine por defecto'
-    Default Volume: 'Volumen por defecto'
     Default Playback Rate: 'Velocidad de reproducción por defecto'
     Default Media Format:
       Dash Formats: 'Formatos de Transmisión de Video DASH'
@@ -299,34 +287,10 @@ Settings:
       4k: '4k'
       8k: '8k'
       1080p: 1080p
-    Screenshot:
-      Folder Label: Carpeta de capturas de pantalla
-      Error:
-        Empty File Name: Nombre de archivo vacío
-        Forbidden Characters: Caracteres prohibidos
-      Folder Button: Seleccionar carpeta
-      Format Label: Formato de las capturas de pantalla
-      Enable: Habilitar capturas de pantalla
-      Modes:
-        Ask Path: Solicitar Carpeta de Guardado
-      Quality Label: Calidad de Captura de Pantalla
-      File Name Tooltip: 'Podés utilizar las siguientes variables: %Y Año (4 dígitos). %M Mes (2 dígitos). %D Día (2 dígitos). %H Hora (2 dígitos). %N Minuto (2 dígitos). %S Segundo (2 dígitos). %T Milisegundo (3 dígitos). %s Segundo del Video. %t Milisegundo del Video (3 dígitos). %i ID del Video.'
-      File Name Label: Formato de Nombre de Archivo
-    Scroll Volume Over Video Player: Barra de volumen en el reproductor
-    Skip by Scrolling Over Video Player: Saltar Deslizando sobre el Reproductor de Video
-    Scroll Playback Rate Over Video Player: Acelerar video con la rueda del mouse
-    Fast-Forward / Rewind Interval: Período de Avance Rápido / Retroceso
     Video Playback Rate Interval: Intervalo entre velocidades del video
     Max Video Playback Rate: Velocidad máxima de reproducción de video
     Enter Fullscreen on Display Rotate: Cambiar a pantalla completa al girar la pantalla
     Next Video Interval: Temporizador de reproducción automática
-    Display Play Button In Video Player: Mostrar botón de reproducir antes de empezar el video
-    Default Viewing Mode:
-      Default Viewing Mode: Modo de visualización predeterminado
-      Theater: Cine
-      Picture in Picture: Imagen en imagen
-      Full Screen: Pantalla completa
-      External Player: Reproductor externo ({externalPlayerName})
     Autoplay Interruption Timer: Temporizador de interrupción de reproducción automática
   Privacy Settings:
     Privacy Settings: 'Privacidad'
@@ -396,9 +360,7 @@ Settings:
       Tooltip: "\"Esta opción exporta los videos de todas las listas de reproducción en una sola lista llamada 'Favoritos'.\nCómo exportar e importar videos en listas de reproducción para una versión anterior de FreeTube:\n\nExportá tus listas de reproducción con esta opción activada.\n\nEliminá todas tus listas existentes usando la opción 'Eliminar todas las listas de reproducción' en la sección de Configuración de privacidad.\n\nIniciá la versión anterior de FreeTube e importá las listas de reproducción exportadas.\""
       Label: Exportar listas de reproducción para versiones anteriores de FreeTube
   Distraction Free Settings:
-    Hide Active Subscriptions: Ocultar suscripciones activas
     Hide Live Chat: Ocultar chat en vivo
-    Hide Trending Videos: Ocultar videos en tendencia
     Hide Recommended Videos: Ocultar videos recomendados
     Hide Comment Likes: Ocultar los "Me gusta" de comentarios
     Hide Channel Subscribers: Ocultar los suscriptores del canal
@@ -410,7 +372,6 @@ Settings:
     Hide Chapters: Ocultar los capítulos
     Sections:
       Watch Page: Ver la página
-      Side Bar: Barra lateral
       Channel Page: Página del canal
       Subscriptions Page: Página de suscripciones
       General: General
@@ -440,22 +401,6 @@ Settings:
     Hide Channel Courses: Ocultar la pestaña de 'Cursos' del canal
     Hide Videos, Playlists and Channels Containing Text Placeholder: Palabra, fragmento de palabra o frase
     Show Added Items: Mostrar elementos agregados
-  The app needs to restart for changes to take effect. Restart and apply change?: Esta aplicación necesita reiniciarse para que los cambios entren en efecto. ¿Reiniciar y aplicar el cambio?
-  Proxy Settings:
-    Clicking on Test Proxy will send a request to: Hacer clic en Probar proxy enviará una solicitud a
-    Proxy Protocol: Protocolo de Proxy
-    Proxy Port Number: Puerto del Proxy
-    Region: Región
-    Country: País
-    City: Ciudad
-    Proxy Settings: Proxy
-    Ip: IP
-    Enable Tor / Proxy: Habilitar Tor/Proxy
-    Test Proxy: Probar proxy
-    Error getting network information. Is your proxy configured properly?: Error al recibir datos de la red. ¿Configuraste bien tu Proxy?
-    Your Info: Sus datos
-    Proxy Host: Host del Proxy
-    Proxy Warning: FreeTube no tiene un proxy integrado, pero puede conectarse a un proxy externo, como uno que se esté ejecutando en tu máquina (como Tor) o un proxy externo, como un proxy SOCKS5 provisto por algunas VPNs. Si activás esta opción, asegurate de que tu proxy o Tor esté configurado correctamente, de lo contrario FreeTube no podrá obtener datos.
   SponsorBlock Settings:
     Notify when sponsor segment is skipped: Notificar cuando el tramo publicitario es omitido
     'SponsorBlock API Url (Default is https://sponsor.ajay.app)': URL de la API de SponsorBlock (https://sponsor.ajay.app por defecto)
@@ -471,19 +416,8 @@ Settings:
     Category Color: Color de categoría
     UseDeArrowThumbnails: Usar DeArrow para las miniaturas
     'DeArrow Thumbnail Generator API Url (Default is https://dearrow-thumb.ajay.app)': URL de la API del generador de miniaturas DeArrow (la predeterminada es https://dearrow-thumb.ajay.app)
-  External Player Settings:
-    External Player: Reproductor externo
-    External Player Settings: Reproductor externo
-    Custom External Player Executable: Reproductor externo personalizado
-    Ignore Unsupported Action Warnings: Ignorar advertencias de acciones no compatibles
-    Custom External Player Arguments: Argumentos del reproductor externo
-    Players:
-      None:
-        Name: Ninguno
-    Ignore Default Arguments: Ignorar argumentos predeterminados
   Parental Control Settings:
     Parental Control Settings: Control parental
-  Sort Settings Sections (A-Z): Ordenar secciones de configuración (A-Z)
   Return to Settings Menu: Volver al menú de configuración
 About:
   #On About page

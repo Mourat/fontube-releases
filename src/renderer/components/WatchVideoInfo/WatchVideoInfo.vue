@@ -356,7 +356,6 @@ const props = defineProps({
 
 const emit = defineEmits([
   'change-format',
-  'pause-player',
   'save-watched-progress',
   'reload-player',
   'toggle-panel',
@@ -419,9 +418,6 @@ const moreOptions = computed(() => [
           : { label: t('App.Do not recommend channel'), value: 'hide-channel' },
         { type: 'divider' }
       ]
-    : [],
-  ...externalPlayer.value !== ''
-    ? [{ label: t('Video.External Player.OpenInTemplate', { externalPlayer: externalPlayer.value }), value: 'external' }]
     : [],
   { label: t('Video.Reload Page'), value: 'reload' },
   { type: 'divider' },
@@ -489,8 +485,6 @@ function handleMoreOption(value) {
     hideChannel()
   } else if (value === 'show-channel') {
     showChannel(props.channelId)
-  } else if (value === 'external') {
-    handleExternalPlayer()
   } else if (value === 'reload') {
     emit('reload-player')
   } else {
@@ -504,71 +498,6 @@ const watchedProgressSavingInSemiAutoMode = computed(() => {
 
 function saveWatchedProgressManually() {
   emit('save-watched-progress')
-}
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const rememberHistory = computed(() => store.getters.getRememberHistory)
-
-const historyEntryExists = computed(() => store.getters.getHistoryCacheById[props.id] !== undefined)
-
-/** @type {import('vue').ComputedRef<string>} */
-const externalPlayer = computed(() => store.getters.getExternalPlayer)
-
-/** @type {import('vue').ComputedRef<number>} */
-const defaultPlayback = computed(() => store.getters.getDefaultPlayback)
-
-function handleExternalPlayer() {
-  emit('pause-player')
-
-  let payload
-
-  // Only play video in non playlist mode when user playlist detected
-  if (props.inUserPlaylist) {
-    payload = {
-      videoId: props.id,
-      startTime: props.getTimestamp(),
-      playbackRate: defaultPlayback.value,
-    }
-  } else {
-    const playlistState = props.getPlaylistState()
-
-    payload = {
-      videoId: props.id,
-      playlistId: props.playlistId,
-      startTime: props.getTimestamp(),
-      playbackRate: defaultPlayback.value,
-      playlistIndex: playlistState.index,
-      playlistReverse: playlistState.reverse,
-      playlistShuffle: playlistState.shuffle,
-      playlistLoop: playlistState.loop
-    }
-  }
-
-  window.ftElectron.openInExternalPlayer(payload)
-
-  if (rememberHistory.value) {
-    // Marking as watched
-    const videoData = {
-      videoId: props.id,
-      title: props.title,
-      author: props.channelName,
-      authorId: props.channelId,
-      published: props.published,
-      description: props.description,
-      viewCount: props.viewCount,
-      lengthSeconds: props.lengthSeconds,
-      watchProgress: 0,
-      timeWatched: Date.now(),
-      isLive: false,
-      type: 'video'
-    }
-
-    store.dispatch('updateHistory', videoData)
-
-    if (!historyEntryExists.value) {
-      showToast(t('Video.Video has been marked as watched'))
-    }
-  }
 }
 
 onMounted(() => {

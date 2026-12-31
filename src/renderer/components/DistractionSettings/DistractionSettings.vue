@@ -55,6 +55,12 @@
           @change="updateShowDistractionFreeTitles"
         />
         <FtToggleSwitch
+          :label="t('Settings.Distraction Free Settings.Hide Playlists')"
+          :compact="true"
+          :default-value="hidePlaylists"
+          @change="updateHidePlaylists"
+        />
+        <FtToggleSwitch
           :label="t('Settings.Distraction Free Settings.Hide Comments')"
           :compact="true"
           :default-value="hideComments"
@@ -93,35 +99,6 @@
         @toggle-show-tags="handleAddedForbiddenTitles"
       />
     </FtFlexBox>
-    <h4
-      class="groupTitle"
-    >
-      {{ t('Settings.Distraction Free Settings.Sections.Side Bar') }}
-    </h4>
-    <div class="switchColumnGrid">
-      <div class="switchColumn">
-        <FtToggleSwitch
-          :label="t('Settings.Distraction Free Settings.Hide Trending Videos')"
-          :compact="true"
-          :default-value="hideTrendingVideos"
-          @change="updateHideTrendingVideos"
-        />
-      </div>
-      <div class="switchColumn">
-        <FtToggleSwitch
-          :label="t('Settings.Distraction Free Settings.Hide Playlists')"
-          :compact="true"
-          :default-value="hidePlaylists"
-          @change="updateHidePlaylists"
-        />
-        <FtToggleSwitch
-          :label="t('Settings.Distraction Free Settings.Hide Active Subscriptions')"
-          :compact="true"
-          :default-value="hideActiveSubscriptions"
-          @change="updateHideActiveSubscriptions"
-        />
-      </div>
-    </div>
     <h4
       class="groupTitle"
     >
@@ -353,16 +330,6 @@ function handleHideRecommendedVideos(value) {
 }
 
 /** @type {import('vue').ComputedRef<boolean>} */
-const hideTrendingVideos = computed(() => store.getters.getHideTrendingVideos)
-
-/**
- * @param {boolean} value
- */
-function updateHideTrendingVideos(value) {
-  store.dispatch('updateHideTrendingVideos', value)
-}
-
-/** @type {import('vue').ComputedRef<boolean>} */
 const hidePlaylists = computed(() => store.getters.getHidePlaylists)
 
 /**
@@ -380,16 +347,6 @@ const hideLiveChat = computed(() => store.getters.getHideLiveChat)
  */
 function updateHideLiveChat(value) {
   store.dispatch('updateHideLiveChat', value)
-}
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const hideActiveSubscriptions = computed(() => store.getters.getHideActiveSubscriptions)
-
-/**
- * @param {boolean} value
- */
-function updateHideActiveSubscriptions(value) {
-  store.dispatch('updateHideActiveSubscriptions', value)
 }
 
 /** @type {import('vue').ComputedRef<boolean>} */

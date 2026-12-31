@@ -136,10 +136,6 @@ Channels:
   Count: ''
   Empty: ''
   Unsubscribe Prompt: ''
-Trending:
-  Trending: ''
-  Gaming: ''
-  Trending Tabs: ''
 Feed:
   Feed Last Updated: ''
   Refresh Feed: ''
@@ -254,14 +250,11 @@ History:
 Settings:
   # On Settings Page
   Settings: ''
-  Sort Settings Sections (A-Z): ''
   Return to Settings Menu: ''
-  The app needs to restart for changes to take effect. Restart and apply change?: ''
   General Settings:
     General Settings: ''
     Check for Updates: ''
     Enable Search Suggestions: ''
-    Open Deep Links In New Window: ''
     Auto Load Next Page:
       Label: ''
       Tooltip: ''
@@ -280,7 +273,6 @@ Settings:
       End: ''
       Hidden: ''
       Blur: ''
-    Region for Trending: ''
     #! List countries
     External Link Handling:
       External Link Handling: ''
@@ -290,9 +282,6 @@ Settings:
   Theme Settings:
     Theme Settings: ''
     Match Top Bar with Main Color: ''
-    Disable Smooth Scrolling: ''
-    UI Scale: ''
-    Hide Side Bar Labels: ''
     Hide FreeTube Header Logo: ''
     Base Theme:
       Base Theme: ''
@@ -389,21 +378,9 @@ Settings:
     Autoplay Playlists: ''
     Autoplay Videos: ''
     Turn on Subtitles by Default: ''
-    Default Viewing Mode:
-      Theater: ''
-      Default Viewing Mode: ''
-      Full Screen: ''
-      Picture in Picture: ''
-      External Player: ''
-    Scroll Volume Over Video Player: ''
-    Scroll Playback Rate Over Video Player: ''
-    Skip by Scrolling Over Video Player: ''
-    Display Play Button In Video Player: ''
     Enter Fullscreen on Display Rotate: ''
     Next Video Interval: ''
     Autoplay Interruption Timer: ''
-    Fast-Forward / Rewind Interval: ''
-    Default Volume: ''
     Default Playback Rate: ''
     Max Video Playback Rate: ''
     Video Playback Rate Interval: ''
@@ -424,29 +401,6 @@ Settings:
       1440p: ''
       4k: ''
       8k: ''
-    Screenshot:
-      Enable: ''
-      Format Label: ''
-      Quality Label: ''
-      Modes:
-        Ask Path: ''
-      Folder Label: ''
-      Folder Button: ''
-      File Name Label: ''
-      File Name Tooltip: ''
-      Error:
-        Forbidden Characters: ''
-        Empty File Name: ''
-  External Player Settings:
-    External Player Settings: ''
-    External Player: ''
-    Ignore Unsupported Action Warnings: ''
-    Ignore Default Arguments: ''
-    Custom External Player Executable: ''
-    Custom External Player Arguments: ''
-    Players:
-      None:
-        Name: ''
   Privacy Settings:
     Privacy Settings: ''
     Remember History: ''
@@ -474,7 +428,6 @@ Settings:
   Distraction Free Settings:
     Distraction Free Settings: ''
     Sections:
-      Side Bar: ''
       Subscriptions Page: ''
       Channel Page: ''
       Watch Page: ''
@@ -484,10 +437,8 @@ Settings:
     Hide Channel Subscribers: ''
     Hide Comment Likes: ''
     Hide Recommended Videos: ''
-    Hide Trending Videos: ''
     Hide Playlists: ''
     Hide Live Chat: ''
-    Hide Active Subscriptions: ''
     Hide Video Description: ''
     Hide Comments: ''
     Hide Profile Pictures in Comments: ''
@@ -549,21 +500,6 @@ Settings:
     Unknown data key: ''
     How do I import my subscriptions?: ''
     Manage Subscriptions: ''
-  Proxy Settings:
-    Proxy Settings: ''
-    Proxy Warning: ''
-    Enable Tor / Proxy: ''
-    Proxy Protocol: ''
-    Proxy Host: ''
-    Proxy Port Number: ''
-    Clicking on Test Proxy will send a request to: ''
-    Test Proxy: ''
-    Your Info: ''
-    Ip: ''
-    Country: ''
-    Region: ''
-    City: ''
-    Error getting network information. Is your proxy configured properly?: ''
   SponsorBlock Settings:
     SponsorBlock Settings: ''
     Enable SponsorBlock: ''
@@ -584,10 +520,6 @@ Settings:
     Hide Unsubscribe Button: ''
     Show Family Friendly Only: ''
     Hide Search Bar: ''
-  Experimental Settings:
-    Experimental Settings: ''
-    Warning: ''
-    Replace HTTP Cache: ''
   Password Dialog:
     Password: ''
     Enter Password To Unlock: ''
@@ -773,20 +705,6 @@ Video:
     music offtopic: ''
     recap: ''
     filler: ''
-  External Player:
-    OpenInTemplate: ''
-    video: ''
-    playlist: ''
-    OpeningTemplate: ''
-    UnsupportedActionTemplate: ''
-    Unsupported Actions:
-      starting video at offset: ''
-      setting a playback rate: ''
-      opening playlists: ''
-      opening specific video in a playlist (falling back to opening the video): ''
-      reversing playlists: ''
-      shuffling playlists: ''
-      looping playlists: ''
   Player:
     TranslatedCaptionTemplate: ''
     Audio Tracks: ''
@@ -796,7 +714,6 @@ Video:
     Exit Theatre Mode: ''
     Full Window: ''
     Exit Full Window: ''
-    Take Screenshot: ''
     Show Stats: ''
     Hide Stats: ''
     Stats:
@@ -895,20 +812,9 @@ Description:
 Tooltips:
   General Settings:
     Thumbnail Preference: ''
-    Region for Trending: ''
     External Link Handling: |
-    Open Deep Links In New Window: ''
   Player Settings:
     Default Media Format: ''
-    Scroll Playback Rate Over Video Player: ''
-    Skip by Scrolling Over Video Player: ''
-  External Player Settings:
-    External Player: ''
-    Custom External Player Executable: ''
-    Ignore Warnings: ''
-    Ignore Default Arguments: ''
-    Custom External Player Arguments: ''
-    DefaultCustomArgumentsTemplate: ""
   Distraction Free Settings:
     Hide Channels: ''
     Hide Subscriptions Live: ''
@@ -916,8 +822,6 @@ Tooltips:
   Subscription Settings:
     Fetch Feeds from RSS: ''
     Fetch Automatically: ''
-  Experimental Settings:
-    Replace HTTP Cache: ''
   SponsorBlock Settings:
     UseDeArrowTitles: ''
     UseDeArrowThumbnails: ''
@@ -942,8 +846,6 @@ Age Restricted:
   This channel is age restricted: ''
   This video is age restricted: ''
 External link opening has been disabled in the general settings: ''
-Screenshot Success: ''
-Screenshot Error: ''
 Channel Hidden: ''
 Channel Unhidden: ''
 Trimmed input must be at least N characters long: ''
@@ -957,7 +859,6 @@ Yes: ''
 No: ''
 Ok: ''
 Yes, Delete: ''
-Yes, Restart: ''
 Yes, Open Link: ''
 Cancel: ''
 # symbol used to indicate that an item is correct
@@ -1006,7 +907,6 @@ KeyboardShortcutPrompt:
   Increase Video Speed: ''
   Full Window: ''
   Theatre Mode: ''
-  Take Screenshot: ''
   Minimize Window: ''
   Close Window: ''
   Toggle Developer Tools: 'टागल डेबलपर टूल्स'

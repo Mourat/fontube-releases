@@ -113,11 +113,6 @@ Channels:
   Count: '{number} کەناڵ دۆزرانەوە.'
   Empty: 'ئێستا پێڕستی کەناڵەکانت بەتاڵە.'
   Unsubscribe Prompt: ''
-Trending:
-  Trending: 'باو'
-  Gaming: 'یاری'
-  Trending Tabs: ''
-  Sports: وەرزش
 Playlists: 'پێڕستی لێدانەکان'
 User Playlists:
   Your Playlists: 'پێڕستی لێدانەکانت'
@@ -201,7 +196,6 @@ History:
 Settings:
   # On Settings Page
   Settings: 'ڕێکخستنەکان'
-  The app needs to restart for changes to take effect. Restart and apply change?: 'دەبێت کاربەرنامەکە دابخرێت و بکرێتەوە بۆ ئەوەی گۆڕانەکان جێی خۆیان بگرن. دەتەوێت دابخەیت و بیکەیتەوە بۆ ئەوەی گۆڕانەکان بکرێن؟'
   General Settings:
     General Settings: 'گشتیی'
     Check for Updates: 'بۆ وەشانی نوێ بپشکنە'
@@ -221,7 +215,6 @@ Settings:
       End: 'کۆتایی'
       Hidden: 'شاراوە'
       Blur: 'لێڵ'
-    Region for Trending: ''
     #! List countries
     External Link Handling:
       External Link Handling: ''
@@ -234,9 +227,6 @@ Settings:
   Theme Settings:
     Theme Settings: 'ڕووکار'
     Match Top Bar with Main Color: 'شریتی سەرەوە هاوتای ڕەنگی سەرەکی بکە'
-    Disable Smooth Scrolling: ''
-    UI Scale: ''
-    Hide Side Bar Labels: ''
     Hide FreeTube Header Logo: ''
     Base Theme:
       Base Theme: 'ڕووکاری بنچینە'
@@ -296,14 +286,8 @@ Settings:
     Autoplay Videos: 'دەستپێکردنی خۆکارانەی ڤیدیۆ'
     Autoplay Playlists: 'خۆلێدانی پێڕستی لێدان'
     Enable Theatre Mode by Default: 'کاراکردنی بنەڕەتیی شێوازی شانۆیی'
-    Scroll Volume Over Video Player: ''
-    Scroll Playback Rate Over Video Player: ''
-    Skip by Scrolling Over Video Player: ''
-    Display Play Button In Video Player: 'پیشاندانی دوگمەی لێدان لەناو لێدەری ڤیدیۆ'
     Enter Fullscreen on Display Rotate: ''
     Next Video Interval: ''
-    Fast-Forward / Rewind Interval: ''
-    Default Volume: ''
     Default Playback Rate: ''
     Max Video Playback Rate: ''
     Video Playback Rate Interval: ''
@@ -324,32 +308,6 @@ Settings:
       1440p: '١٤٤٠پ'
       4k: '٤k'
       8k: '٨k'
-    Screenshot:
-      Enable: ''
-      Format Label: ''
-      Quality Label: ''
-      Modes:
-        Ask Path: 'بۆ بوخچەی پاشەکەوت بپرسە'
-      Folder Label: ''
-      Folder Button: 'دیاریکردنی بوخچە'
-      File Name Label: ''
-      File Name Tooltip: ''
-      Error:
-        Forbidden Characters: ''
-        Empty File Name: 'خانەی ناوی پەڕگە بەتاڵە'
-    Default Viewing Mode:
-      Theater: شانۆ
-      Default Viewing Mode: شێوازی بینینی بنەڕەت
-      External Player: لێدەری دەرەکی ({externalPlayerName})
-  External Player Settings:
-    External Player Settings: 'لێدەری دەرەکی'
-    External Player: 'لێدەری دەرەکی'
-    Ignore Unsupported Action Warnings: ''
-    Custom External Player Executable: ''
-    Custom External Player Arguments: ''
-    Players:
-      None:
-        Name: 'هیچیان'
   Privacy Settings:
     Privacy Settings: 'تایبەتمەندێتی'
     Remember History: 'مێژووی تەمەشاکردن هەڵگرە'
@@ -383,7 +341,6 @@ Settings:
   Distraction Free Settings:
     Distraction Free Settings: ''
     Sections:
-      Side Bar: 'لامیل'
       Subscriptions Page: ''
       Channel Page: 'پەڕەی کەناڵ'
       Watch Page: 'پەڕەی تەمەشاکردن'
@@ -393,10 +350,8 @@ Settings:
     Hide Channel Subscribers: ''
     Hide Comment Likes: 'شاردنەوەی بەدڵبوونەکانی سەرنج'
     Hide Recommended Videos: 'شاردنەوەی ڤیدیۆ پێشنیازکراوەکان'
-    Hide Trending Videos: 'شاردنەوەی ڤیدیۆ باوەکان'
     Hide Playlists: 'شاردنەوەی پێڕستی لێدان'
     Hide Live Chat: 'شاردنەوەی دەمەتەقێی ڕاستەوخۆ'
-    Hide Active Subscriptions: ''
     Hide Video Description: 'شاردنەوەی پێناسەی ڤیدیۆ'
     Hide Comments: 'شاردنەوەی لێدوانەکان'
     Hide Profile Pictures in Comments: 'شاردنەوەی وێنەی لادیمەن لە سەرنجەکان'
@@ -451,22 +406,6 @@ Settings:
     How do I import my subscriptions?: ''
     Manage Subscriptions: ''
     Search history: مێژووی گەڕان
-  Proxy Settings:
-    Proxy Settings: 'پێشکار'
-    Enable Tor / Proxy: 'کاراکردنی تۆر / پێشکار'
-    Proxy Protocol: 'پرۆتۆکۆلی پێشکار'
-    Proxy Host: 'خانەخوێی پێشکار'
-    Proxy Port Number: 'ژمارەی دەرچەی پێشکار'
-    Clicking on Test Proxy will send a request to: 'کرتە کردن لە تاقیکردنەوەی پێشکار، داخوازییەک دەنێرێت بۆ'
-    Test Proxy: 'تاقیکردنەوەی پێشکار'
-    Your Info: 'زانیارییەکانت'
-    Ip: 'ئای پی'
-    Country: 'وڵات'
-    Region: 'هەرێم'
-    City: 'شار'
-    Error getting network information. Is your proxy configured properly?: ''
-    Proxy Password: تێپەڕەوشەی پێشکار
-    Proxy Username: ناوی بەکارهێنەری پێشکار
   SponsorBlock Settings:
     SponsorBlock Settings: ''
     Enable SponsorBlock: ''
@@ -485,10 +424,6 @@ Settings:
     Hide Unsubscribe Button: ''
     Show Family Friendly Only: ''
     Hide Search Bar: 'شاردنەوەی میلی گەڕان'
-  Experimental Settings:
-    Experimental Settings: ''
-    Warning: ''
-    Replace HTTP Cache: ''
   Password Dialog:
     Password: 'تێپەڕەوشە'
     Enter Password To Unlock: 'تێپەڕەوشە بنووسە بۆ کردنەوەی کڵۆمی ڕێکخستنەکان'
@@ -497,7 +432,6 @@ Settings:
     Set Password To Prevent Access: ''
     Set Password: 'دانانی تێپەڕەوشە'
     Remove Password: 'لادانی تێپەڕەوشە'
-  Sort Settings Sections (A-Z): ڕیزکردنی بەشەکانی ڕێکخستن (ئ-ێ)
   Return to Settings Menu: بگەڕێوە بۆ پێڕستی ڕێکخستنەکان
 About:
   #On About page
@@ -655,20 +589,6 @@ Video:
     music offtopic: ''
     recap: ''
     filler: ''
-  External Player:
-    OpenInTemplate: ''
-    video: 'ڤیدیۆ'
-    playlist: 'پێڕستی لێدان'
-    OpeningTemplate: ''
-    UnsupportedActionTemplate: ''
-    Unsupported Actions:
-      starting video at offset: ''
-      setting a playback rate: ''
-      opening playlists: ''
-      opening specific video in a playlist (falling back to opening the video): ''
-      reversing playlists: ''
-      shuffling playlists: ''
-      looping playlists: ''
 #& Videos
   Unhide Channel: پیشاندانی کەناڵ
   Hide Channel: شاردنەوەی کەناڵ
@@ -739,26 +659,15 @@ Up Next: ''
 Tooltips:
   General Settings:
     Thumbnail Preference: ''
-    Region for Trending: ''
     External Link Handling: |
   Player Settings:
     Default Media Format: ''
-    Scroll Playback Rate Over Video Player: ''
-    Skip by Scrolling Over Video Player: ''
-  External Player Settings:
-    External Player: ''
-    Custom External Player Executable: ''
-    Ignore Warnings: ''
-    Custom External Player Arguments: ''
-    DefaultCustomArgumentsTemplate: "(بنەڕەت: '{defaultCustomArguments}')"
   Distraction Free Settings:
     Hide Channels: ''
     Hide Subscriptions Live: ''
   Subscription Settings:
     Fetch Feeds from RSS: ''
     Fetch Automatically: ''
-  Experimental Settings:
-    Replace HTTP Cache: ''
   SponsorBlock Settings:
     UseDeArrowTitles: ''
 
@@ -778,9 +687,6 @@ Canceled next video autoplay: ''
 
 'The playlist has ended. Enable loop to continue playing': ''
 External link opening has been disabled in the general settings: ''
-Screenshot Success: ''
-Screenshot Error: ''
-
 Hashtag:
   Hashtag: ''
   This hashtag does not currently have any videos: ''

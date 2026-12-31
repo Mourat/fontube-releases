@@ -95,10 +95,6 @@ Subscriptions:
   Subscriptions Tabs: Pestañas de suscripciones
   Empty Posts: Tus canales suscritos actualmente no tienen publicaciones.
   Load More Posts: Cargar más publicaciones
-Trending:
-  Trending: 'Tendencias'
-  Gaming: Juegos
-  Trending Tabs: Tendencias
 Playlists: 'Listas de Reproducción'
 User Playlists:
   Your Playlists: 'Tus Listas de Reproducción'
@@ -200,8 +196,6 @@ Settings:
       End: 'Fin'
       Hidden: Oculto
       Blur: Desenfoque
-    Region for Trending: 'Tendencia por región'
-        #! List countries
     Check for Updates: Buscar actualizaciones
     System Default: Por defecto
     External Link Handling:
@@ -212,7 +206,6 @@ Settings:
     Auto Load Next Page:
       Label: Cargar automáticamente la siguiente página
       Tooltip: Cargar automáticamente páginas y comentarios adicionales.
-    Open Deep Links In New Window: Abrir las URL enviadas a FreeTube en una nueva ventana
   Theme Settings:
     Theme Settings: 'Ajustes de apariencia'
     Match Top Bar with Main Color: 'Igualar la barra superior con el color principal'
@@ -258,9 +251,6 @@ Settings:
       Dracula Yellow: 'Drácula Amarillo'
     Secondary Color Theme: 'Color secundario de la apariencia'
         #* Main Color Theme
-    UI Scale: Escala de la interfaz
-    Disable Smooth Scrolling: Desactivar desplazamiento suave
-    Hide Side Bar Labels: Ocultar etiquetas de la barra lateral
     Hide FreeTube Header Logo: Ocultar el logo del encabezado de FreeTube
   Player Settings:
     Player Settings: 'Reproductor'
@@ -269,7 +259,6 @@ Settings:
     Autoplay Videos: 'Iniciar videos automáticamente'
     Autoplay Playlists: 'Reproducir automáticamente los videos de la lista de reproducción'
     Enable Theatre Mode by Default: 'Activar modo teatro por defecto'
-    Default Volume: 'Volumen predeterminado'
     Default Playback Rate: 'Velocidad de reproducción predeterminada'
     Default Media Format:
       Dash Formats: 'Formatos DASH'
@@ -287,25 +276,9 @@ Settings:
       1440p: '1440p'
       4k: '4k'
       8k: '8k'
-    Display Play Button In Video Player: Mostrar botón de reproducir antes de empezar el video
-    Scroll Playback Rate Over Video Player: Acelerar video con la rueda del ratón
     Next Video Interval: Intervalo para el video siguiente
-    Scroll Volume Over Video Player: Barra de volumen sobre el reproductor
     Max Video Playback Rate: Velocidad máxima del video
     Video Playback Rate Interval: Intervalo entre velocidades del video
-    Fast-Forward / Rewind Interval: Intervalo para adelantar/retrasar el video
-    Default Viewing Mode:
-      Full Screen: Pantalla completa
-      Picture in Picture: Imagen en imagen
-      Theater: Teatro
-      Default Viewing Mode: Modo de visualización predeterminado
-      External Player: Reproductor externo ({externalPlayerName})
-    Skip by Scrolling Over Video Player: Saltar desplazando sobre el reproductor de video
-    Screenshot:
-      Error:
-        Empty File Name: Nombre de archivo vacío
-        Forbidden Characters: Caracteres Prohibidos
-      File Name Tooltip: Puedes usar las siguientes variables. %Y Año 4 dígitos. %M Mes 2 dígitos. %D Día 2 dígitos. %H Hora 2 dígitos. %N Minuto 2 dígitos. %S Segundo 2 dígitos. %T Milisegundo 3 dígitos. %s Segundo del video. %t Milisegundo del video 3 dígitos. %i ID del video.
   Subscription Settings:
     Subscription Settings: 'Ajustes de suscripción'
     Fetch Feeds from RSS: Buscar Información desde RSS
@@ -357,21 +330,6 @@ Settings:
     All playlists has been successfully exported: Todas sus listas de reproducción han sido exportadas con éxito
     Playlist insufficient data: Datos insuficientes de la lista "{playlist}", omitiendo
     Manage Subscriptions: Administrar suscripciones
-  The app needs to restart for changes to take effect. Restart and apply change?: El programa requiere reiniciarse para que los cambios hagan efecto. ¿Desea reiniciar para aplicar los cambios?
-  Proxy Settings:
-    Proxy Host: Host del Proxy
-    Enable Tor / Proxy: Habilitar Tor/Proxy
-    Region: Estado
-    City: Ciudad
-    Error getting network information. Is your proxy configured properly?: Error al recibir datos de la red. ¿Configuró bien su Proxy?
-    Proxy Settings: Configuración del Proxy
-    Proxy Port Number: Puerto del Proxy
-    Proxy Protocol: Protocolo de Proxy
-    Test Proxy: Probar Proxy
-    Clicking on Test Proxy will send a request to: Al cliquear "Probar Proxy" se enviará una solicitud a
-    Your Info: Sus datos
-    Country: País
-    Ip: Ip
   Distraction Free Settings:
     Hide Video Likes And Dislikes: Ocultar los "Me gusta" y "No me gusta" del video
     Hide Playlists: Ocultar las listas de reproducción
@@ -380,9 +338,7 @@ Settings:
     Hide Channel Subscribers: Ocultar los suscriptores del canal
     Hide Comment Likes: Ocultar los "Me gusta" de los comentarios
     Hide Recommended Videos: Ocultar videos recomendados
-    Hide Trending Videos: Ocultar los videos en tendencia
     Hide Live Chat: Ocultar chat en vivo
-    Hide Active Subscriptions: Ocultar suscripciones activas
     Hide Chapters: Ocultar capítulos
     Hide Live Streams: Ocultar transmisiones en vivo
     Hide Channels: Ocultar videos de los canales
@@ -392,22 +348,11 @@ Settings:
     Hide Channels Invalid: El ID del canal proporcionado no es válido.
     Hide Sharing Actions: Ocultar acciones de compartición
     Hide Videos on Watch: 'Ocultar videos vistos'
-  External Player Settings:
-    External Player: 'Reproductor externo:'
-    Ignore Unsupported Action Warnings: Ignorar advertencias de acciones inválidas
-    Custom External Player Executable: Ejecutable del reproductor externo
-    Custom External Player Arguments: Argumentos para el reproductor externo
-    External Player Settings: Opciones de reproductor externo
-    Ignore Default Arguments: Ignorar los argumentos predeterminados
-    Players:
-      None:
-        Name: Ninguno
   SponsorBlock Settings:
     SponsorBlock Settings: Configuración de SponsorBlock
     Enable SponsorBlock: Habilitar SponsorBlock
     'SponsorBlock API Url (Default is https://sponsor.ajay.app)': URL de la API de SponsorBlock (https://sponsor.ajay.app por defecto)
     Notify when sponsor segment is skipped: Notificar cuando el tramo publicitario es omitido
-  Sort Settings Sections (A-Z): Ordenar secciones de configuración (A-Z)
   Return to Settings Menu: Volver al menú de configuración
 About:
   #On About page
@@ -487,20 +432,6 @@ Video:
   Video has been removed from your saved list: El video se ha eliminado de su lista de guardado
   Video has been saved: Video guardado
   Starting soon, please refresh the page to check again: Empezará pronto, por favor actualice la página para volver a revisar
-  External Player:
-    Unsupported Actions:
-      reversing playlists: revirtiendo listas
-      starting video at offset: Video iniciando con retraso
-      setting a playback rate: fijando velocidad de reproducción
-      opening playlists: abriendo listas de reproducción
-      opening specific video in a playlist (falling back to opening the video): abriendo el video específico en una lista (reponiéndolo para abrir el video)
-      looping playlists: listas de reproducción en bucle
-      shuffling playlists: listas de reproducción mezcladas
-    OpeningTemplate: Abriendo {videoOrPlaylist} en {externalPlayer}...
-    UnsupportedActionTemplate: '{externalPlayer} no soporta: {action}'
-    OpenInTemplate: Abrir en {externalPlayer}
-    video: video
-    playlist: lista de reproducción
   Sponsor Block category:
     interaction: interacción
     sponsor: publicitante
@@ -616,18 +547,10 @@ Search Bar:
   Remove: Eliminar
 Tooltips:
   General Settings:
-    Region for Trending: La región de tendencias le permitirá elegir las tendencias del país que deseé ver mostradas.
     Thumbnail Preference: Todas las miniaturas a través de FreeTube serán reemplazadas con un fotograma del video en vez de su miniatura por defecto.
     External Link Handling: "Elija el comportamiento previsto para cuando un link, que no pueda ser abierto en FreeTube, sea cliqueado.\nPor defecto FreeTube abrirá el link cliqueado en su navegador predeterminado.\n"
-  External Player Settings:
-    Custom External Player Arguments: Cualquier argumento, que deseé anticipar al reproductor externo.
-    DefaultCustomArgumentsTemplate: "(Por defecto: '{defaultCustomArguments}')"
-    External Player: Elegir un reproductor externo mostrará un ícono, para abrir el video (o lista, si es compatible) en el reproductor externo, sobre la miniatura del video.
-    Custom External Player Executable: Por defecto, FreeTube asumirá que el reproductor externo elegido estará en la ruta variable del entorno (PATH environment variable). De ser necesario, coloque aquí una ruta personalizada.
-    Ignore Warnings: Ignorar advertencias en caso de que el reproductor externo sea incompatible con la acción solicitada (p. ej. revertir listas de reproducción, etc.).
   Player Settings:
     Default Media Format: Establezca los formatos a usar cuando reproduce un video. Los formatos DASH pueden alcanzar mejores calidades. Los formatos heredados están limitados a un máximo de 720 píxeles de ancho, pero usan menos ancho de banda. Los formatos de audio permiten escuchar solamente el audio.
-    Scroll Playback Rate Over Video Player: Mientras el cursor esté sobre el video, mantenga presionada la tecla Ctrl (tecla Comando en Mac) y use la rueda del ratón hacia adelante o atrás para controlar la velocidad de reproducción. Mantenga presionada la tecla Ctrl (tecla Comando en Mac) y haga clic izquierdo para reestablecer la velocidad de reproducción predeterminada (que es de 1x, a menos que la haya cambiado en configuración).
   Subscription Settings:
     Fetch Feeds from RSS: Si se habilita, FreeTube usará RSS en lugar del método predeterminado para recibir videos de sus suscripciones. RSS es más rápido y previene que bloqueen su IP, pero no es capaz de proveer ciertos datos del video, como su duración, o si está en directo
   Distraction Free Settings:

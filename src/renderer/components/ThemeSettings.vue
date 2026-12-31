@@ -10,20 +10,8 @@
           :default-value="barColor"
           @change="updateBarColor"
         />
-        <FtToggleSwitch
-          :label="$t('Settings.Theme Settings.Disable Smooth Scrolling')"
-          compact
-          :default-value="disableSmoothScrollingToggleValue"
-          @change="handleRestartPrompt"
-        />
       </div>
       <div class="switchColumn">
-        <FtToggleSwitch
-          :label="$t('Settings.Theme Settings.Hide Side Bar Labels')"
-          compact
-          :default-value="hideLabelsSideBar"
-          @change="updateHideLabelsSideBar"
-        />
         <FtToggleSwitch
           :label="$t('Settings.Theme Settings.Hide FreeTube Header Logo')"
           compact
@@ -32,17 +20,6 @@
         />
       </div>
     </div>
-    <FtFlexBox>
-      <FtSlider
-        :label="$t('Settings.Theme Settings.UI Scale')"
-        :default-value="uiScale"
-        :min-value="UI_SCALE.MIN"
-        :max-value="UI_SCALE.MAX"
-        :step="UI_SCALE.STEP"
-        value-extension="%"
-        @change="updateUiScale"
-      />
-    </FtFlexBox>
     <FtFlexBox>
       <FtSelect
         :placeholder="$t('Settings.Theme Settings.Base Theme.Base Theme')"
@@ -73,29 +50,19 @@
         @change="updateSecColor"
       />
     </FtFlexBox>
-    <FtPrompt
-      v-if="showRestartPrompt"
-      :label="$t('Settings[\'The app needs to restart for changes to take effect. Restart and apply change?\']')"
-      :option-names="restartPromptNames"
-      :option-values="RESTART_PROMPT_VALUES"
-      @click="handleSmoothScrolling"
-    />
   </FtSettingsSection>
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import FtSettingsSection from './FtSettingsSection/FtSettingsSection.vue'
 import FtSelect from './FtSelect/FtSelect.vue'
 import FtToggleSwitch from './FtToggleSwitch/FtToggleSwitch.vue'
-import FtSlider from './FtSlider/FtSlider.vue'
 import FtFlexBox from './ft-flex-box/ft-flex-box.vue'
-import FtPrompt from './FtPrompt/FtPrompt.vue'
 
 import store from '../store/index'
-import { UI_SCALE } from '../../constants.js'
 
 import { colors } from '../helpers/colors'
 import { useColorTranslations } from '../composables/colors'
@@ -217,18 +184,6 @@ function updateSecColor(value) {
 }
 
 /** @type {import('vue').ComputedRef<boolean>} */
-const hideLabelsSideBar = computed(() => {
-  return store.getters.getHideLabelsSideBar
-})
-
-/**
- * @param {boolean} value
- */
-function updateHideLabelsSideBar(value) {
-  store.dispatch('updateHideLabelsSideBar', value)
-}
-
-/** @type {import('vue').ComputedRef<boolean>} */
 const hideHeaderLogo = computed(() => {
   return store.getters.getHideHeaderLogo
 })
@@ -238,55 +193,5 @@ const hideHeaderLogo = computed(() => {
  */
 function updateHideHeaderLogo(value) {
   store.dispatch('updateHideHeaderLogo', value)
-}
-
-/** @type {import('vue').ComputedRef<number>} */
-const uiScale = computed(() => store.getters.getUiScale)
-
-/**
- * @param {number} value
- */
-function updateUiScale(value) {
-  store.dispatch('updateUiScale', value)
-}
-
-const RESTART_PROMPT_VALUES = [
-  'restart',
-  'cancel'
-]
-
-const restartPromptNames = computed(() => [
-  t('Yes, Restart'),
-  t('Cancel')
-])
-
-/** @type {import('vue').Ref<boolean>} */
-const disableSmoothScrollingToggleValue = ref(store.getters.getDisableSmoothScrolling)
-const showRestartPrompt = ref(false)
-
-/**
- * @param {boolean} value
- */
-function handleRestartPrompt(value) {
-  disableSmoothScrollingToggleValue.value = value
-  showRestartPrompt.value = true
-}
-
-/**
- * @param {'restart' | 'cancel' | null} value
- */
-function handleSmoothScrolling(value) {
-  showRestartPrompt.value = false
-
-  if (value === null || value === 'cancel') {
-    disableSmoothScrollingToggleValue.value = !disableSmoothScrollingToggleValue.value
-    return
-  }
-
-  store.dispatch('updateDisableSmoothScrolling',
-    disableSmoothScrollingToggleValue.value
-  ).then(() => {
-    window.ftElectron.relaunch()
-  })
 }
 </script>

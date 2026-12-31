@@ -80,11 +80,6 @@ Subscriptions:
   Load More Posts: بارگذاری پیام های بیشتر
   Empty Posts: کانال‌های مشترک شما در حال حاضر هیچ پستی برای نمایش ندارند.
 More: 'بیشتر'
-Trending:
-  Trending: 'پربازدید ها'
-  Gaming: 'بازی'
-  Trending Tabs: 'سربرگ پربازدید ها'
-  Sports: ورزش
 Playlists: 'لیست های پخش'
 User Playlists:
   Your Playlists: 'لیست های پخش شما'
@@ -182,7 +177,6 @@ History:
 Settings:
   # On Settings Page
   Settings: 'تنظیمات'
-  The app needs to restart for changes to take effect. Restart and apply change?: 'این نرم افزار نیاز به راه اندازی دوباره دارد تا تغییرات لحاظ شوند. تغییرات ذخیره و راه اندازی شود؟'
   General Settings:
     General Settings: 'عمومی'
     Check for Updates: 'بررسی برای به روزرسانی ها'
@@ -202,8 +196,6 @@ Settings:
       End: 'انتها'
       Hidden: مخفی
       Blur: تاری
-    Region for Trending: 'منطقه برای پربازدید ها'
-        #! List countries
     External Link Handling:
       Open Link: باز کردن لینک
       Ask Before Opening Link: پرسیدن قبل از باز کردن لینک
@@ -212,13 +204,9 @@ Settings:
     Auto Load Next Page:
       Label: بارگذاری خودکار صفحه بعدی
       Tooltip: صفحات و نظرات اضافی را به صورت خودکار بارگیری کنید.
-    Open Deep Links In New Window: نشانی های ارسال شده به FreeTube را در یک پنجره جدید باز کنید
-    Minimize to system tray: کوچک کردن در سینی سیستم
   Theme Settings:
     Theme Settings: 'طرح'
     Match Top Bar with Main Color: 'یکسان سازی قطعه بالا با رنگ اصلی'
-    Disable Smooth Scrolling: 'غیرفعال کردن حرکت ملایم'
-    UI Scale: 'نسبت رابط کاربری'
     Base Theme:
       Base Theme: 'تم اصلی'
       Black: 'سیاه'
@@ -328,7 +316,6 @@ Settings:
       Everforest Light Yellow: جنگل ابدی زرد روشن
     Secondary Color Theme: 'رنگ دوم تم'
         #* Main Color Theme
-    Hide Side Bar Labels: مخفی کردن عنوان های ستون فرعی
     Hide FreeTube Header Logo: لوگوی سربرگ FreeTube را مخفی کنید
   Player Settings:
     Player Settings: 'پخش کننده'
@@ -337,11 +324,7 @@ Settings:
     Autoplay Videos: 'شروع خودکار ویدیوها'
     Autoplay Playlists: 'پخش خودکار فهرست پخش'
     Enable Theatre Mode by Default: 'فعال کردن حالت تئاتر به عنوان پیشفرض'
-    Scroll Volume Over Video Player: 'کنترل صدا با حرکت اسکرول موس روی پخش کننده ویدیو'
-    Display Play Button In Video Player: 'نمایش دکمه پخش داخل پخش کننده ویدیو'
     Next Video Interval: 'تایمر شمارش معکوس پخش خودکار'
-    Fast-Forward / Rewind Interval: 'بازه زمانی جلو / عقب رفتن سریع'
-    Default Volume: 'میزان صدای پیشفرض'
     Default Playback Rate: 'سرعت پخش پیشفرض'
     Default Media Format:
       Dash Formats: 'فرمت های DASH'
@@ -359,41 +342,10 @@ Settings:
       1440p: '1440p'
       4k: '4k'
       8k: '8k'
-    Scroll Playback Rate Over Video Player: کنترل سرعت پخش با حرکت اسکرول موس روی پخش کننده ویدیو
     Video Playback Rate Interval: فاصله سرعت پخش ویدیو
     Max Video Playback Rate: حداکثر سرعت پخش ویدیو
     Enter Fullscreen on Display Rotate: در چرخه نمایشگر وارد صفحه تمام صفحه شوید
-    Screenshot:
-      Format Label: فرمت اسکرین شات
-      Error:
-        Forbidden Characters: کاراکتر های ممنوعه
-        Empty File Name: نام فایل خالی
-      File Name Label: الگوی نام فایل
-      Quality Label: کیفیت اسکرین شات
-      File Name Tooltip: می توانید از متغیرهای زیر استفاده کنید. %Y سال 4 رقم. رقم %M ماه 2. %D رقم روز 2. %H ساعت 2 رقمی. %N دقیقه 2 رقم. %S 2 رقم دوم. %T میلی ثانیه 3 رقمی. %s ویدیو دوم. %t ویدیو میلی ثانیه 3 رقمی. %i شناسه ویدیو.
-      Enable: اسکرین شات فعال باشد
-      Modes:
-        Ask Path: پرسش برای محل ذخیره
-      Folder Label: پوشه اسکرین شات
-      Folder Button: پوشه را انتخاب کنید
-    Skip by Scrolling Over Video Player: با پیمایش روی پخش‌کننده ویدیو از آن بگذرید
     Autoplay Interruption Timer: تایمر وقفه پخش خودکار
-    Default Viewing Mode:
-      Theater: تئاتر
-      Default Viewing Mode: حالت تماشای پیش‌فرض
-      Full Screen: تمام صفحه
-      Picture in Picture: تصویر در تصویر
-      External Player: ‍پخش کننده خارجی ({externalPlayerName})
-  External Player Settings:
-    External Player Settings: 'پخش کننده خارجی'
-    External Player: 'پخش کننده خارجی'
-    Ignore Unsupported Action Warnings: 'به اخطارهای فعالیت پشتیبانی نشده اهمیت نده'
-    Custom External Player Executable: 'پخش کننده خارجی شخصی سازی شده قابل اجرا'
-    Custom External Player Arguments: 'ورودی های شخصی سازی شده پخش کننده خارجی'
-    Players:
-      None:
-        Name: هیچ کدام
-    Ignore Default Arguments: نادیده گرفتن برهان های پیش فرض
   Privacy Settings:
     Privacy Settings: 'امنیتی'
     Remember History: 'حفظ تاریخچه تماشا'
@@ -434,15 +386,12 @@ Settings:
     Hide Channel Subscribers: 'مخفی کردن دنبال کنندگان کانال'
     Hide Comment Likes: 'مخفی کردن لایک های نظرات'
     Hide Recommended Videos: 'مخفی کردن ویدیو های پیشنهادی'
-    Hide Trending Videos: 'مخفی کردن ویدیو های پر بازدید'
     Hide Playlists: 'مخفی کردن فهرست های پخش'
     Hide Live Chat: 'مخفی کردن چت لایو'
-    Hide Active Subscriptions: 'مخفی کردن دنبال کنندگان فعال'
     Hide Channel Playlists: '"لیست های پخش" کانال را مخفی کنید'
     Sections:
       Watch Page: صفحه تماشا
       Subscriptions Page: صفحه اشتراک ها
-      Side Bar: نوار کناری
       Channel Page: صفحه کانال
       General: عمومی
     Hide Live Streams: پنهان کردن پخشهای زنده
@@ -508,23 +457,6 @@ Settings:
     Export Playlists For Older FreeTube Versions:
       Tooltip: "این گزینه ویدئوها را از همه لیست های پخش به یک لیست پخش به نام \" مورد علاقه\" صادر می کند.\nنحوه صادر کردن و وارد کردن ویدیوها در لیست پخش برای نسخه قدیمی FreeTube:\n1. لیست های پخش خود را با فعال بودن این گزینه صادر کنید.\n2. با استفاده از گزینه حذف تمام لیست‌های پخش در قسمت تنظیمات حریم خصوصی، تمام لیست های پخش موجود خود را حذف کنید.\n3. نسخه قدیمی FreeTube را راه اندازی کنید و لیست های پخش صادر شده را وارد کنید.\""
       Label: صادر‌کردن لیست‌های پخش برای نسخه های قدیمی FreeTube
-  Proxy Settings:
-    Proxy Host: میزبان پروکسی
-    Region: منطقه
-    Error getting network information. Is your proxy configured properly?: خطا در دریافت اطلاعات شبکه. آیا پروکسی شما به درستی پیکربندی شده است؟
-    Ip: آی پی
-    Country: کشور
-    Proxy Settings: پروکسی
-    Proxy Port Number: شماره پورت پروکسی
-    Test Proxy: تست پروکسی
-    Enable Tor / Proxy: پروکسی / تور را فعال کنید
-    Proxy Protocol: پروتکل پروکسی
-    City: شهر
-    Clicking on Test Proxy will send a request to: با کلیک بر روی تست پروکسی یک درخواست ارسال می شود
-    Your Info: اطلاعات شما
-    Proxy Warning: FreeTube یک پروکسی داخلی ندارد اما می‌تواند به یک پروکسی خارجی مانند پروکسی که روی دستگاه شما اجرا می‌شود مانند تور یا یک پراکسی خارجی مثل یک پراکسی SOCKS5 که توسط برخی VPN‌ها ارائه می‌شود، متصل شود. در صورت فعال بودن، مطمئن شوید که پروکسی/تور شما به درستی پیکربندی شده است، در غیر این صورت FreeTube نمی تواند هیچ داده ای را واکشی کند.
-    Proxy Username: نام کاربری پروکسی
-    Proxy Password: رمز عبور پراکسی
   SponsorBlock Settings:
     Skip Options:
       Skip Option: گزینه پرش
@@ -546,10 +478,6 @@ Settings:
     Hide Search Bar: پنهان کردن نوار جستجو
     Parental Control Settings: کنترل والدین
     Hide Uploader on Watch page: مخفی کردن آپلودکننده در صفحه تماشا
-  Experimental Settings:
-    Experimental Settings: آزمایشی
-    Replace HTTP Cache: ‍کش HTTP را جایگزین کنید
-    Warning: این تنظیمات آزمایشی هستند، ممکن است هنگام فعال بودن باعث خرابی شوند. تهیه نسخه پشتیبان به شدت توصیه می شود. با مسئولیت خود استفاده کنید!
   Password Settings:
     Remove Password: رمز عبور را حذف کنید
     Password Settings: رمز عبور
@@ -558,7 +486,6 @@ Settings:
   Password Dialog:
     Password: کلمه عبور
     Enter Password To Unlock: برای باز کردن قفل تنظیمات رمز عبور را وارد کنید
-  Sort Settings Sections (A-Z): مرتب‌سازی بخش‌های تنظیمات (آ-ی)
   Return to Settings Menu: بازگشت به منوی تنظیمات
 Channel:
   Playlists:
@@ -621,20 +548,6 @@ Channel:
     Courses: دوره ها
     This channel does not currently have any courses: این کانال در حال حاضر هیچ دوره‌ای ندارد
 Video:
-  External Player:
-    video: ویدیو
-    Unsupported Actions:
-      opening specific video in a playlist (falling back to opening the video): باز کردن یک ویدیوی خاص در یک لیست پخش (بازگشت به باز کردن ویدیو)
-      setting a playback rate: تنظیم نرخ پخش
-      opening playlists: باز کردن لیست های پخش
-      shuffling playlists: درهم ریختن لیست های پخش
-      starting video at offset: شروع ویدیو در حالت افست
-      reversing playlists: معکوس کردن لیست های پخش
-      looping playlists: در حال چرخش لیست های پخش
-    OpenInTemplate: باز کردن در {externalPlayer}
-    UnsupportedActionTemplate: '{externalPlayer} پشتیبانی نمی‌کند: {action}'
-    playlist: فهرست پخش
-    OpeningTemplate: باز کردن {videoOrPlaylist} در {externalPlayer}...
   Published:
     In less than a minute: در کمتر از یک دقیقه
   Previous: قبلی
@@ -697,7 +610,6 @@ Video:
       Dropped Frames / Total Frames: 'فریم‌های رد شده: {droppedFrames} / مجموع فریم‌ها: {totalFrames}'
       CodecsVideoAudio: 'کدک‌ها: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
       CodecsVideoAudioNoItags: 'کدک‌ها: {videoCodec} / {audioCodec}'
-    Take Screenshot: گرفتن عکس صفحه
     Show Stats: نمایش اطلاعات
     Skipped segment: بخش {segmentCategory} رد شد
     TranslatedCaptionTemplate: '{language} (ترجمه شده از "{originalLanguage}")'
@@ -725,33 +637,20 @@ Video:
 Tooltips:
   General Settings:
     External Link Handling: "وقتی روی پیوندی که در FreeTube باز نمی شود، روی آن کلیک می شود، رفتار پیش فرض را انتخاب کنید.\nبه طور پیش فرض FreeTube پیوند کلیک شده را در مرورگر پیش فرض شما باز می کند.\n"
-    Region for Trending: منطقه گرایش‌ها به شما امکان می‌دهد ویدیوهای پرطرفدار کشوری را که می‌خواهید نمایش دهید انتخاب کنید.
     Thumbnail Preference: تمام تصاویر کوچک در سراسر FreeTube با یک قاب از ویدیو، به جای تصویر کوچک پیش‌فرض، محو یا پنهان می‌شوند.
-    Open Deep Links In New Window: نشانی هایی که به FreeTube ارسال می شوند، مانند پسوندهای مرورگر تغییر مسیر یا برهان های خط فرمان، در یک پنجره جدید باز می شوند.
   SponsorBlock Settings:
     UseDeArrowTitles: عناوین ویدیویی را با عناوین ارسال شده توسط کاربر از DeArrow جایگزین کنید.
     UseDeArrowThumbnails: ریز عکسها را با ریز عکسهای DeArrow جایگزین کنید.
   Player Settings:
-    Skip by Scrolling Over Video Player: از چرخ اسکرول برای رد شدن از ویدیو، سبک MPV استفاده کنید.
-    Scroll Playback Rate Over Video Player: در حالی که مکان نما روی ویدیو است، کلید کنترل (کلید فرمان در مک) را فشار داده و نگه دارید و چرخ ماوس را به جلو یا عقب ببرید تا سرعت پخش را کنترل کنید. کلید کنترل (کلید فرمان در مک) را فشار داده و نگه دارید و روی ماوس کلیک چپ کنید تا به سرعت به سرعت پخش پیش فرض برگردید (مگر اینکه در تنظیمات تغییر نکرده باشد).
     Default Media Format: فرمت‌های مورد استفاده هنگام پخش ویدیو را تنظیم کنید. فرمت‌های DASH می‌توانند کیفیت‌های بالاتری را پخش کنند. فرمت‌های قدیمی حداکثر به 360p محدود می‌شوند اما از پهنای باند کمتری استفاده می‌کنند. فرمت‌های صوتی فقط جریان‌های صوتی هستند.
   Subscription Settings:
     Fetch Feeds from RSS: وقتی این گزینه فعال باشد، FreeTube به جای روش پیش‌فرض خود برای دریافت فید اشتراک شما از RSS استفاده می‌کند. RSS سریع‌تر است و از مسدود شدن IP جلوگیری می‌کند، اما اطلاعات خاصی مانند مدت زمان ویدیو، وضعیت پخش زنده یا پست‌ها را ارائه نمی‌دهد
     Fetch Automatically: وقتی این گزینه فعال باشد، FreeTube به طور خودکار فید اشتراک شما را در هنگام راه‌اندازی و باز شدن یک پنجره جدید دریافت می‌کند.
-  External Player Settings:
-    Custom External Player Executable: به طور پیش فرض، FreeTube فرض می کند که پخش کننده خارجی انتخاب شده را می توان از طریق متغیر محیطی PATH پیدا کرد. در صورت نیاز، یک مسیر سفارشی را می توان در اینجا تنظیم کرد.
-    DefaultCustomArgumentsTemplate: "(پیش‌فرض: '{defaultCustomArguments}')"
-    Ignore Warnings: اخطارها را برای زمانی که پخش کننده خارجی فعلی از عملکرد فعلی پشتیبانی نمی کند (به عنوان مثال معکوس کردن لیست های پخش و غیره) حذف کنید.
-    Custom External Player Arguments: هر برهان خط فرمان سفارشی که می خواهید به پخش کننده خارجی منتقل شود.
-    External Player: با انتخاب یک پخش کننده خارجی، نمادی برای باز کردن ویدیو (در صورت پشتیبانی لیست پخش) در پخش کننده خارجی، روی تصویر کوچک نمایش داده می شود. هشدار، تنظیمات ناخوشایند بر پخش کننده های خارجی تأثیر نمی گذارد.
-    Ignore Default Arguments: هیچ برهان پیش فرضی را به غیر از آدرس ویدیو به پخش کننده خارجی ارسال نکنید (به عنوان مثال نرخ پخش، آدرس لیست پخش و غیره). برهان های سفارشی همچنان منتقل خواهند شد.
   Distraction Free Settings:
     Hide Subscriptions Live: این تنظیم توسط تنظیم "{appWideSetting}" در سطح برنامه، در بخش "{subsection}" از "{settingsSection}" لغو می‌شود
     Hide Channels: یک شناسه کانال وارد کنید تا همه ویدیوها، لیست‌های پخش و خود کانال در جستجو، پرطرفدار، محبوب‌ترین و توصیه‌شده‌ها ظاهر نشود. شناسه کانال وارد شده باید کاملاً مطابقت داشته باشد و شامل حروف کوچک و بزرگ باشد.
     Hide Videos, Playlists and Channels Containing Text: یک کلمه، قطعه کلمه یا عبارت (بدون حساسیت به حروف کوچک) وارد کنید تا همه ویدیوها و فهرست‌های پخشی که عنوان اصلی آنها حاوی آن در تمام FreeTube است، پنهان شود، به استثنای تاریخچه، فهرست‌های پخش شما، و ویدیوهای داخل فهرست‌های پخش.
     Hide Videos on Watch: ویدیوهای تماشا شده را از تب‌های ویدیوها، ویدیوهای کوتاه و ویدیوهای زنده در صفحات اشتراک و کانال پنهان می‌کند. این کار روی تب خانه در صفحات کانال تأثیری ندارد
-  Experimental Settings:
-    Replace HTTP Cache: حافظه پنهان HTTP مبتنی بر دیسک Electron را غیرفعال می کند و یک کش تصویر سفارشی در حافظه را فعال می کند. منجر به افزایش مصرف رم خواهد شد.
 Search Bar:
   Clear Input: پاک کردن ورودی
   Remove: حذف
@@ -829,7 +728,6 @@ Hashtag:
   This hashtag does not currently have any videos: این هشتگ در حال حاضر هیچ ویدیویی ندارد
   Hashtag: هشتگ
 External link opening has been disabled in the general settings: باز کردن پیوند خارجی در تنظیمات عمومی غیرفعال شده است
-Screenshot Error: اسکرین شات ناموفق بود. {error}
 'The playlist has ended. Enable loop to continue playing': لیست پخش به پایان رسیده است. حلقه را برای ادامه بازی فعال کنید
 Playing Next Video: پخش ویدیوی بعدی
 Loop is now disabled: حلقه اکنون غیرفعال است
@@ -892,7 +790,6 @@ Profile:
   Profile Name: نام نمایه
   Open Profile Dropdown: بازکردن نمایه کشویی
   Close Profile Dropdown: بستن نمایه کشویی
-Screenshot Success: عکس‌صفحه ذخیره شد
 Ok: تایید
 Loop is now enabled: حلقه اکنون فعال است
 Shuffle is now enabled: Shuffle اکنون فعال است
@@ -942,7 +839,6 @@ Age Restricted:
   This channel is age restricted: این کانال دارای محدودیت سنی می باشد
 Search character limit: عبارت جستجو از حد مجاز نویسه {searchCharacterLimit} فراتر است
 Yes, Delete: بله حذف شود
-Yes, Restart: بله شروع دوباره
 Cancel: لغو
 Trimmed input must be at least N characters long: ورودی بریده شده باید حداقل 1 کاراکتر طول داشته باشد | ورودی بریده شده باید حداقل {length} کاراکتر باشد
 Tag already exists: برچسب "{tagName}" از قبل وجود دارد
@@ -977,7 +873,6 @@ KeyboardShortcutPrompt:
   Mute: تغییر به بی‌صدا
   Decrease Video Speed: بر اساس فاصله زمانی سرعت پخش ویدیو، سرعت ویدیو را کاهش دهید
   Increase Video Speed: بر اساس فاصله زمانی سرعت پخش ویدیو، سرعت ویدیو را افزایش دهید
-  Take Screenshot: گرفتن عکس صفحه
   Minimize Window: کوچک‌کردن پنجره
   Close Window: بستن پنجره
   Toggle Developer Tools: حالت ابزارهای توسعه دهنده

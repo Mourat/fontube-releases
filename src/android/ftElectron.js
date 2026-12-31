@@ -48,7 +48,6 @@ window.ftElectron = {
     return result
   },
   getSystemLocale: async () => navigator.language,
-  isWaylandPlatform: async () => false,
   // There is only one window
   openInNewWindow: (path, query) => { location.hash = `#${path}${query ? `?${new URLSearchParams(query)}` : ''}` },
 
@@ -115,10 +114,9 @@ window.ftElectron = {
   }
 }
 
-// What a phone has no use for: windows, the proxy, zoom, an external player, and the messages between windows
+// What a phone has no use for: windows and the messages between windows
 for (const name of [
-  'enableProxy', 'disableProxy', 'setZoomFactor', 'openInExternalPlayer',
-  'handleOpenInExternalPlayerResult', 'handleChangeView', 'handleUpdateSearchInputText', 'handleSyncSettings', 'handleSyncHistory',
+  'handleChangeView', 'handleUpdateSearchInputText', 'handleSyncSettings', 'handleSyncHistory',
   'handleSyncSearchHistory', 'handleSyncProfiles', 'handleSyncPlaylists', 'handleSyncSubscriptionCache'
 ]) { window.ftElectron[name] = nothing }
 

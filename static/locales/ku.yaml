@@ -95,10 +95,6 @@ Subscriptions:
   Disabled Automatic Fetching: تۆ پەیوەندیدانی خۆکارەکان بەرزکردنەوەی پەیوەندیدانەکان بەرزکردووتەوە. بەرزکردنەوەی پەیوەندیدانەکان بۆ بینینی ئەمانە لێرە.
   All Subscription Tabs Hidden: هەموو تابەکانی بەشداریکردن شاراوەن. بۆ بینینی ناوەڕۆک لێرەدا، تکایە هەندێک تاب لە بەشی "{subsection}" لە "{settingsSection}" بشارەوە.
   Subscriptions Tabs: تابەکانی بەشداریکردن
-Trending:
-  Trending: 'زۆر باسکراو'
-  Trending Tabs: تابەکانی ترێندنگ
-  Gaming: یاریکردن
 Playlists: 'پلەیلیست'
 User Playlists:
   Your Playlists: 'پلیەلیستەکانت'
@@ -204,7 +200,6 @@ Settings:
     External Link Handling:
       External Link Handling: چارەسەرکردنی لینکی دەرەکی
       Ask Before Opening Link: پرسیار بکە پێش کردنەوەی بەستەر
-    Open Deep Links In New Window: بەستەرە کراوەکان لە پەنجەرەیەکی نوێدا نێردراون بۆ FreeTube
     Video View Type:
       Video View Type: جۆری پیشاندانی ڤیدیۆ
       Grid: تۆڕ
@@ -215,9 +210,7 @@ Settings:
     System Default: سیستەمی پێشوەختە
   Theme Settings:
     Hide FreeTube Header Logo: شاردنەوەی لۆگۆی سەرپەڕەی FreeTube
-    Hide Side Bar Labels: شاردنەوەی پێناسەکانی شریتی تەنیشت
     Match Top Bar with Main Color: بەراوردی شریتی لوتکە لەگەڵ ڕەنگی سەرەکی
-    Disable Smooth Scrolling: لەکارخستنی ڕاکێشانی نەرم
     Base Theme:
       Solarized Dark: تاریکی وزەی خۆر
       Everforest Dark Hard: ئێڤەرفۆرێست دارک هارد
@@ -227,14 +220,6 @@ Settings:
     Main Color Theme:
       Main Color Theme: تێمی ڕەنگی سەرەکی
   Player Settings:
-    Screenshot:
-      Error:
-        Forbidden Characters: کاراکتەرە قەدەغەکراوەکان
-        Empty File Name: ناوی فایل بەتاڵ بکە
-      Modes:
-        Ask Path: پرسیار بکە بۆ هەڵگرتنی فۆڵدەر
-      File Name Tooltip: دەتوانیت گۆڕاوەکانی خوارەوە بەکار بهێنیت. ٪Y ساڵ 4 ژمارە. ٪M مانگ 2 ژمارە. ٪D رۆژ 2 ژمارە. ٪H کاتژمێر 2 ژمارە. ٪N خولەک 2 ژمارە. ٪s دووەم 2 ژمارە. ٪T میلیچرکە 3 ژمارە. ٪s ڤیدیۆی دووەم. ٪t ڤیدیۆ میلی چرکە 3 ژمارە. ٪i ناسنامەی ڤیدیۆ.
-      Folder Label: فۆڵدەری گرتە-شاشە
     Autoplay Videos: دەستپێکردنی ڤیدیۆکان بە شێوەیەکی خۆکار
     Turn on Subtitles by Default: ژێرنووسەکان بەتوانا بکە بە شێوەی گریمانەیی
     Play Next Video: پەخش کردنی خۆکاری ڤیدیۆ پێشنیارکراوەکان
@@ -255,26 +240,9 @@ Settings:
     History object has insufficient data, skipping item: ئۆبجێکتی مێژوو داتای تەواو ناکات، بڕگە دەپەڕێنێت
     All watched history has been successfully imported: هەموو مێژووی چاودێریکراو بە سەرکەوتوویی هاوردە کرا
     All watched history has been successfully exported: سەرجەم مێژووی چاودێری کراو بە سەرکەوتوویی هەناردە کرا
-  Proxy Settings:
-    Error getting network information. Is your proxy configured properly?: کێشە لە وەرگرتنی زانیاری نێتۆرک. ئایە پرۆکسێکەت بە رێکوپێکی رێکخراوە؟
-    City: شار
-    Region: ناوچە
-    Country: وڵات
-    Ip: ئەدرێسی ئەلکترۆنی
-    Your Info: زانیاریت
-    Test Proxy: تاقیکردنەوەی پرۆکسی
-    Clicking on Test Proxy will send a request to: کلیکردن لەسەر تێستی پرۆکسی داواکارییەک دەنێریت بۆ
-    Proxy Port Number: ژمارەی پۆرتی پرۆکسی
-    Proxy Host: پرۆکسی بڵاوکەر
-    Proxy Protocol: پرۆتۆکۆڵی پڕۆکسی
-    Enable Tor / Proxy: تۆر/پرۆکسی بەکاربخە
-    Proxy Settings: گۆڕانکاری پرۆکسی
-    Proxy Warning: FreeTube پرۆکسی ناوەکی نییە بەڵام دەتوانێت بە بریکارێکی دەرەکی گرێ بدات، وەک ئەوەی لەسەر ئامێرەکەت کار دەکات وەک Tor یان پرۆکسی دەرەکی وەک پرۆکسی SOCKS5 کە لەلایەن هەندێک VPN دابینکراوە. ئەگەر چالاک بوو، دڵنیابە لەوەی کە بریکارەکەت بە دروستی شێوەبەند کراوە، ئەگەرنا FreeTube ناتوانێت هیچ داتایەک بهێنێت.
-  The app needs to restart for changes to take effect. Restart and apply change?: ئەم ئەپڵیکەیشنە دەبێت دووبارە بکرێتەوە بۆ ئەوەی گۆڕانکارێکان بگانە ئەنجام. دووبارە کردنەوە و چەسپکردنی گۆڕانکارێکان؟
   Return to Settings Menu: گەڕانەوە بۆ پێرستی ڕێکبەندەکان
   Distraction Free Settings:
     Hide Channels Invalid: ناسنامەی کەناڵ دابینکراو نادروستە
-    Hide Active Subscriptions: شاردنەوەی بەشدارە چالاکەکان
     Hide Video Description: شاردنەوەی وەسفی ڤیدیۆ
     Display Titles Without Excessive Capitalisation: ناونیشانەکان پێشانبدە بەبێ پیتی گەورە و خاڵبەندی لە ڕادەبەدەر
     Hide Sharing Actions: شاردنەوەی چالاکیەکانی هاوبەش کردن
@@ -284,11 +252,6 @@ Settings:
     Hide Video Likes And Dislikes: شاردنەوەی حەز و نەخوازراوەکانی ڤیدیۆ
     Hide Channels Disabled Message: هەندێک لە کەناڵەکان بە بەکارهێنانی ناسنامە بلۆک کراون و چارەسەر نەکراون. تایبەتمەندی بلۆک کراوە لە کاتێکدا ئەو ناسنامانە نوێ دەکرێنەوە
     Hide Channels API Error: هەڵە لە گەڕاندنەوەی بەکارهێنەر لەگەڵ ناسنامەی دابینکراو. تکایە دووبارە بپشکنە ئەگەر ناسنامەکە دروستە.
-  External Player Settings:
-    Ignore Default Arguments: ئارگیومێنتەکانی گریمانەیی فەرامۆش بکە
-    Ignore Unsupported Action Warnings: ئاگاداریەکانی چالاکی پشتیوانی نەکراو فەرامۆش بکە
-    Custom External Player Executable: جێبەجێکردنی لێدەری دەرەکی ئاسایی
-    Custom External Player Arguments: ئارگیومێنتەکانی لێدەری دەرەکی ئاسایی
   Privacy Settings:
     Remember History: مێژووی چاودێریکردن لەبیربێت
     Are you sure you want to remove all your playlists?: ئایا تۆ پشتڕاستیت کە دەتەوێت هەموو لیستەکانی پەخشکردنت لابدەیت؟
@@ -308,7 +271,6 @@ Settings:
     Set Password To Prevent Access: نهێنوشەیەک دابنێ بۆ ڕێگریکردن لە دەستگەیشتن بە ڕێکبەندەکان
   Subscription Settings:
     'Limit the number of videos displayed for each channel': سنوردارکردنی ژمارەی ڤیدیۆکان بۆ هەر کەناڵێک
-  Sort Settings Sections (A-Z): ڕێکخستنەکانی ڕیزبەندی بەشەکان (A-Z)
 About:
   #On About page
   About: 'دەربارە'

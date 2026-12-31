@@ -107,11 +107,6 @@ Subscriptions:
   Posts:
     RSS Message: YouTube býður ekki upp á RSS-strauma fyrir færslur. Afvirktu stillinguna "{rssSetting}" til að skoða færslur eða virktu stillinguna "{hideSetting}" til að fela þennan flipa.
 More: 'Meira'
-Trending:
-  Trending: 'Í umræðunni'
-  Trending Tabs: Vinsælir flipar
-  Gaming: Leikir
-  Sports: Íþróttir
 Playlists: 'Spilunarlistar'
 User Playlists:
   Your Playlists: 'Spilunarlistarnir þínir'
@@ -212,7 +207,6 @@ History:
 Settings:
   # On Settings Page
   Settings: 'Stillingar'
-  The app needs to restart for changes to take effect. Restart and apply change?: 'Þú þarft að endurræsa forritið svo breytingarnar taki gildi. á að endurræsa og virkja breytingar?'
   General Settings:
     General Settings: 'Almennt'
     Check for Updates: 'Athuga með uppfærslur'
@@ -231,8 +225,6 @@ Settings:
       End: 'Endir'
       Hidden: Falið
       Blur: Móska
-    Region for Trending: 'Landssvæði sem skal miða vinsældir við'
-        #! List countries
     System Default: Sjálfgefið í kerfinu
     External Link Handling:
       No Action: Ekkert gert
@@ -242,13 +234,9 @@ Settings:
     Auto Load Next Page:
       Label: Hlaða næstu síðu sjálfvirkt
       Tooltip: Hlaða viðbótarsíðum og athugasemdum sjálfkrafa inn.
-    Open Deep Links In New Window: Opna slóðir sem beint er til FreeTube í nýjum glugga
-    Minimize to system tray: Lágmarka í kerfisbakka
   Theme Settings:
     Theme Settings: 'Þema'
     Match Top Bar with Main Color: 'Láta toppstiku samsvara aðallit'
-    Disable Smooth Scrolling: 'Gera mjúkt skrun óvirkt'
-    UI Scale: 'Kvörðun viðmóts'
     Base Theme:
       Base Theme: 'Grunnþema'
       Black: 'Svart'
@@ -361,7 +349,6 @@ Settings:
       Catppuccin Latte Red: Catppuccin Latte rautt
     Secondary Color Theme: 'Aukalitur þema'
         #* Main Color Theme
-    Hide Side Bar Labels: Fela skýringar á hliðarstiku
     Hide FreeTube Header Logo: Fela táknmynd FreeTube í haus
   Player Settings:
     Player Settings: 'Spilari'
@@ -370,7 +357,6 @@ Settings:
     Autoplay Videos: 'Ræsa myndskeið sjálfkrafa'
     Autoplay Playlists: 'Spila sjálfkrafa myndskeið í spilunarlista'
     Enable Theatre Mode by Default: 'Sjálfgefið virkja bíóham (theater mode)'
-    Default Volume: 'Sjálfgefinn hljóðstyrkur'
     Default Playback Rate: 'Sjálfgefinn afspilunarhraði'
     Default Media Format:
       Dash Formats: 'DASH-skráasnið'
@@ -390,39 +376,10 @@ Settings:
       4k: '4k'
       8k: '8k'
     Next Video Interval: Niðurtalning í sjálfvirka spilun
-    Display Play Button In Video Player: Birta afspilunarhnapp í myndspilara
-    Scroll Volume Over Video Player: Skruna hljóðstyrk ofan á myndspilara
-    Fast-Forward / Rewind Interval: Millibil hraðspólunar / spóla til baka
-    Scroll Playback Rate Over Video Player: Skruna afspilunarhraða ofan á myndspilara
     Video Playback Rate Interval: Hámarksbil milli afspilunar myndskeiða
     Max Video Playback Rate: Hámarkshraði afspilunar myndskeiða
-    Screenshot:
-      Enable: Virkja skjámyndatöku
-      Format Label: Snið skjámynda
-      Quality Label: Gæði skjámynda
-      Error:
-        Forbidden Characters: Bannaðir stafir
-        Empty File Name: Autt skráaheiti
-      File Name Tooltip: Þú getur notað breyturnar hér fyrir neðan. %Y ár 4-stafa. %M mánuður 2-stafa. %D dagur 2-stafa. %H klukkustundir 2-stafa. %N mínútur 2-stafa. %S sekúndur 2-stafa. %T millísekúndur 3-stafa. %s sekúndur í myndskeiði. %t millísekúndur í myndskeiði 3-stafa. %i auðkenni myndskeiðs.
-      Modes:
-        Ask Path: Spyrja um möppu til að vista í
-        Save To Folder: Vista í möppu
-        Clipboard: Afrita á klippispjald
-      Folder Label: Mappa undir skjámyndir
-      Folder Button: Veldu möppu
-      File Name Label: Mynstur skráaheita
-      Mode: Skjámyndatökuhamur
     Enter Fullscreen on Display Rotate: Fara í skjáfylli við snúning á skjá
-    Skip by Scrolling Over Video Player: Sleppa með því að skruna ofan á myndspilara
     Autoplay Interruption Timer: Niðurtalning í stöðvun á sjálfvirkri spilun
-    Default Viewing Mode:
-      Theater: Bíóhamur
-      Default Viewing Mode: Sjálfgefinn skoðunarhamur
-      Full Screen: Skjáfylli
-      Picture in Picture: Mynd-í-mynd
-      External Player: Utanaðkomandi spilari ({externalPlayerName})
-      Full Window (Always On): Fullur gluggi (alltaf virkur)
-      Full Screen (Always On): Fullur skjár (alltaf virkur)
   Privacy Settings:
     Privacy Settings: 'Gagnaleynd'
     Remember History: 'Muna áhorfsferil'
@@ -463,10 +420,8 @@ Settings:
     Hide Channel Subscribers: 'Fela fjölda áskrifenda myndskeiða'
     Hide Comment Likes: 'Fela hve mörgum líkar athugasemdir'
     Hide Recommended Videos: 'Fela myndskeið sem mælt er með'
-    Hide Trending Videos: 'Fela myndskeið í umræðunni'
     Hide Playlists: 'Fela spilunarlista'
     Hide Live Chat: 'Fela spjall í beinni'
-    Hide Active Subscriptions: 'Fela virkar áskriftir'
     Hide Live Streams: Fela streymi í beinni
     Hide Sharing Actions: Fela deiliaðgerðir
     Hide Videos on Watch: 'Fela myndskeið eftir áhorf'
@@ -478,7 +433,6 @@ Settings:
     Hide Channels Placeholder: Auðkenni rásar
     Display Titles Without Excessive Capitalisation: Birta titla án umfram-hástafa og greinarmerkja
     Sections:
-      Side Bar: Hliðarspjald
       Channel Page: Rásasíða
       Watch Page: Áhorfssíða
       General: Almennt
@@ -550,28 +504,9 @@ Settings:
     Settings File: Stillingaskrá
     Import Settings: Flytja inn stillingar
     Export Settings: Flytja út stillingar
-    Unknown setting key: 'Óþekktur stillingalykill: {key}'
-    Non-transferable setting key: 'Ekki-flytjanlegur stillingalykill: {key}'
     All settings have been successfully imported: Tókst að flytja inn allar stillingar
     All settings have been successfully exported: Tókst að flytja út allar stillingar
     Setting object has insufficient data, skipping item: Grunnstillingaatriðið er ekki með næg gögn, sleppi því
-  Proxy Settings:
-    Proxy Settings: 'Milliþjónn (proxy)'
-    Enable Tor / Proxy: 'Virkja Tor / milliþjón'
-    Proxy Protocol: 'Samskiptamáti milliþjóns'
-    Proxy Host: 'Hýsilvél milliþjóns'
-    Proxy Port Number: 'Númer á gátt milliþjóns'
-    Clicking on Test Proxy will send a request to: 'Ef smellt er á ''Prófa milliþjón'' verður send beiðni á'
-    Test Proxy: 'Prófa milliþjón'
-    Your Info: 'Upplýsingar um þig'
-    Ip: 'IP-vistfang'
-    Country: 'Land'
-    Region: 'Hérað'
-    City: 'Borg/Sveitarfélag'
-    Error getting network information. Is your proxy configured properly?: 'Það tókst ekki að sækja upplýsingar um netkerfið. Er milliþjónninn rétt uppsettur?'
-    Proxy Warning: FreeTube er ekki með innbyggðan milliþjón en getur tengst við utanaðkomandi milliþjóna, til dæmis einhvern sem keyrir á vélinni þinni eins og Tor eða fjartengdan milliþjón á borð við SOCKS5-milliþjóna sem sumar VPN-þjónustur bjóða. Ef þetta er virkt skaltu ganga úr skugga um að milliþjónninn/Tor sé rétt stillt, annars mun FreeTube ekki geta sótt nein gögn.
-    Proxy Username: Notandanafn á milliþjóni
-    Proxy Password: Lykilorð á milliþjóni
   SponsorBlock Settings:
     Notify when sponsor segment is skipped: Láta vita þegar kostaður hluti er hunsaður
     'SponsorBlock API Url (Default is https://sponsor.ajay.app)': SponsorBlock API-slóð (sjálfgefið er https://sponsor.ajay.app)
@@ -589,16 +524,6 @@ Settings:
     'DeArrow Thumbnail Generator API Url (Default is https://dearrow-thumb.ajay.app)': Slóð á API-kerfisviðmót DeArrow Thumbnail Generator smámyndagerðar (sjálfgefið er https://dearrow-thumb.ajay.app)
     Excluded Channels:
       Excluded Channels: Útilokaðar rásir
-  External Player Settings:
-    Custom External Player Arguments: Sérsniðin viðföng fyrir utanaðkomandi spilara
-    Custom External Player Executable: Sérsniðin skipun fyrir utanaðkomandi spilara
-    Ignore Unsupported Action Warnings: Hunsa aðvarinir vegna óstuddra aðgerða
-    External Player: Utanaðkomandi spilari
-    External Player Settings: Utanaðkomandi spilari
-    Players:
-      None:
-        Name: Ekkert
-    Ignore Default Arguments: Hunsa sjálfgefnar breytur
   Parental Control Settings:
     Hide Unsubscribe Button: Fela hnapp til að segja upp áskrift
     Show Family Friendly Only: Aðeins sýna fjölskylduvænt efni
@@ -606,11 +531,6 @@ Settings:
     Parental Control Settings: Foreldrastýringar
     Hide Uploader on Watch page: Fela innsendingarsvæði á vöktunarsíðu
     Disable Channel Links: Gera rásatengla óvirka
-  Experimental Settings:
-    Experimental Settings: Á tilraunastigi
-    Warning: Þessar stillingar eru á tilraunastigi, þær geta valdið hruni þegar þær eru virkjaðar. Mælt er með því að öryggisafrit séu tekin. Notist á eigin ábyrgð!
-    Replace HTTP Cache: Skipta út HTTP-skyndiminni
-    Disable Hardware Acceleration: Gera vélbúnaðarhröðun óvirka
   Password Dialog:
     Password: Lykilorð
     Enter Password To Unlock: Settu inn lykilorð til að aflæsa stillingum
@@ -619,7 +539,6 @@ Settings:
     Set Password: Setja lykilorð
     Remove Password: Fjarlægja lykilorð
     Password Settings: Lykilorð
-  Sort Settings Sections (A-Z): Röðun stillingahluta (A-Ö)
   Return to Settings Menu: Fara aftur í stillingavalmynd
   Search Settings: Leita að stillingum
   Settings found: 1 stilling fannst | {count} stillingar fundust
@@ -798,20 +717,6 @@ Video:
     outro: Afkynning
     recap: Upprifjun
     filler: Uppfylling
-  External Player:
-    Unsupported Actions:
-      looping playlists: endurtaka spilunarlista
-      shuffling playlists: stokka spilunarlista
-      reversing playlists: snúa við spilunarlistum
-      opening playlists: opna spilunarlista
-      setting a playback rate: stilla hraða afspilunar
-      starting video at offset: byrja myndskeið á hliðrun
-      opening specific video in a playlist (falling back to opening the video): opna tiltekið myndskeið í spilunarlista (til vara að opna myndskeiðið)
-    UnsupportedActionTemplate: '{externalPlayer} styður ekki: {action}'
-    OpeningTemplate: Opna {videoOrPlaylist} eftir {externalPlayer}...
-    playlist: spilunarlisti
-    video: myndskeið
-    OpenInTemplate: Opna í {externalPlayer}
   Premieres: Frumsýnt
   Show Super Chat Comment: Birta athugasemd Super Chat
   Scroll to Bottom: Skruna neðst
@@ -836,7 +741,6 @@ Video:
       CodecAudio: 'Kóðunarlykill: {audioCodec} ({audioItag})'
       Dropped Frames / Total Frames: 'Römmum sleppt: {droppedFrames} / Rammar alls: {totalFrames}'
     TranslatedCaptionTemplate: '{language} (þýtt úr "{originalLanguage}")'
-    Take Screenshot: Taka skjámynd
     Hide Stats: Fela tölfræði
     Show Stats: Birta tölfræði
     Audio Tracks: Hljóðrásir
@@ -953,28 +857,14 @@ Up Next: 'Næst í spilun'
 Tooltips:
   General Settings:
     Thumbnail Preference: 'Öllum smámyndum í FreeTube verður skipt út fyrir ramma með myndskeiðinu, móskaðan eða falinn, í stað sjálfgefinnar smámyndar.'
-    Region for Trending: 'Landssvæði sem skal miða vinsældir við gerir þér kleift að velja í hvaða landi aukning á vinsældum í umræðunni skal miða við.'
     External Link Handling: "Veldu sjálfgefna hegðun þegar smellt er á tengil sem ekki er hægt að opna í FreeTube.\nSjálfgefið mun FreeTube opna viðkomandi tengil í sjálfgefna vafranum þínum.\n"
-    Open Deep Links In New Window: Slóðir sem beint er til FreeTube, til dæmis með endurbeiningum vafraviðbóta eða skipanalínuviðföngum, verða opnaðar í nýjum glugga.
   Player Settings:
     Default Media Format: 'Stillu skráasniðin sem notuð eru við afspilun myndskeiða. DASH-snið (Dynamic Adaptive Streaming over HTTP) er hægt að spila í meiri gæðum. Eldri snið takmarkast við 360p en nota minni bandbreidd. Hljóðsnið eru streymi einungis með hljóði.'
-    Scroll Playback Rate Over Video Player: Á meðan bendillinn er yfir myndspilaranum, ýttu og haltu niðri Ctrl-lyklinum ('Command' slaufulykill á Mac) og skrunaðu með músarhjólinu áfram eða afturábak til að stýra hraða afspilunar. Ýttu og haltu niðri Ctrl-lyklinum ('Command' slaufulykill á Mac) og smelltu með vinstri músarhnappnum til að snúa aftur í sjálfgefinn hraða (1x nema ef því hefur verið breytt í stillingunum).
-    Skip by Scrolling Over Video Player: Nota skrunhjólið til að fletta í gegnum myndskeið, svipað og í MPV.
   Subscription Settings:
     Fetch Feeds from RSS: 'Þegar þetta er virkt, mun FreeTube nota RSS í stað sjálfgefinnar aðferðar við að safna streymi áskriftarinnar þinnar. RSS er hraðvirkara og kemur í veg fyrir útilokun IP-vistfanga, en nær ekki að birta ákveðnar upplýsingar á borð við tímalengd myndskeiða, stöðu í beinni útsendingu eða færslur'
 
 # Toast Messages
     Fetch Automatically: Þegar þetta er virkt, mun FreeTube sækja sjálfkrafa áskriftarstreymin þín í ræsingu og þegar nýr gluggi er opnaður.
-  External Player Settings:
-    Custom External Player Arguments: Öll sérsniðin skipanaviðföng og rofar, sem beina á til utanaðkomandi spilarans.
-    Ignore Warnings: Hunsa aðvarinir þegar valinn utanaðkomandi spilari styður ekki viðkomandi aðgerð (t.d. að snúa við spilunarlista, o.s.frv.).
-    Custom External Player Executable: Sjálfgefið gengur FreeTube út frá því að valinn utanaðkomandi spilari finnist í gegnum PATH umhverfisbreytuna. Ef þess þarf, má setja sérsniðna slóð hér.
-    External Player: Sé valinn utanaðkomandi spilari, birtist táknmynd á smámyndinni til að opna myndskeiðið (í spilunarlista ef stuðningur er við slíkt) í þessum utanaðkomandi spilara. Aðvörun, stillingar Invidious hafa ekki áhrif á utanaðkomandi spilara.
-    DefaultCustomArgumentsTemplate: "(Sjálfgefið: '{defaultCustomArguments}')"
-    Ignore Default Arguments: Ekki senda nein sjálfgefin viðföng til utanaðkomandi spilarans önnur en URL-slóð myndskeiðs (t.d. afspilunarhraða, slóð spilunarlista, o.s.frv.). Sérsniðin viðföng verða send eftir sem áður.
-  Experimental Settings:
-    Replace HTTP Cache: Gerir HTTP-skyndiminni Electron óvirkt og virkjar sérsniðna minnislæga skyndiminnis-diskmynd. Veldur aukinni notkun á vinnsluminni.
-    Disable Hardware Acceleration: Gerir vélbúnaðarhröðun á skjákorti óvirka. Gæti lagað vandamál í myndmerki, en mun líklega hamla afköstum.
   Distraction Free Settings:
     Hide Channels: Settu inn auðkenni rásar til að fela öll myndskeið, spilunarlista og sjálfa rásina við leit eða því sem er vinsælast, mest skoðað og mælt með. Auðkenni rásarinnar sem sett er inn þarf að vera nákvæmlega stafrétt og tekur tillit til hástafa/lágstafa.
     Hide Subscriptions Live: Þessa stillingu er hægt að taka yfir með "{appWideSetting}" stillingunni fyrir allt forritið, í "{subsection}" hlutanum í "{settingsSection}"
@@ -1007,8 +897,6 @@ Search Bar:
   Search: Leita
 External link opening has been disabled in the general settings: Opnun ytri tengla hefur verið gerð óvirk í almennum stillingum
 Are you sure you want to open this link?: Ertu viss um að þú viljir opna þennan tengil?
-Screenshot Error: Skjámyndataka mistókst. {error}
-Screenshot Success: Vistaði skjámynd
 New Window: Nýr gluggi
 Channels:
   Search bar placeholder: Leita í rásum
@@ -1041,7 +929,6 @@ Feed:
   Refresh Feed: Endurlesa {subscriptionName}
   Feed Last Updated: '{feedName}-streymi síðast uppfært: {date}'
 Search character limit: Leitarstrengurinn er kominn yfir hámarksfjöldann {searchCharacterLimit} stafi
-Yes, Restart: Já, endurræsa
 Yes, Open Link: Já, opna tengil
 Cancel: Hætta við
 Yes, Delete: Já, eyða
@@ -1113,7 +1000,6 @@ KeyboardShortcutPrompt:
   Mute: Víxla hljóði af/á
   Large Fast Forward: Spóla áfram um 10 sekúndur / Spóla myndskeið áfram út frá fyrirliggjandi afspilunarhraða
   Increase Video Speed: Auka afspilunarhraða út frá hámarksbili milli afspilunar myndskeiða
-  Take Screenshot: Taka skjámynd
   Minimize Window: Lágmarka glugga
   Close Window: Loka glugga
   Reset Zoom: Endurstilla aðdráttarstig / kvarða viðmóts
@@ -1129,7 +1015,5 @@ KeyboardShortcutPrompt:
 shortcutLabelSeparator: ｜
 Compact side navigation: Þjöppuð hliðarflakkstika
 Expand side navigation: Fella út hliðarflakkstiku
-Screenshot Clipboard Success: Vistaði skjámynd á klippispjald
-Screenshot Clipboard Error: Mistókst að vista skjámynd á klippispjald
 SponsorBlock Disabled on Channel: SponsorBlock er óvirkt á {channel}
 SponsorBlock Enabled on Channel: SponsorBlock er virkt á {channel}

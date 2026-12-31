@@ -102,11 +102,6 @@ Subscriptions:
   Empty Posts: Τα εγγεγραμμένα κανάλια σας προς το παρόν δεν έχουν αναρτήσεις.
   Posts:
     RSS Message: Το YouTube δεν παρέχει ροές RSS για τις αναρτήσεις. Απενεργοποιήστε τη ρύθμιση «{rssSetting}» για να δείτε τις αναρτήσεις ή ενεργοποιήστε τη ρύθμιση «{hideSetting}» για να αποκρύψετε αυτήν την καρτέλα.
-Trending:
-  Trending: 'Τάσεις'
-  Gaming: Παιχνίδια
-  Trending Tabs: Καρτέλες Τάσεων
-  Sports: Αθλητικά
 Playlists: 'Λίστες αναπαραγωγής'
 User Playlists:
   Your Playlists: 'Προσωπικές Λίστες αναπαραγωγής'
@@ -224,8 +219,6 @@ Settings:
       End: 'Τέλος'
       Hidden: Κρυμμένο
       Blur: 'Θάμπωμα'
-    Region for Trending: 'Περιοχή που καθορίζει την καρτέλα των τάσεων'
-        #! List countries
     Check for Updates: Έλεγχος για ενημερώσεις
     System Default: Προεπιλογή συστήματος
     External Link Handling:
@@ -236,8 +229,6 @@ Settings:
     Auto Load Next Page:
       Label: Αυτόματη φόρτωση επόμενης σελίδας
       Tooltip: Φόρτωση πρόσθετων σελίδων και σχολίων αυτόματα.
-    Open Deep Links In New Window: Άνοιγμα URL που πέρασαν στο FreeTube σε ένα νέο παράθυρο
-    Minimize to system tray: Ελαχιστοποίηση στη γραμμή εργασιών
   Theme Settings:
     Theme Settings: 'Θέματα'
     Match Top Bar with Main Color: 'Αντιστοίχηση Κύριου Χρώματος με την Μπάρα Κορυφής'
@@ -353,9 +344,6 @@ Settings:
       Catppuccin Latte Red: Catppuccin Latte Κόκκινο
     Secondary Color Theme: 'Δευτερεύων Χρώμα Θέματος'
         #* Main Color Theme
-    UI Scale: Κλίμακα διεπαφής χρήστη
-    Disable Smooth Scrolling: Απενεργοποίηση ομαλής κύλισης
-    Hide Side Bar Labels: Απόκρυψη ετικετών πλευρικής μπάρας
     Hide FreeTube Header Logo: Απόκρυψη Λογότυπου Κεφαλίδας FreeTube
   Player Settings:
     Player Settings: 'Πρόγραμμα αναπαραγωγής'
@@ -364,7 +352,6 @@ Settings:
     Autoplay Videos: 'Εκκίνηση Αυτόματης αναπαραγωγής βίντεο'
     Autoplay Playlists: 'Αυτόματη αναπαραγωγή Βίντεο λίστας αναπαραγωγής'
     Enable Theatre Mode by Default: 'Ενεργοποίηση λειτουργίας κινηματογράφου από προεπιλογή'
-    Default Volume: 'Προεπιλεγμένο επίπεδο έντασης'
     Default Playback Rate: 'Προεπιλεγμένη ταχύτητα αναπαραγωγής'
     Default Media Format:
       Dash Formats: 'Dash Μορφή'
@@ -384,39 +371,9 @@ Settings:
       4k: '4k'
       8k: '8k'
     Next Video Interval: Αντίστροφη μέτρηση αυτόματης αναπαραγωγής
-    Scroll Volume Over Video Player: Αυξομείωση έντασης ήχου με κύλιση πάνω στο πρόγραμμα αναπαραγωγής βίντεο
-    Display Play Button In Video Player: Εμφάνιση του κουμπιού αναπαραγωγής στο πρόγραμμα αναπαραγωγής βίντεο
-    Scroll Playback Rate Over Video Player: Ποσοστό Αναπαραγωγής Κύλισης Πάνω Από Το Πρόγραμμα Αναπαραγωγής Βίντεο
-    Fast-Forward / Rewind Interval: Διάστημα Γρήγορης προώθησης / Επανατύλιξης
     Max Video Playback Rate: Μέγιστος ρυθμός αναπαραγωγής βίντεο
     Video Playback Rate Interval: Διάστημα ρυθμού αναπαραγωγής βίντεο
-    Screenshot:
-      Error:
-        Forbidden Characters: Απαγορευμένοι Χαρακτήρες
-        Empty File Name: Κενό Όνομα Αρχείου
-      Enable: Ενεργοποίηση Στιγμιότυπου οθόνης
-      Quality Label: Ποιότητα Στιγμιότυπου Οθόνης
-      Modes:
-        Ask Path: Ερώτηση για Αποθήκευση Φακέλου
-        Save To Folder: Αποθήκευση σε Φάκελο
-        Clipboard: Αντιγραφή στο πρόχειρο
-      Folder Button: Επιλέξτε φάκελο
-      Folder Label: Φάκελος Στιγμιότυπου Οθόνης
-      File Name Label: Μοτίβο ονόματος αρχείου
-      File Name Tooltip: Μπορείτε να χρησιμοποιήσετε μεταβλητές παρακάτω. %Y Έτος 4 ψηφία. %M Μήνας 2 ψηφία. %D ψηφία ημέρας 2. %H Ώρα 2 ψηφία. %N Λεπτά 2 ψηφία. %S Δεύτερα 2 ψηφία. %T χιλιοστού του δευτερολέπτου 3 ψηφία. %s Βίντεο δεύτερο. %t Βίντεο χιλιοστού του δευτερολέπτου 3 ψηφία. %i Αναγνωριστικό Βίντεο.
-      Format Label: Μορφή Στιγμιότυπου Οθόνης
-      Mode: Λειτουργία Στιγμιότυπου Οθόνης
-    Skip by Scrolling Over Video Player: Παράλειψη με Κύλιση στο Πρόγραμμα Αναπαραγωγής Βίντεο
     Enter Fullscreen on Display Rotate: Μετάβαση στην Πλήρη Οθόνη κατά την Περιστροφή Οθόνης
-    Default Viewing Mode:
-      Full Screen: Πλήρης Οθόνη
-      Picture in Picture: Εικόνα σε εικόνα
-      Theater: Θέατρο
-      Default Viewing Mode: Προεπιλεγμένη λειτουργία προβολής
-      External Player: Εξωτερικός αναπαραγωγέας ({externalPlayerName})
-      Full Window (Always On): Πλήρες Παράθυρο (Πάντα Ενεργοποιημένο)
-      Full Screen (Always On): Πλήρης Οθόνη (Πάντα Ενεργοποιημένο)
-      Tooltip: Οι περισσότερες προεπιλεγμένες λειτουργίες προβολής εφαρμόζονται μόνο στην αρχή κάθε συνεδρίας παρακολούθησης. Οι αλλαγές που γίνονται κατά τη διάρκεια της συνεδρίας παραμένουν σε ισχύ μέχρι τη λήξη της. Οι λειτουργίες προβολής που παραμένουν πάντα ενεργές εφαρμόζονται κάθε φορά που μεταβαίνετε σε ένα νέο βίντεο, ανεξάρτητα από τυχόν αλλαγές στη λειτουργία προβολής που έγιναν κατά την παρακολούθηση του προηγούμενου βίντεο.
     Autoplay Interruption Timer: Χρονοδιακόπτης διακοπής αυτόματης αναπαραγωγής
   Privacy Settings:
     Privacy Settings: 'Ιδιωτικότητα'
@@ -499,18 +456,14 @@ Settings:
     All settings have been successfully imported: Όλες οι ρυθμίσεις εισήχθηκαν με επιτυχία
     All settings have been successfully exported: Όλες οι ρυθμίσεις εξήχθηκαν με επιτυχία
     Setting object has insufficient data, skipping item: Ρύθμιση αντικειμένου έχει ανεπαρκή δεδομένα, παράλειψη στοιχείου
-    Unknown setting key: 'Άγνωστο κλειδί ρύθμισης: {key}'
-    Non-transferable setting key: 'Μη μεταβιβάσιμο κλειδί ρύθμισης: {key}'
   Distraction Free Settings:
     Distraction Free Settings: Χωρίς απόσπαση
     Hide Live Chat: Απόκρυψη Ζωντανής συνομιλίας
-    Hide Trending Videos: Απόκρυψη των βίντεο Τάσεις
     Hide Recommended Videos: Απόκρυψη προτεινόμενων Βίντεο
     Hide Comment Likes: Απόκρυψη των "μου αρέσει" από τα σχόλια
     Hide Video Likes And Dislikes: Απόκρυψη μπάρας "μου αρέσει/δεν μου αρέσει"
     Hide Channel Subscribers: Απόκρυψη συνδρομών καναλιού
     Hide Video Views: Απόκρυψη προβολών βίντεο
-    Hide Active Subscriptions: Απόκρυψη ενεργών συνδρομών
     Hide Playlists: Απόκρυψη λιστών αναπαραγωγής
     Hide Live Streams: Απόκρυψη Ζωντανών Ροών
     Hide Sharing Actions: Απόκρυψη Ενεργειών Κοινής Χρήσης
@@ -523,7 +476,6 @@ Settings:
     Hide Video Description: Απόκρυψη Περιγραφής Βίντεο
     Display Titles Without Excessive Capitalisation: Εμφάνιση τίτλων χωρίς υπερβολική κεφαλαιοποίηση και στίξη
     Sections:
-      Side Bar: Πλαϊνή Μπάρα
       Channel Page: Σελίδα Καναλιού
       Watch Page: Σελίδα Παρακολούθησης
       General: Γενικά
@@ -550,34 +502,6 @@ Settings:
     Hide Channel Posts: Απόκρυψη καρτέλας "Αναρτήσεις" καναλιού
     Add: Προσθήκη
     Remove: Αφαίρεση
-  The app needs to restart for changes to take effect. Restart and apply change?: Η εφαρμογή πρέπει να κάνει επανεκκίνηση για να εφαρμοστούν οι αλλαγές. Επανεκκίνηση και εφαρμογή αλλαγών;
-  Proxy Settings:
-    Error getting network information. Is your proxy configured properly?: Σφάλμα κατά τη λήψη πληροφοριών δικτύου. Ο διακομιστής μεσολάβησης έχει ρυθμιστεί σωστά;
-    City: Πόλη
-    Region: Περιοχή
-    Country: Χώρα
-    Ip: Πρωτόκολλο Διαδικτύου (Ip)
-    Your Info: Τα στοιχεία σας
-    Test Proxy: Έλεγχος Διακομιστή Μεσολάβησης
-    Clicking on Test Proxy will send a request to: Κάνοντας κλικ στο Έλεγχος Διακομιστή Μεσολάβησης θα στείλετε ένα αίτημα στο
-    Proxy Port Number: Αριθμός θύρας διακομιστή μεσολάβησης
-    Proxy Host: Κεντρικός υπολογιστής μεσολάβησης
-    Proxy Protocol: Πρωτόκολλο μεσολάβησης
-    Enable Tor / Proxy: Ενεργοποίηση Tor / Proxy
-    Proxy Settings: Διακομιστής μεσολάβησης
-    Proxy Warning: Το FreeTube δεν διαθέτει ενσωματωμένο διακομιστή μεσολάβησης, αλλά μπορεί να συνδεθεί σε έναν εξωτερικό διακομιστή μεσολάβησης, όπως έναν που εκτελείται στο μηχάνημά σας, όπως το Tor, ή έναν εξωτερικό διακομιστή μεσολάβησης, όπως ένας διακομιστής μεσολάβησης SOCKS5 που παρέχεται από ορισμένα VPN. Εάν είναι ενεργοποιημένο, βεβαιωθείτε ότι ο διακομιστής μεσολάβησης/το Tor έχει ρυθμιστεί σωστά, αλλιώς το FreeTube δεν θα μπορεί να αντλήσει δεδομένα.
-    Proxy Username: Όνομα χρήστη διακομιστή μεσολάβησης
-    Proxy Password: Κωδικός πρόσβασης διακομιστή μεσολάβησης
-  External Player Settings:
-    External Player Settings: Εξωτερικό πρόγραμμα αναπαραγωγής
-    External Player: Εξωτερικό πρόγραμμα αναπαραγωγής
-    Ignore Unsupported Action Warnings: Παράβλεψη προειδοποιήσεων μη υποστηριζόμενων ενεργειών
-    Custom External Player Executable: Εκτελέσιμο εξωτερικού προγράμματος αναπαραγωγής
-    Custom External Player Arguments: Προσαρμοσμένα ορίσματα εξωτερικού προγράμματος αναπαραγωγής
-    Players:
-      None:
-        Name: Κανένα
-    Ignore Default Arguments: Αγνοήστε τα προεπιλεγμένα επιχειρήματα
   SponsorBlock Settings:
     Enable SponsorBlock: Ενεργοποίηση του SponsorBlock
     Notify when sponsor segment is skipped: Ειδοποίηση όταν παραλείπεται το τμήμα χορηγού
@@ -601,10 +525,6 @@ Settings:
     Set Password: Ορίστε Κωδικό πρόσβασης
     Set Password To Prevent Access: Ορίστε έναν κωδικό πρόσβασης για να αποτρέψετε την πρόσβαση στις ρυθμίσεις
     Remove Password: Κατάργηση Κωδικού πρόσβασης
-  Experimental Settings:
-    Replace HTTP Cache: Αντικατάσταση HTTP Cache
-    Warning: Αυτές οι ρυθμίσεις είναι πειραματικές, ενδέχεται να προκαλέσουν σφάλματα όταν είναι ενεργοποιημένες. Συνιστάται ιδιαίτερα η δημιουργία αντιγράφων ασφαλείας. Χρησιμοποιήστε το με δική σας ευθύνη!
-    Experimental Settings: Πειραματικές Ρυθμίσεις
   Parental Control Settings:
     Parental Control Settings: Γονικός Έλεγχος
     Show Family Friendly Only: Εμφάνιση Μόνο Για Οικογένειες
@@ -612,7 +532,6 @@ Settings:
     Hide Search Bar: Απόκρυψη Μπάρας Αναζήτησης
     Hide Uploader on Watch page: Απόκρυψη καναλιού στη σελίδα αναπαραγωγής
   Return to Settings Menu: Επιστροφή στο μενού ρυθμίσεων
-  Sort Settings Sections (A-Z): Ταξινόμηση τμημάτων ρυθμίσεων (A-Z)
 About:
   #On About page
   About: 'Σχετικά με'
@@ -784,20 +703,6 @@ Video:
     music offtopic: Μουσική Εκτός θέματος
     recap: Ανακεφαλαίωση
     filler: Γεμιστικό
-  External Player:
-    video: βίντεο
-    OpenInTemplate: Άνοιγμα σε {externalPlayer}
-    Unsupported Actions:
-      looping playlists: επανάληψη των λιστών αναπαραγωγής
-      starting video at offset: εκκίνηση βίντεο στη μετατόπιση
-      setting a playback rate: ρύθμιση ρυθμού αναπαραγωγής
-      opening playlists: άνοιγμα λιστών αναπαραγωγής
-      shuffling playlists: ανακάτεμα των λιστών αναπαραγωγής
-      opening specific video in a playlist (falling back to opening the video): άνοιγμα συγκεκριμένου βίντεο σε μια λίστα αναπαραγωγής (επιστροφή στο άνοιγμα του βίντεο)
-      reversing playlists: αντιστροφή λιστών αναπαραγωγής
-    playlist: λίστα αναπαραγωγής
-    OpeningTemplate: Άνοιγμα {videoOrPlaylist} σε {externalPlayer}...
-    UnsupportedActionTemplate: 'Το {externalPlayer} δεν υποστηρίζει: {action}'
   Show Super Chat Comment: Εμφάνιση Σχολίου Super Chat
   Scroll to Bottom: Κύλιση προς τα Κάτω
   Premieres: Πρεμιέρες
@@ -827,7 +732,6 @@ Video:
       Buffered: 'Αποθηκευμένη: {bufferedPercentage}%'
     Theatre Mode: Λειτουργία Θεάτρου
     Full Window: Πλήρες Παράθυρο
-    Take Screenshot: Πάρτε στιγμιότυπο οθόνης
     TranslatedCaptionTemplate: '{language} (μεταφρασμένο από «{originalLanguage}»)'
     Exit Theatre Mode: Έξοδος από λειτουργία θεάτρου
     Show Stats: Εμφάνιση στατιστικών στοιχείων
@@ -951,23 +855,9 @@ Tooltips:
     Fetch Automatically: Όταν ενεργοποιηθεί, το FreeTube θα ανακτήσει αυτόματα τη ροή συνδρομής σας κατά την εκκίνηση και όταν ανοίξει ένα νέο παράθυρο.
   Player Settings:
     Default Media Format: Ορίστε τις μορφές που χρησιμοποιούνται κατά την αναπαραγωγή ενός βίντεο. Οι μορφές DASH μπορούν να αναπαράγουν υψηλότερες ποιότητες. Οι μορφές παλαιού τύπου περιορίζονται σε μέγιστο 360p, αλλά χρησιμοποιούν μικρότερο εύρος ζώνης. Οι μορφές ήχου είναι ροές μόνο ήχου.
-    Scroll Playback Rate Over Video Player: Ενώ ο δρομέας βρίσκεται πάνω από το βίντεο, πατήστε και κρατήστε πατημένο το πλήκτρο Control (Command Key σε Mac) και μετακινηθείτε με τον τροχό του ποντικιού προς τα εμπρός ή προς τα πίσω για να ελέγξετε το ρυθμό αναπαραγωγής. Πατήστε παρατεταμένα το πλήκτρο Control (Command Key σε Mac) και κάντε αριστερό κλικ στο ποντίκι για να επιστρέψετε γρήγορα στον προεπιλεγμένο ρυθμό αναπαραγωγής (1x εκτός αν έχει αλλάξει στις ρυθμίσεις).
-    Skip by Scrolling Over Video Player: Χρησιμοποιήστε τον τροχό κύλισης για να παρακάμψετε το βίντεο, στυλ MPV.
   General Settings:
-    Region for Trending: Η περιοχή των τάσεων σας επιτρέπει να επιλέξετε τα δημοφιλή βίντεο της χώρας που θέλετε να εμφανίζονται.
     Thumbnail Preference: Όλες οι μικρογραφίες σε όλο το FreeTube θα αντικατασταθούν με ένα πλαίσιο του βίντεο, θολό ή κρυφό αντί για την προεπιλεγμένη μικρογραφία.
     External Link Handling: "Επιλέξτε την προεπιλεγμένη συμπεριφορά όταν κάνετε κλικ σε έναν σύνδεσμο, ο οποίος δεν μπορεί να ανοίξει στο FreeTube.\nΑπό προεπιλογή, το FreeTube θα ανοίξει τον σύνδεσμο που έχει πατηθεί στο προεπιλεγμένο πρόγραμμα περιήγησης.\n"
-    Open Deep Links In New Window: Οι διευθύνσεις URL που μεταβιβάζονται στο FreeTube, όπως από επεκτάσεις του προγράμματος περιήγησης redirect ή από ορίσματα της γραμμής εντολών, ανοίγουν σε ένα νέο παράθυρο.
-  External Player Settings:
-    Custom External Player Executable: Από προεπιλογή, το FreeTube θα υποθέσει ότι το επιλεγμένο εξωτερικό πρόγραμμα αναπαραγωγής μπορεί να βρεθεί μέσω της μεταβλητής περιβάλλοντος PATH. Εάν χρειάζεται, μπορείτε να ορίσετε μια προσαρμοσμένη διαδρομή εδώ.
-    Ignore Warnings: Απόκρυψη προειδοποιήσεων για όταν το τρέχον εξωτερικό πρόγραμμα αναπαραγωγής δεν υποστηρίζει την τρέχουσα ενέργεια (π.χ. αντιστροφή λιστών αναπαραγωγής κ.λπ.).
-    External Player: Η επιλογή ενός εξωτερικού προγράμματος αναπαραγωγής θα εμφανίσει ένα εικονίδιο, για το άνοιγμα του βίντεο (λίστα αναπαραγωγής, εάν υποστηρίζεται) στο εξωτερικό πρόγραμμα αναπαραγωγής, στη μικρογραφία. Προειδοποίηση, Οι ακατάλληλες ρυθμίσεις δεν επηρεάζουν τις εξωτερικές συσκευές αναπαραγωγής.
-    DefaultCustomArgumentsTemplate: "(Προεπιλογή: '{defaultCustomArguments}')"
-    Custom External Player Arguments: Τυχόν προσαρμοσμένα ορίσματα γραμμής εντολών, που θέλετε να μεταβιβαστούν στο εξωτερικό πρόγραμμα αναπαραγωγής.
-    Ignore Default Arguments: Μην στέλνετε προεπιλεγμένα ορίσματα στην εξωτερική συσκευή αναπαραγωγής εκτός από τη διεύθυνση URL του βίντεο (π.χ. ρυθμός αναπαραγωγής, διεύθυνση URL λίστας αναπαραγωγής κ.λπ.). Τα προσαρμοσμένα ορίσματα θα εξακολουθήσουν να διαβιβάζονται.
-  Experimental Settings:
-    Replace HTTP Cache: Απενεργοποιεί το Electron's disk-based HTTP cache και ενεργοποιεί μια προσαρμοσμένη προσωρινή μνήμη εικόνων στη μνήμη. Θα οδηγήσει σε αυξημένη χρήση RAM.
-    Disable Hardware Acceleration: Απενεργοποιεί την επιτάχυνση μέσω υλικού της μονάδας επεξεργασίας γραφικών. Μπορεί να επιλύσει προβλήματα με τα γραφικά, αλλά πιθανότατα θα μειωθεί η απόδοση.
   Distraction Free Settings:
     Hide Channels: Εισαγάγετε ένα αναγνωριστικό καναλιού για να αποκρύψετε όλα τα βίντεο, τις λίστες αναπαραγωγής και το ίδιο το κανάλι, ώστε να μην εμφανίζονται στην αναζήτηση, τα ανερχόμενα, τα πιο δημοφιλή και προτεινόμενα. Το αναγνωριστικό καναλιού που καταχωρίσατε πρέπει να αντιστοιχεί πλήρως και να κάνει διάκριση πεζών-κεφαλαίων.
     Hide Subscriptions Live: Αυτή η ρύθμιση παρακάμπτεται από τη ρύθμιση "{appWideSetting}" σε όλη την εφαρμογή, στην ενότητα "{subsection}" του "{settingsSection}"
@@ -995,7 +885,6 @@ Channels:
   Empty: Η λίστα καναλιών σας είναι άδεια.
   Unsubscribe Prompt: Θέλετε σίγουρα να απεγγραφείτε από το "{channelName}"?
 New Window: Νέο Παράθυρο
-Screenshot Error: 'Λήψη στιγμιότυπου απέτυχε. {error}'
 Clipboard:
   Copy failed: Η αντιγραφή στο πρόχειρο απέτυχε
   Cannot access clipboard without a secure connection: Δεν είναι δυνατή η πρόσβαση στο πρόχειρο χωρίς ασφαλή σύνδεση
@@ -1004,7 +893,6 @@ Chapters:
   Key Moments: Στιγμές κλειδιά
 Ok: Εντάξει
 Preferences: Προτιμήσεις
-Screenshot Success: Αποθηκευμένο στιγμιότυπο
 Hashtag:
   Hashtag: Χαστάγκ
   This hashtag does not currently have any videos: Αυτό το hashtag δεν έχει προς το παρόν κανένα βίντεο
@@ -1067,7 +955,6 @@ KeyboardShortcutPrompt:
   Theatre Mode: Εναλλαγή λειτουργίας θεάτρου
   Show Keyboard Shortcuts: Εμφάνιση συντομεύσεων πληκτρολογίου
   Focus Secondary Search: Επικεντρωθείτε στη δευτερεύουσα γραμμή αναζήτησης (αν υπάρχει)
-  Take Screenshot: Τράβηξε στιγμιότυπο οθόνης
   Stats: Εμφάνιση στατιστικών βίντεο
   Picture in Picture: Εναλλαγή της λειτουργίας Εικόνα-σε-Εικόνα
   Increase Video Speed: Αύξηση της ταχύτητας βίντεο βάσει του διαστήματος ρυθμού αναπαραγωγής βίντεο
@@ -1105,9 +992,6 @@ Tag already exists: Η ετικέτα «{tagName}» υπάρχει ήδη
 Moments Ago: στιγμές πριν
 checkmark: ✓
 Display Label: '{label}: {value}'
-Yes, Restart: Ναι, Επανεκκίνηση
 shortcutLabelSeparator: ｜
 Compact side navigation: Συμπαγής πλευρική πλοήγηση
 Expand side navigation: Επέκταση της πλευρικής πλοήγησης
-Screenshot Clipboard Success: Το στιγμιότυπο οθόνης αποθηκεύτηκε στο πρόχειρο
-Screenshot Clipboard Error: Η αντιγραφή του στιγμιότυπου οθόνης στο πρόχειρο απέτυχε

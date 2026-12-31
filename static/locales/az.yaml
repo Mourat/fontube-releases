@@ -98,11 +98,6 @@ Subscriptions:
   Posts:
     RSS Message: YouTube postlar üçün RSS axınları təqdim etmir. Postlara baxmaq üçün "{rssSetting}" seçimin qapadın və ya bu paneli gizlətmək üçün "{hideSetting}" seçimin aktivləşdirin.
 More: 'Daha çox'
-Trending:
-  Trending: 'Trenddədir'
-  Gaming: 'Oyun'
-  Trending Tabs: 'Trend Səhifələr'
-  Sports: İdman
 Playlists: 'Pleylistlər'
 User Playlists:
   Your Playlists: 'Pleylistləriniz'
@@ -203,7 +198,6 @@ History:
 Settings:
   # On Settings Page
   Settings: 'Tənzimləmələr'
-  The app needs to restart for changes to take effect. Restart and apply change?: 'Dəyişiklikləri işə salmaq üçün tətbiq yenidən başladılmalıdır. Yenidən başladılsın və dəyişiklik tətbiq edilsin?'
   General Settings:
     General Settings: 'Ümumi'
     Check for Updates: 'Yeniləmələri Yoxlayın'
@@ -223,7 +217,6 @@ Settings:
       End: 'Son'
       Hidden: Gizli
       Blur: Bulanıqlıq
-    Region for Trending: 'Trendlər Üçün Bölgə'
     #! List countries
     External Link Handling:
       External Link Handling: 'Xarici Keçid İdarə Olunması'
@@ -233,8 +226,6 @@ Settings:
     Auto Load Next Page:
       Label: Növbəti Səhifəni Avtomatik Yüklə
       Tooltip: Əlavə səhifələri və şərhləri avtomatik yüklə.
-    Open Deep Links In New Window: FreeTube-a Ötürülən URL-ləri Yeni Pəncərədə Aç
-    Minimize to system tray: Sistem sahəsinə qədər kiçilt
   Theme Settings:
     Main Color Theme:
       Pink: Çəhrayı
@@ -323,7 +314,6 @@ Settings:
       Everforest Light Aqua: Everforest Açıq Firuzəyi
       Everforest Light Blue: Everforest Açıq Mavi
       Everforest Light Purple: Everforest Açıq Bənövşəyi
-    UI Scale: İnterfeys Miqyası
     Base Theme:
       Pastel Pink: Pastel Çəhrayısı
       Black: Qara
@@ -349,51 +339,18 @@ Settings:
       Everforest Light Low: Everforest İşıqlı Zəif
       Valyrian: Valirian
     Match Top Bar with Main Color: Üst Cərgəni Əsas Rənglə Uyğunlaşdır
-    Disable Smooth Scrolling: Səlis Sürüşdürməni Qapat
-    Hide Side Bar Labels: Kənar Cərgə Etiketlərini Gizlət
     Theme Settings: Kolorit
     Hide FreeTube Header Logo: FreeTube Başlıq Simvolunu Gizlət
     Secondary Color Theme: İkinci Dərəcəli Rəng Koloriti
   Player Settings:
-    Screenshot:
-      Enable: Ekran Görüntüsünü Aktivləşdir
-      Mode: Ekran Görüntüsü Rejimi
-      Modes:
-        Ask Path: Saxlanılacağı Qovluğu Soruş
-        Save To Folder: Qovluqda Saxla
-        Clipboard: Buferə Köçür
-      Format Label: Ekran Görüntüsü Formatı
-      Quality Label: Ekran Görüntüsü Keyfiyyəti
-      Folder Label: Ekran Görüntüsü Qovluğu
-      Folder Button: Qovluq Seç
-      File Name Label: Fayl Adı Şablonu
-      File Name Tooltip: Aşağıdakı dəyişənləri istifadə edə bilərsiniz. %Y İl 4 rəqəm. %M Ay 2 rəqəm. %D Gün 2 rəqəm. %H Saat 2 rəqəm. %N Dəqiqə 2 rəqəm. %S Saniyə 2 rəqəm. %T Millisaniyə 3 rəqəm. %s Video Saniyə. %t Video Millisaniyə 3 rəqəm. %i Video ID.
-      Error:
-        Forbidden Characters: Qadağan Olunmuş Simvollar
-        Empty File Name: Boş Fayl Adı
     Player Settings: Oynadıcı
     Play Next Video: Tövsiyə Olunan Videoları Avtomatik Oynat
     Autoplay Playlists: Pleylist Videolarını Avtomatik Oynat
     Autoplay Videos: Videoları Avtomatik Başlat
     Turn on Subtitles by Default: Titrləri Standart Olaraq Aktivləşdir
-    Default Viewing Mode:
-      Theater: Teatr
-      Default Viewing Mode: İlkin Baxış Rejimi
-      Full Screen: Tam Ekran
-      Picture in Picture: Şəkil içində Şəkil
-      External Player: Xarici Oynadıcı ({externalPlayerName})
-      Full Window (Always On): Tam Pəncərə (Həmişə Aktiv)
-      Full Screen (Always On): Tam Ekran (Həmişə Aktiv)
-      Tooltip: Əksər ilkin baxış rejimləri yalnız hər baxış sessiyasının əvvəlində tətbiq edilir. Sessiya ərzində edilən dəyişikliklər o bitənədək saxlanılır. Həmişə aktiv baxış rejimləri isə əvvəlki videoda baxış rejimi dəyişdirilsə belə, hər yeni videoya keçdiyinizdə tətbiq olunur.
-    Scroll Volume Over Video Player: Səs Səviyyəsini Video Oynadıcı Üzərindən Sürüşdür
-    Scroll Playback Rate Over Video Player: Video Oynadıcı Üzərindən Oynatma Sürətini Sürüşdür
-    Skip by Scrolling Over Video Player: Video Oynadıcı Üzərində Sürüşdürərək Ötür
-    Display Play Button In Video Player: Video Oynadıcıda Oynatma Düyməsini Göstər
     Enter Fullscreen on Display Rotate: Ekran Çevriləndə Tam Ekrana Keç
     Next Video Interval: Avtomatik Oynatma Gerisayım Taymeri
     Autoplay Interruption Timer: Avtomatik Oynatma Fasiləsi Taymeri
-    Fast-Forward / Rewind Interval: Sürətli İrəli / Geri Çevirmə İntervalı
-    Default Volume: İlkin Səs Səviyyəsi
     Default Playback Rate: İlkin Oynatma Sürəti
     Max Video Playback Rate: Ən Yüksək Video Oynatma Sürəti
     Video Playback Rate Interval: Video Oynatma Sürəti Aralığı
@@ -433,18 +390,7 @@ Settings:
       Disabled Message: Bəzi kanallar ID vasitəsilə istisna edildi və emal olunmadı. Həmin ID-lər yenilənərkən xüsusiyyət bloklanır
       Excluded Channels: İstisna Olunmuş Kanallar
       Tooltip: SponsorBlock-u qapatmaq üçün kanal ID-si daxil edin. Bu kanaldakı videolarda sponsor bölümləri ötürülməyəcək. Daxil edilən kanal ID-si tam uyğunlaşmalıdır və böyük-kiçik hərflərə həssasdır.
-  Sort Settings Sections (A-Z): Tənzimləmələr Bölmələrin Çeşidlə (A-Z)
   Return to Settings Menu: Tənzimləmələr Menyusuna Qayıt
-  External Player Settings:
-    External Player Settings: Xarici Oynadıcı
-    External Player: Xarici Oynadıcı
-    Ignore Unsupported Action Warnings: Dəstəklənməyən Fəaliyyət Xəbərdarlıqlarına Məhəl Qoyma
-    Ignore Default Arguments: İlkin Arqumentlərə Məhəl Qoyma
-    Custom External Player Executable: Fərdi Xarici Oynadıcı İcra Olunan Faylı
-    Custom External Player Arguments: Fərdi Xarici Oynadıcı Arqumentləri
-    Players:
-      None:
-        Name: Heç biri
   Privacy Settings:
     Privacy Settings: Məxfilik
     Remember History: Baxış Tarixçəsini Xatırla
@@ -478,7 +424,6 @@ Settings:
   Distraction Free Settings:
     Distraction Free Settings: Diqqəti Yayındırmama
     Sections:
-      Side Bar: Yan Cizgi
       Subscriptions Page: Abunəliklər Səhifəsi
       Channel Page: Kanal Səhifəsi
       Watch Page: Baxış Səhifəsi
@@ -488,10 +433,8 @@ Settings:
     Hide Channel Subscribers: Kanal Abunəçilərini Gizlət
     Hide Comment Likes: Şərh Bəyənmələrini Gizlət
     Hide Recommended Videos: Tövsiyə Olunan Videoları Gizlət
-    Hide Trending Videos: Trend Videoları Gizlət
     Hide Playlists: Pleylistləri Gizlət
     Hide Live Chat: Canlı Söhbəti Gizlət
-    Hide Active Subscriptions: Aktiv Abunəlikləri Gizlət
     Hide Video Description: Video Açıqlamasını Gizlət
     Hide Comments: Şərhləri Gizlət
     Hide Profile Pictures in Comments: Şərhlərdəki Profil Şəkillərini Gizlət
@@ -568,28 +511,9 @@ Settings:
     Unable to write file: Faylı yazmaq olmur
     Unknown data key: Naməlum məlumat açarı
     Setting object has insufficient data, skipping item: Tənzimləmə obyekti çatışmayan məlumat ehtiva edir, element ötürülür
-    Unknown setting key: 'Naməlum tənzimləmə açarı: {key}'
-    Non-transferable setting key: 'Köçürülə bilməyən tənzimləmə açarı: {key}'
     How do I import my subscriptions?: Abunəliklərimi necə idxal edə bilərəm?
     Manage Subscriptions: Abunəlikləri İdarə Et
     Playlists have been successfully imported: 1/{total} pleylist uğurla idxal edildi | {count}/{total} pleylist uğurla idxal edildi
-  Proxy Settings:
-    Proxy Settings: Proksi
-    Proxy Warning: FreeTube tərkibində daxili proksi yoxdur, lakin cihazınızda icra olunan Tor və ya bəzi VPN-lərin təqdim etdiyi SOCKS5 kimi xarici proksiyə qoşula bilir. Aktivdirsə, proksi/Tor tənzimləmələrinin doğruluğunu yoxlayın, əks halda FreeTube hər hansı məlumat əldə edə bilməyəcək.
-    Enable Tor / Proxy: Tor / Proksi-ni Aktivləşdir
-    Proxy Protocol: Proksi Protokolu
-    Proxy Host: Proksi Host
-    Proxy Port Number: Proksi Port Nömrəsi
-    Proxy Username: Proksi İstifadəçi Adı
-    Proxy Password: Proksi Parolu
-    Clicking on Test Proxy will send a request to: Proksini yoxla düyməsini kliklədikdə sorğu bu ünvana göndəriləcək
-    Test Proxy: Proksini Yoxla
-    Your Info: Məlumatınız
-    Ip: IP
-    Country: Ölkə
-    Region: Bölgə
-    City: Şəhər
-    Error getting network information. Is your proxy configured properly?: Şəbəkə məlumatı alınarkən xəta oldu. Proksiniz düzgün tənzimlənibmi?
   Parental Control Settings:
     Parental Control Settings: Valideyn Nəzarəti
     Hide Unsubscribe Button: Abunə Olmayın Düyməsini Gizlət
@@ -597,11 +521,6 @@ Settings:
     Show Family Friendly Only: Yalnız Ailəvi Məzmunu Göstər
     Hide Search Bar: Axtarış Cizgisini Gizlət
     Disable Channel Links: Kanal Linklərini Qapat
-  Experimental Settings:
-    Experimental Settings: Təcrübi
-    Warning: Bu tənzimləmələr sınaq məqsədlidir, aktiv edildikdə çökmələrə yol aça bilər. Ehtiyat nüsxə çıxarmağınız şiddətlə tövsiyə edilir. Riski öz üzərinizə alaraq istifadə edin!
-    Replace HTTP Cache: HTTP Keşini Əvəzlə
-    Disable Hardware Acceleration: Cihaz Sürətləndirməsini Qapat
   Password Dialog:
     Password: Parol
     Enter Password To Unlock: Tənzimləmələrin kilidini açmaq üçün parolu daxil et
@@ -679,20 +598,6 @@ Channel:
     Shows: Verilişlər
     This channel does not currently have any shows: Bu kanalın hazırda heç bir verilişi yoxdur
 Video:
-  External Player:
-    OpenInTemplate: '{externalPlayer}-də Aç'
-    video: video
-    playlist: pleylist
-    OpeningTemplate: '{externalPlayer}-də {videoOrPlaylist} Açılır...'
-    UnsupportedActionTemplate: '{externalPlayer} dəstəkləmir: {action}'
-    Unsupported Actions:
-      starting video at offset: Video göstərilən vaxtdan başladılır
-      setting a playback rate: oynatma sürətinin təyin edilməsi
-      opening playlists: pleylistləri açır
-      opening specific video in a playlist (falling back to opening the video): pleylistdəki müəyyən videonu açır (videonu açmağa qayıdır)
-      reversing playlists: pleylistləri tərs çevirir
-      shuffling playlists: pleylistləri qarışdırır
-      looping playlists: pleylistləri təkrarlayır
   IP block: YouTube IP ünvanınızı video izləməkdən bloklayıb və ya bu video YouTube-un daxil olmamış istifadəçilər üçün məhdudlaşdırdığı yeniyetmələrin yer aldığı məzmun ehtiva edə bilər. Əgər bu IP blokudursa, başqa VPN və ya proksiyə keçməyə cəhd edin.
   MembersOnly: Şəxsi üzvlük videoları Google ilə daxil olmağı və kanal sahibinə üzvlük ödənişi tələb etdiyi üçün FreeTube vasitəsilə izlənilə bilməz.
   AgeRestricted: Yaş məhdudiyyəti olan videolar Google ilə daxil olmağı və yaşı təsdiqlənmiş YouTube hesabın istifadə etməyi tələb etdiyi üçün FreeTube vasitəsilə izlənilə bilməz.
@@ -765,7 +670,6 @@ Video:
     Exit Theatre Mode: Teatr Rejimindən Çıx
     Full Window: Tam Pəncərə
     Exit Full Window: Tam Pəncərədən Çıx
-    Take Screenshot: Ekran Görüntüsünü Çək
     Show Stats: Statistikaları Göstər
     Hide Stats: Statistikaları Gizlət
     Stats:
@@ -800,22 +704,11 @@ Video:
 Tooltips:
   General Settings:
     Thumbnail Preference: FreeTube üzrə bütün miniatürlər standart miniatür əvəzinə videodan bir kadrla əvəz olunacaq, bulanıqlaşdırılacaq və ya gizlədiləcək.
-    Region for Trending: Trendlər bölgəsi baxmaq istədiyiniz trend videoların hansı ölkəyə aid olacağını seçməyə sizə imkan verir.
     External Link Handling: |
       FreeTube-da açıla bilməyən linkə kliklədikdə standart davranışı seçin.
       İlkin olaraq, FreeTube kliklədiyiniz linki standart brauzerinizdə açacaq.
-    Open Deep Links In New Window: Brauzer yönləndirmə əlavələri və ya əmr xətti arqumentləri ilə FreeTube-a ötürülən URL-lər yeni pəncərədə açılır.
   Player Settings:
     Default Media Format: Video oynadılarkən istifadə olunan formatları təyin et. DASH formatları daha yüksək keyfiyyətdə oynadıla bilir. Köhnə formatlar maksimum 360p ilə məhdudlaşır, lakin daha az şəbəkə trafiki istifadə edir. Səs formatları isə yalnız səsdən ibarət yayımlardır.
-    Scroll Playback Rate Over Video Player: Kursor videonun üzərindəykən, oynatma sürətini tənzimləmək üçün Control düyməsini (Mac-də Command düyməsini) basıb saxlayın və siçan çarxını irəli və ya geriyə sürüşdürün. İlkin oynatma sürətinə (tənzimləmələrdə dəyişdirilməyibsə, 1x) cəld qayıtmaq üçün Control düyməsini (Mac-də Command düyməsini) basıb saxlayın və siçanın sol düyməsini klikləyin.
-    Skip by Scrolling Over Video Player: MPV üslubundakı kimi, videoda ötürmək üçün siçan çarxın istifadə et.
-  External Player Settings:
-    External Player: 'Xarici oynadıcı seçildikdə, videonu (dəstəklənirsə, pleylisti) xarici oynadıcıda açmaq üçün miniatür üzərində nişan göstəriləcək. Xəbərdarlıq: Invidious tənzimləmələri xarici oynadıcılara şamil olunmur.'
-    Custom External Player Executable: İlkin olaraq FreeTube seçilmiş xarici oynadıcının PATH mühit dəyişəni vasitəsilə tapıla biləcəyini fərz edir. Ehtiyac olarsa, burada fərdi yol təyin edilə bilər.
-    Ignore Warnings: Cari xarici oynadıcı mövcud fəaliyyəti (məsələn, pleylisti tərsinə çevirmək və s.) dəstəkləmədikdə xəbərdarlıqları gizlət.
-    Ignore Default Arguments: Video URL-indən başqa xarici oynadıcıya heç bir standart arqument (məsələn, oynatma sürəti, pleylist URL-si və s.) göndərməyin. Fərdi arqumentlər yenə də ötürüləcək.
-    Custom External Player Arguments: Xarici oynadıcıya ötürülməsini istədiyiniz istənilən fərdi əmr xətti arqumentləri.
-    DefaultCustomArgumentsTemplate: "(İlkin: '{defaultCustomArguments}')"
   Distraction Free Settings:
     Hide Channels: Kanalın bütün videolarını, pleylistlərini və kanalın özünü axtarış, trendlər, ən məşhur və tövsiyə olunan bölmələrdə gizlətmək üçün kanal ID-sini daxil edin. Daxil edilən kanal ID-si tam uyğun olmalı və böyük-kiçik hərflərə həssas olmalıdır.
     Hide Subscriptions Live: Bu tənzimləmə "{settingsSection}" bölməsinin "{subsection}" alt bölməsindəki tətbiqmiqyaslı "{appWideSetting}" tənzimləməsi tərəfindən əvəzlənir
@@ -824,9 +717,6 @@ Tooltips:
   Subscription Settings:
     Fetch Feeds from RSS: Aktiv edildikdə, FreeTube abunəlik lentinizi əldə etmək üçün standart üsul əvəzinə RSS istifadə edəcək. RSS daha sürətlidir və IP bloklanmasının qarşısını alır, lakin video müddəti, canlı yayım statusu və ya postlar kimi müəyyən məlumatları təmin etmir
     Fetch Automatically: Aktiv edildikdə, FreeTube başlanğıcda və yeni pəncərə açıldıqda abunəlik lentinizi avtomatik əldə edəcək.
-  Experimental Settings:
-    Replace HTTP Cache: Electron-un disklə işləyən HTTP keşini qapadır və fərdi yaddaş içi təsvir keşini aktivləşdirir. RAM istifadəsinin artmasına səbəb olacaq.
-    Disable Hardware Acceleration: GPU aparat sürətləndirməsini qapadır. Qrafik problemləri düzəldə bilər, lakin çox güman ki, məhsuldarlığı aşağı salacaq.
   SponsorBlock Settings:
     UseDeArrowTitles: Video başlıqlarını DeArrow-dan istifadəçinin təqdim etdiyi başlıqlarla əvəzlə.
     UseDeArrowThumbnails: Video miniatürlərini DeArrow-dan olan miniatürlərlə əvəzlə.
@@ -871,7 +761,6 @@ Go to page: '{page} səhifəsinə keçin'
 Close Banner: Afişanı Bağla
 Display Label: '{label}: {value}'
 Yes, Delete: Bəli, Sil
-Yes, Restart: Bəli, Yenidən Başlat
 Cancel: Ləğv et
 checkmark: ✓
 Yes: Bəli
@@ -910,7 +799,6 @@ KeyboardShortcutPrompt:
   Increase Video Speed: Videonun Oynatma Sürəti Aralığına əsasən video sürətini artır
   Full Window: Tam pəncərəni aç/bağla
   Theatre Mode: Teatr rejimini aç/bağla
-  Take Screenshot: Ekran görüntüsünü çək
   Minimize Window: Pəncərəni kiçilt
   Close Window: Pəncərəni bağla
   Reset Zoom: Böyütmə səviyyəsini / UI miqyasını sıfırla
@@ -1093,10 +981,6 @@ Age Restricted:
   This channel is age restricted: Bu kanal yaş məhdudiyyətlidir
   This video is age restricted: Bu video yaş məhdudiyyətlidir
 External link opening has been disabled in the general settings: Xarici linkin açılması ümumi tənzimləmələrdə qapadılıb
-Screenshot Success: Ekran görüntüsü saxlanıldı
-Screenshot Clipboard Success: Ekran görüntüsünü buferə köçürdü
-Screenshot Error: Ekran görüntüsü alınmadı. {error}
-Screenshot Clipboard Error: Ekran görüntüsü buferə köçürülmədi
 Channel Hidden: '{channel} kanal filtrinə əlavə edildi'
 Channel Unhidden: '{channel} kanal filtrindən silindi'
 Trimmed input must be at least N characters long: Kəsilmiş giriş ən azı 1 simvol uzunluğunda olmalıdır | Kəsilmiş giriş ən azı {length} simvol uzunluğunda olmalıdır

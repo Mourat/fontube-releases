@@ -119,10 +119,6 @@ Channels:
   Count: '{number} kanāls(-i) atrasti.'
   Empty: 'Tavs kanālu saraksts pašreiz ir tukšs.'
   Unsubscribe Prompt: 'Vai esi drošs, ka vēlies atcelt abonementu no "{channelName}"?'
-Trending:
-  Trending: 'Pašlaik topā'
-  Gaming: 'Spēles'
-  Trending Tabs: 'Tendenču cilnes'
 Playlists: 'Atskaņošanas saraksti'
 User Playlists:
   Your Playlists: 'Tavi atskaņošanas saraksti'
@@ -210,7 +206,6 @@ History:
 Settings:
   # On Settings Page
   Settings: 'Iestatījumi'
-  The app needs to restart for changes to take effect. Restart and apply change?: ''
   General Settings:
     General Settings: 'Vispārīgie'
     Check for Updates: 'Pārbaudīt atjauninājumus'
@@ -230,7 +225,6 @@ Settings:
       End: 'Video beigu kadrs'
       Hidden: 'Paslēpts'
       Blur: Aizmiglo
-    Region for Trending: 'Tendenču apgabals'
     #! List countries
     External Link Handling:
       External Link Handling: 'Ārējo saišu vadība'
@@ -243,9 +237,6 @@ Settings:
   Theme Settings:
     Theme Settings: 'Izskata'
     Match Top Bar with Main Color: 'Saskaņo augšmalu ar galveno krāsu'
-    Disable Smooth Scrolling: 'Atspējot plūdeno ritināšanu'
-    UI Scale: 'Saskarnes izmērs'
-    Hide Side Bar Labels: 'Paslēpt sānu paneļa etiķetes'
     Hide FreeTube Header Logo: 'Paslēpt FreeTube galvenes logo'
     Base Theme:
       Base Theme: 'Pamata izskats'
@@ -306,14 +297,8 @@ Settings:
     Autoplay Videos: 'Automātiski atskaņot video'
     Autoplay Playlists: 'Automātiski atskaņot video no atskaņošanas saraksta'
     Enable Theatre Mode by Default: ''
-    Scroll Volume Over Video Player: ''
-    Scroll Playback Rate Over Video Player: 'Ritināt atskaņošanas ātrumu pāri video atskaņotājam'
-    Skip by Scrolling Over Video Player: 'Izlaist ritinot pāri video atskaņotājam'
-    Display Play Button In Video Player: 'Attēlot Atskaņošanas pogu video atskaņotājā'
     Enter Fullscreen on Display Rotate: 'Pagriežot ekrānu pārslēgt uz pilnekrānu'
     Next Video Interval: 'Automātiskās atskaņošanas atpakaļskaitīšanas intervāls'
-    Fast-Forward / Rewind Interval: ''
-    Default Volume: 'Noklusējuma skaļums'
     Default Playback Rate: 'Noklusējuma atskaņošanas ātrums'
     Max Video Playback Rate: 'Maksimālais video atskaņošanas ātrums'
     Video Playback Rate Interval: 'Video atskaņošanas ātruma intervāls'
@@ -333,29 +318,6 @@ Settings:
       1440p: '1440p (2.5K)'
       4k: '2160p (4K)'
       8k: '4320p (8K)'
-    Screenshot:
-      Enable: 'Iespējot ekrānšāviņu'
-      Format Label: 'Ekrānšāviņa formāti'
-      Quality Label: 'Ekrānšāviņa kvalitāte'
-      Modes:
-        Ask Path: 'Jautāt saglabāšanas mapi'
-      Folder Label: 'Ekrānšāviņa mape'
-      Folder Button: 'Izvēlēties mapi'
-      File Name Label: 'Nosaukuma šablons'
-      File Name Tooltip: ''
-      Error:
-        Forbidden Characters: 'Aizliegtās rakstzīmes'
-        Empty File Name: 'Tukšs datnes nosaukums'
-  External Player Settings:
-    External Player Settings: 'Ārējā atskaņotāja'
-    External Player: 'Ārējais atskaņotājs'
-    Ignore Unsupported Action Warnings: 'Ignorēt neatbalstītas darbības brīdinājumus'
-    Custom External Player Executable: 'Pielāgota ārējā atskaņotāja izpilddatne'
-    Custom External Player Arguments: 'Pielāgoti ārējā atskaņotāja mainīgie'
-    Players:
-      None:
-        Name: 'Nekas'
-    Ignore Default Arguments: Ignorēt noklusējuma argumentus
   Privacy Settings:
     Privacy Settings: 'Privātuma'
     Remember History: 'Saglabāt skatīšanās vēsturi'
@@ -385,7 +347,6 @@ Settings:
   Distraction Free Settings:
     Distraction Free Settings: 'Beztraucēšanas'
     Sections:
-      Side Bar: 'Sānu panelis'
       Subscriptions Page: 'Abonementu lapa'
       Channel Page: 'Kanāla lapa'
       Watch Page: 'Skatīšanās lapa'
@@ -395,10 +356,8 @@ Settings:
     Hide Channel Subscribers: 'Paslēpt kanāla abonentus'
     Hide Comment Likes: 'Paslēpt komentāru vērtējumus'
     Hide Recommended Videos: 'Paslēpt ieteiktos video'
-    Hide Trending Videos: 'Paslēpt tendenču video'
     Hide Playlists: 'Paslēpt sarakstus'
     Hide Live Chat: 'Paslēpt dzīvo čatu'
-    Hide Active Subscriptions: 'Paslēp aktīvos abonementus'
     Hide Video Description: 'Paslēpt video aprakstu'
     Hide Comments: 'Paslēpt komentārus'
     Hide Profile Pictures in Comments: 'Paslēpt profila attēlus komentāros'
@@ -454,22 +413,6 @@ Settings:
     How do I import my subscriptions?: ''
     Manage Subscriptions: 'Pārvaldīt abonementus'
     Search history: Meklēšanas vēsture
-  Proxy Settings:
-    Proxy Settings: 'Starpniekservera'
-    Enable Tor / Proxy: 'Iespējot Tor / starpniekserveri'
-    Proxy Protocol: 'Starpniekservera protokols'
-    Proxy Host: 'Starpniekservera saimnieks'
-    Proxy Port Number: 'Starpniekservera porta numurs'
-    Clicking on Test Proxy will send a request to: 'Nospiežot "Pārbaudīt starpniekserveri" tiks nosūtīts pieprasījums uz'
-    Test Proxy: 'Pārbaudīt starpniekserveri'
-    Your Info: 'Tavs info'
-    Ip: 'IP'
-    Country: 'Valsts'
-    Region: 'Apgabals'
-    City: 'Pilsēta'
-    Error getting network information. Is your proxy configured properly?: 'Kļūda saņemot tīkla informāciju. Vai jūsu starpniekserveris ir uzstādīts pareizi?'
-    Proxy Username: Starpniekservera lietotājvārds
-    Proxy Password: Starpniekservera parole
   SponsorBlock Settings:
     SponsorBlock Settings: "SponsorBlock\uFEFF"
     Enable SponsorBlock: 'Iespējot SponsorBlock'
@@ -489,10 +432,6 @@ Settings:
     Hide Unsubscribe Button: 'Paslēpt Atabonēt pogu'
     Show Family Friendly Only: 'Rādīt tikai ģimenei draudzīgi'
     Hide Search Bar: 'Paslēp meklēšanas joslu'
-  Experimental Settings:
-    Experimental Settings: 'Izmēģinājuma'
-    Warning: ''
-    Replace HTTP Cache: 'Aizvietot HTTP kešatmiņu'
   Password Dialog:
     Password: 'Parole'
     Enter Password To Unlock: 'Ievadi paroli, lai atslēgtu iestatījumus'
@@ -502,7 +441,6 @@ Settings:
     Set Password: 'Uzstādi paroli'
     Remove Password: 'Noņem paroli'
   Return to Settings Menu: Atgriezies iestatījumu izvēlnē
-  Sort Settings Sections (A-Z): Kārto iestatījumu sadaļas (A-Z)
 About:
   #On About page
   About: 'Par'
@@ -666,20 +604,6 @@ Video:
     music offtopic: ''
     recap: ''
     filler: ''
-  External Player:
-    OpenInTemplate: ''
-    video: 'video'
-    playlist: 'atskaņošanas saraksts'
-    OpeningTemplate: ''
-    UnsupportedActionTemplate: ''
-    Unsupported Actions:
-      starting video at offset: ''
-      setting a playback rate: ''
-      opening playlists: ''
-      opening specific video in a playlist (falling back to opening the video): ''
-      reversing playlists: ''
-      shuffling playlists: ''
-      looping playlists: ''
 #& Playlists
   Player:
     Stats:
@@ -767,26 +691,15 @@ Up Next: ''
 Tooltips:
   General Settings:
     Thumbnail Preference: ''
-    Region for Trending: ''
     External Link Handling: |
   Player Settings:
     Default Media Format: ''
-    Scroll Playback Rate Over Video Player: ''
-    Skip by Scrolling Over Video Player: ''
-  External Player Settings:
-    External Player: ''
-    Custom External Player Executable: ''
-    Ignore Warnings: ''
-    Custom External Player Arguments: ''
-    DefaultCustomArgumentsTemplate: ""
   Distraction Free Settings:
     Hide Channels: ''
     Hide Subscriptions Live: ''
   Subscription Settings:
     Fetch Feeds from RSS: ''
     Fetch Automatically: ''
-  Experimental Settings:
-    Replace HTTP Cache: ''
   SponsorBlock Settings:
     UseDeArrowTitles: ''
 
@@ -806,9 +719,6 @@ Canceled next video autoplay: ''
 
 'The playlist has ended. Enable loop to continue playing': ''
 External link opening has been disabled in the general settings: ''
-Screenshot Success: ''
-Screenshot Error: ''
-
 Hashtag:
   Hashtag: 'Mirkļbirka, tēmturis'
   This hashtag does not currently have any videos: ''
@@ -850,7 +760,6 @@ KeyboardShortcutPrompt:
   Navigate to History: Doties uz vēstures lapu
   Captions: Ieslēgt/izslēgt subtitrus
   Stats: Rādīt video statistiku
-  Take Screenshot: Uzņemt ekrānuzņēmumu
   Minimize Window: Minimizēt logu
   Close Window: Aizvērt logu
   Home: Pozicionēt uz video sākumu
@@ -873,7 +782,6 @@ Display Label: '{label}: {value}'
 Description:
   Expand Description: …rādīt visu
 Yes, Delete: Jā, dzēst
-Yes, Restart: Jā, palaist pa jaunu
 Yes, Open Link: Jā, atvērt saiti
 Expand side navigation: Izvērst sānjoslu
 Compact side navigation: Sakļaut sānjoslu

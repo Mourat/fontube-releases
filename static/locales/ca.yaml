@@ -81,10 +81,6 @@ Subscriptions:
   Load More Videos: Carregar més vídeos
   This profile has a large number of subscriptions. Forcing RSS to avoid rate limiting: Aquest perfil té un gran nombre de subscripcions. Forçant RSS per evitar la limitació fixada
   Error Channels: Canals amb errors
-Trending:
-  Trending: 'Tendències'
-  Gaming: Jocs
-  Trending Tabs: Pestanyes de tendència
 Playlists: 'Llistes de reproducció'
 User Playlists:
   Your Playlists: 'Les teves llistes de reproducció'
@@ -116,8 +112,6 @@ Settings:
       Beginning: 'Inici'
       Middle: 'Mig'
       End: 'Final'
-    Region for Trending: 'Regió per a les tendències'
-        #! List countries
     System Default: Per defecte del sistema
     External Link Handling:
       Open Link: Obre l'enllaç
@@ -161,9 +155,6 @@ Settings:
       Dracula Yellow: 'Dràcula Groc'
     Secondary Color Theme: 'Tema de color secundari'
         #* Main Color Theme
-    UI Scale: Escala de la interfície gràfica
-    Disable Smooth Scrolling: Desactiva el desplaçament suau
-    Hide Side Bar Labels: Oculta les etiquetes de la barra lateral
   Player Settings:
     Player Settings: 'Configuració del reproductor'
     Play Next Video: 'Reprodueix el vídeo següent'
@@ -171,7 +162,6 @@ Settings:
     Autoplay Videos: 'Reprodueix automàticament els vídeos'
     Autoplay Playlists: 'Reprodueix automàticament les llistes de reproducció'
     Enable Theatre Mode by Default: 'Activa el mode teatre per defecte'
-    Default Volume: 'Volum per defecte'
     Default Playback Rate: 'Velocitat de reproducció predeterminada'
     Default Media Format:
       Dash Formats: 'Formats DASH'
@@ -189,11 +179,7 @@ Settings:
       1440p: '1440p'
       4k: '4k'
       8k: '8k'
-    Scroll Volume Over Video Player: Canvia el volum amb la roda del ratolí sobre el vídeo
-    Display Play Button In Video Player: Mostra el botó de reproducció al reproductor de vídeo
     Next Video Interval: Interval de vídeo següent
-    Scroll Playback Rate Over Video Player: Canvia la velocitat de reproducció amb la roda del ratolí sobre el vídeo
-    Fast-Forward / Rewind Interval: Interval d'Avançament / Retrocés Ràpid
     Max Video Playback Rate: Velocitat màxima de reproducció de vídeo
     Video Playback Rate Interval: Interval de velocitat de reproducció de vídeo
   Privacy Settings:
@@ -239,27 +225,6 @@ Settings:
     Import Playlists: Importa llistes de reproducció
     All playlists has been successfully exported: Totes les llistes de reproducció s'han exportat amb èxit
     Export Playlists: Exporta llistes de reproducció
-  The app needs to restart for changes to take effect. Restart and apply change?: Cal reiniciar l'aplicació perquè els canvis tinguin efecte. Vols reiniciar i aplicar els canvis?
-  External Player Settings:
-    External Player Settings: Configuració del reproductor extern
-    External Player: Reproductor extern
-    Ignore Unsupported Action Warnings: Ignora els advertiments d'acció no compatible
-    Custom External Player Executable: Executable de reproductor extern personalitzat
-    Custom External Player Arguments: Arguments personalitzats del reproductor extern
-  Proxy Settings:
-    Proxy Settings: Configuració del servidor intermediari
-    Clicking on Test Proxy will send a request to: En fer clic a "Prova el servidor intermediari" s'enviarà una sol·licitud a
-    Ip: IP
-    Country: País
-    Error getting network information. Is your proxy configured properly?: Error en obtenir informació de la xarxa. El servidor intermediari està ben configurat?
-    Region: Regió
-    City: Ciutat
-    Proxy Port Number: Port del servidor intermediari
-    Test Proxy: Prova el servidor intermediari
-    Enable Tor / Proxy: Activa Tor / Servidor intermediari
-    Proxy Host: Amfitrió del servidor intermediari
-    Your Info: La teva informació
-    Proxy Protocol: Protocol del servidor intermediari
   SponsorBlock Settings:
     Enable SponsorBlock: Activa l'SponsorBlock
     'SponsorBlock API Url (Default is https://sponsor.ajay.app)': URL de l'API de SponsorBlock (per defecte és https://sponsor.ajay.app)
@@ -267,10 +232,8 @@ Settings:
     Notify when sponsor segment is skipped: Notificar quan se salta un segment esponsoritzat
   Distraction Free Settings:
     Hide Recommended Videos: Amaga els vídeos recomanats
-    Hide Trending Videos: Amaga els vídeos en tendència
     Hide Playlists: Amaga les llistes de reproducció
     Hide Live Chat: Amaga el xat en viu
-    Hide Active Subscriptions: Amaga les subscripcions actives
     Hide Video Views: Amaga les visualitzacions del vídeo
     Hide Video Likes And Dislikes: Amaga els "M'agrada" i els "No m'agrada" del vídeo
     Hide Channel Subscribers: Amaga les subscripcions del canal
@@ -391,15 +354,6 @@ Video:
     intro: introducció
     outro: conclusió
     self-promotion: autopromoció
-  External Player:
-    Unsupported Actions:
-      starting video at offset: començant el vídeo al punt donat
-      setting a playback rate: establint una velocitat de reproducció
-    OpenInTemplate: Obri a {externalPlayer}
-    OpeningTemplate: Obrint {videoOrPlaylist} a {externalPlayer}…
-    video: vídeo
-    playlist: llista de reproducció
-    UnsupportedActionTemplate: '{externalPlayer} no suporta: {action}'
   Save Video: Desa el Vídeo
   Video has been saved: El vídeo s'ha desat
   Video has been removed from your saved list: S'ha suprimit el vídeo de la llista desada

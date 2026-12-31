@@ -63,16 +63,6 @@
           {{ channelName }}
         </bdi>
       </div>
-      <FtIconButton
-        v-if="externalPlayer !== '' && !isUserPlaylist"
-        :title="t('Video.External Player.OpenInTemplate', { externalPlayer })"
-        :icon="['fas', 'external-link-alt']"
-        class="externalPlayerButton"
-        theme="base-no-default"
-        :size="16"
-        :use-shadow="false"
-        @click="handleExternalPlayer"
-      />
       <span
         v-if="isUserPlaylist"
         class="playlistIcons"
@@ -248,20 +238,7 @@ async function enableQuickBookmarkForThisPlaylist() {
   }
 }
 
-/** @type {import('vue').ComputedRef<string>} */
-const externalPlayer = computed(() => store.getters.getExternalPlayer)
-
-/** @type {import('vue').ComputedRef<number>} */
-const defaultPlayback = computed(() => store.getters.getDefaultPlayback)
-
 const enableChannelLinks = computed(() => !store.getters.getDisableChannelLinks)
-
-function handleExternalPlayer() {
-  window.ftElectron.openInExternalPlayer({
-    playlistId: playlistId,
-    playbackRate: defaultPlayback.value,
-  })
-}
 </script>
 
 <style scoped lang="scss" src="./FtListPlaylist.scss" />

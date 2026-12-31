@@ -19,23 +19,9 @@
           :compact="true"
           @change="updateEnableSearchSuggestions"
         />
-        <FtToggleSwitch
-          :label="t('Settings.General Settings.Open Deep Links In New Window')"
-          :default-value="openDeepLinksInNewWindow"
-          :compact="true"
-          :tooltip="t('Tooltips.General Settings.Open Deep Links In New Window')"
-          @change="updateOpenDeepLinksInNewWindow"
-        />
-        <FtToggleSwitch
-          v-if="!IS_MAC && !isLinuxWayland"
-          :label="t('Settings.General Settings.Minimize to system tray')"
-          :default-value="hideToTrayOnMinimize"
-          :compact="true"
-          @change="updateHideToTrayOnMinimize"
-        />
       </div>
     </div>
-    <FtFlexBox v-if="isAndroid">
+    <FtFlexBox>
       <FtButton
         :label="t('App.Open YouTube links here')"
         @click="openLinkSettings"
@@ -77,16 +63,6 @@
         @change="updateCurrentLocale"
       />
       <FtSelect
-        v-if="regionDataLoaded"
-        :placeholder="t('Settings.General Settings.Region for Trending')"
-        :value="region"
-        :select-names="regionNames"
-        :select-values="regionValues"
-        :icon="['fas', 'globe']"
-        :tooltip="t('Tooltips.General Settings.Region for Trending')"
-        @change="updateRegion"
-      />
-      <FtSelect
         :placeholder="t('Settings.General Settings.External Link Handling.External Link Handling')"
         :value="externalLinkHandling"
         :select-names="externalLinkHandlingNames"
@@ -100,34 +76,25 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
 import FtSettingsSection from '../FtSettingsSection/FtSettingsSection.vue'
 import FtSelect from '../FtSelect/FtSelect.vue'
 import FtToggleSwitch from '../FtToggleSwitch/FtToggleSwitch.vue'
+import FtFlexBox from '../ft-flex-box/ft-flex-box.vue'
+import FtButton from '../FtButton/FtButton.vue'
 
 import store from '../../store/index'
 
 import allLocales from '../../../../static/locales/activeLocales.json'
 import { translateWindowTitle } from '../../helpers/strings'
 
-const IS_MAC = process.platform === 'darwin'
-const isAndroid = process.env.IS_ANDROID
 const openLinkSettings = () => require('../../../android/bridge').send('linkSettings')
 
 const { t } = useI18n()
 const router = useRouter()
-
-// The 'minimize' event doesn't fire on wayland
-// https://github.com/electron/electron/issues/51766
-const isLinuxWayland = ref(false)
-if (process.platform === 'linux') {
-  onMounted(async () => {
-    isLinuxWayland.value = await window.ftElectron.isWaylandPlatform()
-  })
-}
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const generalAutoLoadMorePaginatedItemsEnabled = computed(() => {
@@ -142,16 +109,6 @@ function updateGeneralAutoLoadMorePaginatedItemsEnabled(value) {
 }
 
 /** @type {import('vue').ComputedRef<boolean>} */
-const hideToTrayOnMinimize = computed(() => store.getters.getHideToTrayOnMinimize)
-
-/**
- * @param {boolean} value
- */
-function updateHideToTrayOnMinimize(value) {
-  store.dispatch('updateHideToTrayOnMinimize', value)
-}
-
-/** @type {import('vue').ComputedRef<boolean>} */
 const enableSearchSuggestions = computed(() => store.getters.getEnableSearchSuggestions)
 
 /**
@@ -162,20 +119,7 @@ function updateEnableSearchSuggestions(value) {
 }
 
 /** @type {import('vue').ComputedRef<boolean>} */
-const openDeepLinksInNewWindow = computed(() => store.getters.getOpenDeepLinksInNewWindow)
-
-/**
- * @param {boolean} value
- */
-function updateOpenDeepLinksInNewWindow(value) {
-  store.dispatch('updateOpenDeepLinksInNewWindow', value)
-}
-
-/** @type {import('vue').ComputedRef<boolean>} */
 const hidePlaylists = computed(() => store.getters.getHidePlaylists)
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const hideTrendingVideos = computed(() => store.getters.getHideTrendingVideos)
 
 const INCLUDED_DEFAULT_PAGE_NAMES = [
   'home',
@@ -184,16 +128,11 @@ const INCLUDED_DEFAULT_PAGE_NAMES = [
   'userPlaylists',
   'history',
   'settings',
-  'about',
-  'trending'
+  'about'
 ]
 
 const defaultPages = computed(() => {
   let includedPageNames = INCLUDED_DEFAULT_PAGE_NAMES
-
-  if (hideTrendingVideos.value) {
-    includedPageNames = includedPageNames.filter((pageName) => pageName !== 'trending')
-  }
 
   if (hidePlaylists.value) {
     includedPageNames = includedPageNames.filter((pageName) => pageName !== 'userPlaylists')
@@ -209,11 +148,11 @@ const defaultPageValues = computed(() => {
   return defaultPages.value.map((route) => route.path.split('/')[1])
 })
 
-/** @type {import('vue').ComputedRef<'subscriptions' | 'subscribedChannels' | 'userPlaylists' | 'history' | 'settings' | 'about' | 'trending'>} */
+/** @type {import('vue').ComputedRef<'subscriptions' | 'subscribedChannels' | 'userPlaylists' | 'history' | 'settings' | 'about'>} */
 const landingPage = computed(() => store.getters.getLandingPage)
 
 /**
- * @param {'subscriptions' | 'subscribedChannels' | 'userPlaylists' | 'history' | 'settings' | 'about' | 'trending'} value
+ * @param {'subscriptions' | 'subscribedChannels' | 'userPlaylists' | 'history' | 'settings' | 'about'} value
  */
 function updateLandingPage(value) {
   store.dispatch('updateLandingPage', value)
@@ -278,24 +217,6 @@ const currentLocale = computed(() => store.getters.getCurrentLocale)
  */
 function updateCurrentLocale(value) {
   store.dispatch('updateCurrentLocale', value)
-}
-
-/** @type {import('vue').ComputedRef<string[]>} */
-const regionNames = computed(() => store.getters.getRegionNames)
-
-/** @type {import('vue').ComputedRef<string[]>} */
-const regionValues = computed(() => store.getters.getRegionValues)
-
-const regionDataLoaded = computed(() => regionValues.value.length > 0)
-
-/** @type {import('vue').ComputedRef<string>} */
-const region = computed(() => store.getters.getRegion)
-
-/**
- * @param {string} value
- */
-function updateRegion(value) {
-  store.dispatch('updateRegion', value)
 }
 
 const EXTERNAL_LINK_HANDLING_VALUES = ['', 'openLinkAfterPrompt', 'doNothing']

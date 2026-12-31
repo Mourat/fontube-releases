@@ -100,11 +100,6 @@ Subscriptions:
   Load More Posts: Загрузить больше записей
   Posts:
     RSS Message: YouTube не предоставляет RSS-ленты для публикаций. Отключите настройку «{rssSetting}», чтобы просматривать публикации, или включите настройку «{hideSetting}», чтобы скрыть эту вкладку.
-Trending:
-  Trending: 'В тренде'
-  Trending Tabs: Вкладки В тренде
-  Gaming: Игры
-  Sports: Спорт
 Playlists: 'Плейлисты'
 User Playlists:
   Your Playlists: 'Ваши плейлисты'
@@ -225,8 +220,6 @@ Settings:
       End: 'Конец'
       Blur: Размыть
       Hidden: Скрыть
-    Region for Trending: 'Регион для В тренде'
-        #! List countries
     Check for Updates: Проверять наличие новых версий
     System Default: Системные настройки по умолчанию
     External Link Handling:
@@ -237,8 +230,6 @@ Settings:
     Auto Load Next Page:
       Label: Авто-загрузка следующей страницы
       Tooltip: Автоматическая загрузка дополнительных страниц и комментариев.
-    Open Deep Links In New Window: Открыть URL-адреса, переданные в FreeTube, в новом окне
-    Minimize to system tray: Сворачивать в область уведомлений
   Theme Settings:
     Theme Settings: 'Внешний вид'
     Match Top Bar with Main Color: 'Использовать основной цвет к верхней панели'
@@ -354,9 +345,6 @@ Settings:
       Catppuccin Latte Red: Catppuccin Latte Red
     Secondary Color Theme: 'Дополнительный цвет темы'
         #* Main Color Theme
-    UI Scale: Масштаб интерфейса
-    Disable Smooth Scrolling: Отключить плавную прокрутку
-    Hide Side Bar Labels: Скрыть надписи боковой панели
     Hide FreeTube Header Logo: Скрыть значок FreeTube
   Player Settings:
     Player Settings: 'Проигрыватель'
@@ -365,7 +353,6 @@ Settings:
     Autoplay Videos: 'Автовоспроизведение видео'
     Autoplay Playlists: 'Автовоспроизведение видео из плейлиста'
     Enable Theatre Mode by Default: 'Включать режим широкого экрана'
-    Default Volume: 'Громкость по умолчанию'
     Default Playback Rate: 'Скорость воспроизведения по умолчанию'
     Default Media Format:
       Dash Formats: 'DASH форматы'
@@ -384,41 +371,11 @@ Settings:
       1440p: '1440p'
       4k: '4k'
       8k: '8k'
-    Scroll Volume Over Video Player: Прокрутка громкости поверх видеопроигрывателя
     Next Video Interval: Таймер обратного отсчета для автопроигрывания
-    Display Play Button In Video Player: Отображать кнопку воспроизведения в видеопроигрывателе
-    Fast-Forward / Rewind Interval: Шаг перемотки вперёд/назад
-    Scroll Playback Rate Over Video Player: Прокрутка скорости воспроизведения поверх видеопроигрывателя
     Max Video Playback Rate: Предельная скорость воспроизведения
     Video Playback Rate Interval: Интервал скорости воспроизведения видео
-    Screenshot:
-      Modes:
-        Ask Path: Спрашивать папку для сохранения
-        Save To Folder: Сохранить в папку
-        Clipboard: Скопировать в буфер обмена
-      Error:
-        Forbidden Characters: Запрещенные символы
-        Empty File Name: Пустое имя файла
-      Format Label: Формат скриншотов
-      Folder Label: Папка для скриншотов
-      Folder Button: Выбрать папку
-      Enable: Включить скриншоты
-      Quality Label: Качество скриншотов
-      File Name Label: Шаблон имени файла
-      File Name Tooltip: Вы можете использовать эти переменные. %Y Год 4 цифры. %M Месяц 2 цифры. %D День 2 цифры. %H Час 2 цифры. %N Минуты 2 цифры. %S Секунды 2 цифры. %T Миллисекунды 3 цифры. %s Секунды видео. %t Миллисекунды видео 3 цифры. %i Идентификатор видео.
-      Mode: Режим скриншотов
     Enter Fullscreen on Display Rotate: Входить в полноэкранный режим при повороте дисплея
-    Skip by Scrolling Over Video Player: Пропустить, прокручивая видеопроигрыватель
     Autoplay Interruption Timer: Таймер прерывания автопроигрывания
-    Default Viewing Mode:
-      Theater: Широкий экран
-      Default Viewing Mode: Режим просмотра по умолчанию
-      Full Screen: На весь экран
-      Picture in Picture: Картинка в картинке
-      External Player: Внешний проигрыватель ({externalPlayerName})
-      Full Window (Always On): Полное окно (всегда включено)
-      Full Screen (Always On): Полноэкранный режим (всегда включён)
-      Tooltip: Большинство режимов просмотра по умолчанию применяются только в начале каждого сеанса просмотра. Изменения, внесённые во время сеанса, действуют до его окончания. Постоянно включённые режимы просмотра применяются при каждом переключении на новое видео, независимо от любых изменений режима просмотра, сделанных при просмотре предыдущего видео.
   Subscription Settings:
     Subscription Settings: 'Подписки'
     Fetch Feeds from RSS: Загружать Ленты из RSS
@@ -500,20 +457,16 @@ Settings:
     All settings have been successfully imported: Все настройки успешно импортированы
     All settings have been successfully exported: Все настройки успешно экспортированы
     Setting object has insufficient data, skipping item: В объекте настройки недостаточно данных, элемент пропускается
-    Unknown setting key: 'Неизвестный ключ настройки: {key}'
-    Non-transferable setting key: 'Непередаваемый ключ настройки: {key}'
   Distraction Free Settings:
     Hide Channel Shows: 'Скрыть вкладку «Шоу» на каналах'
     More Items Count: '+{count}…'
     Hide Live Chat: Скрыть чат прямой трансляции
-    Hide Trending Videos: Скрыть Видео в Тренде
     Hide Recommended Videos: Скрыть Рекомендуемые Видео
     Distraction Free Settings: Ничего Лишнего
     Hide Comment Likes: Скрыть Лайки Комментариев
     Hide Channel Subscribers: Скрыть Количество Подписчиков
     Hide Video Likes And Dislikes: Скрыть Лайки и Дизлайки
     Hide Video Views: Скрыть Количество Просмотров
-    Hide Active Subscriptions: Скрыть действующие подписки
     Hide Playlists: Скрыть плейлисты
     Hide Live Streams: Скрыть прямые трансляции
     Hide Sharing Actions: Скрыть действия Поделиться
@@ -529,7 +482,6 @@ Settings:
     Hide Channel Playlists: Скрыть вкладку "Плейлисты" канала
     Hide Channel Shorts: Скрыть вкладку "Шортс" канала
     Sections:
-      Side Bar: Боковая Панель
       Channel Page: Страница Канала
       Watch Page: Страница Просмотра
       General: Основные
@@ -553,24 +505,6 @@ Settings:
     Hide Subscriptions Posts: Скрывать записи в подписках
     Add: Добавить
     Remove: Удалить
-  The app needs to restart for changes to take effect. Restart and apply change?: Чтобы изменения вступили в силу, необходимо перезапустить приложение. Перезапустить и применить изменения?
-  Proxy Settings:
-    Error getting network information. Is your proxy configured properly?: Ошибка при получении информации о сети. Правильно ли настроен ваш прокси-сервер?
-    Your Info: Ваша информация
-    Clicking on Test Proxy will send a request to: Нажмите «Протестировать прокси», чтобы отправить запрос на
-    Test Proxy: Тест прокси
-    Proxy Port Number: Порт прокси-сервера
-    Proxy Host: Адрес прокси-сервера
-    Proxy Protocol: Протокол прокси
-    City: Город
-    Region: Регион
-    Country: Страна
-    Ip: Ip
-    Enable Tor / Proxy: Включить Tor/Прокси
-    Proxy Settings: Прокси
-    Proxy Warning: FreeTube не имеет встроенного прокси, но может подключаться к внешнему прокси, например, к запущенному на вашей машине Tor или к внешнему прокси, например, SOCKS5, предоставляемому некоторыми VPN. Если он включен, убедитесь, что Ваш прокси/Tor настроен правильно, иначе FreeTube не сможет получить данные.
-    Proxy Username: Имя пользователя прокси
-    Proxy Password: Пароль прокси
   SponsorBlock Settings:
     Notify when sponsor segment is skipped: Уведомлять о пропущенном сегменте
     'SponsorBlock API Url (Default is https://sponsor.ajay.app)': Адрес SponsorBlock API (По умолчанию https://sponsor.ajay.app)
@@ -590,16 +524,6 @@ Settings:
       Disabled Message: Некоторые каналы были исключены по ID и не были обработаны. Функция заблокирована, пока эти ID обновляются
       Excluded Channels: Исключённые каналы
       Tooltip: Введите ID канала, чтобы отключить SponsorBlock. Спонсорские сегменты в видео с этого канала не будут пропускаться. Введённый ID канала должен полностью совпадать и учитывать регистр.
-  External Player Settings:
-    Custom External Player Arguments: Аргументы внешнего проигрывателя
-    Custom External Player Executable: Исполняемый файл внешнего проигрывателя
-    Ignore Unsupported Action Warnings: Пропускать предупреждения о неподдерживаемых действиях
-    External Player: Внешний проигрыватель
-    External Player Settings: Внешний проигрыватель
-    Players:
-      None:
-        Name: Нет
-    Ignore Default Arguments: Не учитывать аргументы по умолчанию
   Parental Control Settings:
     Show Family Friendly Only: Показывать только семейный контент
     Parental Control Settings: Родительский Контроль
@@ -607,11 +531,6 @@ Settings:
     Hide Search Bar: Скрыть строку поиска
     Hide Uploader on Watch page: Скрыть канал на странице просмотра
     Disable Channel Links: Отключить ссылки на каналы
-  Experimental Settings:
-    Experimental Settings: Эксперименты
-    Replace HTTP Cache: Заменить HTTP-кэш
-    Warning: Экспериментальные настройки. При их включении возможны ошибки. Настоятельно рекомендуется делать резервные копии. Используйте на свой страх и риск!
-    Disable Hardware Acceleration: Отключить аппаратное ускорение
   Password Dialog:
     Password: Пароль
     Enter Password To Unlock: Введите пароль для разблокировки настроек
@@ -620,7 +539,6 @@ Settings:
     Set Password To Prevent Access: Установите пароль для предотвращения доступа к настройкам
     Set Password: Установить пароль
     Remove Password: Удалить пароль
-  Sort Settings Sections (A-Z): Сортировка разделов настроек (A-Z)
   Return to Settings Menu: Вернуться в Настройки
   SABR:
     Label: Включить SABR как движок DASH
@@ -761,20 +679,6 @@ Video:
     sponsor: Спонсор
     recap: Краткое содержание
     filler: Отвлечение
-  External Player:
-    Unsupported Actions:
-      looping playlists: повторение плейлистов
-      shuffling playlists: перемешивание плейлистов
-      reversing playlists: реверсирование плейлистов
-      opening specific video in a playlist (falling back to opening the video): открытие определённого видео в плейлисте (возврат к открытию видео)
-      opening playlists: открытие плейлистов
-      setting a playback rate: настройка скорости воспроизведения
-      starting video at offset: начинать видео со смещением
-    UnsupportedActionTemplate: '{externalPlayer} не поддерживает: {action}'
-    OpeningTemplate: Открытие {videoOrPlaylist} в {externalPlayer}...
-    playlist: плейлист
-    video: видео
-    OpenInTemplate: Открыть в {externalPlayer}
   Premieres: Премьеры
   Show Super Chat Comment: Показать комментарий «Супер Чата»
   Scroll to Bottom: Прокрутить вниз
@@ -807,7 +711,6 @@ Video:
     Exit Theatre Mode: Выйти из широкого экрана
     Full Window: Полноэкранный Режим
     Exit Full Window: Выйти из Полноэкранного Режима
-    Take Screenshot: Сделать Снимок Экрана
     Show Stats: Показать Статистику
     Hide Stats: Скрыть Статистику
     Autoplay is on: Автопроигрывание включено
@@ -970,26 +873,12 @@ This video is unavailable because of missing formats. This can happen due to cou
 Tooltips:
   General Settings:
     Thumbnail Preference: Все заставки на FreeTube будут заменены снимком из видео, размытым или скрытым, вместо заставки по умолчанию.
-    Region for Trending: Регион трендов позволяет выбрать, в какой стране будут отображаться трендовые видео.
     External Link Handling: "Выберите действие при нажатии на ссылку, которая не может быть открыта во FreeTube.\nПо умолчанию, FreeTube откроет ссылку в браузере по умолчанию.\n"
-    Open Deep Links In New Window: URL-адреса, передаваемые FreeTube, например, с помощью расширений браузера или аргументов командной строки, открываются в новом окне.
   Subscription Settings:
     Fetch Feeds from RSS: Если эта настройка включена, FreeTube будет получать вашу ленту подписок с помощью RSS, вместо метода по умолчанию. RSS работает быстрее и предотвращает блокировку IP, но не предоставляет определённую информацию, такую как продолжительность видео , статус прямого эфира или публикации
     Fetch Automatically: Если эта функция включена, FreeTube будет автоматически загружать ленту вашей подписки при запуске и при открытии нового окна.
   Player Settings:
     Default Media Format: Устанавливает форматы, используемые при воспроизведении видео. Формат DASH может воспроизводить более высокое качество. Устаревшие форматы ограничены пределом в 360p, но используют меньшую пропускную способность. Звуковые форматы — только звуковые потоки.
-    Scroll Playback Rate Over Video Player: Пока указатель мыши находится над видео, нажмите и удерживайте клавишу Control (клавиша Command на Mac) и прокрутите колесо мыши вперед или назад, чтобы изменять скорость воспроизведения. Нажмите и удерживайте клавишу Control (клавиша Command на Mac) и щелкните левой кнопкой мыши, чтобы быстро вернуться к обычной скорости воспроизведения (1x, если она не была изменена в настройках).
-    Skip by Scrolling Over Video Player: Используйте колесо прокрутки, чтобы пропустить видео в стиле MPV.
-  External Player Settings:
-    Custom External Player Arguments: Любые пользовательские аргументы командной строки, которые вы хотите передать внешнему проигрывателю.
-    Ignore Warnings: Скрыть предупреждения, когда текущий внешний проигрыватель не поддерживает текущее действие (например, обратный порядок плейлистов и т.д.).
-    Custom External Player Executable: По умолчанию FreeTube будет считать, что выбранный внешний проигрыватель можно найти через переменную окружения PATH. При необходимости здесь можно задать собственный путь.
-    External Player: При выборе внешнего проигрывателя на миниатюре появится значок, позволяющий открыть видео (плейлист, если поддерживается) во внешнем проигрывателе.
-    DefaultCustomArgumentsTemplate: "(По умолчанию: '{defaultCustomArguments}')"
-    Ignore Default Arguments: 'Не передавать никаких аргументов внешнему проигрывателю по умолчанию, кроме адреса видео (напр.: частота проигрывания, адрес плейлиста и т. д.). Пользовательские аргументы всё ещё будут передаваться.'
-  Experimental Settings:
-    Replace HTTP Cache: Отключает дисковый HTTP-кэш Electron и включает пользовательский кэш изображений в памяти. Приведёт к увеличению использования оперативной памяти.
-    Disable Hardware Acceleration: Отключает аппаратное ускорение ГП. Может исправить графические проблемы, но, вероятно, будет работать медленнее.
   Distraction Free Settings:
     Hide Channels: Введите ID канала, чтобы скрыть все видео, плейлисты и сам канал от появления в результатах поиска, трендах и рекомендуемых. Введенный ID канала должен полностью совпадать и чувствителен к регистру.
     Hide Subscriptions Live: Эта настройка переопределена общей настройкой «{appWideSetting}», в подразделе «{subsection}» раздела «{settingsSection}»
@@ -1009,8 +898,6 @@ Search Bar:
   Open Search Container: Открыть поле поиска
   Search: Поиск
 Are you sure you want to open this link?: Вы действительно хотите открыть эту ссылку?
-Screenshot Success: Сохраненный скриншот
-Screenshot Error: Не удалось сделать скриншот. {error}
 New Window: Новое окно
 Channels:
   Title: Список каналов
@@ -1039,7 +926,6 @@ Tag already exists: «{tagName}» метка уже существует
 Search character limit: Поисковый запрос превышает лимит в {searchCharacterLimit} символов
 Moments Ago: несколько минут назад
 Yes, Delete: Да, удалить
-Yes, Restart: Да, перезагрузка
 Yes, Open Link: Да, открыть ссылку
 Cancel: Отмена
 checkmark: ✓
@@ -1116,7 +1002,6 @@ KeyboardShortcutPrompt:
   Focus Search: Перевести фокус на строку поиска
   Next Frame: Следующий кадр (при паузе)
   Volume Up: Увеличить громкость
-  Take Screenshot: Сделать снимок экрана
   Minimize Window: Свернуть окно
   Search in New Window: Выполнить поиск в отдельном окне
   Skip by Tenths: Пропустить видео на определённый процент (3 пропуска для 30%)
@@ -1131,8 +1016,6 @@ Autoplay Interruption Timer: Автоигра отменена из-за {autopl
 shortcutLabelSeparator: ｜
 Compact side navigation: Свернуть боковую панель
 Expand side navigation: Развернуть боковую панель
-Screenshot Clipboard Success: Скриншот сохранён в буфер обмена
-Screenshot Clipboard Error: Не удалось скопировать скриншот в буфер обмена
 SponsorBlock Disabled on Channel: SponsorBlock отключён для канала {channel}
 SponsorBlock Enabled on Channel: SponsorBlock включён для канала {channel}
 
@@ -1244,7 +1127,6 @@ App:
   Auto like percent: "Ставить лайк, когда просмотрено"
   Autoplay shorts: "Автоматически включать следующий Shorts"
   Autoplay shorts hint: "Когда Shorts заканчивается, включается следующий. Если выключено, Shorts повторяется. Каждый Shorts — отдельный запрос к YouTube."
-  Video previews: "Превью видео под мышкой"
   Video previews hint: "Каждое превью — отдельный запрос к YouTube. Если запросов много, YouTube может на время запретить просмотр с вашего IP-адреса."
   Turn on the sound: "Включить звук"
   Preparing: "Готовится…"

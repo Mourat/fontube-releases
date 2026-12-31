@@ -198,7 +198,6 @@
         class="watchVideo"
         :class="{ theatreWatchVideo: useTheatreMode }"
         @change-format="handleFormatChange"
-        @pause-player="pausePlayer"
         @save-watched-progress="handleWatchProgressManualSave"
         @reload-player="onManualReloadRequested"
         @toggle-panel="toggleShortsPanel"
@@ -336,7 +335,6 @@
         :playlist-item-id="playlistItemId"
         class="watchVideoSideBar watchVideoPlaylist"
         :class="{ theatrePlaylist: useTheatreMode }"
-        @pause-player="pausePlayer"
       />
       <watch-video-recommendations
         v-if="!isLoading && !thumbnailOnly && !hideRecommendedVideos && (!isAndroid || videoPlayerLoaded || isUpcoming || errorMessage)"
@@ -347,7 +345,6 @@
           watchVideoRecommendationsLowerCard: watchingPlaylist || isLive,
           watchVideoRecommendationsNoCard: !watchingPlaylist || !isLive
         }"
-        @pause-player="pausePlayer"
       />
     </div>
   </div>

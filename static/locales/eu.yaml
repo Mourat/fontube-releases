@@ -107,11 +107,6 @@ Subscriptions:
   Posts:
     RSS Message: YouTube-k ez du mezuetarako RSS jariorik eskaintzen. Desgaitu "{rssSetting}" ezarpena mezuak ikusteko edo gaitu "{hideSetting}" ezarpena fitxa hau ezkutatzeko.
 More: 'Gehiago'
-Trending:
-  Trending: 'Joerak'
-  Gaming: Jokoak
-  Trending Tabs: Joeren fitxak
-  Sports: Kirolak
 Playlists: 'Erreprodukzio-zerrendak'
 User Playlists:
   Your Playlists: 'Zure erreprodukzio-zerrendak'
@@ -212,7 +207,6 @@ History:
 Settings:
   # On Settings Page
   Settings: 'Ezarpenak'
-  The app needs to restart for changes to take effect. Restart and apply change?: 'Aplikazioa berrabiarazi behar da aldaketek eragina izan dezaten. Berrabiarazi eta aldaketa aplikatu?'
   General Settings:
     General Settings: 'Orokorra'
     Check for Updates: 'Bilatu eguneraketak'
@@ -231,8 +225,6 @@ Settings:
       End: 'Bukaera'
       Hidden: Ezkutatuta
       Blur: Lausotzea
-    Region for Trending: 'Joeren eskualdea'
-        #! List countries
     External Link Handling:
       External Link Handling: Kanpo esteken kudeaketa
       Open Link: Ireki esteka
@@ -242,13 +234,9 @@ Settings:
     Auto Load Next Page:
       Tooltip: Kargatu orri eta iruzkin gehigarriak automatikoki.
       Label: Kargatu automatikoki hurrengo orria
-    Open Deep Links In New Window: Ireki FreeTubera pasatu diren URLak leiho berri batean
-    Minimize to system tray: Minimizatu sistemaren erretiluan
   Theme Settings:
     Theme Settings: 'Gaia'
     Match Top Bar with Main Color: 'Margotu goiko barra kolore nagusiarekin'
-    Disable Smooth Scrolling: 'Desgaitu korritze leuna'
-    UI Scale: 'Erabiltzaile interfazearen eskala'
     Base Theme:
       Base Theme: 'Oinarrizko gaia'
       Black: 'Beltza'
@@ -361,7 +349,6 @@ Settings:
       Catppuccin Latte Red: Kaputxino Latte gorria
     Secondary Color Theme: 'Gaiaren bigarren mailako kolorea'
         #* Main Color Theme
-    Hide Side Bar Labels: Ezkutatu alboko barraren etiketak
     Hide FreeTube Header Logo: Ezkutatu FreeTube goiburuko logotipoa
   Player Settings:
     Player Settings: 'Erreproduzitzailea'
@@ -370,7 +357,6 @@ Settings:
     Autoplay Videos: 'Hasi bideoak erreproduzitzen automatikoki'
     Autoplay Playlists: 'Automatikoki erreproduzitu erreprodukzio-zerrendak'
     Enable Theatre Mode by Default: 'Gaitu antzerki modua lehenespenez'
-    Default Volume: 'Lehenetsitako bolumena'
     Default Playback Rate: 'Lehenetsitako erreprodukzio-tasa'
     Default Media Format:
       Dash Formats: 'DASH formatuak'
@@ -389,41 +375,11 @@ Settings:
       1440p: '1440p'
       4k: '4k'
       8k: '8k'
-    Fast-Forward / Rewind Interval: Aurrera / atzera egiteko tartea
-    Scroll Volume Over Video Player: Aldatu bolumena bideo-erreproduzitzailean
     Next Video Interval: Automatikoki erreproduzitzeko tenporizadorea
-    Screenshot:
-      Enable: Gaitu pantaila-argazkia
-      Error:
-        Empty File Name: Fitxategi izena hutsik
-        Forbidden Characters: Debekatutako karaktereak
-      Format Label: Pantaila-argazkiaren formatua
-      Quality Label: Pantaila-argazkiaren kalitatea
-      Modes:
-        Ask Path: Galdetu zein karpetan gordeko den
-        Save To Folder: Karpetan gorde
-        Clipboard: Kopiatu arbelean
-      Folder Label: Pantaila-argazkien karpeta
-      Folder Button: Hautatu karpeta
-      File Name Label: Fitxategi-izenen eredua
-      File Name Tooltip: Hurrengo aldagaiak balia ditzakezu. %U Urtea 4 digitu. %H Hilabetea 2 digitu. %E Eguna 2 digitu. %O Ordua 2 digitu. %M Minutu 2 digitu. %S segundo 2 digitu. %T milisegundo 3 digitu. %s Bideoaren segundoa. %t Bideoaren milisegundoa 3 digitu. %i Bideoaren Identifikatzailea.
-      Mode: Pantaila-argazkia modua
-    Scroll Playback Rate Over Video Player: Aldatu erreprodukzio-tasa bideo-erreproduzitzailean
-    Display Play Button In Video Player: Bistaratu erreproduzitzeko botoia bideo-erreproduzitzailean
     Max Video Playback Rate: Bideoen gehieneko erreprodukzio-tasa
     Video Playback Rate Interval: Bideoen erreprodukzio-tasaren tartea
-    Skip by Scrolling Over Video Player: Saltatu bideo-erreproduzitzailean korrituz
     Enter Fullscreen on Display Rotate: Sartu pantaila osoan pantaila biratzean
     Autoplay Interruption Timer: Erreprodukzio automatikoa eteteko tenporizadorea
-    Default Viewing Mode:
-      Default Viewing Mode: Ikusteko modu lehenetsia
-      Full Screen: Pantaila osoa
-      Picture in Picture: Irudiz irudi
-      External Player: Kanpoko erreproduzitzailea ({externalPlayerName})
-      Theater: Antzokia
-      Full Window (Always On): Leiho osoa (beti aktiboa)
-      Full Screen (Always On): Pantaila osoa (beti aktiboa)
-      Tooltip: Ikusteko modu lehenetsi gehienak ikustaldi bakoitzaren hasieran soilik aplikatzen dira. Saioan egindako aldaketek iraun egiten dute amaitu arte. Beti aktibatuta dauden ikusteko moduak bideo berri batera aldatzen zaren bakoitzean aplikatzen dira, aurreko bideoa ikustean egindako ikusteko moduko aldaketak kontuan hartu gabe.
   Privacy Settings:
     Privacy Settings: 'Pribatutasuna'
     Remember History: 'Gogoratu ikusitakoaren historikoa'
@@ -464,17 +420,14 @@ Settings:
     Hide Channel Subscribers: 'Ezkutatu kanalaren harpidedun kopurua'
     Hide Comment Likes: 'Ezkutatu iruzkinen atsegiteak'
     Hide Recommended Videos: 'Ezkutatu gomendatutako bideoak'
-    Hide Trending Videos: 'Ezkutatu bideo ikusienak'
     Hide Playlists: 'Ezkutatu erreprodukzio-zerrendak'
     Hide Live Chat: 'Ezkutatu zuzeneko txata'
-    Hide Active Subscriptions: 'Ezkutatu harpidetza aktiboak'
     Hide Sharing Actions: Ezkutatu partekatze-ekintzak
     Hide Videos on Watch: 'Ezkutatu ikusten ari zaren bideoak'
     Hide Video Description: Ezkutatu bideoaren deskribapena
     Hide Comments: Ezkutatu iruzkinak
     Hide Live Streams: Ezkutatu zuzeneko emanaldiak
     Sections:
-      Side Bar: Alboko barra
       Subscriptions Page: Harpidetzen orria
       Channel Page: Kanalaren orria
       General: Orokorra
@@ -555,36 +508,7 @@ Settings:
     All settings have been successfully imported: Ezarpen guztiak behar bezala inportatu dira
     All settings have been successfully exported: Ezarpen guztiak behar bezala esportatu dira
     Setting object has insufficient data, skipping item: Ezarpenen objektuak ez ditu datu nahikoak. Elementua saltatzen
-    Unknown setting key: 'Ezarpen-gako ezezaguna: {key}'
-    Non-transferable setting key: 'Transferitu ezina den ezarpen-gakoa: {key}'
     Playlists have been successfully imported: 1/{total} erreprodukzio-zerrenda behar bezala inportatu da | {count}/{total} erreprodukzio-zerrenda behar bezala inportatu dira
-  Proxy Settings:
-    Proxy Settings: 'Proxy-a'
-    Enable Tor / Proxy: 'Gaitu Tor / Proxy-a'
-    Proxy Protocol: 'Proxy protokoloa'
-    Proxy Host: 'Proxy ostalaria'
-    Proxy Port Number: 'Proxy-aren ataka-zenbakia'
-    Clicking on Test Proxy will send a request to: 'Test Proxy-n klik eginez gero, eskaera bat bidaliko da'
-    Test Proxy: 'Probatu proxy-a'
-    Your Info: 'Zure informazioa'
-    Ip: 'Ip'
-    Country: 'Herrialdea'
-    Region: 'Eskualdea'
-    City: 'Hiria'
-    Error getting network information. Is your proxy configured properly?: 'Errore bat gertatu da sareko informazioa eskuratzean. Zure proxy-a behar bezala konfiguratuta al dago?'
-    Proxy Warning: FreeTubek ez du proxy-rik, baina kanpoko proxy batera konekta daiteke, adibidez, zure makinan Tor gisa exekutatzen den bat edo kanpoko proxy bat, VPN batzuek emandako proxy bat bezala. Aktibatuta badago, ziurtatu proxy/Tor behar bezala konfiguratuta dagoela, edo FreeTubek ezingo du daturik lortu.
-    Proxy Username: Proxy-aren erabiltzailea
-    Proxy Password: Proxy-aren pasahitza
-  External Player Settings:
-    Ignore Unsupported Action Warnings: Ez ikusiarena egin onartu gabeko ekintzen abisuei
-    External Player Settings: Kanpoko erreproduzitzailea
-    External Player: Kanpoko erreproduzitzailea
-    Custom External Player Executable: Lehenetsitako kanpo-erreproduzitzailearen exekutagarria
-    Custom External Player Arguments: Lehenetsitako kanpo-erreproduzitzailearen argumentuak
-    Ignore Default Arguments: Ez ikusiarena egin lehenetsitako argumentuei
-    Players:
-      None:
-        Name: Bat ere ez
   SponsorBlock Settings:
     Skip Options:
       Prompt To Skip: Saltatzeko abisua
@@ -614,17 +538,11 @@ Settings:
   Password Dialog:
     Password: Pasahitza
     Enter Password To Unlock: Sartu pasahitza ezarpenak desblokeatzeko
-  Experimental Settings:
-    Replace HTTP Cache: Ordeztu HTTP cachea
-    Experimental Settings: Esperimentala
-    Warning: Ezarpen hauek esperimentalak dira, aktibatuta dauden bitartean hutsegiteak eragin ditzakete. Oso gomendagarria da babeskopiak egitea. Erabili zure ardurapean!
-    Disable Hardware Acceleration: Desgaitu Hardware azelerazioa
   Password Settings:
     Password Settings: Pasahitza
     Set Password To Prevent Access: Ezarri pasahitz bat ezarpenetara sarbidea galarazteko
     Remove Password: Kendu pasahitza
     Set Password: Ezarri pasahitza
-  Sort Settings Sections (A-Z): Ordenatu ezarpenen atalak (A-Z)
   Return to Settings Menu: Itzuli ezarpenen menura
   Search Settings: Bilatu ezarpenak
   Settings found: '"Ezarpen 1 aurkitu da | {count} ezarpen aurkitu dira"'
@@ -794,20 +712,6 @@ Video:
   Streamed on: 'Noiz zuzenean emana'
   Started streaming on: 'Noiz hasi zen zuzenekoa'
 #& Videos
-  External Player:
-    Unsupported Actions:
-      opening playlists: erreprodukzio-zerrendak irekitzen
-      shuffling playlists: erreprodukzio-zerrendak nahasten
-      setting a playback rate: erreprodukzio-tasa ezartzen
-      reversing playlists: erreprodukzio-zerrendak alderantzizkatzen
-      starting video at offset: bideoa desplazamenduarekin abiarazten
-      opening specific video in a playlist (falling back to opening the video): erreprodukzio zerrenda batean bideoa irekitzen (bideoa berriz ere irekitzen)
-      looping playlists: erreprodukzio-zerrendak begiztan erreproduzitzen
-    OpenInTemplate: 'Ireki {externalPlayer} erreproduzitzailean'
-    video: bideoa
-    OpeningTemplate: '{videoOrPlaylist} irekitzen {externalPlayer}-an...'
-    UnsupportedActionTemplate: '{externalPlayer}-k ez du onartzen: {action}'
-    playlist: erreprodukzio-zerrenda
   Sponsor Block category:
     music offtopic: Gaiaz kanpoko musika
     interaction: Elkarrekintza
@@ -847,7 +751,6 @@ Video:
     Theatre Mode: Antzoki modua
     Exit Theatre Mode: Irten antzoki modutik
     Exit Full Window: Irten pantaila osotik
-    Take Screenshot: Egin pantaila-argazkia
     Skipped segment: '{segmentCategory} segmentua saltatu da'
     You appear to be offline: Lineaz kanpo zaudela dirudi.
     Playback will resume automatically when your connection comes back: Erreprodukzioa automatikoki berrekingo da konexioa itzultzen denean.
@@ -958,33 +861,19 @@ Up Next: 'Hurrengoa'
 Tooltips:
   General Settings:
     Thumbnail Preference: 'FreeTubeko miniatura guztiak bideoaren fotograma batekin ordezkatuko dira, lausotuta edo ezkutatuta, lehenetsitako miniaturaren ordez.'
-    Region for Trending: 'Joeren eskualdeak aukera ematen dizu bistaratu nahi dituzun herrialdeko joerako bideoak hautatzeko.'
     External Link Handling: "Lehenetsitako portaera hautatu, Freetuben ireki ezin den esteka bat klikatua izan denean.\nLehentasunez, Freetubek lehenetsitako nabigatazailean irekiko du klikatutako esteka.\n"
-    Open Deep Links In New Window: FreeTubera pasatzen diren URLak, birbideratzeko arakatzailearen luzapenek edo komando-lerroko argumentuek, leiho berri batean irekiko dira.
   Player Settings:
     Default Media Format: 'Ezarri bideo bat erreproduzitzean erabiliko diren formatuak. DASH formatuek kalitate handiagoak erreproduzi ditzakete. Legatu diren formatuek gehienez 360p-ra mugatuta daude, baina banda-zabalera gutxiago erabiltzen dute. Audio formatuak audio-jarioak soilik dira.'
-    Scroll Playback Rate Over Video Player: Kursorea bideoaren gainean denean, kontrol tekla sakatu eta mantendu (Komando tekla MACetan) eta saguaren gurpila aurrera eta atzera mugiarazi erreprodukzio tasa kontrolatzeko. Kontrol tekla sakatu eta mantendu (Komando tekla MACetan) eta ondoren saguaren ezkerreko botoia sakatu, lehenetsitako erreprodukzio tasara itzultzeko (1x baldin eta ezarpenetan aldaketarik egin ez bada).
-    Skip by Scrolling Over Video Player: Erabili korritze-gurpila bideoa saltatzeko, MPV estiloa.
   Subscription Settings:
     Fetch Feeds from RSS: 'Gaituta dagoenean, FreeTubek RSS erabiliko du bere metodo lehenetsiaren ordez zure harpidetza-jarioa lortzeko. RSS azkarragoa da eta IP blokeatzea eragozten du, baina ez du informazio jakin bat ematen, hala nola bideoaren iraupena, zuzeneko egoera edo argitalpenak'
     Fetch Automatically: Gaituta dagoenean, FreeTubek automatikoki eskuratuko du zure harpidetza-jarioa abiaraztean eta leiho berri bat irekitzen denean.
 
 # Toast Messages
-  External Player Settings:
-    Custom External Player Executable: Lehentasunez, Freetubek uste izango du hautatutako kanpo erreproduzitzailea aurkitu dezakeela PATH ingurune aldagaiari esker. Beharrezkoa balitz, ohiko PATHa ezarri ahalko litzateke.
-    DefaultCustomArgumentsTemplate: "(Lehenetsia: '{defaultCustomArguments}')"
-    Ignore Warnings: Jakinarazpenak kendu, uneko kanpo erreproduzitzaileak uneko ekintza onartzen ez duenean (esaterako, alderantzizko erreprodukzio zerrendak, etab.).
-    External Player: Kanpo erreproduzitzaile bat hautatuz gero, bideoa edo erreproduzkio zerrenda (posible bada) irekitzerakoan, ikono bat agertuko da miniaturan. Kontuz, Individiousen ezarpenek ez dituzte kanpo erreproduzitzaileak trabatzen.
-    Custom External Player Arguments: Komando-lerroko argumentu pertsonalizatuak, kanpoko erreproduzitzailera pasatzea nahi duzu.
-    Ignore Default Arguments: Ez bidali argumentu lehenetsirik kanpoko erreproduzitzaileari bideoaren URLaz gain (adibidez, erreprodukzio-tasa, erreprodukzio-zerrendaren URLa, etab.). Argumentu pertsonalizatuak transmitituko dira oraindik.
   Distraction Free Settings:
     Hide Channels: Sartu kanalaren ID bat bideo, erreprodukzio-zerrenda eta kanala bera bilaketetan, joeran, ezagunenetan eta gomendagarrienetan ager ez dadin ezkutatzeko. Sartutako kanalaren IDak guztiz bat etorri behar du eta maiuskulak eta minuskulak bereizten ditu.
     Hide Videos, Playlists and Channels Containing Text: Idatzi hitz bat, hitz-zati bat edo esaldi bat (maiuskulak eta minuskulak bereizten ez diren) jatorrizko izenburuak FreeTube osoan duten bideo eta erreprodukzio-zerrenda guztiak ezkutatzeko, historia, zure erreprodukzio-zerrendak eta erreprodukzio-zerrenden barneko bideoak soilik kenduta.
     Hide Subscriptions Live: Ezarpen hau aplikazio osorako "{appWideSetting}" ezarpenak ordezkatzen du, "{settingsSection}" ataleko "{subsection}" atalean
     Hide Videos on Watch: Ikusitako bideoak ezkutatzen ditu Harpidetza eta Kanalen orrialdeetako Bideoak, Laburpenak eta Zuzeneko fitxetatik. Honek ez dio eragiten Kanalen orrialdeetako Hasiera fitxari
-  Experimental Settings:
-    Replace HTTP Cache: Electron-en diskoan oinarritutako HTTP cachea desgaitzen du eta memoriako irudien cache pertsonalizatua gaitu. RAM erabilera handitzea ekarriko du.
-    Disable Hardware Acceleration: GPU hardware azelerazioa desgaitzen du. Arazo grafikoak konpondu ditzake, baina okerragoa ikusiko da ziurrenik.
   SponsorBlock Settings:
     UseDeArrowThumbnails: Ordeztu bideoaren miniaturak DeArrow-en miniaturaz.
     UseDeArrowTitles: Ordeztu bideoen izenburuak DeArrow-en erabiltzaileek bidalitako tituluekin.
@@ -1012,8 +901,6 @@ Are you sure you want to open this link?: Ziur al zaude esteka hau ireki nahi du
 Open New Window: Ireki leiho berria
 External link opening has been disabled in the general settings: Kanpo estekak irekitzea desaktibatu egin da ezarpen orokorretan
 Unknown YouTube url type, cannot be opened in app: Youtubeko URL mota ezezaguna, ezin da aplikazioan ireki
-Screenshot Success: Pantaila-argazkia gorde da
-Screenshot Error: Pantaila-argazkiak huts egin du. {error}
 New Window: Leiho berria
 Channels:
   Channels: Kanalak
@@ -1052,7 +939,6 @@ Moments Ago: duela momentu batzuk
 Yes, Delete: Bai, ezabatu
 Cancel: Utzi
 Yes, Open Link: Bai, ireki esteka
-Yes, Restart: Bai, berrabiarazi
 Search Listing:
   Label:
     4K: 4K
@@ -1122,7 +1008,6 @@ KeyboardShortcutPrompt:
       General: 'App: Orokorra'
   Picture in Picture: Aldatu irudiz irudiko modura
   Mute: Aldatu mututasuna
-  Take Screenshot: Hartu pantaila-argazkia
   Minimize Window: Minimizatu leihoa
   Close Window: Itxi leihoa
   Show Keyboard Shortcuts: Erakutsi teklatuko laster-bideak
@@ -1134,7 +1019,5 @@ KeyboardShortcutPrompt:
 shortcutLabelSeparator: ｜
 Compact side navigation: Trinkotu alboko nabigazioa
 Expand side navigation: Zabaldu alboko nabigazioa
-Screenshot Clipboard Success: Pantaila-argazkia arbelean gorde da
-Screenshot Clipboard Error: Pantaila-argazkia arbelean kopiatzeak huts egin du
 SponsorBlock Disabled on Channel: SponsorBlock desgaituta dago {channel} kanalean
 SponsorBlock Enabled on Channel: SponsorBlock gaituta dago {channel} kanalean

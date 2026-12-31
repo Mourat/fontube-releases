@@ -102,11 +102,6 @@ Subscriptions:
   Load More Posts: Učitaj još objava
   Subscriptions Tabs: Kartice pretplata
   All Subscription Tabs Hidden: Sve kartice pretplata su skrivene. Da biste vidjeli sadržaj ovdje, molimo vas da otkrijete neke kartice u odjeljku "{subsection}" u "{settingsSection}".
-Trending:
-  Trending: 'U trendu'
-  Sports: Sportovi
-  Gaming: Igre
-  Trending Tabs: Trendovi u karticama
 Playlists: 'Plejliste'
 User Playlists:
   Your Playlists: 'Tvoje plejliste'
@@ -204,7 +199,6 @@ History:
 Settings:
   # On Settings Page
   Settings: 'Postavke'
-  The app needs to restart for changes to take effect. Restart and apply change?: 'Aplikacija se mora ponovo pokrenuti da bi promjene stupile na snagu. Ponovo pokrenuti i primijeniti promjene?'
   General Settings:
     General Settings: 'Općenito'
     Check for Updates: 'Provjeri ažuriranja'
@@ -223,10 +217,6 @@ Settings:
       End: 'Kraj'
       Hidden: Skriveno
       Blur: Zamućenje
-    Region for Trending: 'Regija za trendove'
-        #! List countries
-    Open Deep Links In New Window: Otvori URL-ove proslijeđene FreeTube-u u novom prozoru
-    Minimize to system tray: Minimiziraj u sistemsku traku
     Auto Load Next Page:
       Label: Automatsko učitavanje sljedeće stranice
       Tooltip: Automatski učitaj dodatne stranice i komentare.
@@ -239,9 +229,6 @@ Settings:
   Theme Settings:
     Theme Settings: 'Tema'
     Match Top Bar with Main Color: 'Uskladite gornju traku s glavnom bojom'
-    Disable Smooth Scrolling: Onemogući glatko skrolovanje
-    UI Scale: UI Skala
-    Hide Side Bar Labels: Sakrij oznake bočne trake
     Hide FreeTube Header Logo: Sakrij logotip zaglavlja FreeTube-a
     Base Theme:
       Base Theme: Osnovna tema
@@ -354,7 +341,6 @@ Settings:
       Everforest Light Blue: Zimzelena svijetloplava
       Everforest Light Purple: Zimzelena svijetloljubičasta
     Secondary Color Theme: Sekundarna tema boja
-  Sort Settings Sections (A-Z): Postavke sortiranja po odjeljcima (A-Z)
   Return to Settings Menu: Povratak na meni postavki
   Player Settings:
     Player Settings: Plejer
@@ -362,21 +348,9 @@ Settings:
     Autoplay Playlists: Videozapisi s automatske reprodukcije s plejliste
     Autoplay Videos: Automatsko pokretanje videa
     Turn on Subtitles by Default: Omogući titlove prema zadanim postavkama
-    Default Viewing Mode:
-      Theater: Teatar
-      Default Viewing Mode: Zadani način prikaza
-      Full Screen: Cijeli ekran
-      Picture in Picture: Slika u slici
-      External Player: Vanjski plejer ({externalPlayerName})
-    Scroll Volume Over Video Player: Pomicanje jačine zvuka preko video plejera
-    Scroll Playback Rate Over Video Player: Brzina reprodukcije pomicanja preko video playera
-    Skip by Scrolling Over Video Player: Preskoči skrolovanjem preko video plejera
-    Display Play Button In Video Player: Prikaži dugme za reprodukciju u video plejeru
     Enter Fullscreen on Display Rotate: Uključi cijeli ekran pri rotiranju ekrana
     Next Video Interval: Tajmer za odbrojavanje automatske reprodukcije
     Autoplay Interruption Timer: Tajmer prekida automatske reprodukcije
-    Fast-Forward / Rewind Interval: Interval premotavanja naprijed/nazad
-    Default Volume: Zadana jačina zvuka
     Default Playback Rate: Zadana brzina reprodukcije
     Max Video Playback Rate: Maksimalna brzina reprodukcije videa
     Video Playback Rate Interval: Interval brzine reprodukcije videa
@@ -397,27 +371,7 @@ Settings:
       4k: 4k
       8k: 8k
     Screenshot:
-      Enable: Omogući snimak ekrana
-      Format Label: Format snimke ekrana
-      Quality Label: Kvalitet snimke ekrana
       Ask Path: Zatraži spremanje mape
-      Folder Label: Mapa sa snimcima ekrana
-      Folder Button: Odaberite mapu
-      File Name Label: Uzorak naziva datoteke
-      File Name Tooltip: Možete koristiti varijable u nastavku. %Y Godina 4 cifre. %M Mjesec 2 cifre. %D Dan 2 cifre. %H Sat 2 cifre. %N Minuta 2 cifre. %S Sekunda 2 cifre. %T Milisekunda 3 cifre. %s Video sekunda. %t Video milisekunda 3 cifre. %i ID videa.
-      Error:
-        Forbidden Characters: Zabranjeni likovi
-        Empty File Name: Prazan naziv datoteke
-  External Player Settings:
-    External Player Settings: Vanjski plejer
-    External Player: Vanjski plejer
-    Ignore Unsupported Action Warnings: Ignoriraj upozorenja o nepodržanim radnjama
-    Ignore Default Arguments: Zanemari zadane argumente
-    Custom External Player Executable: Prilagođeni izvršni fajl za eksterni plejer
-    Custom External Player Arguments: Prilagođeni argumenti vanjskog plejera
-    Players:
-      None:
-        Name: Nijedan
   Privacy Settings:
     Privacy Settings: Privatnost
     Remember History: Zapamti historiju gledanja
@@ -451,7 +405,6 @@ Settings:
   Distraction Free Settings:
     Distraction Free Settings: Bez ometanja
     Sections:
-      Side Bar: Bočna traka
       Subscriptions Page: Stranica s pretplatama
       Channel Page: Stranica kanala
       Watch Page: Stranica za gledanje
@@ -461,10 +414,8 @@ Settings:
     Hide Channel Subscribers: Sakrij pretplatnike kanala
     Hide Comment Likes: Sakrij sviđanja za komentare
     Hide Recommended Videos: Sakrij preporučene videozapise
-    Hide Trending Videos: Sakrij videozapise u trendu
     Hide Playlists: Sakrij liste za reprodukciju
     Hide Live Chat: Sakrij chat uživo
-    Hide Active Subscriptions: Sakrij aktivne pretplate
     Hide Video Description: Sakrij opis videa
     Hide Comments: Sakrij komentare
     Hide Profile Pictures in Comments: Sakrij slike profila u komentarima

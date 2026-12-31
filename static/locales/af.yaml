@@ -133,11 +133,6 @@ Channels:
   Count: ''
   Empty: ''
   Unsubscribe Prompt: ''
-Trending:
-  Trending: ''
-  Gaming: 'Speletjies'
-  Trending Tabs: ''
-  Sports: Sport
 Feed:
   Feed Last Updated: ''
   Refresh Feed: ''
@@ -247,8 +242,6 @@ History:
 Settings:
   # On Settings Page
   Settings: 'Instellings'
-  Sort Settings Sections (A-Z): ''
-  The app needs to restart for changes to take effect. Restart and apply change?: ''
   General Settings:
     General Settings: ''
     Check for Updates: ''
@@ -271,20 +264,15 @@ Settings:
       End: 'Einde'
       Hidden: 'Versteek'
       Blur: 'Vervaag'
-    Region for Trending: 'Streek vir stygend'
     #! List countries
     External Link Handling:
       External Link Handling: 'Hantering van eksterne skakel'
       Open Link: 'Open skakel'
       Ask Before Opening Link: 'Vra voordat skakel geopen word'
       No Action: 'Geen aksie'
-    Open Deep Links In New Window: Open URL’s na FreeTube gestuur in ’n nuwe venster
   Theme Settings:
     Theme Settings: 'Tema'
     Match Top Bar with Main Color: 'Gebruik primêre temakleur vir boonste balk'
-    Disable Smooth Scrolling: 'Deaktiveer vloeiende rol'
-    UI Scale: 'Koppelvlakskaal'
-    Hide Side Bar Labels: 'Versteek systaafetikette'
     Hide FreeTube Header Logo: 'Versteek FreeTube-koplogo'
     Base Theme:
       Base Theme: 'Basistema'
@@ -402,14 +390,8 @@ Settings:
     Autoplay Videos: 'Begin video’s outomaties'
     Autoplay Playlists: 'Speel video’s in afspeellys outomaties af'
     Enable Theatre Mode by Default: ''
-    Scroll Volume Over Video Player: 'Verander volume deur in die videobeeld te rol'
-    Scroll Playback Rate Over Video Player: 'Bepaal afspeelsnelheid deur in die videobeeld te rol'
-    Skip by Scrolling Over Video Player: 'Slaan oor deur in die videospeler te rol'
-    Display Play Button In Video Player: 'Toon afspeelknop in videospeler'
     Enter Fullscreen on Display Rotate: 'Betree volskerm wanneer skerm gedraai word'
     Next Video Interval: 'Outo-afspeelafteller'
-    Fast-Forward / Rewind Interval: 'Vorentoe-/Terugspoelinterval'
-    Default Volume: 'Verstekvolume'
     Default Playback Rate: 'Verstekafspeelsnelheid'
     Max Video Playback Rate: 'Maksimum video-afspeelsnelheid'
     Video Playback Rate Interval: 'Video-afspeelsnelheidinterval'
@@ -429,36 +411,7 @@ Settings:
       1440p: '1440p'
       4k: '4k'
       8k: '8k'
-    Screenshot:
-      Enable: 'Aktiveer skermkiekie'
-      Format Label: 'Skermkiekieformaat'
-      Quality Label: 'Skermkiekiekwaliteit'
-      Modes:
-        Ask Path: 'Vra watter vouer om in te bewaar'
-      Folder Label: 'Skermkiekievouer'
-      Folder Button: 'Kies vouer'
-      File Name Label: 'Lêernaampatroon'
-      File Name Tooltip: 'U kan die volgende veranderlike gebruik; %Y viersyferjaartal, %M tweesyvermaandtal, %D tweesyferdagtal, %H tweesyferuurtal, %N tweesyferminuuttal, %S tweesefersekondetal, %T driesyfermillisekondtal, %s tweesyfervideosekond, %t driesyfervideomillisekond, %i video-ID.'
-      Error:
-        Forbidden Characters: 'Ontoelaatbare karakters'
-        Empty File Name: 'Leë lêernaam'
     Autoplay Interruption Timer: Outo-afspeel-steurteller
-    Default Viewing Mode:
-      Theater: Teater
-      Default Viewing Mode: Verstekkykmodus
-      Full Screen: Volskerm
-      Picture in Picture: Beeld-in-beeld
-      External Player: Eksterne speler ({externalPlayerName})
-  External Player Settings:
-    External Player Settings: 'Eksterne speler'
-    External Player: 'Eksterne speler'
-    Ignore Unsupported Action Warnings: 'Ignoreer waarskuwings vir nie-ondersteunde aksies'
-    Ignore Default Arguments: 'Ignoreer verstekargumente'
-    Custom External Player Executable: 'Stel uitvoerbare lêer van eksterne videospeler in'
-    Custom External Player Arguments: 'Aangepaste argumente vir eksterne videospeler'
-    Players:
-      None:
-        Name: 'Geen'
   Privacy Settings:
     Privacy Settings: 'Privaatheid'
     Remember History: 'Onthou kykgeskiedenis'
@@ -489,7 +442,6 @@ Settings:
   Distraction Free Settings:
     Distraction Free Settings: 'Afleidingsvry'
     Sections:
-      Side Bar: 'Systaaf'
       Subscriptions Page: 'Intekenblad'
       Channel Page: 'Kanaalblad'
       Watch Page: 'Kykblad'
@@ -499,10 +451,8 @@ Settings:
     Hide Channel Subscribers: 'Versteek kanaalintekenare'
     Hide Comment Likes: 'Versteek Hou van op kommentare'
     Hide Recommended Videos: 'Versteek aanbevolde video’s'
-    Hide Trending Videos: 'Versteek stygende video’s'
     Hide Playlists: 'Versteek afspeellyste'
     Hide Live Chat: 'Versteek regstreekse klets'
-    Hide Active Subscriptions: 'Versteek aktiewe intekeninge'
     Hide Video Description: 'Versteek videobeskrywing'
     Hide Comments: 'Versteek kommentaar'
     Hide Profile Pictures in Comments: 'Versteek profielprente in kommentaar'
@@ -570,21 +520,6 @@ Settings:
     Unknown data key: 'Onbekende datasleutel'
     How do I import my subscriptions?: 'Hoe voer ek my intekeninge in?'
     Manage Subscriptions: 'Bestuur intekeninge'
-  Proxy Settings:
-    Proxy Settings: 'Instaanbediener'
-    Enable Tor / Proxy: 'Aktiveer Tor / Instaanbediener'
-    Proxy Protocol: 'Instaanbedienerprotokol'
-    Proxy Host: 'Instaangasheer'
-    Proxy Port Number: 'Instaanpoortnommer'
-    Clicking on Test Proxy will send a request to: 'Deur op Toets instaanbediener te klik word ’n versoek verstuur na'
-    Test Proxy: 'Toets instaanbediener'
-    Your Info: 'U inligting'
-    Ip: 'IP'
-    Country: 'Land'
-    Region: 'Streek'
-    City: 'Stad'
-    Error getting network information. Is your proxy configured properly?: 'Fout by ophaal van netwerkinligting. Is u instaanbediener korrek opgestel?'
-    Proxy Warning: FreeTube het nie ’n ingeboude instaanbediener nie maar kan aan ’n eksterne een koppel, soos een wat op u masjien loop soos Tor of ’n eksterne een soos ’n SOCKS5-instaanbediener wat deur sommige VPN’s verskaf word. Indien geaktiveer, maak seker u instaanbediener/Tor is korrek opgestel anders kan FreeTube geen data ophaal nie.
   SponsorBlock Settings:
     SponsorBlock Settings: 'SponsorBlock'
     Enable SponsorBlock: 'Aktiveer SponsorBlock'
@@ -605,10 +540,6 @@ Settings:
     Hide Unsubscribe Button: 'Versteek uittekenknop'
     Show Family Friendly Only: 'Toon slegs gesinsvriendelike inhoud'
     Hide Search Bar: 'Versteek soekbalk'
-  Experimental Settings:
-    Experimental Settings: 'Eksperimenteel'
-    Warning: 'Dit is eksperimentele instellings wat die toep kan laat uitbom indien geaktiveer. Dit word aanbeveel om rugsteune te maak. Gebruik op eie risiko!'
-    Replace HTTP Cache: 'Vervang HTTP-kasgeheue'
   Password Dialog:
     Password: 'Wagwoord'
     Enter Password To Unlock: 'Voer wagwoord in om instellings te ontgrendel'
@@ -788,20 +719,6 @@ Video:
     music offtopic: 'Musiek ongepas'
     recap: 'Opsomming'
     filler: 'Vulsel'
-  External Player:
-    OpenInTemplate: 'Open in {externalPlayer}'
-    video: 'video'
-    playlist: 'afspeellys'
-    OpeningTemplate: 'Open tans {videoOrPlaylist} in {externalPlayer}…'
-    UnsupportedActionTemplate: '{externalPlayer} ondersteun nie: {action}'
-    Unsupported Actions:
-      starting video at offset: 'begin video met verrekening'
-      setting a playback rate: 'stel afspeelsnelheid in'
-      opening playlists: 'open afspeellyste'
-      opening specific video in a playlist (falling back to opening the video): 'open spesifieke video in ’n afspeellys (val terug tot die open van die video)'
-      reversing playlists: 'keer afspeellyste om'
-      shuffling playlists: 'skommel afspeellyste'
-      looping playlists: 'herhalende afspeellyste'
   Player:
     TranslatedCaptionTemplate: '{language} (vertaal vanaf “{originalLanguage}”)'
     Audio Tracks: 'Oudiosnitte'
@@ -809,7 +726,6 @@ Video:
     Exit Theatre Mode: 'Verlaat teatermodus'
     Full Window: 'Volle venster'
     Exit Full Window: 'Verlaat volle venster'
-    Take Screenshot: 'Maak skermkiekie'
     Show Stats: 'Toon statistiek'
     Hide Stats: 'Versteek statistiek'
     Stats:
@@ -920,22 +836,11 @@ Up Next: 'Volgende'
 Tooltips:
   General Settings:
     Thumbnail Preference: 'Alle duimnaels in FreeTube sal vervang word met ’n beeld uit die video, vervaag of versteek i.p.v. die verstek duimnael.'
-    Region for Trending: 'Met streek van stygend kan u kies welke land se gewilde videos aan u vertoon moet word.'
     External Link Handling: |
       Kies die verstek gedrag vir wanneer ’n skakel geklik word wat nie in FreeTube geopen kan word nie.
       FreeTube sal die geklikte skakel by verstek in u verstek blaaier open.
-    Open Deep Links In New Window: Bronadresse wat aan FreeTube gegee word, soos wat deur blaaieruitbreidings of bevellynargumente gestuur word, word in ’n nuwe venster geopen.
   Player Settings:
     Default Media Format: 'Kies die formate wat gebruik word wanneer ’n video afspeel. DASH-formate kan hoër kwaliteit afspeel. Legaat formate word beperk tot ’n maks van 360p maar gebruik minder bandwydte. Oudio formate is slegs oudio strome.'
-    Scroll Playback Rate Over Video Player: 'Terwyl die muis oor die video is, druk en hou die Control-toets (Command-toets op Mac) en rol met die muis om die afspeelsnelheid te beheer. Druk en hou die Control-toets (Command-toets op Mac) en klik met die linker muisknop om vinnig terug te keer na die verstek afspeelsnelheid (1x tensy aangepas in die instellings).'
-    Skip by Scrolling Over Video Player: 'Gebruik die rolwiel om deur die video te spoel, soos by MPV.'
-  External Player Settings:
-    External Player: 'Deur die kies van ’n eksterne videospeler sal daar ’n ikoone op die video se duimnael verskyn waarmee dit (of afspeellys indien ondersteun) in die gekose eksterne videospeler geopen kan word. Let op: Invidious-instellings beïnvloed nie eksterne videospelers nie.'
-    Custom External Player Executable: 'FreeTube neem by verstek aan dat die gekose eksterne videospeler d.m.v. die PATH-omgewingsveranderlike gevind kan word. Indien nodig kan ’n pasgemaakte pad hier ingevoer word.'
-    Ignore Warnings: 'Onderdruk waarskuwings wanneer die huidige eksterne videospeler nie die huidige aksie ondersteun nie (bv. afspeellyste omkeer, ens.).'
-    Ignore Default Arguments: 'Moet geen verstek argumente na die eksterne videospeler stuur buiten die video-URL nie (bv. afspeelsnelheid, afspeellys-URL, ens.). Pasgemaakte argumente word steeds deurgestuur.'
-    Custom External Player Arguments: 'Enige pasgemaakte bevellynrgumente, wat u aan die eksterne videospeler vir deurgee.'
-    DefaultCustomArgumentsTemplate: "(verstek: ‘{defaultCustomArguments}’)"
   Distraction Free Settings:
     Hide Channels: 'Voer ’n kanaal-ID in om alle video’s, afspeellyste en die kanaal self te versteek sodat dit nie in soek, stygend, gewildste, en aanbeveel weergegee word nie. Die ingevoerde kanaal-ID moet volledig ooreenstem en is hooflettergevoelig.'
     Hide Subscriptions Live: 'Hierdie instelling woord oorheers deur die toepwye “{appWideSetting}”-instelling in die “{subsection}” gedeelte van “{settingsSection}”'
@@ -944,8 +849,6 @@ Tooltips:
   Subscription Settings:
     Fetch Feeds from RSS: 'Wanneer geaktiveer, sal FreeTube RSS i.p.v. sy verstek metode gebruik om u intekenvoer op te haal. RSS is vinniger en voorkom IP-versperring, maar bied nie sekere inligting soos videoduur, status of plasings nie'
     Fetch Automatically: 'Wanneer geaktiveer, sal FreeTube u intekenvoer outomaties ophaal wanneer ’n nuwe venster geopen word.'
-  Experimental Settings:
-    Replace HTTP Cache: 'Deaktiveer die skyfgebaseerde HTTP-kas van Electron en aktiveer ’n aangepaste afbeeldingskas in die geheue in. Sal lei tot ’n verhoogde RAM-gebruik.'
   SponsorBlock Settings:
     UseDeArrowTitles: 'Vervang videotitels met gebruiker ingediende titels vanaf DeArrow.'
     UseDeArrowThumbnails: 'Vervang videoduimnaels met duimnaels vanaf DeArrow.'
@@ -969,8 +872,6 @@ Age Restricted:
   This channel is age restricted: 'Hierdie kanaal het ’n ouderdomsperk'
   This video is age restricted: 'Hierdie video het ’n ouderdomsperk'
 External link opening has been disabled in the general settings: 'Die open van eksterne skakels is gedeaktiveer in die algemene instellings'
-Screenshot Success: 'Bewaarde skermkiekie'
-Screenshot Error: 'Skermkiekie het misluk. {error}'
 Channel Hidden: '{channel} tot kanaalfilter toegevoeg'
 Channel Unhidden: '{channel} verwyder uit kanaalfilter'
 Trimmed input must be at least N characters long: 'Bygesnyde invoer moet ten minste 1 karakter lank wees | Bygesnyde invoer moet ten minste {length} karakters lank wees'
@@ -984,7 +885,6 @@ Yes: 'Ja'
 No: 'Nee'
 Ok: 'Goed'
 Yes, Delete: 'Ja, skrap'
-Yes, Restart: 'Ja, herbegin'
 Yes, Open Link: 'Ja, open skakel'
 Cancel: 'Kanselleer'
 # symbol used to indicate that an item is correct
@@ -1034,7 +934,6 @@ KeyboardShortcutPrompt:
   Increase Video Speed: Versnel videospoed gebaseer op huidige video-afspeeltempo-interval
   Full Window: Tokkel volle venster
   Theatre Mode: Tokkel teatermodus
-  Take Screenshot: Maak skermkiekie
   Minimize Window: Verklein venster
   Close Window: Sluit venster
   Zoom In: Zoem in

@@ -94,18 +94,6 @@
           {{ displayDuration }}
         </template>
       </div>
-      <FtIconButton
-        v-if="externalPlayer !== '' && !externalPlayerIsDefaultViewingMode"
-        :title="t('Video.External Player.OpenInTemplate', { externalPlayer })"
-        :icon="['fas', 'external-link-alt']"
-        class="externalPlayerIcon"
-        theme="base"
-        :padding="appearance === 'watchPlaylistItem' ? 6 : 7"
-        :size="appearance === 'watchPlaylistItem' ? 12 : 16"
-        draggable="true"
-        @click="handleExternalPlayer"
-        @dragstart="onDragStart"
-      />
       <span
         class="playlistIcons"
         draggable="true"
@@ -465,7 +453,6 @@ const emit = defineEmits([
   'move-video-up',
   'move-video-to-the-top',
   'move-video-to-the-bottom',
-  'pause-player',
   'remove-from-playlist'
 ])
 
@@ -834,23 +821,9 @@ const hideVideoViews = computed(() => store.getters.getHideVideoViews)
 
 const addWatchedStyle = computed(() => historyEntryExists.value && !inHistory.value)
 
-/** @type {import('vue').ComputedRef<string>} */
-const externalPlayer = computed(() => store.getters.getExternalPlayer)
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const externalPlayerIsDefaultViewingMode = computed(() => {
-  return externalPlayer.value !== '' && store.getters.getDefaultViewingMode === 'external_player'
-})
-
-/** @type {import('vue').ComputedRef<number>} */
-const defaultPlayback = computed(() => store.getters.getDefaultPlayback)
-
 const watchedProgressSavingEnabled = computed(() => {
   return ['auto', 'semi-auto'].includes(store.getters.getWatchedProgressSavingMode)
 })
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const rememberHistory = computed(() => store.getters.getRememberHistory)
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const saveVideoHistoryWithLastViewedPlaylist = computed(() => store.getters.getSaveVideoHistoryWithLastViewedPlaylist)
@@ -1085,12 +1058,6 @@ function handleWatchPageLinkClick(event) {
   if (wasHeld) {
     wasHeld = false
     event.preventDefault()
-    return
-  }
-
-  if (externalPlayerIsDefaultViewingMode.value) {
-    event.preventDefault()
-    handleExternalPlayer()
   }
 }
 
@@ -1150,37 +1117,6 @@ function toggleDeArrow() {
 
   if (useDeArrowThumbnails.value) {
     showDeArrowThumbnail.value = !showDeArrowThumbnail.value
-  }
-}
-
-function handleExternalPlayer() {
-  emit('pause-player')
-
-  const payload = {
-    videoId: id.value,
-    playlistId: playlistIdFinal.value,
-    startTime: watchProgress.value,
-    playbackRate: defaultPlayback.value,
-    playlistIndex: props.playlistIndex,
-    playlistReverse: props.playlistReverse,
-    playlistShuffle: props.playlistShuffle,
-    playlistLoop: props.playlistLoop,
-  }
-  // Only play video in non playlist mode when user playlist detected
-  if (inUserPlaylist.value) {
-    Object.assign(payload, {
-      playlistId: null,
-      playlistIndex: null,
-      playlistReverse: null,
-      playlistShuffle: null,
-      playlistLoop: null,
-    })
-  }
-
-  window.ftElectron.openInExternalPlayer(payload)
-
-  if (rememberHistory.value) {
-    markAsWatched()
   }
 }
 

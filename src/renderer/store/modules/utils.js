@@ -1,21 +1,12 @@
-import i18n from '../../i18n/index'
-
 import {
   CHANNEL_HANDLE_REGEX,
-  createWebURL,
   getVideoParamsFromUrl,
-  replaceFilenameForbiddenChars,
   searchFiltersMatch,
 } from '../../helpers/utils'
 
 const state = {
   outlinesHidden: true,
   sessionSearchHistory: [],
-  trendingCache: {
-    gaming: null,
-    sports: null,
-    podcasts: null
-  },
   cachedPlaylist: null,
   deArrowCache: {},
   showProgressBar: false,
@@ -28,22 +19,12 @@ const state = {
   toBeAddedToPlaylistVideoList: [],
   newPlaylistDefaultProperties: {},
   newPlaylistVideoObject: [],
-  regionNames: [],
-  regionValues: [],
   searchSettings: {
     prioritize: 'relevance',
     time: '',
     type: 'all',
     duration: '',
     features: [],
-  },
-  externalPlayerNames: [],
-  externalPlayerValues: [],
-  externalPlayerCmdArguments: {},
-  lastTrendingRefreshTimestamp: {
-    gaming: '',
-    sports: '',
-    podcasts: ''
   },
   subscriptionFirstAutoFetchRunData: {
     videos: false,
@@ -66,10 +47,6 @@ const getters = {
 
   getDeArrowCache: (state) => {
     return state.deArrowCache
-  },
-
-  getTrendingCache(state) {
-    return state.trendingCache
   },
 
   getCachedPlaylist(state) {
@@ -120,30 +97,6 @@ const getters = {
     return state.progressBarPercentage
   },
 
-  getRegionNames(state) {
-    return state.regionNames
-  },
-
-  getRegionValues(state) {
-    return state.regionValues
-  },
-
-  getExternalPlayerNames(state) {
-    return state.externalPlayerNames
-  },
-
-  getExternalPlayerValues(state) {
-    return state.externalPlayerValues
-  },
-
-  getExternalPlayerCmdArguments (state) {
-    return state.externalPlayerCmdArguments
-  },
-
-  getLastTrendingRefreshTimestamp(state) {
-    return state.lastTrendingRefreshTimestamp
-  },
-
   getSubscriptionForVideosFirstAutoFetchRun(state) {
     return state.subscriptionFirstAutoFetchRunData.videos === true
   },
@@ -171,37 +124,6 @@ const actions = {
 
   hideOutlines({ commit }) {
     commit('setOutlinesHidden', true)
-  },
-
-  parseScreenshotCustomFileName: function({ rootState }, payload) {
-    const { pattern = rootState.settings.screenshotFilenamePattern, date, playerTime, videoId } = payload
-    const keywords = [
-      ['%Y', date.getFullYear()], // year 4 digits
-      ['%M', (date.getMonth() + 1).toString().padStart(2, '0')], // month 2 digits
-      ['%D', date.getDate().toString().padStart(2, '0')], // day 2 digits
-      ['%H', date.getHours().toString().padStart(2, '0')], // hour 2 digits
-      ['%N', date.getMinutes().toString().padStart(2, '0')], // minute 2 digits
-      ['%S', date.getSeconds().toString().padStart(2, '0')], // second 2 digits
-      ['%T', date.getMilliseconds().toString().padStart(3, '0')], // millisecond 3 digits
-      ['%s', parseInt(playerTime)], // video position second n digits
-      ['%t', (playerTime % 1).toString().slice(2, 5) || '000'], // video position millisecond 3 digits
-      ['%i', videoId] // video id
-    ]
-
-    let parsedString = pattern
-    for (const [key, value] of keywords) {
-      parsedString = parsedString.replaceAll(key, value)
-    }
-
-    if (parsedString !== replaceFilenameForbiddenChars(parsedString)) {
-      throw new Error(i18n.global.t('Settings.Player Settings.Screenshot.Error.Forbidden Characters'))
-    }
-
-    if (!parsedString) {
-      throw new Error(i18n.global.t('Settings.Player Settings.Screenshot.Error.Empty File Name'))
-    }
-
-    return parsedString
   },
 
   showAddToPlaylistPromptForManyVideos ({ commit }, { videos: videoObjectArray, newPlaylistDefaultProperties }) {
@@ -294,17 +216,6 @@ const actions = {
     commit('setShowProgressBar', value)
   },
 
-  async getRegionData ({ commit }, locale) {
-    const localePathExists = process.env.GEOLOCATION_NAMES.includes(locale)
-
-    const url = createWebURL(`/static/geolocations/${localePathExists ? locale : 'en-US'}.json`)
-
-    const countries = await (await fetch(url)).json()
-
-    commit('setRegionNames', countries.names)
-    commit('setRegionValues', countries.codes)
-  },
-
   async getYoutubeUrlInfo({ rootState, state }, urlStr) {
     // Returns
     // - urlType [String] `video`, `playlist`
@@ -367,7 +278,7 @@ const actions = {
     const clipPattern = /^\/clip\/(?<clipId>.+)/
     const postPattern = /^\/post\/(?<postId>.+)/
     const showPattern = /^\/show\/VL(?<playlistId>.+)/
-    const feedPattern = /^\/feed\/(?<type>trending|subscriptions|history|playlists|you|library)/
+    const feedPattern = /^\/feed\/(?<type>subscriptions|history|playlists|you|library)/
     const typePatterns = new Map([
       ['playlist', /^(\/playlist\/?|\/embed(\/?videoseries)?)$/],
       ['show', showPattern],
@@ -571,7 +482,7 @@ const actions = {
         }
       }
       case 'feed': {
-        /** @type {'trending' | 'subscriptions' | 'history' | 'playlists' | 'you' | 'library'} */
+        /** @type {'subscriptions' | 'history' | 'playlists' | 'you' | 'library'} */
         const feedType = url.pathname.match(feedPattern).groups.type
 
         if (feedType === 'playlists' || feedType === 'you' || feedType === 'library') {
@@ -592,26 +503,6 @@ const actions = {
 
   clearSessionSearchHistory ({ commit }) {
     commit('setSessionSearchHistory', [])
-  },
-
-  async getExternalPlayerCmdArgumentsData ({ commit }) {
-    const url = createWebURL('/static/external-player-map.json')
-    const externalPlayerMap = await (await fetch(url)).json()
-    // Sort external players alphabetically & case-insensitive, keep default entry at the top
-    const playerNone = externalPlayerMap.shift()
-    externalPlayerMap.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }))
-    externalPlayerMap.unshift(playerNone)
-
-    const externalPlayerNames = externalPlayerMap.map((entry) => { return entry.name })
-    const externalPlayerValues = externalPlayerMap.map((entry) => { return entry.value })
-    const externalPlayerCmdArguments = externalPlayerMap.reduce((result, item) => {
-      result[item.value] = item.cmdArguments
-      return result
-    }, {})
-
-    commit('setExternalPlayerNames', externalPlayerNames)
-    commit('setExternalPlayerValues', externalPlayerValues)
-    commit('setExternalPlayerCmdArguments', externalPlayerCmdArguments)
   },
 }
 
@@ -698,26 +589,6 @@ const mutations = {
     state.newPlaylistVideoObject = payload
   },
 
-  setTrendingCache (state, { value, page }) {
-    state.trendingCache[page] = value
-  },
-
-  /**
-   * @param {typeof state} state
-   * @param {{page: 'gaming' | 'sports' | 'podcasts', timestamp: Date}} param1
-   */
-  setLastTrendingRefreshTimestamp (state, { page, timestamp }) {
-    state.lastTrendingRefreshTimestamp[page] = timestamp
-  },
-
-  /**
-   * @param {typeof state} state
-   * @param {'gaming' | 'sports' | 'podcasts'} page
-   */
-  clearTrendingCache(state, page) {
-    state.trendingCache[page] = null
-  },
-
   setCachedPlaylist(state, value) {
     state.cachedPlaylist = value
   },
@@ -744,26 +615,6 @@ const mutations = {
 
   setSearchFeatures (state, value) {
     state.searchSettings.features = value
-  },
-
-  setRegionNames (state, value) {
-    state.regionNames = value
-  },
-
-  setRegionValues (state, value) {
-    state.regionValues = value
-  },
-
-  setExternalPlayerNames (state, value) {
-    state.externalPlayerNames = value
-  },
-
-  setExternalPlayerValues (state, value) {
-    state.externalPlayerValues = value
-  },
-
-  setExternalPlayerCmdArguments (state, value) {
-    state.externalPlayerCmdArguments = value
   },
 
   // Use this to set the app title / document.title

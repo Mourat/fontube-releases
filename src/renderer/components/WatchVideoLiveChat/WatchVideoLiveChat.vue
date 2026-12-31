@@ -298,10 +298,6 @@ const superChat = ref({
 
 const chatHeight = computed(() => superChatComments.length > 0 ? '390px' : '445px')
 
-const scrollingBehaviour = computed(() => {
-  return store.getters.getDisableSmoothScrolling ? 'auto' : 'smooth'
-})
-
 /** @type {import('vue').ComputedRef<boolean>} */
 const hideVideoViews = computed(() => store.getters.getHideVideoViews)
 
@@ -478,7 +474,7 @@ function pushComment(comment) {
     nextTick(() => {
       commentsRef.value?.scrollTo({
         top: commentsRef.value.scrollHeight,
-        behavior: scrollingBehaviour.value
+        behavior: 'smooth'
       })
     })
   }
@@ -538,7 +534,7 @@ function hideSuperChat() {
 function scrollToBottom() {
   commentsRef.value.scrollTo({
     top: commentsRef.value.scrollHeight,
-    behavior: scrollingBehaviour.value
+    behavior: 'smooth'
   })
 
   stayAtBottom = true

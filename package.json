@@ -25,7 +25,6 @@
     "clean": "node _scripts/clean.mjs",
     "debug": "node _scripts/dev-runner.js --remote-debug",
     "dev": "node _scripts/dev-runner.js",
-    "get-regions": "node _scripts/getRegions.mjs",
     "lint-all": "pnpm run \"/^(lint|lint-json)$/\"",
     "lint": "pnpm run \"/^(eslint-lint|lint-style)$/\"",
     "lint-fix": "pnpm run \"/^(eslint-lint|lint-style)-fix$/\"",

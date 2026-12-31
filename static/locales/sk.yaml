@@ -100,11 +100,6 @@ Subscriptions:
   Disabled Automatic Fetching: Vypli ste automatické načítanie odberov. Obnovte odbery, aby ste ich tu videli.
   Posts:
     RSS Message: YouTube neposkytuje RSS kanály pre príspevky. Ak chcete zobraziť príspevky, deaktivujte nastavenie „{rssSetting}“; ak chcete túto kartu skryť, aktivujte nastavenie „{hideSetting}“.
-Trending:
-  Trending: 'Trendy'
-  Trending Tabs: Karty trendov
-  Gaming: Hry
-  Sports: Šport
 Playlists: 'Playlisty'
 User Playlists:
   Your Playlists: 'Vaše playlisty'
@@ -222,8 +217,6 @@ Settings:
       End: 'Koniec'
       Hidden: Skryté
       Blur: Rozmazané
-    Region for Trending: 'Región pre trendy'
-        #! List countries
     Check for Updates: Kontrolovať aktualizácie
     System Default: Podľa systému
     External Link Handling:
@@ -234,8 +227,6 @@ Settings:
     Auto Load Next Page:
       Tooltip: Automaticky načíta ďalšie stránky a komentáre.
       Label: Automaticky načítať ďalšiu stránku
-    Open Deep Links In New Window: Otvoriť adresy URL odoslané do FreeTube v novom okne
-    Minimize to system tray: Minimalizovať do systémovej lišty
   Theme Settings:
     Theme Settings: 'Téma'
     Match Top Bar with Main Color: 'Prispôsobiť hornú lištu hlavnej farbe'
@@ -352,9 +343,6 @@ Settings:
       Everforest Light Purple: Everforest svetlofialová
     Secondary Color Theme: 'Sekundárna farba témy'
         #* Main Color Theme
-    UI Scale: Veľkosť UI
-    Disable Smooth Scrolling: Vypnúť plynulé posúvanie
-    Hide Side Bar Labels: Skryť označenia bočnej lišty
     Hide FreeTube Header Logo: Skryť logo hlavičky FreeTube
   Player Settings:
     Player Settings: 'Prehrávač'
@@ -363,7 +351,6 @@ Settings:
     Autoplay Videos: 'Spustiť videá automaticky'
     Autoplay Playlists: 'Automaticky prehrávať videá v playliste'
     Enable Theatre Mode by Default: 'Predvolene zapínať Kino mód'
-    Default Volume: 'Predvolená hlasitosť'
     Default Playback Rate: 'Predvolená rýchlosť prehrávania'
     Default Media Format:
       Dash Formats: 'Formáty DASH'
@@ -383,40 +370,10 @@ Settings:
       4k: '4k'
       8k: '8k'
     Next Video Interval: Časovač odpočítavania automatického prehrávania
-    Scroll Playback Rate Over Video Player: Meniť rýchlosť prehrávania posúvaním cez prehrávač videa
-    Fast-Forward / Rewind Interval: Interval rýchleho posunu dopredu / dozadu
-    Display Play Button In Video Player: Zobraziť tlačidlo prehrávania v prehrávači videa
-    Scroll Volume Over Video Player: Meniť hlasitosť posúvaním cez prehrávač videa
-    Screenshot:
-      Error:
-        Empty File Name: Prázdny názov súboru
-        Forbidden Characters: Zakázané znaky
-      File Name Tooltip: Môžete používať nasledujúce premenné. %Y Rok 4 číslice. %M Mesiac 2 číslice. %D Deň 2 číslice. %H Hodina 2 číslice. %N Minúta 2 číslice. %S Sekunda 2 číslice. %T Milisekunda 3 číslice. %s Sekunda videa. %t Milisekunda videa 3 číslice. %i ID videa.
-      File Name Label: Vzor názvu súboru
-      Folder Button: Vybrať priečinok
-      Folder Label: Priečinok snímky obrazovky
-      Modes:
-        Ask Path: Spýtať sa na priečinok uloženia
-        Save To Folder: Uložiť do priečinka
-        Clipboard: Kopírovať do schránky
-      Quality Label: Kvalita snímky obrazovky
-      Format Label: Formát snímky obrazovky
-      Enable: Povoliť snímku obrazovky
-      Mode: Režim snímky obrazovky
     Video Playback Rate Interval: Interval rýchlosti prehrávania videa
     Max Video Playback Rate: Maximálna rýchlosť prehrávania videa
     Autoplay Interruption Timer: Časovač prerušenia automatického prehrávania
     Enter Fullscreen on Display Rotate: Prejsť do režimu celej obrazovky pri otočení displeja
-    Skip by Scrolling Over Video Player: Preskočiť posúvaním cez prehrávač videa
-    Default Viewing Mode:
-      External Player: Externý prehrávač ({externalPlayerName})
-      Picture in Picture: Obraz v obraze
-      Full Screen: Celá obrazovka
-      Default Viewing Mode: Predvolený režim zobrazenia
-      Theater: Kino
-      Full Window (Always On): Celé okno (vždy zapnuté)
-      Full Screen (Always On): Celá obrazovka (vždy zapnuté)
-      Tooltip: Väčšina predvolených režimov prehrávania sa uplatňuje len na začiatku každej relácie pozerania. Zmeny vykonané počas relácie zostávajú zachované až do jej ukončenia. Režimy prehrávania, ktoré sú vždy zapnuté, sa uplatňujú vždy, keď prejdete na nové video, bez ohľadu na akékoľvek zmeny režimu prehrávania vykonané pri pozeraní predchádzajúceho videa.
   Subscription Settings:
     Subscription Settings: 'Odber'
     Fetch Feeds from RSS: Načítať kanály z RSS
@@ -469,19 +426,15 @@ Settings:
     All settings have been successfully exported: Všetky nastavenia boli úspešne exportované
     Settings Tooltip: Nastavenia, ktoré sú špecifické pre OS/používateľa, alebo sú experimentálne, nie je možné exportovať ani importovať (napr. proxy, externý prehrávač, priečinok so snímkami obrazovky...)
     Setting object has insufficient data, skipping item: Objekt nastavenia nemá dostatočné údaje, položka sa preskočí
-    Unknown setting key: 'Neznámy kľúč nastavenia: {key}'
-    Non-transferable setting key: 'Neprenositeľný kľúč nastavenia: {key}'
     Playlists have been successfully imported: 1/{total} playlist bol úspešne importovaný | Boli úspešne importované playlisty {count}/{total}
   Distraction Free Settings:
     Hide Live Chat: Skryť živý chat
-    Hide Trending Videos: Skryť trendujúce videá
     Hide Recommended Videos: Skryť odporúčané videá
     Hide Comment Likes: Skryť hodnotenie komentárov
     Hide Channel Subscribers: Skryť počet odberateľov
     Hide Video Likes And Dislikes: Skryť hodnotenie videa
     Hide Video Views: Skryť počet zobrazení
     Distraction Free Settings: Bez rušenia
-    Hide Active Subscriptions: Skryť aktívne odbery
     Hide Playlists: Skryť playlisty
     Hide Videos on Watch: 'Skryť videá pri pozeraní'
     Show Added Items: Zobraziť pridané položky
@@ -518,7 +471,6 @@ Settings:
       Watch Page: Stránka pozerania
       Channel Page: Stránka kanála
       Subscriptions Page: Stránka odberov
-      Side Bar: Bočná lišta
     Add: Pridať
     Remove: Odstrániť
     Hide Channel Shows: Skryť kartu kanálov „Relácie“
@@ -549,24 +501,6 @@ Settings:
         Never: Nikdy
         Semi-auto: Poloautomaticky
         Auto: Automaticky
-  The app needs to restart for changes to take effect. Restart and apply change?: Aplikácia sa musí reštartovať, aby sa zmeny prejavili. Reštartovať a aplikovať zmeny?
-  Proxy Settings:
-    Error getting network information. Is your proxy configured properly?: Chyba pri získavaní informácií o sieti. Je váš server proxy správne nakonfigurovaný?
-    City: Mesto
-    Region: Región
-    Country: Krajina
-    Ip: IP adresa
-    Your Info: Vaše údaje
-    Test Proxy: Testovať proxy
-    Clicking on Test Proxy will send a request to: Kliknutím na "Testovať proxy" sa odošle žiadosť na
-    Proxy Port Number: Číslo portu proxy servera
-    Proxy Host: Adresa proxy
-    Proxy Protocol: Protokol proxy
-    Enable Tor / Proxy: Povoliť Tor / server Proxy
-    Proxy Settings: Proxy
-    Proxy Password: Heslo proxy
-    Proxy Username: Používateľský názov proxy
-    Proxy Warning: FreeTube nemá vstavaný proxy server, ale môže sa pripojiť k externému proxy serveru, napríklad k serveru bežiacemu na vašom počítači, ako je Tor, alebo k externému proxy serveru, ako je SOCKS5 proxy server poskytovaný niektorými VPN. Ak je táto funkcia povolená, uistite sa, že je váš proxy server/Tor správne nakonfigurovaný, inak FreeTube nebude môcť načítať žiadne údaje.
   SponsorBlock Settings:
     Notify when sponsor segment is skipped: Upozorniť, keď bude segment sponzora preskočený
     'SponsorBlock API Url (Default is https://sponsor.ajay.app)': URL API SponsorBlock (predvolená adresa je https://sponsor.ajay.app)
@@ -586,17 +520,6 @@ Settings:
       Disabled Message: Niektoré kanály boli vylúčené pomocou ID a neboli spracované. Funkcia je zablokovaná, kým sa tieto ID aktualizujú
       Excluded Channels: Vylúčené kanály
       Tooltip: Zadajte ID kanála, aby bol SponsorBlock na ňom vypnutý. Sponzorské segmenty vo videách z tohto kanála sa nebudú preskakovať. Zadané ID kanála musí byť úplne zhodné a rozlišuje sa veľkosť písmen.
-  External Player Settings:
-    Custom External Player Arguments: Vlastné argumenty externého prehrávača
-    External Player: Externý prehrávač
-    External Player Settings: Externý prehrávač
-    Ignore Unsupported Action Warnings: Ignorovať upozornenia na nepodporované akcie
-    Custom External Player Executable: Vlastný spustiteľný externý prehrávač
-    Players:
-      None:
-        Name: Žiadny
-    Ignore Default Arguments: Ignorovať predvolené argumenty
-  Sort Settings Sections (A-Z): Zoradiť sekcie nastavení (A-Z)
   Return to Settings Menu: Vrátiť sa do menu nastavení
   Parental Control Settings:
     Hide Search Bar: Skryť lištu vyhľadávania
@@ -613,12 +536,6 @@ Settings:
   Password Dialog:
     Enter Password To Unlock: Zadajte heslo pre odomknutie nastavení
     Password: Heslo
-  Experimental Settings:
-    Replace HTTP Cache: Nahradiť medzipamäť HTTP
-    Warning: Tieto nastavenia sú experimentálne a môžu spôsobiť zlyhanie systému, ak sú aktivované. Dôrazne odporúčame vytvárať zálohy. Používate na vlastné riziko!
-    Experimental Settings: Experimentálne
-
-    Disable Hardware Acceleration: Vypnúť hardvérovú akceleráciu
   Search Settings: Nastavenia vyhľadávania
   Settings found: 'Našlo sa 1 nastavenie | Našli sa nastavenia: {count}'
   No Matching Settings: Žiadne nastavenia nezodpovedajú vášmu vyhľadávaniu.
@@ -756,20 +673,6 @@ Video:
     sponsor: Sponzor
     filler: Výplň
     recap: Zhrnutie
-  External Player:
-    OpenInTemplate: Otvoriť v {externalPlayer}
-    Unsupported Actions:
-      setting a playback rate: nastavenie rýchlosti prehrávania
-      reversing playlists: obrátenie playlistov
-      looping playlists: opakovanie playlistov
-      starting video at offset: spustenie videa od určitého miesta
-      opening playlists: otváranie playlistov
-      opening specific video in a playlist (falling back to opening the video): otvorenie konkrétneho videa v playliste (vrátenie sa k otvoreniu videa)
-      shuffling playlists: premiešavanie playlistov
-    playlist: playlist
-    UnsupportedActionTemplate: '{externalPlayer} nepodporuje: {action}'
-    video: video
-    OpeningTemplate: Otvára sa {videoOrPlaylist} v {externalPlayer}...
 #& Playlists
   Player:
     Skipped segment: Preskočený segment {segmentCategory}
@@ -791,7 +694,6 @@ Video:
       Stats: Štatistika
     Hide Stats: Skryť štatistiku
     Show Stats: Zobraziť štatistiku
-    Take Screenshot: Urobiť snímku obrazovky
     Exit Full Window: Opustiť celé okno
     Full Window: Celé okno
     Exit Theatre Mode: Opustiť režim kina
@@ -928,20 +830,9 @@ Tooltips:
     Fetch Automatically: Keď je zapnuté, FreeTube automaticky načíta váš odoberaný kanál pri spustení a keď je otvorené nové okno.
   Player Settings:
     Default Media Format: Nastavte formáty používané pri prehrávaní videa. Formáty DASH umožňujú prehrávanie vo vyššej kvalite. Staršie formáty sú obmedzené na maximálne rozlíšenie 360p, ale využívajú menšiu šírku pásma. Formáty zvuku sú iba audio streamy.
-    Scroll Playback Rate Over Video Player: Keď je kurzor nad videom, stlačte a podržte kláves Control (kláves Command na Macu) a posúvaním kolieska myši dopredu alebo dozadu ovládajte rýchlosť prehrávania. Stlačte a podržte kláves Control (kláves Command na Macu) a kliknite ľavým tlačidlom myši pre rýchly návrat k predvolenej rýchlosti prehrávania (1x, ak nebola zmenená v nastaveniach).
-    Skip by Scrolling Over Video Player: Použite koliesko myši na preskakovanie cez video v štýle MPV.
   General Settings:
-    Region for Trending: Región trendov vám umožňuje zvoliť si krajinu pre trendové videá, ktoré chcete zobraziť.
     Thumbnail Preference: Všetky náhľady vo FreeTube budú nahradené snímkou z videa, ktorá bude rozmazaná alebo skrytá namiesto východzieho náhľadu.
     External Link Handling: "Vyberte predvolené správanie pri kliknutí na odkaz, ktorý nemožno otvoriť vo FreeTube.\nV predvolenom nastavení FreeTube otvorí odkaz, na ktorý ste klikli, vo vašom predvolenom prehliadači.\n"
-    Open Deep Links In New Window: URL adresy odovzdané do FreeTube, napríklad presmerovaním rozšírení prehliadača alebo cez argumenty príkazového riadku, sa otvoria v novom okne.
-  External Player Settings:
-    DefaultCustomArgumentsTemplate: "(Predvolené: '{defaultCustomArguments}')"
-    External Player: Pri výbere externého prehrávača sa na náhľade zobrazí ikona na otvorenie videa (playlistu, ak je podporovaný) v externom prehrávači. Pozor, nastavenia Invidious nemajú vplyv na externé prehrávače.
-    Custom External Player Executable: Predvolene FreeTube predpokladá, že zvolený externý prehrávač je možné nájsť prostredníctvom premennej prostredia PATH. V prípade potreby je možné tu nastaviť vlastnú cestu.
-    Ignore Warnings: Zakážte upozornenia, keď aktuálny externý prehrávač nepodporuje aktuálnu akciu (napr. obrátenie playlistov atď.).
-    Custom External Player Arguments: Akékoľvek vlastné argumenty príkazového riadka, ktoré chcete odovzdať externému prehrávaču.
-    Ignore Default Arguments: Okrem URL videa neposielajte externému prehrávaču žiadne predvolené argumenty (napr. rýchlosť prehrávania, URL playlistu atď.). Vlastné argumenty budú naďalej odovzdávané.
   Distraction Free Settings:
     Hide Channels: Zadajte ID kanála, aby sa všetky videá, playlisty a samotný kanál nezobrazovali vo vyhľadávaní, trendoch, najobľúbenejších a odporúčaných položkách. Zadaný ID kanála musí byť úplne zhodný a rozlišujú sa veľké a malé písmená.
     Hide Videos on Watch: Skryje pozerané videá z kariet Videá, Krátke a Naživo na stránkach Odber a Kanál. Toto neovplyvní kartu Domov na stránkach Kanál
@@ -950,9 +841,6 @@ Tooltips:
   SponsorBlock Settings:
     UseDeArrowThumbnails: Nahradí náhľady videí náhľadmi z DeArrow.
     UseDeArrowTitles: Nahradí názvy videí názvami z DeArrow, ktoré zadali jeho používatelia.
-  Experimental Settings:
-    Replace HTTP Cache: Zakáže diskovú cache HTTP Electron a povolí vlastnú cache obrázkov v pamäti. Vedie k zvýšenému použitiu RAM.
-    Disable Hardware Acceleration: Vypne hardvérovú akceleráciu GPU. Môže vyriešiť grafické problémy, ale pravdepodobne sa zhorší výkon.
 Profile:
   Are you sure you want to delete the selected channels?  This will not delete the channel from any other profile.: Naozaj chcete odstrániť vybrané kanály?  Týmto sa kanál neodstráni z žiadneho iného profilu.
   ? This is your primary profile.  Are you sure you want to delete the selected channels?  The same channels will be deleted in any profile they are found in.
@@ -1072,7 +960,6 @@ KeyboardShortcutPrompt:
   Reset Zoom: Resetovať úroveň priblíženia / rozpätia používateľského rozhrania
   Close Window: Zatvoriť okno
   Minimize Window: Minimalizovať okno
-  Take Screenshot: Urobiť snímku obrazovky
   Theatre Mode: Prepnúť režim kina
   Full Window: Prepnúť celé okno
   Mute: Prepnúť stlmenie
@@ -1102,7 +989,6 @@ Display Label: '{label}: {value}'
 checkmark: ✓
 Cancel: Zrušiť
 Yes, Open Link: Áno, otvoriť odkaz
-Yes, Restart: Áno, reštartovať
 Yes, Delete: Áno, vymazať
 Ok: OK
 Moments Ago: pred chvíľou
@@ -1112,8 +998,6 @@ Hashtag:
 Trimmed input must be at least N characters long: Orezaný vstup musí byť aspoň 1 znak dlhý | Orezaný vstup musí byť aspoň {length} znakov dlhý
 Channel Unhidden: '{channel} odstránený z filtra kanálov'
 Channel Hidden: '{channel} pridaný do filtra kanálov'
-Screenshot Error: Snímka obrazovky sa nepodarila. {error}
-Screenshot Success: Snímka obrazovky uložená
 Autoplay Interruption Timer: Automatické prehrávanie zrušené kvôli {autoplayInterruptionIntervalHours} hodinám nečinnosti
 Description:
   Collapse Description: Zobraziť menej
@@ -1127,7 +1011,5 @@ Clipboard:
 Tag already exists: Označenie "{tagName}" už existuje
 Compact side navigation: Kompaktná bočná navigácia
 Expand side navigation: Rozbaliť bočnú navigáciu
-Screenshot Clipboard Success: Snímka obrazovky uložená do schránky
-Screenshot Clipboard Error: Kopírovanie snímky obrazovky do schránky sa nepodarilo
 SponsorBlock Disabled on Channel: SponsorBlock vypnutý na {channel}
 SponsorBlock Enabled on Channel: SponsorBlock zapnutý na {channel}

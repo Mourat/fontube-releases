@@ -338,7 +338,6 @@ function goToSearch(queryText, { event }) {
         break
       }
 
-      case 'trending':
       case 'subscriptions':
       case 'history':
       case 'userplaylists':

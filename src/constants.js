@@ -204,7 +204,6 @@ const KeyboardShortcuts = {
       VOLUME_UP: 'arrowup',
       VOLUME_DOWN: 'arrowdown',
       STATS: 'd',
-      TAKE_SCREENSHOT: 'u',
     },
     PLAYBACK: {
       PLAY: 'k',

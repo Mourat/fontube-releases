@@ -104,11 +104,6 @@ Subscriptions:
   Disabled Automatic Fetching: Онемогућили сте аутоматско прикупљање праћења. Освежите праћења да бисте их видели овде.
   Error Channels: Канали са грешкама
 More: 'Више'
-Trending:
-  Trending: 'У тренду'
-  Gaming: Видео игре
-  Trending Tabs: Картице у тренду
-  Sports: Спорт
 Playlists: 'Плејлисте'
 User Playlists:
   Your Playlists: 'Ваше плејлисте'
@@ -205,7 +200,6 @@ History:
 Settings:
   # On Settings Page
   Settings: 'Подешавања'
-  The app needs to restart for changes to take effect. Restart and apply change?: 'Апликација се мора рестартовати да би се примениле промене. Рестартовати и применити промене?'
   General Settings:
     General Settings: 'Опште'
     Check for Updates: 'Провера ажурирања'
@@ -224,8 +218,6 @@ Settings:
       End: 'Крај'
       Hidden: Скривено
       Blur: Замагљено
-    Region for Trending: 'Регион за „У тренду“'
-        #! List countries
     External Link Handling:
       Open Link: Отвори линк
       External Link Handling: Руковање спољним линковима
@@ -235,13 +227,9 @@ Settings:
     Auto Load Next Page:
       Label: Аутоматски учитај следећу страницу
       Tooltip: Аутоматско учитавање додатних страница и коментара.
-    Open Deep Links In New Window: Отворите URL адресе прослеђене FreeTube-у у новом прозору
-    Minimize to system tray: Минимизирај у системску траку
   Theme Settings:
     Theme Settings: 'Тема'
     Match Top Bar with Main Color: 'Усклади горњу траку са главном бојом'
-    Disable Smooth Scrolling: 'Онемогући глатко прелажење'
-    UI Scale: 'Скала корисничког интерфејса'
     Base Theme:
       Base Theme: 'Основна тема'
       Black: 'Црна'
@@ -352,7 +340,6 @@ Settings:
     Secondary Color Theme: 'Секундарна тема боје'
         #* Main Color Theme
     Hide FreeTube Header Logo: Сакриј FreeTube логотип у заглављу
-    Hide Side Bar Labels: Сакриј ознаке бочне траке
   Player Settings:
     Player Settings: 'Плејер'
     Play Next Video: 'Аутоматски пусти препоручене видео снимке'
@@ -360,7 +347,6 @@ Settings:
     Autoplay Videos: 'Аутоматски пусти видео снимке'
     Autoplay Playlists: 'Аутоматски пусти видео снимке с плејлисте'
     Enable Theatre Mode by Default: 'Подразумевано омогући биоскопски режим'
-    Default Volume: 'Подразумевана јачина звука'
     Default Playback Rate: 'Подразумевана брзина репродукције'
     Default Media Format:
       Dash Formats: 'DASH формати'
@@ -378,35 +364,11 @@ Settings:
       1440p: '1440p'
       4k: '4k'
       8k: '8k'
-    Screenshot:
-      Folder Label: Фолдер за снимке екрана
-      Error:
-        Empty File Name: Празан назив фајла
-        Forbidden Characters: Забрањени знакови
-      Folder Button: Избор фолдера
-      Format Label: Формат снимка екрана
-      Enable: Омогући снимак екрана
-      Modes:
-        Ask Path: Питај за фолдер за чување
-      Quality Label: Квалитет снимка екрана
-      File Name Tooltip: Можете да користите променљиве испод. %Y Година 4 цифре. %M Месец 2 цифре. %D Дан 2 цифре. %H Сат 2 цифре. %N Минут 2 цифре. %S Секунда 2 цифре. %T Милисекунда 3 цифре. %s Секунда видео снимка. %t Милисекунда видео снимка 3 цифре. %i ID видео снимка.
-      File Name Label: Образац назива фајла
-    Scroll Volume Over Video Player: Превуци за јачину звука преко плејера видео снимка
-    Skip by Scrolling Over Video Player: Прескочи превлачењем преко плејера видео снимка
-    Scroll Playback Rate Over Video Player: Превуци за брзину репродукције преко плејера видео снимка
-    Fast-Forward / Rewind Interval: Интервал брзог премотавања унапред/уназад
     Video Playback Rate Interval: Интервал брзине репродукције видео снимка
     Max Video Playback Rate: Максимална брзина репродукције видео снимка
     Enter Fullscreen on Display Rotate: Уђи у цео екран при окретању екрана
     Next Video Interval: Тајмер за одбројавање аутоплеја
-    Display Play Button In Video Player: Прикажи дугме за пуштање у плејеру видео снимка
     Autoplay Interruption Timer: Тајмер за прекид аутоплеја
-    Default Viewing Mode:
-      Theater: Биоскоп
-      Default Viewing Mode: Подразумевани режим гледања
-      Full Screen: Цео екран
-      External Player: Спољни плејер ({externalPlayerName})
-      Picture in Picture: Слика у слици
   Privacy Settings:
     Privacy Settings: 'Приватност'
     Remember History: 'Запамти историју гледања'
@@ -447,16 +409,13 @@ Settings:
     Hide Channel Subscribers: 'Сакриј праћења канала'
     Hide Comment Likes: 'Сакриј свиђања коментара'
     Hide Recommended Videos: 'Сакриј препоручене видео снимке'
-    Hide Trending Videos: 'Сакриј видео снимке у тренду'
     Hide Playlists: 'Сакриј плејлисте'
     Hide Live Chat: 'Сакриј ћаскање уживо'
-    Hide Active Subscriptions: 'Сакриј активна праћења'
     Hide Channels Placeholder: ID канала
     Hide Video Description: Сакриј опис видео снимка
     Hide Chapters: Сакриј поглавља
     Sections:
       Watch Page: Страница гледања
-      Side Bar: Бочна трака
       Channel Page: Страница канала
       Subscriptions Page: Страница праћења
       General: Опште
@@ -521,25 +480,6 @@ Settings:
     Export Playlists For Older FreeTube Versions:
       Tooltip: "Ова опција извози видео снимке са свих плејлиста у једну плејлисту под називом „Омиљено“.\nКако да извезете и увезете видео снимке у плејлисте за старију верзију FreeTube-а:\n1. Извезите своје плејлисте са омогућеном овом опцијом.\n2. Избришите све своје постојеће плејлисте користећи опцију „Уклони све плејлисте“ у оквиру подешавања приватности.\n3. Покрените старију верзију FreeTube-а и увезите извезене плејлисте."
       Label: Извоз плејлиста за старије верзије FreeTube-а
-  Proxy Settings:
-    Proxy Settings: 'Прокси'
-    Enable Tor / Proxy: 'Омогући Tor / Прокси'
-    Proxy Protocol: 'Протокол проксија'
-    Proxy Host: 'Хост проксија'
-    Proxy Port Number: 'Број порта проксија'
-    Clicking on Test Proxy will send a request to: 'Клик на „Тестирај прокси“ послаће захтев на'
-    Test Proxy: 'Тестирај прокси'
-    Your Info: 'Ваше информације'
-    Ip: 'IP'
-    Country: 'Држава'
-    Region: 'Регион'
-    City: 'Град'
-    Error getting network information. Is your proxy configured properly?: 'Грешка при набављању информација о мрежи. Да ли је ваш прокси исправно конфигурисан?'
-    Proxy Warning: FreeTube нема уграђени прокси, али може да се повеже са спољним проксијем, као што је онај који ради на вашој машини као што је Tor или спољни прокси као што је SOCKS5 прокси који пружају неки VPN-ови. Ако је омогућено, уверите се да је ваш прокси/Tor исправно конфигурисан или FreeTube неће моћи да прикупи никакве податке.
-  Experimental Settings:
-    Replace HTTP Cache: Замени HTTP кеш
-    Experimental Settings: Експериментално
-    Warning: Ова подешавања су експериментална, могу да доведу до отказивања док су омогућена. Прављење резервних копија је веома препоручљиво. Користите на властиту одговорност!
   SponsorBlock Settings:
     Notify when sponsor segment is skipped: Обавештење када се спонзор сегмент прескочи
     'SponsorBlock API Url (Default is https://sponsor.ajay.app)': URL API-ја SponsorBlock-а (Подразумевано је https://sponsor.ajay.app)
@@ -555,16 +495,6 @@ Settings:
     Category Color: Боја категорије
     UseDeArrowThumbnails: Користи DeArrow за сличице
     'DeArrow Thumbnail Generator API Url (Default is https://dearrow-thumb.ajay.app)': URL API-ја DeArrow генератора сличица (Подразумевано је https://dearrow-thumb.ajay.app)
-  External Player Settings:
-    External Player: Спољни плејер
-    External Player Settings: Спољни плејер
-    Custom External Player Executable: Прилагођени извршни спољни плејер
-    Ignore Unsupported Action Warnings: Занемари упозорења о неподржаним радњама
-    Custom External Player Arguments: Прилагођени аргументи спољног плејера
-    Players:
-      None:
-        Name: Ниједно
-    Ignore Default Arguments: Занемари подразумеване аргументе
   Password Settings:
     Remove Password: Уклони лозинку
     Set Password To Prevent Access: Подеси лозинку да спречиш приступ подешавањима
@@ -579,7 +509,6 @@ Settings:
   Password Dialog:
     Password: Лозинка
     Enter Password To Unlock: Унесите лозинку да бисте откључали подешавања
-  Sort Settings Sections (A-Z): Сортирање одељка подешавања (A-Z)
   Return to Settings Menu: Врати се у мени подешавања
 About:
   #On About page
@@ -742,20 +671,6 @@ Video:
     sponsor: Спонзор
     recap: Рекапитулација
     intro: Уводна анимација
-  External Player:
-    Unsupported Actions:
-      opening playlists: отварање плејлиста
-      shuffling playlists: мешање плејлиста
-      setting a playback rate: подешавање брзине репродукције
-      looping playlists: понављање плејлиста
-      reversing playlists: обртање плејлиста
-      opening specific video in a playlist (falling back to opening the video): отварање одређеног видео снимка на плејлисти (повратак на отварање видео снимка)
-      starting video at offset: почињање видео снимка у офсету
-    OpeningTemplate: Отварање {videoOrPlaylist} у {externalPlayer}...
-    OpenInTemplate: Отвори у {externalPlayer}
-    video: видео снимак
-    UnsupportedActionTemplate: '{externalPlayer} не подржава: {action}'
-    playlist: плејлиста
   Live chat is enabled. Chat messages will appear here once sent.: Ћаскање уживо је омогућено.  Поруке ћаскања ће се појавити овде када буду послате.
   Streamed on: Стримовано
   Show Super Chat Comment: Прикажи Super Chat коментар
@@ -772,7 +687,6 @@ Video:
     Theatre Mode: Режим биоскопа
     Exit Theatre Mode: Изађи из режима биоскопа
     Exit Full Window: Изађи из целог прозора
-    Take Screenshot: Направи снимак екрана
     Show Stats: Прикажи статистику
     Hide Stats: Сакриј статистику
     Stats:
@@ -815,15 +729,6 @@ Tooltips:
   General Settings:
     External Link Handling: "Изаберите подразумевано понашање када се кликне на линк који се не може отворити у FreeTube-у.\nПодразумевано, FreeTube ће отворити линк на који сте кликнули у вашем подразумеваном прегледачу.\n"
     Thumbnail Preference: Све сличице на FreeTube-у биће замењене оквиром видеа, замућеним или скривеним уместо подразумеване сличице.
-    Region for Trending: Регион трендова вам омогућава да изаберете државу за видео снимке у тренду коју желите да се приказује.
-    Open Deep Links In New Window: URL адресе прослеђене FreeTube-у, као што су додаци прегледача за преусмеравање или аргументи командне линије, отварају се у новом прозору.
-  External Player Settings:
-    Custom External Player Arguments: Сви прилагођени аргументи командне линије, желите да буду прослеђени спољном плејеру.
-    External Player: Избором спољног плејера ће приказати иконицу, за отварање видео снимка (плејлисте, ако је подржана) у спољном плејеру, на сличици. Упозорење, подешавања Invidious-а не утичу на спољне плејере.
-    DefaultCustomArgumentsTemplate: (Подразумевано:„{defaultCustomArguments}“)
-    Custom External Player Executable: Подразумевано, FreeTube ће претпоставити да се изабрани спољни плејер може пронаћи преко PATH променљиве окружења. Ако је потребно, овде се може подесити прилагођена путања.
-    Ignore Warnings: Поништи упозорења када тренутни спољни плејер не подржава тренутну радњу (нпр. обртање плејлиста итд.).
-    Ignore Default Arguments: Немојте слати никакве подразумеване аргументе спољном плејеру осим URL адресе видео снимка (нпр. брзина репродукције, URL адреса плејлисте итд.). Прилагођени аргументи ће и даље бити прослеђени.
   Distraction Free Settings:
     Hide Channels: Унесите назив канала или ID канала да бисте сакрили све видео снимке, плејлисте и сам канал, да се не појављују у претрази, у тренду, најпопуларнијима и препорученима. ID канала који сте унели мора се потпуно подударати и разликовати велика и мала слова.
     Hide Subscriptions Live: Ово подешавање је замењено подешавањем за целу апликацију „{appWideSetting}“ у одељку „{subsection}“ у „{settingsSection}“
@@ -831,10 +736,6 @@ Tooltips:
     Hide Videos on Watch: Скрива гледане видео снимке са картица „Видео снимци“, „Shorts“ и „Уживо“ на страницама „Праћења“ и „Канал“. Ово не утиче на картицу „Почетна“ на страницама „Канал“
   Player Settings:
     Default Media Format: Подесите формате који се користе приликом репродукције видеа. DASH формати могу да репродукују бољи квалитет. Застарели формати су ограничени на највише 360p, али користе мањи пропусни опсег. Звучни формати су само звучни стримови.
-    Scroll Playback Rate Over Video Player: Док је курсор изнад видео снимка, притисните и држите тастер „Control“ (тастер „Command“ на Mac-у) и померајте точкић миша унапред или уназад да бисте контролисали брзину репродукције. Притисните и држите тастер „Control“ (тастер „Command„ на Mac-у) и кликните левим тастером миша да бисте се брзо вратили на подразумевану брзину репродукције (1x, осим ако није промењено у подешавањима).
-    Skip by Scrolling Over Video Player: Користите точкић миша да бисте прескакали кроз видео снимак, MPV стил.
-  Experimental Settings:
-    Replace HTTP Cache: Онемогућава HTTP кеш заснован на Electron-овом диску и омогућава прилагођени кеш слике у меморији. То ће довести до повећане употребе RAM-а.
   SponsorBlock Settings:
     UseDeArrowTitles: Замена наслова видео снимака насловима које су послали корисници DeArrow-a.
     UseDeArrowThumbnails: Замените сличице видео снимака сличицама из DeArrow-а.
@@ -914,7 +815,6 @@ Channels:
   Empty: Ваша листа канала је тренутно празна.
   Count: 'Пронађено канала: {number}.'
 External link opening has been disabled in the general settings: Отварање спољног линка је онемогућено у општим подешавањима
-Screenshot Success: Снимак екрана је сачуван
 Canceled next video autoplay: Отказано аутоматско пуштање следећег видео снимка
 Playing Next Video Interval: Пуштање следећег видео снимка убрзо. Кликнути за отказивање. | Пушта се следећи видео снимак за {nextVideoInterval} секунду. Кликнути за отказивање. | Пушта се следећи видео за {nextVideoInterval} секунди. Кликнути за отказивање.
 No: Не
@@ -933,7 +833,6 @@ Mini Player: Мини плејер
 Shuffle is now enabled: Мешање је сада омогућено
 Are you sure you want to open this link?: Желите ли заиста да отворите овај линк?
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Овај видео снимак је недоступан, јер недостају формати. То се може догодити због недоступности државе.
-Screenshot Error: Снимак екрана није успео. {error}
 Loop is now enabled: Понављање је сада омогућено
 Channel Hidden: '{channel} је додат на филтер канала'
 Go to page: Иди на {page}
@@ -952,7 +851,6 @@ Feed:
 Moments Ago: пре неколико тренутака
 Cancel: Откажи
 Yes, Delete: Да, избриши
-Yes, Restart: Да, рестартуј
 Yes, Open Link: Да, отвори линк
 Search character limit: Упит за претрагу премашује ограничење броја знакова од {searchCharacterLimit} знакова
 Search Listing:
@@ -1014,7 +912,6 @@ KeyboardShortcutPrompt:
   Decrease Video Speed: Смањивање брзине видео снимка на основу интервала брзине репродукције видео снимка
   Increase Video Speed: Повећавање брзине видео снимка на основу интервала брзине репродукције видео снимка
   Theatre Mode: Укључивање режима биоскопа
-  Take Screenshot: Снимак екрана
   Minimize Window: Минимизирање прозора
   Close Window: Затварање прозора
   Focus Search: Фокусирање на траку за претрагу

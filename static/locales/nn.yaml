@@ -106,11 +106,6 @@ Subscriptions:
   All Subscription Tabs Hidden: Alle abonnementsfaner er skjult. For å vise innhald her, opphev skjuling av nokre faner i «{subsection}»-delen av «{settingsSection}».
   Posts:
     RSS Message: YouTube tilbyr ikkje RSS-feeder for innlegg. Inaktiver innstillinga "{rssSetting}" for å sjå innlegg, eller aktiver innstillinga "{hideSetting}" for å skjule denne fana.
-Trending:
-  Trending: 'På veg opp'
-  Trending Tabs: På veg opp
-  Gaming: Dataspel
-  Sports: Sport
 Playlists: 'Spelelistar'
 User Playlists:
   Your Playlists: 'Dine spelelistar'
@@ -199,7 +194,6 @@ History:
 Settings:
   # On Settings Page
   Settings: 'Innstillingar'
-  The app needs to restart for changes to take effect. Restart and apply change?: 'Programmet må starte på nytt for at endringane skal tre i kraft. Start på nytt og ta i bruk endringane?'
   General Settings:
     General Settings: 'Generelle innstillingar'
     Check for Updates: 'Sjå etter oppdateringar'
@@ -216,8 +210,6 @@ Settings:
       Beginning: 'Begynning'
       Middle: 'Mellom'
       End: 'Slutt'
-    Region for Trending: 'Region for "På veg opp"'
-        #! List countries
     System Default: Systemstandard
     External Link Handling:
       External Link Handling: Handtering av eksterne lenker
@@ -227,8 +219,6 @@ Settings:
   Theme Settings:
     Theme Settings: 'Temainnstillingar'
     Match Top Bar with Main Color: 'Tilpass topplinja slik at den har same farge som hovudfargen'
-    Disable Smooth Scrolling: 'Slå av jamn rulling'
-    UI Scale: 'Skalering av brukargrensesnitt'
     Base Theme:
       Base Theme: 'Hovudtema'
       Black: 'Svart'
@@ -278,7 +268,6 @@ Settings:
       Catppuccin Mocha Lavender: Catppuccin-mokkalavendel
     Secondary Color Theme: 'Sekundærfargetema'
         #* Main Color Theme
-    Hide Side Bar Labels: Skjul sidefeltetikettar
     Hide FreeTube Header Logo: Skjul FreeTube-tittellogo
   Player Settings:
     Player Settings: 'Videoavspelingsinnstillingar'
@@ -287,7 +276,6 @@ Settings:
     Autoplay Videos: 'Spel av videoar automatisk'
     Autoplay Playlists: 'Spel av spelelister automatisk'
     Enable Theatre Mode by Default: 'Kinomodus som standard'
-    Default Volume: 'Standardvolum'
     Default Playback Rate: 'Avspelingshastigheit'
     Default Media Format:
       Dash Formats: 'DASH-format'
@@ -306,24 +294,6 @@ Settings:
       4k: '4k'
       8k: '8k'
     Next Video Interval: Tid mellom videoar
-    Display Play Button In Video Player: Vis videoavspelingsknappen i videoavspelaren
-    Scroll Volume Over Video Player: Juster volum ved å bla på video
-    Screenshot:
-      Modes:
-        Ask Path: Spør om kvar ting skal lagrast
-      Error:
-        Forbidden Characters: Forbodne teikn
-        Empty File Name: Tomt filnamn
-      Format Label: Skjermbileteformat
-      Enable: Aktiver skjermbilete
-      Folder Label: Skjermbiletemappe
-      Folder Button: Vel mappe
-      Quality Label: Skjermbiletekvalitet
-      File Name Label: Filnamnmøster
-      File Name Tooltip: Du kan bruke variablane nedanfor. %Y for år, med fire siffer. %M for månad, med to siffer. %D for dag, med to siffer. %H for time, med to siffer. %N for minutt, med to siffer. %S for sekund, med to siffer. %T for millisekund, med tre siffer. %s for videosekund. %t for videomillisekund, med tre siffer. %i for Video-ID.
-    Fast-Forward / Rewind Interval: Intervall for framover- og bakoverspoling
-    Skip by Scrolling Over Video Player: Hopp over ved å blad over videoavspelaren
-    Scroll Playback Rate Over Video Player: Blaavspelingshastigheit over videoavspelar
     Video Playback Rate Interval: Intervall for videoavspelinghastigheit
     Enter Fullscreen on Display Rotate: Bytt til fullskjerm ved skjermrotasjon
     Max Video Playback Rate: Maksimal videoavspelinghastigheit
@@ -350,9 +320,7 @@ Settings:
     Hide Channel Subscribers: 'Skjul kanalabonnement'
     Hide Comment Likes: 'Skjul kommentargunst'
     Hide Recommended Videos: 'Skjul anbefalte videoar'
-    Hide Trending Videos: 'Skjul "På veg opp"'
     Hide Live Chat: 'Skjul direktechat'
-    Hide Active Subscriptions: 'Skjul aktive abonnement'
     Hide Playlists: Skjul spelelister
     Hide Upcoming Premieres: Skjul komande premierar
     Hide Sharing Actions: Skjul delehandlingar
@@ -395,20 +363,6 @@ Settings:
     All playlists has been successfully exported: Alle spelelister har blitt vellykka eksportert
     Export Playlists: Eksporter spelelister
     Playlist File: Spelelistefil
-  Proxy Settings:
-    Proxy Settings: 'Mellomtenarinnstillingar'
-    Enable Tor / Proxy: 'Skru på Tor/mellomtenar'
-    Proxy Protocol: 'Mellomtenarprotokoll'
-    Proxy Host: 'Mellomtenarvert'
-    Proxy Port Number: 'Mellomtenarportnummer'
-    Clicking on Test Proxy will send a request to: 'Viss du klikker på "Test mellomtenar" sender me ein førespurnad til'
-    Test Proxy: 'Test mellomtenar'
-    Your Info: 'Din informasjon'
-    Ip: 'IP-adresse'
-    Country: 'Land'
-    Region: 'Region'
-    City: 'By'
-    Error getting network information. Is your proxy configured properly?: 'Kunne ikkje hente nettverksinformasjon. Er mellomtenaren din konfigurert skikkeleg?'
   SponsorBlock Settings:
     'SponsorBlock API Url (Default is https://sponsor.ajay.app)': SponsorBlock-API-nettadresse (standard er https://sponsor.ajay.app)
     Enable SponsorBlock: Skru på SponsorBlock
@@ -421,19 +375,6 @@ Settings:
       Prompt To Skip: Spør om å hoppe over
       Do Nothing: Ikkje gjer noko
     Category Color: Kategorifarge
-  External Player Settings:
-    External Player Settings: Innstillingar for ekstern avspelar
-    Custom External Player Executable: Eigendefinert køyrbar fil for ekstern avspelar
-    Custom External Player Arguments: Eigendefinerte argument for ekstern avspelar
-    External Player: Ekstern avspelar
-    Ignore Unsupported Action Warnings: Ignorer handlingvarslar som ikkje støttast
-    Players:
-      None:
-        Name: Ingen
-  Experimental Settings:
-    Replace HTTP Cache: Erstatt HTTP-hurtiglager
-    Experimental Settings: Eksperimentelle innstillingar
-    Warning: Desse innstillingane er eksperimentelle, og dei kan forårsake krasjar mens dei er aktivert. Det anbefalast å ta tryggleikskopiar. Bruk på eiget ansvar.
   Parental Control Settings:
     Hide Search Bar: Skjul søkefelt
     Hide Unsubscribe Button: Skjul knapp for oppheving av abonnement
@@ -571,20 +512,6 @@ Video:
     self-promotion: Eigenpromotering
     recap: Oppsummering
     filler: Fyllstoff
-  External Player:
-    video: video
-    playlist: speleliste
-    UnsupportedActionTemplate: '{externalPlayer} støtter ikkje: {action}'
-    OpeningTemplate: Opner {videoOrPlaylist} om {externalPlayer} ...
-    OpenInTemplate: Opne i {externalPlayer}
-    Unsupported Actions:
-      opening playlists: opner spelelister
-      setting a playback rate: set ein avspelingshastigheit
-      shuffling playlists: sorterer spelelister i tilfeldig rekkefølgje
-      looping playlists: gjentar spelelister
-      starting video at offset: starter video ved punktet
-      reversing playlists: speler av spelelister baklengs
-      opening specific video in a playlist (falling back to opening the video): opner valt video i ei speleliste (faller tilbake til å opne videoen)
   Show Super Chat Comment: Vis super-chat-kommentar
   Premieres: Premiere
   Scroll to Bottom: Rull til botn
@@ -643,25 +570,14 @@ Up Next: 'Neste'
 Tooltips:
   General Settings:
     Thumbnail Preference: 'Alle miniatyrbilete i FreeTube vil bli erstatta av eit bilete av videoen i staden for standardminiatyrbiletet'
-    Region for Trending: 'Trendsregionen lar deg enkelt velje kva lands populære videoar du ynskjer å vise.'
     External Link Handling: "Vel kva FreeTube skal gjer, når ein trykker på ei lenke, som ikkje kan bli opna av FreeTube. \nFreeTube vil vanlegvis opne lenka i din standardnettlesar.\n"
   Player Settings:
     Default Media Format: 'Sett format som blir brukt når ein video spelast. DASH-format kan spele høgare kvalitet. Utdaterte format er avgrensa til maks 720p, men bruker mindre bandbreidde. Lydformat er berre for lydstraumar.'
-    Skip by Scrolling Over Video Player: Bla for å hoppe deg gjennom videoen i MPV-stil.
-    Scroll Playback Rate Over Video Player: Mens musepeikaren er over videoen, trykk og hald inne CTRL-tasten (kommandotasen på Mac) og bla opp og ned for å kontrollere avspelingshastigheita. Trykk og hald inne CTRL-tasten (kommandotasten på Mac) og venstretrykk rakst for å gå tilbake til standard avspelingshastigheita. Standard avspelingshastigheit er 1x med mindre den har blitt endra i innstillingane.
   Subscription Settings:
     Fetch Feeds from RSS: 'Bruk RSS i staden for FreeTube sin standardmetode for innhenting av din abonnementsstraum. RSS er raskaren og forhindrar IP-blokkering, men manglar noko informasjon som videovarigheit og sanntidsstatus.'
 
 # Toast Messages
     Fetch Automatically: Om dette alternativet er aktivert, vil FreeTube automatisk hente abonnementfeeden din når eit nytt vindauge opnast og når du bytter profil.
-  External Player Settings:
-    DefaultCustomArgumentsTemplate: "(Standard: '{defaultCustomArguments}')"
-    Custom External Player Executable: Som standard vil FreeTube anta at den valte eksterne videoavspelaren kan bli funnen via programstivariabelen. Om naudsynt kan ein endre på programstien.
-    Ignore Warnings: Skjul åtvaringar angåande eksterne videoavspelarar som ikkje støtter gjeldande handlingar (f.eks. snu spelelister, osv.).
-    External Player: Viss ein har valt ein ekstern videoavspelar, blir eit ikon vist på miniatyrbiletet til videoar. Dette ikonet lar ein opne desse videoane i ein ekstern videoavspelar. Ver merksam på at Invidious-innstillingar ikkje påverker den eksterne videoavspelaren.
-    Custom External Player Arguments: Eventuelle eigendefinerte kommandolinjeargument, du vil at skal bli sendt til den eksterne videoavspelaren.
-  Experimental Settings:
-    Replace HTTP Cache: Deaktiver Electrons diskbaserte HTTP-hurtiglager og aktiver eit eigendefinert biletehurtiglager i minnet. Dette vil føre til ei auking i minnebruk.
   Distraction Free Settings:
     Hide Channels: Skriv inn eit kanalnamn eller ein kanal-ID for å skjule alle videoar, spelelister og sjølve kanalen frå å dukke opp i "Søk" eller "På veg opp". Kanalnamnet som blir skriven inn må samsvare fullstendig og skilje mellom store og små bokstavar.
 Local API Error (Click to copy): 'Lokal API-feil (Klikk her for å kopiere)'
@@ -697,8 +613,6 @@ Channels:
   Count: Fant {number} kanal(ar).
   Empty: Kanallista di er tom.
   Unsubscribe Prompt: Er du sikker på at du vil avslutte abonnementet på "{channelName}"?
-Screenshot Success: Lagra skjermbilete som "{filePath}"
-Screenshot Error: Skjermbilete feila. {error}
 Ok: OK
 Clipboard:
   Cannot access clipboard without a secure connection: Får ikkje tilgang til utklipptavla utan ei sikker forbinding

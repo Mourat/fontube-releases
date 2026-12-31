@@ -100,11 +100,6 @@ Subscriptions:
   Empty Posts: Zasubskrybowane przez Ciebie kanały nie mają żadnych wpisów.
   Posts:
     RSS Message: Serwis YouTube nie udostępnia kanałów RSS dla postów. Wyłącz opcję " {rssSetting}" , aby wyświetlić posty, lub włącz opcję " {hideSetting}" , aby ukryć tę zakładkę.
-Trending:
-  Trending: 'Na czasie'
-  Trending Tabs: Karty „Na czasie”
-  Gaming: Gry
-  Sports: Sport
 Playlists: 'Playlisty'
 User Playlists:
   Your Playlists: 'Twoje playlisty'
@@ -222,8 +217,6 @@ Settings:
       End: 'Koniec'
       Hidden: Nie pokazuj
       Blur: Rozmyte
-    Region for Trending: '„Na czasie” z obszaru'
-        #! List countries
     Check for Updates: Szukaj aktualizacji
     System Default: Ustawienie systemowe
     External Link Handling:
@@ -234,8 +227,6 @@ Settings:
     Auto Load Next Page:
       Tooltip: Wczytuj kolejne strony oraz komentarze automatycznie.
       Label: Automatycznie wczytaj kolejną stronę
-    Open Deep Links In New Window: Odnośniki URL przekazane do FreeTube otwieraj w nowym oknie
-    Minimize to system tray: Minimalizuj do zasobnika systemowego
   Theme Settings:
     Theme Settings: 'Wygląd'
     Match Top Bar with Main Color: 'Dopasuj górną belkę do głównego koloru'
@@ -352,9 +343,6 @@ Settings:
       Catppuccin Latte Red: Catppuccin Latte Czerwony
     Secondary Color Theme: 'Drugi kolor motywu'
         #* Main Color Theme
-    UI Scale: Skala UI
-    Disable Smooth Scrolling: Wyłącz płynne przewijanie
-    Hide Side Bar Labels: Schowaj etykiety paska bocznego
     Hide FreeTube Header Logo: Schowaj logo FreeTube z paska górnego
   Player Settings:
     Player Settings: 'Odtwarzacz'
@@ -363,7 +351,6 @@ Settings:
     Autoplay Videos: 'Autoodtwarzanie filmów'
     Autoplay Playlists: 'Autoodtwarzanie playlist'
     Enable Theatre Mode by Default: 'Domyślnie włącz tryb kinowy'
-    Default Volume: 'Domyślna głośność'
     Default Playback Rate: 'Domyślna szybkość odtwarzania'
     Default Media Format:
       Dash Formats: 'Formaty DASH'
@@ -383,40 +370,10 @@ Settings:
       4k: '4k'
       8k: '8k'
     Next Video Interval: Czas do następnego autoodtwarzania
-    Scroll Volume Over Video Player: Kontroluj głośność kółkiem myszy na obszarze odtwarzacza
-    Display Play Button In Video Player: Pokaż przycisk odtwarzania na odtwarzaczu
-    Fast-Forward / Rewind Interval: Interwał przewijania
-    Scroll Playback Rate Over Video Player: Kontroluj szybkość odtwarzania kółkiem myszy na obszarze odtwarzacza
     Max Video Playback Rate: Maksymalna szybkość odtwarzania
     Video Playback Rate Interval: Przeskoki w wyborze prędkości odtwarzania
-    Screenshot:
-      Format Label: Format zrzutu
-      Quality Label: Jakość zrzutu
-      Modes:
-        Ask Path: Pytaj o folder zapisu
-        Save To Folder: Zapisz w folderze
-        Clipboard: Skopiuj do schowka
-      Folder Label: Folder ze zrzutami
-      Folder Button: Wybierz folder
-      File Name Label: Wzorzec nazwy pliku
-      File Name Tooltip: 'Możesz użyć następujących zmiennych: %Y Rok 4 cyfry. %M Miesiąc 2 cyfry. %D Dzień 2 cyfry. %H Godzina 2 cyfry. %N Minuta 2 cyfry. %S Sekunda 2 cyfry. %T Milisekunda 3 cyfry. %s Sekunda filmu. %t Milisekunda filmu 3 cyfry. %i ID filmu.'
-      Error:
-        Forbidden Characters: Niedozwolone znaki
-        Empty File Name: Pusta nazwa pliku
-      Enable: Włącz zrzuty ekranu
-      Mode: Tryb - zrzut ekranu
     Enter Fullscreen on Display Rotate: Przyłącz na cały ekran przy obrocie wyświetlacza
-    Skip by Scrolling Over Video Player: Przewijaj film kółkiem myszy na obszarze odtwarzacza
     Autoplay Interruption Timer: Czas do przerwania autoodtwarzania
-    Default Viewing Mode:
-      Theater: Tryb kina
-      Picture in Picture: Obraz w obrazie
-      External Player: Zewnętrzny odtwarzacz ({externalPlayerName})
-      Default Viewing Mode: Domyślny tryb odtwarzania
-      Full Screen: Cały ekran
-      Full Window (Always On): Pełne okno (zawsze włączone)
-      Full Screen (Always On): Pełny ekran (zawsze włączony)
-      Tooltip: Większość z domyślnych trybów wyświetlania jest stosowana na początku każdego seansu. Zmiany zastosowane podczas seansu obowiązują do jego końca. Tryby „zawsze włączone” są stosowane za każdym razem, gdy przełączysz się do nowego filmu, cofając każdą zmianę trybu wyświetlania zastosowaną w poprzednim filmie.
   Subscription Settings:
     Subscription Settings: 'Subskrypcje'
     Fetch Feeds from RSS: Pobierz subskrypcje z RSS
@@ -498,19 +455,15 @@ Settings:
     All settings have been successfully imported: Wszystkie ustawienia zostały z powodzeniem zaimportowane
     All settings have been successfully exported: Wszystkie ustawienia zostały z powodzeniem wyeksportowane
     Setting object has insufficient data, skipping item: Obiekt ustawień ma niewystarczającą ilość danych. Pomijam element
-    Unknown setting key: 'Nieznany klucz ustawień: {key}'
-    Non-transferable setting key: 'Klucz ustawień niepodlegający przeniesieniu: {key}'
     Playlists have been successfully imported: 1/{total} playlista została pomyślnie zaimportowana | {count}/{total} playlisty zostały pomyślnie zaimportowane
   Distraction Free Settings:
     Distraction Free Settings: Skupienie uwagi
     Hide Live Chat: Schowaj czat na żywo
-    Hide Trending Videos: Schowaj filmy „Na czasie”
     Hide Recommended Videos: Schowaj polecane filmy
     Hide Comment Likes: Schowaj polubienia komentarzy
     Hide Channel Subscribers: Schowaj subskrybentów kanału
     Hide Video Likes And Dislikes: Schowaj łapki w górę i w dół
     Hide Video Views: Schowaj wyświetlenia filmów
-    Hide Active Subscriptions: Schowaj aktywne subskrypcje
     Hide Playlists: Schowaj playlisty
     Hide Video Description: Schowaj opis filmu
     Hide Comments: Schowaj komentarze
@@ -526,7 +479,6 @@ Settings:
     Hide Featured Channels: Schowaj polecane kanały
     Hide Channel Playlists: Schowaj kartę kanału „Playlisty”
     Sections:
-      Side Bar: Pasek boczny
       Channel Page: Strona kanału
       General: Ogólne
       Watch Page: Strona odtwarzacza
@@ -552,24 +504,6 @@ Settings:
     Remove: Usuń
     Hide Channel Shows: Ukryj zakładkę „Programy” w kanale
     More Items Count: +{count} więcej…
-  The app needs to restart for changes to take effect. Restart and apply change?: Aplikacja musi zostać ponownie uruchomiona, aby zmiany zostały wprowadzone. Uruchomić ponownie i zastosować zmiany?
-  Proxy Settings:
-    Your Info: O Tobie
-    Error getting network information. Is your proxy configured properly?: Wystąpił błąd przy pozyskiwaniu informacji o sieci. Czy Twoje proxy jest poprawnie ustawione?
-    City: Miasto
-    Region: Region
-    Country: Kraj
-    Ip: IP
-    Test Proxy: Sprawdź proxy
-    Clicking on Test Proxy will send a request to: Kliknięcie „Sprawdź proxy” wyśle żądanie do
-    Proxy Port Number: Numer portu proxy
-    Proxy Host: Host proxy
-    Proxy Protocol: Protokół proxy
-    Enable Tor / Proxy: Włącz Tor / Proxy
-    Proxy Settings: Proxy
-    Proxy Warning: FreeTube nie ma wbudowanego proxy, ale może połączyć z zewnętrznym proxy. Na przykład z uruchomionym na Twoim komputerze, jak Tor, albo z uruchomionym na zewnętrznym serwerze, takim jak SOCKS5 proxy, oferowanym przez niektórych dostawców VPN. Po włączeniu upewnij się, że Twoje proxy lub Tor są skonfigurowane poprawnie, by FreeTube był w stanie wymieniać jakiekolwiek dane.
-    Proxy Username: Nazwa użytkownika usługi proxy
-    Proxy Password: Hasło do usługi proxy
   SponsorBlock Settings:
     Notify when sponsor segment is skipped: Powiadamiaj, kiedy segment sponsorowany zostanie pominięty
     'SponsorBlock API Url (Default is https://sponsor.ajay.app)': Adres URL interfejsu API SponsorBlock (Domyślnie jest https://sponsor.ajay.app)
@@ -589,16 +523,6 @@ Settings:
       Disabled Message: Niektóre kanały zostały wykluczone na podstawie identyfikatorów i nie zostały przetworzone. Funkcja jest zablokowana na czas aktualizacji tych identyfikatorów
       Excluded Channels: Wykluczone Kanały
       Tooltip: Wprowadź identyfikator kanału, aby wyłączyć funkcję SponsorBlock. Segmenty reklamowe w filmach z tego kanału nie będą pomijane. Wprowadzony identyfikator kanału musi być dokładnie taki sam, przy czym należy uwzględnić wielkość liter.
-  External Player Settings:
-    Custom External Player Arguments: Niestandardowe argumenty zewnętrznego odtwarzacza
-    Custom External Player Executable: Niestandardowy plik wykonywalny zewnętrznego odtwarzacza
-    Ignore Unsupported Action Warnings: Ignoruj ostrzeżenia o nieobsługiwanych działaniach
-    External Player: Zewnętrzny odtwarzacz
-    External Player Settings: Zewnętrzny odtwarzacz
-    Players:
-      None:
-        Name: Żaden
-    Ignore Default Arguments: Zignoruj argumenty domyślne
   Parental Control Settings:
     Parental Control Settings: Kontrola rodzicielska
     Hide Unsubscribe Button: Schowaj przycisk „Odsubskrybuj”
@@ -606,11 +530,6 @@ Settings:
     Hide Search Bar: Schowaj pole wyszukiwania
     Hide Uploader on Watch page: Ukryj przesyłającego na stronie obserwowanych
     Disable Channel Links: Wyłącz linki kanałów
-  Experimental Settings:
-    Replace HTTP Cache: Zastąp pamięć podręczną HTTP
-    Experimental Settings: Eksperymentalne
-    Warning: Te ustawienia są w fazie testów i po włączeniu mogą powodować wywalanie się programu. Zalecane jest stworzenie kopii zapasowej. Używaj na własne ryzyko!
-    Disable Hardware Acceleration: Wyłącz wspomaganie sprzętowe
   Password Dialog:
     Enter Password To Unlock: Wprowadź hasło, by odblokować ustawienia
     Password: Hasło
@@ -619,7 +538,6 @@ Settings:
     Set Password To Prevent Access: Ustaw hasło, aby zabezpieczyć dostęp do ustawień
     Set Password: Ustaw hasło
     Remove Password: Usuń hasło
-  Sort Settings Sections (A-Z): Sortuj sekcje ustawień (A-Z)
   Return to Settings Menu: Wróć do menu „Ustawienia”
   SABR:
     Label: Włącz SABR jako back-end dla DASH-a
@@ -763,20 +681,6 @@ Video:
     sponsor: sponsorowany
     filler: z wypełniaczem
     recap: z podsumowaniem
-  External Player:
-    Unsupported Actions:
-      reversing playlists: odwracania playlist
-      shuffling playlists: losowania z playlist
-      looping playlists: zapętlania playlist
-      opening specific video in a playlist (falling back to opening the video): otwierania wskazanego filmu na playliście (zamiast tego nastąpi otwarcie filmu)
-      opening playlists: otwierania playlist
-      setting a playback rate: ustawienia prędkości odtwarzania
-      starting video at offset: rozpoczynania filmu z przesunięciem
-    UnsupportedActionTemplate: '{externalPlayer} nie obsługuje: {action}'
-    OpeningTemplate: Otwieranie {videoOrPlaylist} w {externalPlayer}...
-    playlist: playlisty
-    video: filmu
-    OpenInTemplate: Otwórz w {externalPlayer}
   Premieres: Premiery
   Show Super Chat Comment: Pokazuj komentarze z „Superczatu”
   Scroll to Bottom: Przewiń do końca
@@ -791,7 +695,6 @@ Video:
     Theatre Mode: Tryb kina
     Exit Theatre Mode: Wyłącz tryb kina
     Exit Full Window: Wyłącz pełne okno
-    Take Screenshot: Zrób zrzut ekranu
     Show Stats: Pokaż statystyki
     Hide Stats: Schowaj statystyki
     Stats:
@@ -973,24 +876,10 @@ Tooltips:
     Fetch Feeds from RSS: Po włączeniu FreeTube będzie używać RSS zamiast domyślnej metody pobierania subskrypcji. RSS jest szybszy i zapobiega blokadzie IP, ale nie dostarcza informacji, takich jak czas trwania filmu, status transmisji na żywo, czy wpisy
     Fetch Automatically: Po włączeniu lub przy otwarciu nowego okna FreeTube będzie automatycznie odświeżał Twoje subskrypcje.
   General Settings:
-    Region for Trending: Obszar filmów „Na czasie” pozwala wybrać kraj, z którego chciałbyś zobaczyć filmy zdobywające popularność.
     Thumbnail Preference: Wszystkie miniaturki na FreeTube zostaną ukryte, rozmazane albo zastąpione klatką z filmu zamiast miniaturki domyślnej.
     External Link Handling: "Wybierz domyślne zachowanie kiedy odnośnik, który nie może zostać otworzony w FreeTube, został kliknięty.\nDomyślnie FreeTube otworzy kliknięty odnośnik w domyślnej przeglądarce.\n"
-    Open Deep Links In New Window: Odnośniki URL przekazane do FreeTube (np. przez rozszerzenie przeglądarki, albo argumenty linii komend) są otwierane w nowym oknie.
   Player Settings:
     Default Media Format: Ustaw formaty, które zostaną użyte do odtwarzania filmów. Formaty DASH obsługują wyższe rozdzielczości. Stare formaty są ograniczone do 360p, ale zużywają mniej przepustowości. Formaty audio odtwarzają tylko dźwięk.
-    Scroll Playback Rate Over Video Player: Umieść kursor nad odtwarzaczem, przytrzymaj klawisz „Ctrl” („Command” na Mac-u) i przewijaj kółkiem myszy w górę i w dół, aby kontrolować szybkość odtwarzania. Przytrzymaj klawisz „Ctrl” („Command” na Mac-u) i kliknij lewym przyciskiem myszy, by szybko powrócić do domyślnej wartości (1x, chyba że została zmieniona w ustawieniach).
-    Skip by Scrolling Over Video Player: Użyj kółka myszy, by przewijać film tak jak w MPV.
-  External Player Settings:
-    Ignore Warnings: Nie pokazuj ostrzeżeń o nieobsługiwanych akcjach przez zewnętrzny odtwarzacz (n.p. odwracanie playlist, itp.).
-    External Player: Wybranie zewnętrznego odtwarzacza spowoduje wyświetlenie na miniaturkach ikony, która otworzy film (playlistę, jeśli są obsługiwane) w zewnętrznym odtwarzaczu. Uwaga! Ustawienia Invidious nie mają wpływu na zewnętrzny odtwarzacz.
-    Custom External Player Arguments: Wszelkie niestandardowe argumenty wiersza poleceń, które chcesz przekazać do zewnętrznego odtwarzacza.
-    Custom External Player Executable: FreeTube domyślnie przyjmie, że wybrany odtwarzacz jest do znalezienia za pomocą zmiennej środowiskowej PATH. Jeśli trzeba, można tutaj ustawić niestandardową ścieżkę.
-    DefaultCustomArgumentsTemplate: "(Domyślnie: '{defaultCustomArguments}')"
-    Ignore Default Arguments: Nie wysyłaj do zewnętrznego odtwarzacza żadnych domyślnych argumentów (takich jak prędkość odtwarzania, URL playlisty itp.), oprócz URL-u filmu. Niestandardowe argumenty zostaną wysłane.
-  Experimental Settings:
-    Replace HTTP Cache: Wyłącza opartą na przestrzeni dyskowej pamięć podręczną HTTP Electrona i włącza własny obraz pamięci podręcznej wewnątrz pamięci RAM. Spowoduje to większe użycie pamięci RAM.
-    Disable Hardware Acceleration: Wyłącza wspomaganie sprzętowe GPU. Być może naprawi to problemy z wyświetlaniem, ale prawdopodobnie pogorszy wydajność.
   Distraction Free Settings:
     Hide Channels: Wprowadź ID kanału, aby schować wszystkie filmy i playlisty tego kanału, oraz sam kanał z wyszukiwań, z zakładek „Na czasie” i „Popularne” oraz z polecanych. ID kanału musi być dokładnym dopasowaniem, z uwzględnieniem wielkości liter.
     Hide Subscriptions Live: Ta opcja została nadpisana opcją ogólną „{appWideSetting}” z podgrupy „{subsection}” grupy „{settingsSection}”
@@ -1010,8 +899,6 @@ Search Bar:
   Open Search Container: Otwórz pole wyszukiwania
 External link opening has been disabled in the general settings: Otwieranie zewnętrznych odnośników zostało wyłączone w ustawieniach ogólnych
 Are you sure you want to open this link?: Czy na pewno chcesz otworzyć ten link?
-Screenshot Error: Wykonanie zrzutu nie powiodło się. {error}
-Screenshot Success: Zapisano zrzut ekranu jako „{filePath}”
 New Window: Nowe okno
 Channels:
   Title: Lista kanałów
@@ -1048,7 +935,6 @@ Feed:
 Moments Ago: chwilę temu
 Yes, Delete: Tak, usuń
 Search character limit: Zapytanie przekroczyło limit {searchCharacterLimit} znaków
-Yes, Restart: Tak, uruchom ponownie
 Yes, Open Link: Tak, otwórz odnośnik
 Cancel: Anuluj
 Search Listing:
@@ -1100,7 +986,6 @@ KeyboardShortcutPrompt:
   Picture in Picture: Przełącz na tryb obraz w obrazie
   Decrease Video Speed: Zwolnij odtwarzanie filmu o wartość przeskoku w wyborze prędkości odtwarzania filmu
   Full Window: Przełącz na pełne okno
-  Take Screenshot: Zrób zrzut ekranu
   Minimize Window: Zminimalizuj okno
   Volume Up: Podgłośnij
   Volume Down: Ścisz
@@ -1132,7 +1017,5 @@ KeyboardShortcutPrompt:
 shortcutLabelSeparator: ｜
 Compact side navigation: Skompresuj boczną nawigację
 Expand side navigation: Rozwiń boczną nawigację
-Screenshot Clipboard Success: Zapisano zrzut ekranu do schowka
-Screenshot Clipboard Error: Zapisanie kopii zrzutu do schowka nie powiodło się
 SponsorBlock Disabled on Channel: Funkcja SponsorBlock została wyłączona na kanale {channel}
 SponsorBlock Enabled on Channel: Funkcja SponsorBlock została włączona na kanale {channel}

@@ -101,11 +101,6 @@ Subscriptions:
   Empty Posts: Các kênh bạn đăng ký hiện chưa đăng bài đăng nào.
   Posts:
     RSS Message: YouTube hiện chưa cung cấp bảng tin RSS cho bài đăng cộng đồng. Vui lòng tắt cài đặt "{rssSetting}" để xem các bài đăng hoặc bật "{hideSetting}" để ẩn tab này.
-Trending:
-  Trending: 'Xu hướng'
-  Gaming: Trò chơi
-  Trending Tabs: Trang Xu hướng
-  Sports: Thể thao
 Playlists: 'Danh sách phát'
 User Playlists:
   Your Playlists: 'Danh sách phát của bạn'
@@ -223,8 +218,6 @@ Settings:
       End: 'Cuối'
       Blur: Làm mờ
       Hidden: Ẩn
-    Region for Trending: 'Phổ biến theo quốc gia'
-        #! List countries
     Check for Updates: Kiểm tra cập nhật
     External Link Handling:
       Open Link: Mở liên kết
@@ -235,8 +228,6 @@ Settings:
     Auto Load Next Page:
       Tooltip: Tự động tải các trang video và bình luận.
       Label: Tự động nhấn tải thêm
-    Open Deep Links In New Window: Mở các URL được truyền đến FreeTube vào cửa sổ mới
-    Minimize to system tray: Thu nhỏ xuống khay hệ thống
   Theme Settings:
     Theme Settings: 'Chủ đề'
     Match Top Bar with Main Color: 'Khớp thanh trên cùng với màu chính'
@@ -352,9 +343,6 @@ Settings:
       Catppuccin Latte Red: Catppuccin Latte Đỏ
     Secondary Color Theme: 'Màu chủ đề phụ'
         #* Main Color Theme
-    UI Scale: Tỉ lệ UI
-    Disable Smooth Scrolling: Tắt cuộn mượt
-    Hide Side Bar Labels: Ẩn nhãn thanh bên
     Hide FreeTube Header Logo: Ẩn logo FreeTube trên thanh trên
   Player Settings:
     Player Settings: 'Trình phát'
@@ -363,7 +351,6 @@ Settings:
     Autoplay Videos: 'Tự phát video'
     Autoplay Playlists: 'Tự động phát danh sách phát Video'
     Enable Theatre Mode by Default: 'Bật chế độ rạp hát theo mặc định'
-    Default Volume: 'Âm lượng mặc định'
     Default Playback Rate: 'Tốc độ phát mặc định'
     Default Media Format:
       Dash Formats: 'Định dạng DASH'
@@ -382,40 +369,10 @@ Settings:
       1440p: '1440p'
       4k: '4k'
       8k: '8k'
-    Scroll Playback Rate Over Video Player: Con lăn chuột điểu chỉnh tốc độ phát lại
-    Scroll Volume Over Video Player: Con lăn chuột điểu chỉnh âm lượng
-    Display Play Button In Video Player: Hiển thị nút phát trong trình phát video
     Next Video Interval: Quãng nghỉ giữa các video tự động phát
-    Fast-Forward / Rewind Interval: Khoảng thời gian tua đi / tua lại
-    Screenshot:
-      Enable: Bật chức năng chụp màn hình
-      Format Label: Định dạng chụp màn hình
-      Quality Label: Chất lượng chụp màn hình
-      File Name Label: Mẫu tên tệp
-      Folder Label: Thư mục ảnh chụp màn hình
-      Modes:
-        Ask Path: Yêu cầu thư mục lưu
-        Save To Folder: Lưu vào Thư mục
-        Clipboard: Sao chéo vào Bộ nhớ tạm
-      Folder Button: Chọn thư mục
-      Error:
-        Empty File Name: Tên tệp trống
-        Forbidden Characters: Các ký từ bị cấm
-      File Name Tooltip: Bạn có thể dùng các biến số dưới đây. %Y Năm 4 chữ số. %M Tháng 2 chữ số. %D Ngày 2 chữ số. %H Giờ 2 chữ số. %N Phút 2 chữ số. %S Giây 2 chữ số. %T Phầm trăm giây 3 chữ số. %s Giây Video. %t Phần trăm giây Video 3 chữ số. %i Video ID.
-      Mode: Chế độ Chụp màn hình
     Max Video Playback Rate: Tốc độ phát lại tối đa
     Video Playback Rate Interval: Khoảng cách tốc độ phát
     Enter Fullscreen on Display Rotate: Bật toàn màn hình khi xoay
-    Skip by Scrolling Over Video Player: Tua video bằng con lăn chuột
-    Default Viewing Mode:
-      Theater: Rạp hát
-      Default Viewing Mode: Chế độ xem mặc định
-      Full Screen: Toàn màn hình
-      Picture in Picture: Hình trong hình
-      External Player: Trình phát ngoài ({externalPlayerName})
-      Full Window (Always On): Toàn cửa sổ (luôn bật)
-      Full Screen (Always On): Toàn màn hình (luôn bật)
-      Tooltip: Phần lớn chế độ xem mặc định chỉ được áp dụng khi bạn mở một phiên xem mới. Nếu bạn chuyển sang chế độ xem mới trong lúc xem video thì chế độ đó sẽ được áp dụng cho đến khi bạn tắt FreeTube, trừ khi bạn chọn chế độ xem được đánh dấu là luôn bật, thì chúng sẽ luôn được áp dụng cho các video mới.
     Autoplay Interruption Timer: Bộ đếm thời gian ngắt tự động phát
   Subscription Settings:
     Subscription Settings: 'Đăng ký'
@@ -472,14 +429,12 @@ Settings:
     All settings have been successfully exported: Tất cả cài đặt đã được xuất thành công
   Distraction Free Settings:
     Hide Live Chat: Ẩn chat trực tiếp
-    Hide Trending Videos: Ẩn video xu hướng
     Hide Recommended Videos: Ẩn video tiếp theo
     Hide Comment Likes: Ẩn lượt thích bình luận
     Hide Channel Subscribers: Ẩn số người đăng ký
     Hide Video Likes And Dislikes: Ẩn lượt thích và không thích
     Hide Video Views: Ẩn lượt xem
     Distraction Free Settings: Giảm phân tâm
-    Hide Active Subscriptions: Ẩn đăng ký hiện hoạt
     Hide Playlists: Ẩn danh sách phát
     Hide Comments: Ẩn bình luận
     Hide Live Streams: Ẩn phát trực tiếp
@@ -488,7 +443,6 @@ Settings:
     Hide Videos on Watch: 'Ẩn video khi đã xem'
     Sections:
       General: Chung
-      Side Bar: Thanh bên
       Channel Page: Trang kênh
       Subscriptions Page: Trang đăng ký
       Watch Page: Trang trình chiếu video
@@ -545,24 +499,6 @@ Settings:
         Semi-auto: Bán tự động
         Never: Không
       Tooltip: 'Tự động = Lưu mỗi khi thoát khỏi trang video, khi video kết thúc và gặp lỗi (ví dụ: giới hạn tốc độ và phiên xem đã hết hạn). Bán tự động = Như tự động, trừ lúc thoát khỏi trang video và có thể lưu tiến trình theo cách thủ công thông qua nút Lưu tiến trình đã xem, nằm bên dưới trình phát video.'
-  The app needs to restart for changes to take effect. Restart and apply change?: Ứng dụng cần được khởi động lại để chỉnh sửa có hiệu nghiệm. Khởi động lại và áp dụng cài đặt?
-  Proxy Settings:
-    Proxy Host: Máy chủ proxy
-    Region: Vùng
-    Country: Quốc gia
-    Proxy Settings: Proxy
-    Enable Tor / Proxy: Bật Tor / Proxy
-    Proxy Protocol: Giao thức proxy
-    Proxy Port Number: Số cổng proxy
-    City: Thành phố
-    Ip: IP
-    Your Info: Thông tin của bạn
-    Error getting network information. Is your proxy configured properly?: Lỗi nhận thông tin mạng. Proxy của bạn đã được cài đặc đúng cách chưa?
-    Clicking on Test Proxy will send a request to: Nhấn vào Thử proxy sẽ gửi yêu cầu đến
-    Test Proxy: Thử proxy
-    Proxy Warning: FreeTube không bao gồm proxy theo mặc định nhưng có thể kết nối đến một proxy bên ngoài, bao gồm các proxy chạy cục bộ như Tor hoặc các proxy SOCKS5 được cung cấp bởi một số các VPN. Nếu bạn sử dụng tính năng này, hãy đảm bảo proxy/Tor của bạn được cấu hình đúng cách, nếu không FreeTube sẽ không thể tải dữ liệu về được.
-    Proxy Username: Tên người dùng ủy quyền
-    Proxy Password: Mật khẩu Proxy
   SponsorBlock Settings:
     Enable SponsorBlock: Bật SponsorBlock
     'SponsorBlock API Url (Default is https://sponsor.ajay.app)': URL API SponsorBlock (Mặc định là https://sponsor.ajay.app)
@@ -581,16 +517,6 @@ Settings:
     Excluded Channels:
       Excluded Channels: Bỏ qua các kênh sau
       Tooltip: Nhập ID của một kênh để vô hiệu hóa SponsorBlock cho kênh đó. Video từ các kênh này sẽ không tự động bỏ qua phân đoạn nhà tài trợ. ID của kênh phân biệt hoa thường và phải khớp hoàn toàn.
-  External Player Settings:
-    External Player Settings: Trình phát video bên ngoài
-    External Player: Trình phát video bên ngoài
-    Custom External Player Arguments: Tham số trình phát bên ngoài tùy chỉnh
-    Ignore Unsupported Action Warnings: Bỏ qua các cảnh bảo tác vụ không được hổ trợ
-    Custom External Player Executable: Chạy trình phát bên ngoài tuỳ chỉnh
-    Players:
-      None:
-        Name: Trống
-    Ignore Default Arguments: Bỏ qua tham số mặc định
   Parental Control Settings:
     Parental Control Settings: Kiểm soát của phụ huynh
     Hide Unsubscribe Button: Ẩn nút huỷ đăng ký
@@ -606,13 +532,7 @@ Settings:
     Password Settings: Mật khẩu
     Remove Password: Xoá mật khẩu
     Set Password: Đặt mật khẩu
-  Experimental Settings:
-    Warning: Những cài đặt này đều đang trong quá trình thử nghiệm, bật các tùy chọn cài đặt này có thể gây ra hoạt động bất ổn định. Hãy tạo phương án dự phòng trước khi bật!
-    Experimental Settings: Thử nghiệm
-    Replace HTTP Cache: Thay thế bộ đệm HTTP
-    Disable Hardware Acceleration: Vô hiệu hóa tăng tốc phần cứng
   Return to Settings Menu: Quay lại menu Cài đặt
-  Sort Settings Sections (A-Z): Sắp xếp các mục cài đặt (A-Z)
 About:
   #On About page
   About: 'Giới thiệu'
@@ -744,20 +664,6 @@ Video:
     filler: Bộ lọc
   Streamed on: Phát trực tiếp vào lúc
   Started streaming on: Bắt đầu phát trực tiếp vào lúc
-  External Player:
-    playlist: danh sách phát
-    Unsupported Actions:
-      opening specific video in a playlist (falling back to opening the video): mở video cụ thể trong danh sách phát (quay lại mục mở video)
-      setting a playback rate: Đặt tốc độ tua lại
-      opening playlists: mở danh sách phát
-      starting video at offset: Bắt đầu video ở khoản giữa
-      shuffling playlists: xáo trộn danh sách phát
-      reversing playlists: đảo ngược danh sách phát
-      looping playlists: lập lại danh sách phát
-    OpeningTemplate: Mở {videoOrPlaylist} trong {externalPlayer}....
-    UnsupportedActionTemplate: '{externalPlayer} không hổ trợ: {action}'
-    OpenInTemplate: Mở trong {externalPlayer}
-    video: video
   Video has been removed from your saved list: Video đã bị xoá khỏi danh sách lưu trữ của bạn
   Video has been saved: Video đã được lưu
   Save Video: Lưu Video
@@ -795,7 +701,6 @@ Video:
     Exit Theatre Mode: Thoát chế độ rạp hát
     Full Window: Toàn cửa sổ
     Exit Full Window: Thoát toàn cửa sổ
-    Take Screenshot: Chụp ảnh màn hình
     Autoplay is off: Tự động phát đang tắt
     Autoplay is on: Tự động phát đang bật
   MembersOnly: Các video trả phí không thể được xem qua FreeTube vì chúng yêu cầu đăng nhập qua một tài khoản Google có đăng kí trả phí với kênh đã đăng các video đó.
@@ -961,19 +866,8 @@ Tooltips:
   General Settings:
     Thumbnail Preference: Tất cả các hình thu nhỏ trên FreeTube sẽ được thay thế bằng khung hình của video, làm mờ hoặc ẩn thay vì hình thu nhỏ mặc định.
     External Link Handling: "Chọn tác vụ mặc định khi một liên kết không thể mở được nhập vào FreeTube.\nTheo mặc định, FreeTube sẽ mở liên kết này trong trình duyệt mặc định của bạn.\n"
-    Region for Trending: Xu hướng khu vực cho phép bạn chọn các video thịnh hành của quốc gia mà bạn muốn hiển thị.
-    Open Deep Links In New Window: Các URL được truyền đến FreeTube, chẳng hạn như thông qua các trình mở rộng trình duyệt tự động chuyển hướng hay đối số khị mở qua dòng lệnh, sẽ được mở trên một cửa sổ mới.
   Player Settings:
     Default Media Format: Cài đặt các định dạng được dùng khi phát video. Định dạng DASH có thể phát với chất lượng cao hơn. Các định dạng cũ được giới hạn ở mức tối đa là 360p nhưng chúng tiêu tốn ít băng thông hơn. Định dạng âm thanh là những luồng chỉ phát âm thanh.
-    Scroll Playback Rate Over Video Player: Khi con trỏ chuột ở trên video, hãy nhấn và giữ phím Control (Phím Command trên máy Mac) và cuộn con lăn chuột tới hoặc lui để kiểm soát tốc độ phát. Nhấn và giữ phím Control (Phím Command trên Mac) và nhấp chuột trái để lập tức trở về tốc độ phát mặc định (1x trừ khi nó đã được thay đổi trong cài đặt).
-    Skip by Scrolling Over Video Player: Sử dụng con lăn chuột để bỏ qua video, kiểu MPV.
-  External Player Settings:
-    Custom External Player Arguments: Bất kỳ tham số dòng lệnh tùy chỉnh nào, bạn muốn được chuyển đến trình phát bên ngoài.
-    Custom External Player Executable: Theo mặc định, FreeTube sẽ giả định rằng trình phát bên ngoài đã chọn có thể được tìm thấy thông qua biến môi trường PATH. Nếu cần, bạn có thể đặt một đường dẫn tuỳ chọn ở đây.
-    Ignore Warnings: 'Loại bỏ cảnh báo khi trình phát bên ngoài hiện tại không hỗ trợ cho thao tác hiện tại (ví dụ: đảo ngược danh sách phát, v.v.).'
-    DefaultCustomArgumentsTemplate: "(Mặc định: '{defaultCustomArguments}')"
-    External Player: Chọn một trình phát bên ngoài sẽ hiển thị một biểu tượng để mở video (danh sách phát nếu được hỗ trợ) trong trình phát bên ngoài, trên hình thu nhỏ của video. Cảnh báo, cài đặt Invidious không ảnh hưởng đến trình phát bên ngoài.
-    Ignore Default Arguments: Không gửi các tham số mặc định đến trình phát bên ngoài ngoài URL của video (như tốc độ phát, URL danh sách phát, v.v.). Các tham số tùy chỉnh vẫn sẽ được gửi.
   Subscription Settings:
     Fetch Feeds from RSS: Khi được bật lên, FreeTube sẽ sử dụng RSS thay vì phương thức mặc định để lấy nguồn cấp dữ liệu đăng ký của bạn. RSS nhanh hơn và tránh việc bị chặn IP, nhưng không cung cấp thông tin nhất định như thời lượng video, trạng thái phát trực tiếp hoặc các bài đăng
     Fetch Automatically: Khi được bật, FreeTube sẽ tự động lấy nguồn cấp dữ liệu đăng ký của bạn khi khởi động, khi mở cửa sổ mới.
@@ -985,12 +879,8 @@ Tooltips:
   SponsorBlock Settings:
     UseDeArrowThumbnails: Thay thế thumbnail video bằng thumbnail gửi từ DeArrow.
     UseDeArrowTitles: Thay thế tiêu đề video bằng tiêu đề do người dùng gửi từ DeArrow.
-  Experimental Settings:
-    Replace HTTP Cache: Tắt bộ nhớ đệm HTTP dựa trên đĩa của Electron và bật bộ nhớ đệm hình ảnh trong bộ nhớ tùy chỉnh. Sẽ dẫn đến việc sử dụng RAM tăng lên.
 Playing Next Video Interval: Phát video tiếp theo ngay lập tức. Nhấn vào để hủy. | Phát video tiếp theo sau {nextVideoInterval} giây nữa. Nhấn vào để hủy. | Phát video tiếp theo sau {nextVideoInterval} giây. Nhấn vào để hủy.
 External link opening has been disabled in the general settings: Tính năng mở liên kết bên ngoài đã bị tắt trong cài đặt chung
-Screenshot Success: Ảnh chụp màn hình đã lưu
-Screenshot Error: Chụp màn hình không thành công. {error}
 Unknown YouTube url type, cannot be opened in app: Dạng YouTube URL không xác định, không thể mở trong ứng dụng này
 Ok: Ok
 Clipboard:
@@ -1032,7 +922,6 @@ Moments Ago: vừa xong
 Yes, Delete: Có, xóa đi
 Display Label: '{label}: {value}'
 checkmark: ✓
-Yes, Restart: Có, khởi đông lại đi
 KeyboardShortcutTemplate: '{label} ({shortcut})'
 shortcutJoinOperator: +
 Keys:
@@ -1085,7 +974,6 @@ KeyboardShortcutPrompt:
   New Window: Tạo cửa sổ mới
   Play: Phát/tạm dừng
   Large Fast Forward: Tua đi video 2 nấc theo cài đặt nhân tốc độ phát lại
-  Take Screenshot: Chụp ảnh màn hình
   Zoom Out: Thu nhỏ
   Focus Search: Đặt con trỏ bàn phím vào thanh tìm kiếm
   Show Keyboard Shortcuts: Hiện phím tắt bàn phím
@@ -1104,5 +992,3 @@ KeyboardShortcutPrompt:
 shortcutLabelSeparator: ｜
 Compact side navigation: Điều hướng bên nhỏ gọn
 Expand side navigation: Mở rộng điều hướng bên
-Screenshot Clipboard Success: Đã lưu ảnh chụp màn hình vào bộ nhớ tạm
-Screenshot Clipboard Error: Sao chép ảnh chụp màn hình vào bộ nhớ tạm thất bại

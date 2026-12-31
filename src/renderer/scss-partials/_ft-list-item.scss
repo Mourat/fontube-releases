@@ -77,7 +77,6 @@ $grid-mode-grab-bar-padding: 1em;
     .videoWatched,
     .videoDuration,
     .preparedMark,
-    .externalPlayerIcon,
     .playlistIcons,
     .watchedProgressBar,
     .videoCountContainer,
@@ -152,13 +151,6 @@ $grid-mode-grab-bar-padding: 1em;
       &.live {
         background-color: rgb(204 0 0 / 90%);
       }
-    }
-
-    .externalPlayerIcon {
-      place-self: flex-end start;
-      font-size: 17px;
-      margin-block-end: 4px;
-      margin-inline-start: 4px;
     }
 
     .playlistIcons {
@@ -253,10 +245,6 @@ $grid-mode-grab-bar-padding: 1em;
     }
 
     .optionsButton {
-      grid-area: optionsExternalButton;
-    }
-
-    .externalPlayerButton {
       grid-area: optionsExternalButton;
     }
 
@@ -435,8 +423,7 @@ $grid-mode-grab-bar-padding: 1em;
     }
   }
 
-  .playlistIcons,
-  .externalPlayerIcon {
+  .playlistIcons {
     opacity: $thumbnail-overlay-opacity;
   }
 
@@ -444,10 +431,8 @@ $grid-mode-grab-bar-padding: 1em;
     &:hover .quickBookmarkVideoIcon:not(.alwaysVisible),
     .quickBookmarkVideoIcon.bookmarked:not(.alwaysVisible),
     &:hover .addToPlaylistIcon:not(.alwaysVisible),
-    &:hover .externalPlayerIcon,
     &:has(:focus-visible) .addToPlaylistIcon:not(.alwaysVisible),
-    &:has(:focus-visible) .quickBookmarkVideoIcon:not(.alwaysVisible),
-    &:has(:focus-visible) .externalPlayerIcon {
+    &:has(:focus-visible) .quickBookmarkVideoIcon:not(.alwaysVisible) {
       opacity: 1;
     }
 
@@ -460,7 +445,6 @@ $grid-mode-grab-bar-padding: 1em;
 
     .quickBookmarkVideoIcon:not(.alwaysVisible),
     .addToPlaylistIcon:not(.alwaysVisible),
-    .externalPlayerIcon,
     .optionsButton {
       opacity: 0;
       transition: visibility 0s, opacity 0.2s linear;

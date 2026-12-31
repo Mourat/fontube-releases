@@ -98,11 +98,6 @@ Subscriptions:
   Empty Posts: Tilaamillasi kanavilla ei tällä hetkellä ole julkaisuja.
   Posts:
     RSS Message: YouTube ei tarjoa RSS-syötteitä julkaisuille. Poista ”{rssSetting}”-asetus käytöstä, jos haluat nähdä julkaisut, tai ota ”{hideSetting}”-asetus käyttöön, jos haluat piilottaa tämän välilehden.
-Trending:
-  Trending: 'Nousussa'
-  Trending Tabs: Nousussa olevat välilehdet
-  Gaming: Pelaaminen
-  Sports: Urheilu
 Playlists: 'Soittolistat'
 User Playlists:
   Your Playlists: 'Omat soittolistat'
@@ -220,8 +215,6 @@ Settings:
       End: 'Loppu'
       Hidden: Piilotettu
       Blur: Sumennettu
-    Region for Trending: 'Nousussa-sivun alue'
-        #! List countries
     Check for Updates: Tarkista päivitykset
     System Default: Järjestelmän oletus
     External Link Handling:
@@ -232,8 +225,6 @@ Settings:
     Auto Load Next Page:
       Label: Lataa seuraava sivu automaattisesti
       Tooltip: Lataa lisäsivut ja kommentit automaattisesti.
-    Open Deep Links In New Window: Avaa FreeTube uudelleenohjatut URL-osoitteet uudessa ikkunassa
-    Minimize to system tray: Pienennä tehtäväpalkkiin
   Theme Settings:
     Theme Settings: 'Teema'
     Match Top Bar with Main Color: 'Käytä pääväriä yläpalkissa'
@@ -349,9 +340,6 @@ Settings:
       Everforest Light Purple: Everforest Light Purple
     Secondary Color Theme: 'Toissijainen väriteema'
         #* Main Color Theme
-    UI Scale: Käyttöliittymän koko
-    Disable Smooth Scrolling: Poista tasainen vieritys käytöstä
-    Hide Side Bar Labels: Piilota sivupalkin nimikkeet
     Hide FreeTube Header Logo: Piilota FreeTube-otsikkologo
   Player Settings:
     Player Settings: 'Soitin'
@@ -360,7 +348,6 @@ Settings:
     Autoplay Videos: 'Toista videot automaattisesti'
     Autoplay Playlists: 'Toista soittolistan videot automaattisesti'
     Enable Theatre Mode by Default: 'Ota teatteritila käyttöön oletusarvoisesti'
-    Default Volume: 'Äänenvoimakkuuden oletusarvo'
     Default Playback Rate: 'Toiston oletusnopeus'
     Default Media Format:
       Dash Formats: 'DASH-formaatit'
@@ -380,39 +367,9 @@ Settings:
       4k: '4K'
       8k: '8K'
     Next Video Interval: Automaattitoistossa seuraavan videon väli
-    Display Play Button In Video Player: Näytä toista-nappula videotoistimessa
-    Scroll Volume Over Video Player: Säädä äänenvoimakkuutta vierittämällä videon päällä
-    Fast-Forward / Rewind Interval: Pikakelauksen intervalli
-    Scroll Playback Rate Over Video Player: Toistonopeuden selaaminen videosoittimessa
     Max Video Playback Rate: Videon maksimitoistonopeus
     Video Playback Rate Interval: Videon toistonopeuden aikaväli
-    Screenshot:
-      Error:
-        Forbidden Characters: Kielletyt merkit
-        Empty File Name: Tyhjä tiedostonimi
-      Enable: Ota kuvakaappaus käyttöön
-      Folder Label: Kuvakaappauskansio
-      Folder Button: Valitse kansio
-      Format Label: Kuvakaappauksen muoto
-      Quality Label: Kuvakaappauksen laatu
-      File Name Label: Tiedostonimimalli
-      Modes:
-        Ask Path: Kysy tallennuskansiota
-        Save To Folder: Tallenna kansioon
-        Clipboard: Kopioi leikepöydälle
-      File Name Tooltip: Voit käyttää allanäkyviä muuttujia. %Y Vuosi 4 numeroa. %M Kuukausi 2 numeroa. %D Päivä 2 numeroa. %H Tunnit 2 numeroa. %N Minuutit 2 numeroa. %S Sekunnit 2 numeroa. %T Millisekunnit 3 numeroa. %s Videosekunnit. %t Videon Millisekunnit 3 numeroa. %i Videotunniste eli ID.
-      Mode: Kuvakaappaus-tila
     Enter Fullscreen on Display Rotate: Siirry koko näytön tilaan näyttöä kiertäessä
-    Skip by Scrolling Over Video Player: Ohita vierittämällä videosoittimen yli
-    Default Viewing Mode:
-      Theater: Teatteri
-      Default Viewing Mode: Oletuskatselutila
-      Full Screen: Koko ruutu
-      Picture in Picture: Kuva kuvassa (PiP)
-      External Player: Ulkoinen soitin ({externalPlayerName})
-      Full Window (Always On): Koko ikkuna (aina näkyvissä)
-      Full Screen (Always On): Koko näyttö (aina päällä)
-      Tooltip: Useimmat oletuskatselutilat otetaan käyttöön vasta kunkin katselusession alussa. Session aikana tehdyt muutokset säilyvät, kunnes sessio päättyy. Jatkuvasti käytössä olevat katselutilat otetaan käyttöön aina, kun siirryt uuteen videoon, riippumatta siitä, mitä katselutilamuutoksia edellisen videon katselun aikana on tehty.
     Autoplay Interruption Timer: Automaattisen toiston keskeytysajastin
   Subscription Settings:
     Subscription Settings: 'Tilaus'
@@ -493,18 +450,14 @@ Settings:
     All settings have been successfully imported: Kaikki asetukset on tuotu onnistuneesti
     All settings have been successfully exported: Kaikki asetukset on viety onnistuneesti
     Setting object has insufficient data, skipping item: Objektin asetuksissa ei ole tarpeeksi tietoja, ohitetaan kohde
-    Unknown setting key: 'Tuntematon asetusavain: {key}'
-    Non-transferable setting key: 'Siirtokelvoton asetusavain: {key}'
   Distraction Free Settings:
     Hide Live Chat: Piilota Live-keskustelu
-    Hide Trending Videos: Piilota nousevat videot
     Hide Recommended Videos: Piilota suositellut videot
     Hide Comment Likes: Piilota kommenttien tykkäykset
     Hide Channel Subscribers: Piilota kanavan tilaajat
     Hide Video Likes And Dislikes: Piilota videon tykkäykset
     Distraction Free Settings: Häiriötön
     Hide Video Views: Piilota videon katselukerrat
-    Hide Active Subscriptions: Piilota aktiiviset tilaukset
     Hide Playlists: Piilota soittolistat
     Hide Comments: Piilota kommentit
     Hide Video Description: Piilota videon kuvaus
@@ -520,7 +473,6 @@ Settings:
     Hide Channel Playlists: Piilota kanavan Soittolistat-välilehti
     Hide Channel Shorts: Piilota kanavan Shorts-välilehti
     Sections:
-      Side Bar: Sivupalkki
       Channel Page: Kanavan sivu
       Watch Page: Katso -sivu
       General: Yleiset
@@ -544,24 +496,6 @@ Settings:
     Hide Subscriptions Posts: Piilota tilausviestit
     Add: Jaa
     Remove: Poista
-  The app needs to restart for changes to take effect. Restart and apply change?: Sovellus on käynnistettävä uudelleen, jotta muutokset tulevat voimaan. Käynnistetäänkö uudelleen?
-  Proxy Settings:
-    Error getting network information. Is your proxy configured properly?: Virhe verkkoyhteyden tietojen saamisessa. Onko välityspalvelin määritetty oikein?
-    Ip: Ip-osoite
-    Your Info: Tietosi
-    Country: Valtio
-    Test Proxy: Testaa välityspalvelin
-    Region: Alue
-    City: Kaupunki
-    Proxy Port Number: Välityspalvelimen portin numero
-    Proxy Host: Välityspalvelimen isäntä
-    Proxy Settings: Välityspalvelin
-    Enable Tor / Proxy: Ota käyttöön Tor / välityspalvelin
-    Proxy Protocol: Välityspalvelimen protokolla
-    Clicking on Test Proxy will send a request to: Napsauttamalla testaa välityspalvelinta lähettää pyynnön kohteeseen
-    Proxy Warning: FreeTubella ei ole sisäänrakennettua välityspalvelinta, mutta voit yhdistää ulkoisella välityspalvelimella, kuten Tor:lla tai jonkin VPN-tarjoajan Socks5:llä.
-    Proxy Username: Välityspalvelimen käyttäjänimi
-    Proxy Password: Välityspalvelimen salasana
   SponsorBlock Settings:
     Notify when sponsor segment is skipped: Ilmoita sponsoriosuuden yli hypättäessä
     'SponsorBlock API Url (Default is https://sponsor.ajay.app)': SponsorBlock-sponsorieston API-ohjelmointirajapinnan Url-osoite (vakio-osoite on https://sponsor.ajay.app)
@@ -581,16 +515,6 @@ Settings:
       Disabled Message: Jotkin kanavat suljettiin pois tunnisteen perusteella, eikä niitä käsitelty. Toiminto on estetty, kun kyseisiä tunnisteita päivitetään
       Excluded Channels: Poissuljetut kanavat
       Tooltip: Syötä kanavan tunnus, jotta SponsorBlock-toiminto poistetaan käytöstä. Tämän kanavan videoissa olevia sponsorisegmenttejä ei ohiteta. Syötetyn kanavan tunnuksen on vastattava tarkalleen alkuperäistä, ja kirjainkoko on merkitsevä.
-  External Player Settings:
-    Custom External Player Arguments: Omavalintaisen ulkoisen toisto-ohjelman määritykset
-    Custom External Player Executable: Omavalintaisen ulkoisen toisto-ohjelman ajettava tiedosto
-    Ignore Unsupported Action Warnings: Sivuuta ei-tuettujen toimintojen varoitukset
-    External Player: Ulkoinen toisto-ohjelma
-    External Player Settings: Ulkoinen soitin
-    Players:
-      None:
-        Name: Ei mitään
-    Ignore Default Arguments: Ohita oletusargumentit
   Parental Control Settings:
     Parental Control Settings: Perheasetukset
     Hide Unsubscribe Button: Piilota Peruuta tilaus -paninike
@@ -598,11 +522,6 @@ Settings:
     Hide Search Bar: Piilota hakupalkki
     Hide Uploader on Watch page: Piilota videon lataaja katselusivulla
     Disable Channel Links: Poista kanavien linkit käytöstä
-  Experimental Settings:
-    Experimental Settings: Kokeelliset asetukset
-    Warning: Nämä asetukset ovat kokeellisia ja ne voivat aiheuttavat kaatumisia, kun ne ovat käytössä. Varmuuskopioiden tekeminen on erittäin suositeltavaa. Käytä omalla vastuullasi!
-    Replace HTTP Cache: Korvaa HTTP-välimuisti
-    Disable Hardware Acceleration: Poista laitteistokiihdytys käytöstä
   Password Dialog:
     Password: Salasana
     Enter Password To Unlock: Syötä salasana avataksesi asetukset
@@ -611,7 +530,6 @@ Settings:
     Password Settings: Salasana
     Set Password: Aseta salasana
     Remove Password: Poista salasana
-  Sort Settings Sections (A-Z): Järjestä asetusosio (A-Ö)
   Return to Settings Menu: Palaa asetusvalikkoon
 About:
   #On About page
@@ -734,20 +652,6 @@ Video:
   Open Channel in YouTube: Avaa kanava YouTubessa
   Started streaming on: Lähetys alkanut
   Streamed on: Lähetetty
-  External Player:
-    Unsupported Actions:
-      looping playlists: toistetaan soittoluettelot uudelleen jatkuvasti
-      shuffling playlists: sekoitetaan soittoluettelot
-      reversing playlists: käänteistetään soittoluettelot
-      opening specific video in a playlist (falling back to opening the video): avataan tietty video soittoluettelossa (avataan video taaksepäin mallintaen)
-      opening playlists: avataan soittoluettelot
-      setting a playback rate: asetetaan toiston suhde
-      starting video at offset: aloitetaan video poikkeamassa
-    UnsupportedActionTemplate: '{externalPlayer} ei tue: {action}'
-    OpeningTemplate: Avataan {videoOrPlaylist} täten {externalPlayer}...
-    playlist: soittoluettelo
-    video: video
-    OpenInTemplate: Avaa käyttäen {externalPlayer}
   Sponsor Block category:
     music offtopic: Musiikki aihepiirin ulkopuolelta
     interaction: Kanssakäyminen
@@ -787,7 +691,6 @@ Video:
     Exit Theatre Mode: Poistu teatteritilasta
     Full Window: Koko ikkuna
     Exit Full Window: Poistu koko ikkunan tilasta
-    Take Screenshot: Ota kuvakaappaus
     Show Stats: Näytä tilastot
     Hide Stats: Piilota tilastot
     Stats:
@@ -951,27 +854,13 @@ This video is unavailable because of missing formats. This can happen due to cou
 Download From Site: Lataa sivustolta Napsauta nähdäksesi lisää
 Tooltips:
   General Settings:
-    Region for Trending: Valitsee minkä maan Nousevat videot sinulle näytetään.
     Thumbnail Preference: Kaikki pikkukuvat Freetubessa korvataan ruudulla videosta sumennettuna tai piilotettuna alkuperäisen pikkukuvan sijaan.
     External Link Handling: "Valitse oletuskäyttäytyminen, kun linkkiä, jota ei voi avata FreeTubessa, napsautetaan.\nOletusarvoisesti FreeTube avaa napsautetun linkin oletusselaimessasi.\n"
-    Open Deep Links In New Window: FreeTubeen syötetyt URL:t, esimerkiksi selaimen uudelleenohjauslisäosista tai komentoriviargumenteista johtuen, avataan uudessa ikkunassa.
   Subscription Settings:
     Fetch Feeds from RSS: Kun valittuna, FreeTube käyttää RSS-syötettä oletusmetodin sijaan tilauslistasi hakemisessa. RSS on nopeampi ja ehkäisee IP-estoa, mutta ei anna tietoja, kuten videon kesto tai livetila
     Fetch Automatically: Kun tämä on käytössä, FreeTube hakee automaattisesti tilauksesi syötteen, kun uusi ikkuna avataan.
   Player Settings:
     Default Media Format: Aseta videon toistamisessa käytätettävä formaatti. DASH-formaatit toistavat korkealaatuisempia videoita. Legacy-formaatit ovat rajoitettu 360p-resoluutioon, mutta käyttävät vähemmän dataa. Audioformaatit ovat vain äänistriimeihin.
-    Scroll Playback Rate Over Video Player: Kursorin ollessa videon päällä, paina Ctrl (Komentopainike Mac-tietokoneessa) pohjaan ja käytä hiiren rullaa muuttaaksesi toiston nopeutta. Palataksesi alkuperäiseen toistonopeuteen (1x ellei toisin määritelty asetuksissa), pidä Ctrl-painike (Komentopainike Mac-tietokoneessa) painettuna ja paina hiiren vasenta näppäintä.
-    Skip by Scrolling Over Video Player: Käytä vieritysrullaa videon selaamiseen, MPV-tyyliin.
-  External Player Settings:
-    Custom External Player Arguments: Kaikki ne omavalintaiset komentorivin määreet, jotka haluat siirtää eteenpäin ulkoiselle toisto-ohjelmalle.
-    Ignore Warnings: Estä varoitukset, kun käytetty ulkoinen toisto-ohjelma ei tue määrättyä toimintamallia (kuten käänteiset soittoluettelot, jne.).
-    Custom External Player Executable: Vakiollisesti FreeTube olettaa, että valittu ulkoinen toisto-ohjelma voidaan löytää PATH-polkuympäristömuuttujan kautta. Mikäli tarvetta ilmenee, voidaan asettaa omavalintainen polku tähän.
-    External Player: Ulkoisen soittimen valitsemisen johdosta näkyy kuvake videon avaamiseen (soittoluettelonkin avaamiseen jos tuettu) ulkoisessa toistimessa. Varoitus, Invidious-asetukset eivät vaikuta ulkoisiin toistimiin.
-    DefaultCustomArgumentsTemplate: "(Oletus: '{defaultCustomArguments}')"
-    Ignore Default Arguments: Älä lähetä mitään oletusargumentteja ulkoiseen toistimeen videon URL:n lisäksi (esim. toistonopeus, soittolistan URL, jne). Muokatut argumentit kuitenkin lähetetään.
-  Experimental Settings:
-    Replace HTTP Cache: Poistaa Electronin levypohjaisen HTTP-välimuistin käytöstä ja ottaa käyttöön mukautetun muistissa olevan kuvavälimuistin. Lisää välimuistin käyttöä.
-    Disable Hardware Acceleration: Poistaa grafiikkaprosessorin laitteistokiihdytyksen käytöstä. Saattaa korjata graafisia ongelmia, mutta suorituskyky todennäköisesti heikkenee.
   Distraction Free Settings:
     Hide Channels: Anna kanava-ID piilottaaksesi kaikki videot, soittolistat ja itse kanavan näkymästä haussa, trendaamisessa, suosituimmissa ja suositelluissa. Annetun kanava-ID:n on oltava täysin oikein ja kirjainkoolla on merkitystä.
     Hide Subscriptions Live: Tämä asetus ohitetaan koko sovelluksen laajuisella ”{appWideSetting}” asetuksella, joka on ”{subsection}” osion ”{settingsSection}” osiossa
@@ -990,9 +879,7 @@ Search Bar:
   Search: Hae
 External link opening has been disabled in the general settings: Ulkoisen linkin avaaminen on poistettu käytöstä yleisissä asetuksissa
 Are you sure you want to open this link?: Haluatko varmasti avata tämän linkin?
-Screenshot Success: Kuvakaappaus tallennettu
 New Window: Uusi Ikkuna
-Screenshot Error: Ruutukaappaus epäonnistui. {error}
 Channels:
   Channels: Kanavat
   Title: Kanavaluettelo
@@ -1033,7 +920,6 @@ Feed:
 Yes, Delete: Kyllä, poista
 checkmark: ✓
 Cancel: Peruuta
-Yes, Restart: Kyllä, käynnistä uudelleen
 Yes, Open Link: Kyllä, avaa linkki
 Right-click or hold to see history: Näytä historia napsauttamalla hiiren kakkospainiketta tai pitämällä painettuna
 Close Banner: Sulje Banneri
@@ -1044,7 +930,6 @@ KeyboardShortcutPrompt:
   Zoom Out: Loitonna
   Fullscreen: Vaihda koko näyttöön
   Reset Zoom: Palauta skaalaus
-  Take Screenshot: Ota kuvakaappaus
   Show Keyboard Shortcuts: Näytä pikanäppäimet
   Keyboard Shortcuts: Pikanäppäimet
   History Backward: Siirry taaksepäin
@@ -1112,7 +997,5 @@ Keys:
 Moments Ago: hetki sitten
 Trimmed input must be at least N characters long: Rajatun syötteen on oltava vähintään 1 merkin pituinen | Rajatun syötteen on oltava vähintään {length} merkkiä pitkä
 Display Label: '{label}: {value}'
-Screenshot Clipboard Success: Kuvakaappaus tallennettiin leikepöydälle
-Screenshot Clipboard Error: Kuvakaappauksen kopiointi leikepöydälle epäonnistui
 SponsorBlock Disabled on Channel: SponsorBlock on poistettu käytöstä kanavalla {channel}
 SponsorBlock Enabled on Channel: SponsorBlock on käytössä kanavalla {channel}

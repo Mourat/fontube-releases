@@ -3,7 +3,6 @@ import i18n from './i18n/index'
 import router from './router/index'
 import store from './store/index'
 import App from './App.vue'
-import { showExternalPlayerUnsupportedActionToast, showToast } from './helpers/utils'
 import { library } from './fontawesome-minimal'
 import { youtubeIcons } from './youtube-icons'
 // import the styles
@@ -293,17 +292,3 @@ router.isReady().then(() => {
 window.ftElectron.handleChangeView((route) => {
   router.push(route)
 })
-
-window.ftElectron.handleOpenInExternalPlayerResult(
-  (externalPlayer, unsupportedActions, isPlaylist) => {
-    for (const action of unsupportedActions) {
-      showExternalPlayerUnsupportedActionToast(externalPlayer, action)
-    }
-
-    const videoOrPlaylist = isPlaylist
-      ? i18n.global.t('Video.External Player.playlist')
-      : i18n.global.t('Video.External Player.video')
-
-    showToast(i18n.global.t('Video.External Player.OpeningTemplate', { videoOrPlaylist, externalPlayer }))
-  }
-)

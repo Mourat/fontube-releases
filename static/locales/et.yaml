@@ -106,11 +106,6 @@ Subscriptions:
   Empty Posts: Sinu tellitud kanalites hetkel pole ühtegi postitust.
   Posts:
     RSS Message: YouTube'is ei leidu postituste RSS-vooge. Postituste vaatamiseks lülita välja seadistus „{rssSetting}“ või vahekaardi peitmiseks lülita sisse „{hideSetting}“ seadistus.
-Trending:
-  Trending: 'Populaarsust koguvad videod'
-  Trending Tabs: Populaarsust koguvad kaardid
-  Gaming: Arvutimängud
-  Sports: Sport
 Playlists: 'Esitusloendid'
 User Playlists:
   Your Playlists: 'Sinu esitusloendid'
@@ -229,8 +224,6 @@ Settings:
       End: 'Lõpus'
       Hidden: Peidetud
       Blur: Hägusta pildid
-    Region for Trending: 'Mis geograafia alusel tuvastame hetkel menukad ehk populaarsust koguvad videod'
-        #! List countries
     System Default: Arvuti vaikeseadistused
     External Link Handling:
       No Action: Tegevus puudub
@@ -240,8 +233,6 @@ Settings:
     Auto Load Next Page:
       Label: Laadi järgmine leht automaatselt
       Tooltip: Laadi järgmised lehed ja kommentaarid automaatselt.
-    Open Deep Links In New Window: Ava FreeTube'ile antud võrguaadressid uues aknas
-    Minimize to system tray: Minimeeri süsteemisalve
   Theme Settings:
     Theme Settings: 'Kujundus'
     Match Top Bar with Main Color: 'Kasuta ülaribal põhivärvi'
@@ -358,9 +349,6 @@ Settings:
       Catppuccin Latte Red: Catppuccin Latte punane
     Secondary Color Theme: 'Värvide alamteema'
         #* Main Color Theme
-    UI Scale: Kasutajaliidese suurus
-    Disable Smooth Scrolling: Ära kasuta sujuvat kerimist
-    Hide Side Bar Labels: Peida külgriba sildid
     Hide FreeTube Header Logo: Peida FreeTube'i päise logo
   Player Settings:
     Player Settings: 'Meediamängija'
@@ -369,7 +357,6 @@ Settings:
     Autoplay Videos: 'Alusta videote esitust automaatselt'
     Autoplay Playlists: 'Mängi esitusloendi videoid automaatselt'
     Enable Theatre Mode by Default: 'Vaikimisi kasuta teatrivaadet (laia vaadet)'
-    Default Volume: 'Vaikimisi helivaljus'
     Default Playback Rate: 'Vaikimisi videoesituse kiirus'
     Default Media Format:
       Dash Formats: 'DASH-vormingud'
@@ -389,40 +376,10 @@ Settings:
       4k: '4k'
       8k: '8k'
     Next Video Interval: Viivituse taimer järgmise video esitamisel
-    Display Play Button In Video Player: Kuva videomängijas esitamise nuppu
-    Scroll Volume Over Video Player: Muuda helivaljust videovaate kohal kerides
-    Fast-Forward / Rewind Interval: Kiirkerimise välp
-    Scroll Playback Rate Over Video Player: Videomängija kohal saad muuta taasesituskiirust
     Max Video Playback Rate: Video suurim taasesituskiirus
     Video Playback Rate Interval: Video taasesituskiiruse intervall
-    Screenshot:
-      Modes:
-        Ask Path: Küsi salvestuskausta
-        Save To Folder: Salvesta kausta
-        Clipboard: Kopeeri lõikelauale
-      Folder Label: Ekraanitõmmise kaust
-      Format Label: Ekraanitõmmise vorming
-      Quality Label: Ekraanitõmmise kvaliteet
-      Folder Button: Vali kaust
-      File Name Label: Failinime muster
-      Error:
-        Forbidden Characters: Keelatud tähemärgid
-        Empty File Name: Puuduv failinimi
-      Enable: Luba ekraanitõmmise tegemine
-      File Name Tooltip: Võid kasutada allpool näidatud muutujaid. %Y 4-numbriline aasta. %M 2-numbriline kuu. %D 2-numbriline päev. %H 2-numbriline tund 2. %N 2-numbriline minut. %S 2-numbriline sekund. %T 3-numbriline millisekund. %s 2-numbriline videosekund. %t 3-numbriline video millisekund. %i video tunnus.
-      Mode: Ekraanitõmmise tegemise viis
-    Skip by Scrolling Over Video Player: Jäta vahele, kerides üle videopleieri
     Enter Fullscreen on Display Rotate: Ekraani pööramisel ava täisekraanivaade
     Autoplay Interruption Timer: Viivituse taimer järgmise video esitamise katkestamisel
-    Default Viewing Mode:
-      Full Screen: Täisekraanivaade
-      External Player: Väline meediamängija ({externalPlayerName})
-      Theater: Teatrivaade
-      Default Viewing Mode: Vaikimisi vaade
-      Picture in Picture: Pilt pildis vaade
-      Full Window (Always On): Täiseaknavaade (alati sisselülitatuna)
-      Full Screen (Always On): Täisekraanivaade (alati sisselülitatuna)
-      Tooltip: Enamik vaikimisi vaatamisrežiime rakendub ainult iga vaatamissessiooni alguses. Sessiooni jooksul tehtud muudatused jäävad kehtima kuni sessiooni lõpuni. Püsivad vaatamisrežiimid rakenduvad iga kord, kui asud uut videot vaatama, sõltumata sellest, milliseid vaatamisrežiimi muudatusi tehti eelmise video vaatamise ajal.
   Privacy Settings:
     Privacy Settings: 'Privaatsus'
     Remember History: 'Jäta vaatamiste ajalugu meelde'
@@ -503,14 +460,10 @@ Settings:
     All settings have been successfully imported: Kõik seadistused on kenasti imporditud
     All settings have been successfully exported: Kõik seadistused on kenasti eksporditud
     Setting object has insufficient data, skipping item: Seadistuste objekti andmed on puudulikud ja jäävad vahele
-    Unknown setting key: 'Tundmatu seadistuste võti: {key}'
-    Non-transferable setting key: 'Mitteedastatav seadistuste võti: {key}'
     Playlists have been successfully imported: Õnnestus ühe esitusloendi importimine {total}-st | Õnnestus {count} esitusloendi importimine {total}-st
   Distraction Free Settings:
-    Hide Active Subscriptions: Peida aktiivsed tellimused
     Hide Live Chat: Peida veebivestlused
     Hide Playlists: Peida esitusloendid
-    Hide Trending Videos: Peida hetkel menukad ehk populaarsust koguvad videod
     Hide Recommended Videos: Peida soovitatud videod
     Hide Comment Likes: Peida kommentaaride meeldimised
     Hide Channel Subscribers: Peida kanalite tellijad
@@ -529,7 +482,6 @@ Settings:
     Display Titles Without Excessive Capitalisation: Näita pealkirju ilma liigsete suurtähtede ja kirjavahemärkideta
     Sections:
       General: Üldist
-      Side Bar: Külgpaan
       Channel Page: Kanali vaade
       Watch Page: Videovaade
       Subscriptions Page: Tellimuste vaade
@@ -557,24 +509,6 @@ Settings:
     Remove: Eemalda
     Hide Channel Shows: Peida kanalite vahekaart „Sarjad“
     More Items Count: Veel {count}…
-  Proxy Settings:
-    Error getting network information. Is your proxy configured properly?: Võrguteavet ei õnnestu leida. Kas sa oled puhverserveri ikka korralikult seadistanud?
-    City: Linn
-    Region: Piirkond
-    Country: Riik
-    Ip: IP-aadress
-    Your Info: Sinu andmed
-    Clicking on Test Proxy will send a request to: Puhverserveri testimisel saadame päringu aadressile
-    Test Proxy: Testi puhverserverit
-    Proxy Port Number: Puhverserveri pordi number
-    Proxy Host: Puhverserveri aadress
-    Proxy Protocol: Puhverserveri protokoll
-    Enable Tor / Proxy: Kasuta Tor'i või puhverserverit
-    Proxy Settings: Puhverserver
-    Proxy Warning: FreeTube'is pole sisseehitatud proksilahendust, kuid ta võib luua ühenduse välise proksi kaudu. Näiteks kasutades sellist, mis töötab sinu arvutis või nutiseadmes, olgu selleks Tor või mõne VPNi poolt pakutav SOCKS5. Kui sa selle eelistuse sisse lülitad, palun jälgi et selline väline proksi on korralikult seadistatud. Vastasel juhul võrguühendus ei toimi ja FreeTube ei saa andmeid laadida.
-    Proxy Username: Puhverserveri kasutajanimi
-    Proxy Password: Puhverserveri salasõna
-  The app needs to restart for changes to take effect. Restart and apply change?: See rakendus vajab muudatuste jõustamiseks uuesti käivitamist. Kas teeme seda nüüd?
   SponsorBlock Settings:
     Notify when sponsor segment is skipped: Anna teada, kui toetajate vaade jääb vahele
     'SponsorBlock API Url (Default is https://sponsor.ajay.app)': Sponsorite blokeerija API URL (vaikimisi https://sponsor.ajay.app)
@@ -594,16 +528,6 @@ Settings:
       Excluded Channels: Välistatud kanalid
       Disabled Message: Mõned kanalid jäid tunnuste alusel välja ja neid ei töödeldud. Funktsionaalsus on blokeeritud, kuni neid tunnuseid uuendatakse
       Tooltip: SponsorBlocki väljalülitamiseks sisesta kanali tunnus. Selle kanali videotes olevaid sponsorsegmendid ei jää vahele. Sisestatud kanali tunnus peab olema täpne vaste ning suur- ja väiketähted peavad olema samad.
-  External Player Settings:
-    External Player: Väline meediamängija
-    External Player Settings: Väline meediamängija
-    Custom External Player Arguments: Välise meediamängija rakenduse argumendid
-    Custom External Player Executable: Välise meediamängija rakenduse asukoht
-    Ignore Unsupported Action Warnings: Eira mittetoetatud toimingute hoiatusi
-    Players:
-      None:
-        Name: Puudub
-    Ignore Default Arguments: Eira vaikimisi käsureaargumente
   Parental Control Settings:
     Parental Control Settings: Vanemlik järelevalve
     Hide Unsubscribe Button: Peida tellimuse tühistamise nupp
@@ -611,11 +535,6 @@ Settings:
     Hide Search Bar: Peida otsinguriba
     Hide Uploader on Watch page: Peida üleslaadija videovaate lehelt
     Disable Channel Links: Lülita kanalite lingid välja
-  Experimental Settings:
-    Experimental Settings: Katsed
-    Warning: Tegemist on katseliste seadistustega ja sisselülitamisel võivad põhjustada rakenduse kokkujooksmist. Kindlasti ära unusta oma andmete varundamist. Jätka omal vastutusel!
-    Replace HTTP Cache: Asenda HTTP vahemälu
-    Disable Hardware Acceleration: Lülita raudvaraline kiirendamine välja
   Password Dialog:
     Enter Password To Unlock: Seadistuste avamiseks sisesta salasõna
     Password: Salasõna
@@ -624,7 +543,6 @@ Settings:
     Remove Password: Eemalda salasõna
     Set Password: Määra salasõna
     Set Password To Prevent Access: Vältimaks ligipääsu seadistustele määra salasõna
-  Sort Settings Sections (A-Z): Järjesta seadistused (A-Z)
   Return to Settings Menu: Tagasi seadistuste menüü juurde
   Search Settings: Otsi seadistustest
   Settings found: Leidus üks seadistus | Leidus {count} seadistust
@@ -803,20 +721,6 @@ Video:
     sponsor: Sponsor
     filler: Täitevideo
     recap: Kokkuvõte
-  External Player:
-    UnsupportedActionTemplate: 'Rakenduses {externalPlayer} puudub tugi: {action}'
-    OpeningTemplate: Avan {videoOrPlaylist} {externalPlayer} rakendusega...
-    playlist: esitusloend
-    video: video
-    OpenInTemplate: Ava rakendusega {externalPlayer}
-    Unsupported Actions:
-      looping playlists: esitusloendi kordamine
-      shuffling playlists: esitusloendi segamine
-      reversing playlists: esitusloendi järjekorra pööramine
-      opening specific video in a playlist (falling back to opening the video): esitusloendis asuva video avamine (või selle asemel video avamine)
-      opening playlists: esitusloendite avamine
-      setting a playback rate: taasesituskiiruse määramine
-      starting video at offset: video esitamine ajanihkega
   Premieres: Esilinastused
   Show Super Chat Comment: Näita Super Chat'i kommentaare
   Scroll to Bottom: Keri alla
@@ -830,7 +734,6 @@ Video:
     Theatre Mode: Teatrivaade
     Exit Theatre Mode: Välju teatrivaatest
     Full Window: Täisekraanivaade
-    Take Screenshot: Tee ekraanitõmmis
     Show Stats: Näita statistikat
     Stats:
       Video ID: 'Video tunnus: {videoId}'
@@ -972,33 +875,19 @@ More: Veel
 Open New Window: Ava uus aken
 Unknown YouTube url type, cannot be opened in app: Tundmatu YouTube'i urli tüüp, mida ei saa rakenduses avada
 Tooltips:
-  External Player Settings:
-    Custom External Player Executable: Vaikimisi eeldab FreeTube, et väline meediamängija on leitav PATH keskkonnamuutuja alusel. Aga kui vaja, siis saad siin seadistada muu asukoha.
-    Ignore Warnings: Kui väline meediamängija antud funktsionaalsust (näiteks esitusloendi järjekorra pööramine) ei toeta, siis ära näita hoiatusi.
-    Custom External Player Arguments: Misiganes käsurea argumendid, mida sa soovid välisele meediamängijale saata.
-    External Player: "Seadistades välise meediamängija kuvame pisipildil ikooni video (või esitusloendi) esitamiseks välises meediamängijas. Hoiatus: Invidious'e seadistused ei mõjuta välise meediamängija kasutamist."
-    DefaultCustomArgumentsTemplate: "(Vaikimisi: '{defaultCustomArguments}')"
-    Ignore Default Arguments: Ära edasta välisele meediamängijale ühtegi vaikimisi määratud argumenti peale video urli (näiteks taasesituse kiirus, esitusloend jne). Sinu enda määratud argumendid edastatakse vaatamata sellele seadistusele.
   Subscription Settings:
     Fetch Feeds from RSS: Selle valiku kasutamisel FreeTube pruugib tellimuste andmete laadimisel vaikimisi meetodi asemel RSS-uudisvoogu. RSS on kiirem ja välistab IP-aadressi blokeerimise, kuid ei sisalda video kestust, otseesituse olekut ja postitusi
     Fetch Automatically: Kui see valik on kasutusel, siis FreeTube automaatselt laadib rakenduse käivitamisel ja uue akna avamisel sinu tellimuste loendi.
   General Settings:
-    Region for Trending: Piirkond, mille alusel kuvame hetkel menukad ehk populaarsust koguvad videod.
     Thumbnail Preference: Vaikimisi pisipildi asemel kuvab FreeTube kõikjal läbi rakenduse kaadrit videost ja seda hägusena ja peidetuna.
     External Link Handling: "Vali vaikekäitumine, kui vajutatakse linki, mida ei saa avada FreeTubes.\nVaikimisi avaneb link kasutaja vaikebrauseris.\n"
-    Open Deep Links In New Window: FreeTube'ile brauseritest või käsurealt antud võrguaadressid avatakse uues aknas.
   Player Settings:
     Default Media Format: Vali kasutatavad videovormingud. DASH-vormingutel on üldjuhul parem kvaliteet. Pärandvormingute kvaliteedi ülempiir on 360p ja seetõttu kasutavad nad vähem ribalaiust. Helivormingud kehtivad vaid helifailide jaoks.
-    Scroll Playback Rate Over Video Player: Kui kursor on video kohal, siis vajuta Ctrl klahvi (Mac'is ⌘ klahvi) ja taasesituse kiiruse muutmiseks keri hiireratast edasi ja tagasi. Tavakiiruse taastamiseks (kui sa seda seadistustest pole muutnud, siis on see 1x) hoia all Ctrl klahvi (Mac'is ⌘ klahvi) ja klõpsi hiire vasakut nuppu.
-    Skip by Scrolling Over Video Player: MPV-stiilis video läbilappamiseks kasuta hiire ratast.
   Distraction Free Settings:
     Hide Channels: Sisesta kanali tunnus, et kõik videod, esitusloendid ja kanal ise ei oleks nähtav otsingus, soovitatavate videote, populaarsete videote ja populaarsust koguvate videote vaates. Sisestatud kanali tunnus peab otsingule vastama täpselt ja on tõstutundlik.
     Hide Subscriptions Live: Selle seadistuse tühistab rakenduseülene „{appWideSetting}“ seadistus „{subsection}“/„{settingsSection}“
     Hide Videos, Playlists and Channels Containing Text: Sisesta sõna, sõnaosa või fraas (tõstutundetuna), mille alusel peidetakse läbivalt FreeTube'is kõik videod või esitusloendid, kus see leidub algses pealkirjas. Peitmine ei toimi ajaloos, sinu loodud esitusloendites ja esitusloendi sees olevate videote puhul.
     Hide Videos on Watch: Peidab vaadatud sisu videote, lühivideote ja otseeetri kaartidelt tellimuste ja kanalite lehtedelt. Ei mõjuta avakaarti kanalite lehtedel
-  Experimental Settings:
-    Replace HTTP Cache: Sellega lülitatakse välja Electron'i standardne kettal paiknev http-puhver ja võetakse kasutusele rakenduse mälupõhine puhver. Üheks tulemuseks saab olema suurem mälukasutus.
-    Disable Hardware Acceleration: Graafikaprotsessoripõhine raudvaraline kiirendus lülitatakse välja. Võib parandada graafikaga seotud vigu, kui toimib aeglasemalt.
   SponsorBlock Settings:
     UseDeArrowTitles: Asenda video nimi kasutajate poolt DeArrow teenusesse lisatud nimega (pealkirjaga).
     UseDeArrowThumbnails: Asenda video pisipildid DeArrow teenuse loodud pisipiltidega.
@@ -1011,7 +900,6 @@ Search Bar:
 External link opening has been disabled in the general settings: Väliste linkide avamine on üldistes seadistustes keelatud
 Are you sure you want to open this link?: Oled kindel, et soovid seda linki avada?
 New Window: Uus aken
-Screenshot Error: Ekraanitõmmise tegemine ei õnnestunud. {error}
 Channels:
   Channels: Kanalid
   Title: Kanalite loend
@@ -1019,7 +907,6 @@ Channels:
   Count: Leidsime {number} kanali(t).
   Empty: Sinu kanalite loend on praegu tühi.
   Unsubscribe Prompt: Kas oled kindel, et soovid „{channelName}“ tellimusest loobuda?
-Screenshot Success: Ekraanitõmmis on salvestatud
 Clipboard:
   Copy failed: Lõikelauale kopeerimine ei õnnestunud
   Cannot access clipboard without a secure connection: Ilma turvalise ühenduseta ei pääse ligi lõikelauale
@@ -1046,7 +933,6 @@ Feed:
   Feed Last Updated: 'Tellimustevoo „{feedName}“ viimane uuendus: {date}'
   Refresh Feed: Uuenda {subscriptionName} andmed
 Moments Ago: hetk tagasi
-Yes, Restart: Jah, käivita uuesti
 Cancel: Katkesta
 Search character limit: Otsingupäring on lubatud {searchCharacterLimit}-tähemärgisest piirist pikem
 Yes, Delete: Jah, kustuta
@@ -1103,7 +989,6 @@ KeyboardShortcutPrompt:
   Decrease Video Speed: Vähenda video kiirust hetkel kasutatava taasesituskiiruse alusel
   Full Window: Lülita täisekraanivaade sisse/välja
   Theatre Mode: Lülita teatrivaade sisse/välja
-  Take Screenshot: Tee ekraanitõmmis
   Minimize Window: Minimeeri aken
   Close Window: Sulge aken
   Toggle Developer Tools: Lülita arendaja tarvikud sisse/välja
@@ -1132,7 +1017,5 @@ KeyboardShortcutPrompt:
 shortcutLabelSeparator: ｜
 Compact side navigation: Näita külgpaani kompaktsena
 Expand side navigation: Näita külgpaani avatuna
-Screenshot Clipboard Success: Ekraanitõmmis on salvestatud lõikelauale
-Screenshot Clipboard Error: Ekraanitõmmise salvestamine lõikelauale ei õnnestunud
 SponsorBlock Disabled on Channel: SponsorBlock pole „{channel}“ kanalis kasutusel
 SponsorBlock Enabled on Channel: SponsorBlock on „{channel}“ kanalis kasutusel

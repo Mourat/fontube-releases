@@ -122,14 +122,6 @@ import { getSystemLocale, showToast } from '../../helpers/utils'
  * and to ensure that the implementation works as intended.
  *
  ***
- * `NON_TRANSFERABLE_SETTINGS`
- * This set contains setting keys
- * that should not be exported when a user chooses to "Export settings".
- *
- * When adding a new setting, it should be considered
- * whether this setting can be exported or not. For example, settings
- * that are OS or user specific like paths should not be exported.
- *
  ****
  * ENDING NOTES
  *
@@ -180,22 +172,12 @@ const state = {
   defaultProfile: MAIN_PROFILE_ID,
   defaultQuality: '1080',
   defaultSkipInterval: process.env.IS_ANDROID ? 10 : 5,
-  defaultViewingMode: 'default',
   defaultVideoFormat: 'dash',
-  disableSmoothScrolling: false,
   disableChannelLinks: false,
-  displayVideoPlayButton: false,
   enableSearchSuggestions: true,
   enableSubtitlesByDefault: false,
   enterFullscreenOnDisplayRotate: !!process.env.IS_ANDROID,
   externalLinkHandling: '',
-  externalPlayer: '',
-  externalPlayerExecutable: '',
-  externalPlayerIgnoreWarnings: false,
-  externalPlayerIgnoreDefaultArgs: false,
-  externalPlayerCustomArgs: '[]',
-  showAddedExternalPlayerCustomArgs: true,
-  hideActiveSubscriptions: false,
   hideChannelCommunity: false,
   hideChannelHome: false,
   hideChannelPlaylists: false,
@@ -225,7 +207,6 @@ const state = {
   hideSubscriptionsShorts: false,
   hideSubscriptionsLive: false,
   hideSubscriptionsCommunity: false,
-  hideTrendingVideos: false,
   hideUnsubscribeButton: false,
   hideUpcomingPremieres: false,
   hideVideoLikesAndDislikes: false,
@@ -233,7 +214,6 @@ const state = {
   hideWatchedSubs: false,
   hideUploader: false,
   unsubscriptionPopupStatus: false,
-  hideLabelsSideBar: false,
   hideChapters: false,
   showDistractionFreeTitles: false,
   landingPage: 'home',
@@ -241,14 +221,7 @@ const state = {
   maxVideoPlaybackRate: 3,
   onlyShowLatestFromChannel: false,
   onlyShowLatestFromChannelNumber: 1,
-  openDeepLinksInNewWindow: false,
   playNextVideo: false,
-  proxyHostname: '127.0.0.1',
-  proxyPort: '9050',
-  proxyUsername: '',
-  proxyPassword: '',
-  proxyProtocol: 'socks5',
-  region: 'US',
   rememberHistory: true,
   rememberSearchHistory: true,
   // 'auto', 'semi-auto', 'never'
@@ -296,21 +269,10 @@ const state = {
   },
   thumbnailPreference: '',
   blurThumbnails: false,
-  useProxy: false,
   userPlaylistSortOrder: 'date_added_descending',
   useRssFeeds: false,
   useSponsorBlock: true,
-  videoVolumeMouseScroll: false,
-  videoPlaybackRateMouseScroll: false,
-  videoSkipMouseScroll: false,
   videoPlaybackRateInterval: 0.25,
-  enableScreenshot: false,
-  screenshotMode: 'prompt_folder',
-  screenshotFormat: 'png',
-  screenshotQuality: 95,
-  screenshotFolderPath: '',
-  screenshotFilenamePattern: '%Y%M%D-%H%N%S',
-  settingsSectionSortEnabled: false,
   fetchSubscriptionsAutomatically: true,
   settingsPassword: '',
   useDeArrowTitles: false,
@@ -322,18 +284,15 @@ const state = {
   // If the playlist is removed quick bookmark is disabled
   quickBookmarkTargetPlaylistId: 'favorites',
   generalAutoLoadMorePaginatedItemsEnabled: true,
-  hideToTrayOnMinimize: false,
 
   // The settings below have side effects
   currentLocale: 'system',
-  defaultVolume: 1,
-  uiScale: 100,
   userPlaylistsSortBy: 'latest_played_first',
   userHistorySortBy: 'latest_played_first',
 }
 
 const sideEffectHandlers = {
-  currentLocale: async ({ dispatch }, value) => {
+  currentLocale: async (_, value) => {
     const fallbackLocale = 'en-US'
 
     let targetLocale = value
@@ -396,17 +355,6 @@ const sideEffectHandlers = {
     await Promise.allSettled(loadPromises)
 
     i18n.global.locale.value = targetLocale
-    await dispatch('getRegionData', targetLocale)
-  },
-
-  defaultVolume: (_, value) => {
-    sessionStorage.setItem('volume', value)
-    value === 0 ? sessionStorage.setItem('muted', 'true') : sessionStorage.setItem('muted', 'false')
-    sessionStorage.setItem('defaultVolume', value)
-  },
-
-  uiScale: (_, value) => {
-    window.ftElectron.setZoomFactor(value / 100)
   },
 
   maxVideoPlaybackRate: ({ dispatch, state }, value) => {
@@ -425,29 +373,6 @@ const sideEffectHandlers = {
 }
 
 const settingsWithSideEffects = Object.keys(sideEffectHandlers)
-
-export const NON_TRANSFERABLE_SETTINGS = new Set([
-  /* Depends on this computer */
-  // ProxySettings
-  'useProxy',
-  'proxyProtocol',
-  'proxyHostname',
-  'proxyPort',
-  'proxyUsername',
-  'proxyPassword',
-  // ExternalPlayerSettings
-  'externalPlayer',
-  'externalPlayerExecutable',
-  'externalPlayerIgnoreWarnings',
-  'externalPlayerIgnoreDefaultArgs',
-  'externalPlayerCustomArgs',
-  'showAddedExternalPlayerCustomArgs',
-  // Others
-  'disableSmoothScrolling',
-  'hideToTrayOnMinimize',
-  'screenshotAskPath',
-  'screenshotFolderPath',
-])
 
 const customState = {
 }
@@ -489,7 +414,7 @@ const customActions = {
 
       for (const { _id, value } of userSettings) {
         // An older version can have saved a page that does not exist any more
-        if (_id === 'landingPage' && value === 'popular') { continue }
+        if (_id === 'landingPage' && ['popular', 'trending'].includes(value)) { continue }
 
         if (settingsWithSideEffects.includes(_id)) {
           dispatch(defaultSideEffectsTriggerId(_id), value)

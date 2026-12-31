@@ -173,7 +173,6 @@ import store from '../../store/index.js'
 import { AudioTrackSelection } from './player-components/AudioTrackSelection.js'
 import { FullWindowButton } from './player-components/FullWindowButton.js'
 import { LegacyQualitySelection } from './player-components/LegacyQualitySelection.js'
-import { ScreenshotButton } from './player-components/ScreenshotButton.js'
 import { StatsButton } from './player-components/StatsButton.js'
 import { VoiceOverButton } from './player-components/VoiceOverButton.js'
 import { TheatreModeButton } from './player-components/TheatreModeButton.js'
@@ -200,11 +199,8 @@ import {
 import {
   addKeyboardShortcutToActionTitle,
   showToast,
-  writeFileWithPicker,
-  debounce,
   throttle,
   removeFromArrayIfExists,
-  copyToClipboard,
 } from '../../helpers/utils.js'
 import { MANIFEST_TYPE_SABR } from '../../helpers/player/SabrManifestParser.js'
 import { rememberFormats } from '../../helpers/player/sabr-start'
@@ -443,18 +439,6 @@ const autoplayVideos = computed(() => {
   return store.getters.getAutoplayVideos && !startPaused
 })
 
-/** @type {import('vue').ComputedRef<boolean>} */
-const displayVideoPlayButton = computed(() => {
-  return store.getters.getDisplayVideoPlayButton
-})
-
-watch(displayVideoPlayButton, (newValue) => {
-  ui.configure({
-    bigButtons: newValue ? ['play_pause_buffering'] : [],
-    showBufferingSpinner: !newValue
-  })
-})
-
 /** @type {import('vue').ComputedRef<number>} */
 const defaultSkipInterval = computed(() => {
   return store.getters.getDefaultSkipInterval
@@ -539,41 +523,6 @@ watch(videoPlaybackRateInterval, (newValue) => {
 
 // 5 pills only as default for mobile
 const playbackRates = [0.5, 0.75, 1, 1.5, 2]
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const enableScreenshot = computed(() => {
-  return store.getters.getEnableScreenshot
-})
-
-/** @type {import('vue').ComputedRef<string>} */
-const screenshotMode = computed(() => {
-  return store.getters.getScreenshotMode
-})
-
-/** @type {import('vue').ComputedRef<string>} */
-const screenshotFormat = computed(() => {
-  return store.getters.getScreenshotFormat
-})
-
-/** @type {import('vue').ComputedRef<number>} */
-const screenshotQuality = computed(() => {
-  return store.getters.getScreenshotQuality
-})
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const videoVolumeMouseScroll = computed(() => {
-  return store.getters.getVideoVolumeMouseScroll
-})
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const videoPlaybackRateMouseScroll = computed(() => {
-  return store.getters.getVideoPlaybackRateMouseScroll && seekingIsPossible.value
-})
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const videoSkipMouseScroll = computed(() => {
-  return store.getters.getVideoSkipMouseScroll
-})
 
 /** @type {import('vue').ComputedRef<any[]>} */
 const sponsorBlockExcludedChannels = computed(() => {
@@ -939,7 +888,6 @@ const uiConfig = computed(() => {
       'ft_audio_tracks',
       'chapter',
       'loop',
-      'ft_screenshot',
       'picture_in_picture',
       'ft_full_window',
       'recenter_vr',
@@ -951,7 +899,6 @@ const uiConfig = computed(() => {
     uiConfig.controlPanelElements.push('overflow_menu', 'fullscreen')
   } else {
     uiConfig.controlPanelElements.push(
-      'ft_screenshot',
       'ft_autoplay_toggle',
       'overflow_menu',
       'picture_in_picture',
@@ -972,10 +919,6 @@ const uiConfig = computed(() => {
     )
 
     elementList = uiConfig.controlPanelElements
-  }
-
-  if (!enableScreenshot.value || props.format === 'audio') {
-    removeFromArrayIfExists(elementList, 'ft_screenshot')
   }
 
   if (!props.theatrePossible) {
@@ -1057,8 +1000,6 @@ function configureUI(firstTime = false) {
       },
 
       // these have their own watchers
-      bigButtons: displayVideoPlayButton.value ? ['play_pause_buffering'] : [],
-      showBufferingSpinner: !displayVideoPlayButton.value,
       enableFullscreenOnRotation: enterFullscreenOnDisplayRotate.value,
       playbackRateSliderMax: maxVideoPlaybackRate.value,
       playbackRateSliderMin: videoPlaybackRateInterval.value,
@@ -1105,36 +1046,6 @@ function configureUI(firstTime = false) {
 }
 
 /**
- * @param {WheelEvent} event
- */
-function handleControlsContainerWheel(event) {
-  /** @type {DOMTokenList} */
-  const classList = event.target.classList
-
-  if (classList.contains('shaka-scrim-container') ||
-    classList.contains('shaka-fast-forward-container') ||
-    classList.contains('shaka-rewind-container') ||
-    classList.contains('shaka-play-button-container') ||
-    classList.contains('shaka-play-button') ||
-    classList.contains('shaka-controls-container') ||
-    classList.contains('shaka-spacer')) {
-    //
-
-    if (event.ctrlKey || event.metaKey) {
-      if (videoPlaybackRateMouseScroll.value && canSeek()) {
-        mouseScrollPlaybackRateHandler(event)
-      }
-    } else {
-      if (videoVolumeMouseScroll.value) {
-        mouseScrollVolumeHandler(event)
-      } else if (videoSkipMouseScroll.value && canSeek()) {
-        mouseScrollSkipHandler(event)
-      }
-    }
-  }
-}
-
-/**
  * The wheel changes the volume on the volume bar, so also on the button beside it
  * @param {WheelEvent} event
  */
@@ -1144,37 +1055,11 @@ function passWheelToVolumeBar(event) {
   if (bar && !bar.dispatchEvent(new WheelEvent('wheel', event))) { event.preventDefault() }
 }
 
-/**
- * @param {MouseEvent} event
- */
-function handleControlsContainerClick(event) {
-  if (event.ctrlKey || event.metaKey) {
-    // stop shaka-player's click handler firing
-    event.stopPropagation()
-
-    player.cancelTrickPlay()
-
-    showValueChange(`${defaultPlaybackRate.value}x`)
-  }
-}
-
 function addUICustomizations() {
   /** @type {HTMLDivElement} */
   const controlsContainer = ui.getControls().getControlsContainer()
 
   controlsContainer.addEventListener('wheel', passWheelToVolumeBar)
-  controlsContainer.removeEventListener('wheel', handleControlsContainerWheel)
-  controlsContainer.removeEventListener('click', handleControlsContainerClick, true)
-
-  if (!useVrMode.value) {
-    if (videoVolumeMouseScroll.value || videoSkipMouseScroll.value || videoPlaybackRateMouseScroll.value) {
-      controlsContainer.addEventListener('wheel', handleControlsContainerWheel)
-    }
-
-    if (videoPlaybackRateMouseScroll.value && canSeek()) {
-      controlsContainer.addEventListener('click', handleControlsContainerClick, true)
-    }
-  }
 
   // title overlay when the video is fullscreened
   // placing this inside the controls container so that we can fade it in and out at the same time as the controls
@@ -1203,24 +1088,6 @@ function addUICustomizations() {
 }
 
 watch(uiConfig, (newValue, oldValue) => {
-  if (newValue !== oldValue && ui) {
-    configureUI()
-  }
-})
-
-watch(videoVolumeMouseScroll, (newValue, oldValue) => {
-  if (newValue !== oldValue && ui) {
-    configureUI()
-  }
-})
-
-watch(videoPlaybackRateMouseScroll, (newValue, oldValue) => {
-  if (newValue !== oldValue && ui) {
-    configureUI()
-  }
-})
-
-watch(videoSkipMouseScroll, (newValue, oldValue) => {
   if (newValue !== oldValue && ui) {
     configureUI()
   }
@@ -1345,32 +1212,11 @@ function handleCanPlay() {
   }
 }
 
-// As on the site, new tabs and the next start take the last volume. Silence is not kept, so the app never starts mute.
-const saveVolume = debounce(() => {
-  const { volume, muted } = video.value ?? {}
-  if (volume > 0 && !muted && volume !== store.getters.getDefaultVolume) {
-    store.dispatch('updateDefaultVolume', volume)
-  }
-}, 300)
-
 function updateVolume() {
   const video_ = video.value
-  // https://docs.videojs.com/html5#volume
-  if (sessionStorage.getItem('muted') === 'false' && video_.volume === 0) {
-    // If video is muted by dragging volume slider, it doesn't change 'muted' in sessionStorage to true
-    // hence compare it with 'false' and set volume to defaultVolume.
-    const volume = parseFloat(sessionStorage.getItem('defaultVolume'))
-    const muted = true
-    sessionStorage.setItem('volume', volume.toString())
-    sessionStorage.setItem('muted', String(muted))
-  } else {
-    // If volume isn't muted by dragging the slider, muted and volume values are carried over to next video.
-    const volume = video_.volume
-    const muted = video_.muted
-    sessionStorage.setItem('volume', volume.toString())
-    sessionStorage.setItem('muted', String(muted))
-  }
-  saveVolume()
+  // Carried over to the next video
+  sessionStorage.setItem('volume', video_.volume.toString())
+  sessionStorage.setItem('muted', String(video_.muted))
 
   if (showStats.value) {
     stats.volume = (video_.volume * 100).toFixed(1)
@@ -1888,95 +1734,6 @@ watch(activeLegacyFormat, updateLegacyQualityStats)
 
 // #endregion stats
 
-// #region screenshots
-
-async function takeScreenshot() {
-  const video_ = video.value
-
-  const width = video_.videoWidth
-  const height = video_.videoHeight
-
-  if (width <= 0) {
-    return
-  }
-
-  // Needs crossorigin="anonymous" for the legacy format
-  // https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_enabled_image
-  const canvas = document.createElement('canvas')
-  canvas.width = width
-  canvas.height = height
-  canvas.getContext('2d').drawImage(video_, 0, 0)
-
-  // Navigator Clipboard API only supports PNG
-  const format = screenshotMode.value === 'clipboard' ? 'png' : screenshotFormat.value
-  const mimeType = `image/${format === 'jpg' ? 'jpeg' : format}`
-  // imageQuality is ignored for pngs, so it is still okay to pass the quality value
-  const imageQuality = screenshotQuality.value / 100
-
-  const wasPlaying = !video_.paused
-  if (screenshotMode.value === 'prompt_folder' && wasPlaying) {
-    video_.pause()
-  }
-
-  try {
-    /** @type {Blob} */
-    const blob = await new Promise((resolve) => canvas.toBlob(resolve, mimeType, imageQuality))
-
-    if (screenshotMode.value === 'clipboard') {
-      await copyToClipboard(blob, { messageOnSuccess: t('Screenshot Clipboard Success'), messageOnError: t('Screenshot Clipboard Error') })
-    } else if (screenshotMode.value === 'prompt_folder' || screenshotMode.value === 'default_folder') {
-      let filename
-      try {
-        filename = await store.dispatch('parseScreenshotCustomFileName', {
-          date: new Date(),
-          playerTime: video_.currentTime,
-          videoId: props.videoId
-        })
-      } catch (err) {
-        console.error(`Parse failed: ${err.message}`)
-        showToast(t('Screenshot Error', { error: err.message }))
-        canvas.remove()
-        return
-      }
-
-      const filenameWithExtension = `${filename}.${format}`
-
-      if (screenshotMode.value === 'prompt_folder') {
-        const saved = await writeFileWithPicker(
-          filenameWithExtension,
-          blob,
-          format.toUpperCase(),
-          mimeType,
-          `.${format}`,
-          'player-screenshots',
-          'pictures'
-        )
-
-        if (saved) {
-          showToast(t('Screenshot Success'))
-        }
-      } else {
-        const arrayBuffer = await blob.arrayBuffer()
-
-        if (await window.ftElectron.writeToDefaultFolder(filenameWithExtension, arrayBuffer)) {
-          showToast(t('Screenshot Success'))
-        }
-      }
-    }
-  } catch (error) {
-    console.error(error)
-    showToast(t('Screenshot Error', { error }))
-  } finally {
-    canvas.remove()
-
-    if (screenshotMode.value === 'prompt_folder' && wasPlaying) {
-      video_.play()
-    }
-  }
-}
-
-// #endregion screenshots
-
 // #region custom player controls
 
 const { ContextMenu: shakaContextMenu, Controls: shakaControls, OverflowMenu: shakaOverflowMenu } = shaka.ui
@@ -2178,26 +1935,6 @@ function registerShrinkButton() {
   }
 }
 
-function registerScreenshotButton() {
-  events.addEventListener('takeScreenshot', () => {
-    takeScreenshot()
-  })
-
-  /**
-   * @implements {shaka.extern.IUIElement.Factory}
-   */
-  class ScreenshotButtonFactory {
-    create(rootElement, controls) {
-      return new ScreenshotButton(events, rootElement, controls)
-    }
-  }
-
-  const screenshotButtonFactory = new ScreenshotButtonFactory()
-
-  shakaControls.registerElement('ft_screenshot', screenshotButtonFactory)
-  shakaOverflowMenu.registerElement('ft_screenshot', screenshotButtonFactory)
-}
-
 function registerSkipButtons() {
   // skip to next video button
   events.addEventListener('nextVideo', () => {
@@ -2260,9 +1997,6 @@ function cleanUpCustomPlayerControls() {
     shakaOverflowMenu.registerElement('ft_voice_over', null)
     seekBar = null
   }
-
-  shakaControls.registerElement('ft_screenshot', null)
-  shakaOverflowMenu.registerElement('ft_screenshot', null)
 
   shakaControls.registerElement('ft_next_previous', null)
   shakaOverflowMenu.registerElement('ft_next_previous', null)
@@ -2404,101 +2138,6 @@ function seekBySeconds(seconds, canSeekResult = false, showPopUp = false) {
 
 // #endregion mouse and keyboard helpers
 
-// #region mouse scroll handlers
-
-const mouseScrollThrottleWaitMs = 200
-
-/**
- * @param {WheelEvent} event
- */
-function mouseScrollPlaybackRate(event) {
-  if ((event.deltaY < 0 || event.deltaX > 0)) {
-    changePlayBackRate(0.05)
-  } else if ((event.deltaY > 0 || event.deltaX < 0)) {
-    changePlayBackRate(-0.05)
-  }
-}
-const mouseScrollPlaybackRateThrottle = throttle(mouseScrollPlaybackRate, mouseScrollThrottleWaitMs)
-/**
- * @param {WheelEvent} event
- */
-function mouseScrollPlaybackRateHandler(event) {
-  event.preventDefault()
-
-  // Touchpad scroll = small deltaX/deltaY
-  if (Math.abs(event.deltaX) <= 5 && Math.abs(event.deltaY) <= 5) {
-    mouseScrollPlaybackRateThrottle(event)
-  } else {
-    mouseScrollPlaybackRate(event)
-  }
-}
-
-/**
- * @param {WheelEvent} event
- */
-function mouseScrollSkip(event) {
-  if ((event.deltaY < 0 || event.deltaX > 0)) {
-    seekBySeconds(defaultSkipInterval.value * player.getPlaybackRate(), true)
-  } else if ((event.deltaY > 0 || event.deltaX < 0)) {
-    seekBySeconds(-defaultSkipInterval.value * player.getPlaybackRate(), true)
-  }
-}
-const mouseScrollSkipThrottle = throttle(mouseScrollSkip, mouseScrollThrottleWaitMs)
-/**
- * @param {WheelEvent} event
- */
-function mouseScrollSkipHandler(event) {
-  if (canSeek()) {
-    event.preventDefault()
-
-    // Touchpad scroll = small deltaX/deltaY
-    if (Math.abs(event.deltaX) <= 5 && Math.abs(event.deltaY) <= 5) {
-      mouseScrollSkipThrottle(event)
-    } else {
-      mouseScrollSkip(event)
-    }
-  }
-}
-
-/**
- * @param {WheelEvent} event
- */
-function mouseScrollVolume(event) {
-  const video_ = video.value
-
-  if (video_.muted && (event.deltaY < 0 || event.deltaX > 0)) {
-    video_.muted = false
-    video_.volume = 0
-  }
-
-  if (!video_.muted) {
-    if ((event.deltaY < 0 || event.deltaX > 0)) {
-      changeVolume(0.05)
-    } else if ((event.deltaY > 0 || event.deltaX < 0)) {
-      changeVolume(-0.05)
-    }
-  }
-}
-const mouseScrollVolumeThrottle = throttle(mouseScrollVolume, mouseScrollThrottleWaitMs)
-/**
- * @param {WheelEvent} event
- */
-function mouseScrollVolumeHandler(event) {
-  if (!event.ctrlKey && !event.metaKey) {
-    event.preventDefault()
-    event.stopPropagation()
-
-    // Touchpad scroll = small deltaX/deltaY
-    if (Math.abs(event.deltaX) <= 5 && Math.abs(event.deltaY) <= 5) {
-      mouseScrollVolumeThrottle(event)
-    } else {
-      mouseScrollVolume(event)
-    }
-  }
-}
-
-// #endregion mouse scroll handlers
-
 // #region keyboard shortcuts
 
 /**
@@ -2548,7 +2187,6 @@ const buttonWithTooltipClasses = [
   'shaka-pip-button',
   'full-window-button',
   'theatre-button',
-  'screenshot-button',
 ]
 function blurTooltipButtons() {
   const element = document.activeElement
@@ -2835,14 +2473,6 @@ function keyboardShortcutHandler(event) {
         showOverlayControls()
       }
       break
-    case KeyboardShortcuts.VIDEO_PLAYER.GENERAL.TAKE_SCREENSHOT:
-      if (enableScreenshot.value && props.format !== 'audio') {
-        event.preventDefault()
-        // Take screenshot
-        takeScreenshot()
-      }
-      blurTooltipButtons()
-      break
   }
 }
 
@@ -3112,7 +2742,6 @@ onMounted(async () => {
 
   videoResizeObserver.observe(videoElement)
 
-  registerScreenshotButton()
   registerAudioTrackSelection()
   registerAutoplayToggle()
 

@@ -119,7 +119,7 @@ import FtSettingsSection from '../FtSettingsSection/FtSettingsSection.vue'
 import FtTooltip from '../FtTooltip/FtTooltip.vue'
 
 import store from '../../store/index'
-import { defaultUpdaterId, NON_TRANSFERABLE_SETTINGS } from '../../store/modules/settings'
+import { defaultUpdaterId } from '../../store/modules/settings'
 
 import { MAIN_PROFILE_ID } from '../../../constants'
 import { calculateColorLuminance, getRandomColor } from '../../helpers/colors'
@@ -633,7 +633,7 @@ async function exportFreeTubeSubscriptions() {
     return JSON.stringify(profile)
   }).join('\n') + '\n'// a trailing line is expected
   const dateStr = getTodayDateStrLocalTimezone()
-  const exportFileName = 'freetube-subscriptions-' + dateStr + '.db'
+  const exportFileName = 'fontube-subscriptions-' + dateStr + '.db'
 
   await promptAndWriteToFile(
     exportFileName,
@@ -1018,7 +1018,7 @@ async function exportFreeTubeWatchHistory() {
     return JSON.stringify(historyEntry)
   }).join('\n') + '\n'
   const dateStr = getTodayDateStrLocalTimezone()
-  const exportFileName = 'freetube-watch-history-' + dateStr + '.db'
+  const exportFileName = 'fontube-watch-history-' + dateStr + '.db'
 
   await promptAndWriteToFile(
     exportFileName,
@@ -1271,7 +1271,7 @@ async function importPlaylists() {
 
 async function exportPlaylists() {
   const dateStr = getTodayDateStrLocalTimezone()
-  const exportFileName = 'freetube-playlists-' + dateStr + '.db'
+  const exportFileName = 'fontube-playlists-' + dateStr + '.db'
 
   const playlistsDb = allPlaylists.value.map(playlist => {
     return JSON.stringify(playlist)
@@ -1432,7 +1432,7 @@ async function exportFreeTubeSearchHistory() {
     return JSON.stringify(entry)
   }).join('\n') + '\n'
   const dateStr = getTodayDateStrLocalTimezone()
-  const exportFileName = 'freetube-search-history-' + dateStr + '.db'
+  const exportFileName = 'fontube-search-history-' + dateStr + '.db'
 
   await promptAndWriteToFile(
     exportFileName,
@@ -1510,11 +1510,8 @@ async function importSettings() {
       showToast(t('Settings.Data Settings.Setting object has insufficient data, skipping item'))
       console.error('Missing keys:', entry)
     } else if (!Object.hasOwn(currentSettings, entry._id)) {
-      const message = t('Settings.Data Settings.Unknown setting key', { key: entry._id })
-      showToast(message)
-    } else if (NON_TRANSFERABLE_SETTINGS.has(entry._id)) {
-      const message = t('Settings.Data Settings.Non-transferable setting key', { key: entry._id })
-      showToast(message)
+      // A file of DeskTube holds many settings that a phone does not have
+      console.warn('Unknown setting:', entry._id)
     } else {
       const currentValue = currentSettings[entry._id]
       const areValuesEqual = currentValue === entry.value ||
@@ -1531,11 +1528,10 @@ async function importSettings() {
 
 async function exportSettings() {
   const settingDb = Object.entries(store.state.settings)
-    .filter(([_id]) => !NON_TRANSFERABLE_SETTINGS.has(_id))
     .map(([_id, value]) => JSON.stringify({ _id, value }))
     .join('\n') + '\n'
   const dateStr = getTodayDateStrLocalTimezone()
-  const exportFileName = 'freetube-settings-' + dateStr + '.db'
+  const exportFileName = 'fontube-settings-' + dateStr + '.db'
 
   await promptAndWriteToFile(
     exportFileName,

@@ -106,11 +106,6 @@ Subscriptions:
   Empty Posts: Kanalerna du prenumererar på har för närvarande inga inlägg.
   Posts:
     RSS Message: YouTube tillhandahåller inga RSS-flöden för inlägg. Stäng av inställningen ”{rssSetting}” för att visa inlägg, eller slå på ”{hideSetting}” för att dölja den här fliken.
-Trending:
-  Trending: 'Populärt just nu'
-  Gaming: Spel
-  Trending Tabs: Flikar för populärt just nu
-  Sports: Sport
 Playlists: 'Spellistor'
 User Playlists:
   Your Playlists: 'Dina spellistor'
@@ -229,8 +224,6 @@ Settings:
       End: 'Slutet'
       Hidden: Dold
       Blur: Oskärpa
-    Region for Trending: 'Region för populärt just nu'
-        #! List countries
     System Default: Systemstandard
     External Link Handling:
       No Action: Ingen åtgärd
@@ -240,8 +233,6 @@ Settings:
     Auto Load Next Page:
       Tooltip: Läs in ytterligare sidor och kommentarer automatiskt.
       Label: Läs in nästa sida automatiskt
-    Open Deep Links In New Window: Öppna webbadresser som skickats till FreeTube i ett nytt fönster
-    Minimize to system tray: Minimera till systemfältet
   Theme Settings:
     Theme Settings: 'Tema'
     Match Top Bar with Main Color: 'Använd huvudfärgen i det övre fältet'
@@ -358,9 +349,6 @@ Settings:
       Catppuccin Latte Mauve: Catppuccin Latte malva
     Secondary Color Theme: 'Sekundärfärg'
         #* Main Color Theme
-    UI Scale: Gränssnittsskala
-    Disable Smooth Scrolling: Inaktivera mjuk rullning
-    Hide Side Bar Labels: Dölj etiketter i sidpanelen
     Hide FreeTube Header Logo: Dölj FreeTube-logotypen i sidhuvudet
   Player Settings:
     Player Settings: 'Spelare'
@@ -369,7 +357,6 @@ Settings:
     Autoplay Videos: 'Spela upp videor automatiskt'
     Autoplay Playlists: 'Spela upp videor i spellistor automatiskt'
     Enable Theatre Mode by Default: 'Aktivera Bioläge som standard'
-    Default Volume: 'Förvald volym'
     Default Playback Rate: 'Förvald uppspelningshastighet'
     Default Media Format:
       Dash Formats: 'DASH-format'
@@ -389,39 +376,9 @@ Settings:
       4k: '4K'
       8k: '8K'
     Next Video Interval: Nedräkning till nästa video
-    Display Play Button In Video Player: Visa uppspelningsknappen i videospelaren
-    Scroll Volume Over Video Player: Justera volymen med mushjulet över videospelaren
-    Fast-Forward / Rewind Interval: Intervall för snabbspolning framåt och bakåt
-    Screenshot:
-      File Name Label: Filnamnsformat
-      Enable: Aktivera skärmdumpar
-      Error:
-        Empty File Name: Tomt filnamn
-        Forbidden Characters: Otillåtna tecken
-      Modes:
-        Ask Path: Fråga var filen ska sparas
-        Save To Folder: Spara i mapp
-        Clipboard: Kopiera till urklipp
-      Folder Label: Skärmdumpsmapp
-      Quality Label: Skärmdumpskvalitet
-      Format Label: Skärmdumpsformat
-      File Name Tooltip: 'I filnamnet kan du använda %Y för år (fyra siffror), %M för månad, %D för dag, %H för timme, %N för minut och %S för sekund (två siffror vardera). %T anger millisekunder (tre siffror). För positionen i videon anger %s antalet hela sekunder och %t millisekunddelen. %i anger videons ID.'
-      Folder Button: Välj mapp
-      Mode: Skärmdumpsläge
-    Skip by Scrolling Over Video Player: Spola i videon med mushjulet över videospelaren
     Max Video Playback Rate: Maximal uppspelningshastighet
     Video Playback Rate Interval: Steg för uppspelningshastighet
-    Scroll Playback Rate Over Video Player: Justera uppspelningshastigheten med mushjulet över videospelaren
     Enter Fullscreen on Display Rotate: Aktivera helskärm när skärmen roteras
-    Default Viewing Mode:
-      Default Viewing Mode: Förvalt visningsläge
-      Theater: Bioläge
-      Picture in Picture: Bild-i-bild
-      Full Screen: Helskärm
-      External Player: Extern spelare ({externalPlayerName})
-      Full Window (Always On): Helfönsterläge (alltid aktiverat)
-      Full Screen (Always On): Helskärmsläge (alltid aktiverat)
-      Tooltip: De flesta förvalda visningslägen tillämpas endast i början av varje visningssession. Ändringar som görs under sessionen gäller tills den avslutas. Visningslägen som alltid är aktiverade tillämpas varje gång du byter till en ny video, oavsett vilka ändringar av visningsläget du gjorde när du tittade på föregående video.
     Autoplay Interruption Timer: Avbryt automatisk uppspelning efter inaktivitet
   Privacy Settings:
     Privacy Settings: 'Integritet'
@@ -504,19 +461,15 @@ Settings:
     All settings have been successfully imported: Alla inställningar har importerats
     All settings have been successfully exported: Alla inställningar har exporterats
     Setting object has insufficient data, skipping item: Inställningsposten saknar nödvändiga uppgifter och hoppas över
-    Unknown setting key: 'Okänd inställningsnyckel: {key}'
-    Non-transferable setting key: 'Inställningsnyckel som inte kan överföras: {key}'
     Playlists have been successfully imported: 1/{total} spellista har importerats framgångsrikt | {count}/{total} spellistor har importerats framgångsrikt
   Distraction Free Settings:
     Hide Live Chat: Dölj livechatt
-    Hide Trending Videos: Dölj videor som är populära just nu
     Hide Recommended Videos: Dölj rekommenderade videor
     Hide Comment Likes: Dölj gillamarkeringar på kommentarer
     Hide Video Likes And Dislikes: Dölj gilla- och ogillamarkeringar för videor
     Hide Channel Subscribers: Dölj antalet prenumeranter på kanalen
     Hide Video Views: Dölj antalet videovisningar
     Distraction Free Settings: Distraktionsfritt läge
-    Hide Active Subscriptions: Dölj aktiva prenumerationer
     Hide Playlists: Dölj spellistor
     Hide Comments: Dölj kommentarer
     Hide Chapters: Dölj kapitel
@@ -531,7 +484,6 @@ Settings:
     Hide Featured Channels: Dölj utvalda kanaler
     Hide Channel Shorts: Dölj kanalfliken ”Shorts”
     Sections:
-      Side Bar: Sidpanel
       General: Allmänt
       Channel Page: Kanalsida
       Watch Page: Visningssida
@@ -558,24 +510,6 @@ Settings:
     Add: Lägg till
     Remove: Ta bort
     More Items Count: +{count} mer…
-  The app needs to restart for changes to take effect. Restart and apply change?: Appen måste startas om för att ändringarna ska träda i kraft. Vill du starta om den nu?
-  Proxy Settings:
-    Error getting network information. Is your proxy configured properly?: Det gick inte att hämta nätverksinformationen. Är proxyn korrekt konfigurerad?
-    City: Stad
-    Region: Region
-    Country: Land
-    Ip: IP-adress
-    Your Info: Dina nätverksuppgifter
-    Test Proxy: Testa proxy
-    Clicking on Test Proxy will send a request to: Om du klickar på ”Testa proxy” skickas en begäran till
-    Proxy Port Number: Proxyport
-    Proxy Host: Proxyvärd
-    Proxy Protocol: Proxyprotokoll
-    Enable Tor / Proxy: Aktivera Tor/proxy
-    Proxy Settings: Proxy
-    Proxy Warning: FreeTube har ingen inbyggd proxy, men kan ansluta till en extern proxy, exempelvis Tor som körs på datorn eller en SOCKS5-proxy från en VPN-tjänst. Kontrollera att proxyn eller Tor är korrekt konfigurerad. Annars kan FreeTube inte hämta några data.
-    Proxy Username: Proxyanvändarnamn
-    Proxy Password: Proxylösenord
   SponsorBlock Settings:
     Notify when sponsor segment is skipped: Avisera när ett sponsorsegment hoppas över
     'SponsorBlock API Url (Default is https://sponsor.ajay.app)': 'Webbadress till SponsorBlock-API:et (förvald: https://sponsor.ajay.app)'
@@ -595,16 +529,6 @@ Settings:
       Disabled Message: FreeTube hämtar kanaluppgifter för vissa kanal-ID:n i undantagslistan. Du kan redigera listan när hämtningen är klar.
       Excluded Channels: Undantagna kanaler
       Tooltip: Ange ett kanal-ID för att inaktivera SponsorBlock för kanalen. Sponsorsegment i kanalens videor hoppas då inte över. Ange hela kanal-ID:t och skilj på stora och små bokstäver.
-  External Player Settings:
-    Ignore Unsupported Action Warnings: Ignorera varningar för åtgärder som inte stöds
-    External Player: Extern spelare
-    External Player Settings: Extern spelare
-    Custom External Player Arguments: Anpassade argument för extern spelare
-    Custom External Player Executable: Anpassad körbar fil för extern spelare
-    Players:
-      None:
-        Name: Ingen
-    Ignore Default Arguments: Ignorera förvalda argument
   Parental Control Settings:
     Hide Unsubscribe Button: Dölj knappen ”Avsluta prenumeration”
     Parental Control Settings: Föräldrakontroll
@@ -620,13 +544,7 @@ Settings:
     Password Settings: Lösenord
     Set Password: Ange lösenord
     Set Password To Prevent Access: Skydda inställningarna med ett lösenord
-  Experimental Settings:
-    Experimental Settings: Experimentellt
-    Warning: De här inställningarna är experimentella och kan få appen att krascha. Säkerhetskopiera dina data innan du aktiverar dem. Använd dem på egen risk!
-    Replace HTTP Cache: Ersätt HTTP-cacheminnet
-    Disable Hardware Acceleration: Inaktivera maskinvaruacceleration
   Return to Settings Menu: Återgå till inställningsmenyn
-  Sort Settings Sections (A-Z): Sortera inställningsavsnitt (A–Ö)
   Search Settings: Sök inställningar
   Settings found: 1 inställning hittades | {count} inställningar hittades
   No Matching Settings: Inga inställningar matchar din sökning.
@@ -804,20 +722,6 @@ Video:
     sponsor: Sponsring
     recap: Sammanfattning
     filler: Utfyllnad
-  External Player:
-    Unsupported Actions:
-      shuffling playlists: blanda spellistor
-      reversing playlists: vända på ordningen i spellistor
-      opening specific video in a playlist (falling back to opening the video): öppna en viss video i en spellista (bara videon öppnas)
-      opening playlists: öppna spellistor
-      setting a playback rate: ange uppspelningshastighet
-      starting video at offset: starta videon vid en viss tidsposition
-      looping playlists: upprepa spellistor
-    UnsupportedActionTemplate: '{externalPlayer} har inte stöd för att {action}'
-    OpeningTemplate: Öppnar {videoOrPlaylist} i {externalPlayer}…
-    playlist: spellistan
-    video: videon
-    OpenInTemplate: Öppna i {externalPlayer}
   Premieres: Premiär
   Upcoming: Kommande
   Show Super Chat Comment: Visa Super Chat-kommentar
@@ -852,7 +756,6 @@ Video:
     Autoplay is on: Automatisk uppspelning är aktiverad
     Theatre Mode: Bioläge
     Exit Theatre Mode: Avsluta bioläget
-    Take Screenshot: Ta en skärmdump
     Show Stats: Visa statistik
     TranslatedCaptionTemplate: '{language} (översatt från ”{originalLanguage}”)'
   More Options: Fler alternativ
@@ -974,28 +877,14 @@ Tooltips:
     Fetch Automatically: När det här alternativet är aktiverat hämtar FreeTube automatiskt ditt prenumerationsflöde när appen startar och när du öppnar ett nytt fönster.
   Player Settings:
     Default Media Format: Välj vilka format som ska användas vid videouppspelning. Med DASH-format kan videor spelas upp i högre kvalitet. Äldre format är begränsade till högst 360p men använder mindre bandbredd. Ljudformat innehåller endast ljudströmmar.
-    Skip by Scrolling Over Video Player: Spola i videon genom att rulla mushjulet över spelaren, på samma sätt som i mpv.
-    Scroll Playback Rate Over Video Player: När markören är över videon håller du ned Ctrl-tangenten (kommandotangenten på Mac) och rullar mushjulet framåt eller bakåt för att ändra uppspelningshastigheten. Håll ned Ctrl-tangenten (kommandotangenten på Mac) och vänsterklicka för att snabbt återgå till standardhastigheten (1× om den inte har ändrats i inställningarna).
   General Settings:
-    Region for Trending: Välj vilket lands videor som ska visas under ”Populärt just nu”.
     Thumbnail Preference: I hela FreeTube kan du ersätta videornas miniatyrbilder med en bildruta från respektive video. Du kan också göra miniatyrbilderna suddiga eller dölja dem.
     External Link Handling: "Välj vad som ska hända när du klickar på en länk som inte kan öppnas i FreeTube.\nSom standard öppnas länken i den förvalda webbläsaren.\n"
-    Open Deep Links In New Window: Webbadresser som skickas till FreeTube öppnas i ett nytt fönster. Det gäller till exempel adresser som skickas av ett webbläsartillägg för omdirigering eller anges på kommandoraden.
-  External Player Settings:
-    Custom External Player Arguments: Anpassade kommandoradsargument som ska skickas till den externa spelaren.
-    Ignore Warnings: Dölj varningar när den valda externa spelaren inte stöder en åtgärd, exempelvis att vända en spellistas ordning.
-    Custom External Player Executable: Som standard antar FreeTube att den valda externa spelaren kan hittas via miljövariabeln PATH. Om det behövs kan du ange en anpassad sökväg här.
-    External Player: När en extern spelare har valts visas en ikon på miniatyrbilden för att öppna videon, eller spellistan om det stöds, i den externa spelaren. Invidious-inställningarna påverkar inte externa videospelare.
-    DefaultCustomArgumentsTemplate: "(Förvalt: ”{defaultCustomArguments}”)"
-    Ignore Default Arguments: Av de förvalda argumenten skickas bara videons webbadress till den externa spelaren. Uppspelningshastigheten och spellistans webbadress utelämnas till exempel. Anpassade argument skickas fortfarande.
   Distraction Free Settings:
     Hide Channels: Ange ett kanal-ID för att dölja kanalens videor, spellistor och kanalsida från sökresultat, rekommendationer och sidorna ”Populärt just nu” och ”Mest populärt”. Kanal-ID:t måste matcha exakt och är skiftlägeskänsligt.
     Hide Subscriptions Live: Den här inställningen åsidosätts av inställningen ”{appWideSetting}” för hela appen under ”{subsection}” i ”{settingsSection}”.
     Hide Videos, Playlists and Channels Containing Text: Ange ett ord, en del av ett ord eller en fras för att dölja videor, spellistor och kanaler vars ursprungliga titlar innehåller den angivna texten. Stora och små bokstäver behandlas lika. Filtret gäller i hela FreeTube med undantag för historiken, dina spellistor och videor i spellistor.
     Hide Videos on Watch: Dölj sedda videor på flikarna ”Videor”, ”Shorts” och ”Live” på prenumerations- och kanalsidorna. Fliken ”Hem” på kanalsidorna påverkas inte.
-  Experimental Settings:
-    Replace HTTP Cache: Inaktivera Electrons diskbaserade HTTP-cache och använd ett anpassat cacheminne för bilder i arbetsminnet. Det ökar minnesanvändningen.
-    Disable Hardware Acceleration: Stänger av grafikprocessorns maskinvaruacceleration. Det kan lösa grafikproblem, men ger troligen sämre prestanda.
   SponsorBlock Settings:
     UseDeArrowTitles: Ersätt videotitlar med titlar som användare har skickat in till DeArrow.
     UseDeArrowThumbnails: Ersätt videornas miniatyrbilder med miniatyrbilder från DeArrow.
@@ -1020,8 +909,6 @@ Channels:
   Empty: Din kanallista är tom.
 Preferences: Inställningar
 Ok: OK
-Screenshot Success: Skärmdumpen har sparats
-Screenshot Error: Det gick inte att ta skärmdumpen. {error}
 Clipboard:
   Cannot access clipboard without a secure connection: Det går inte att komma åt urklipp utan en säker anslutning
   Copy failed: Det gick inte att kopiera till urklipp
@@ -1051,7 +938,6 @@ Search Listing:
     8K: 8K
     Closed Captions: Undertexter för hörselskadade
 Yes, Open Link: Ja, öppna länken
-Yes, Restart: Ja, starta om
 Age Restricted:
   This video is age restricted: Den här videon är åldersbegränsad
   This channel is age restricted: Den här kanalen är åldersbegränsad
@@ -1074,7 +960,6 @@ KeyboardShortcutPrompt:
   Play: Spela upp eller pausa
   Zoom In: Zooma in
   Decrease Video Speed: Minska uppspelningshastigheten med det inställda steget
-  Take Screenshot: Ta en skärmdump
   Toggle Developer Tools: Visa/dölj utvecklarverktyg
   History Forward: Gå framåt en sida
   New Window: Öppna ett nytt fönster
@@ -1132,7 +1017,5 @@ Keys:
   arrowup: Uppåtpil
 Compact side navigation: Fäll in sidpanelen
 Expand side navigation: Fäll ut sidpanelen
-Screenshot Clipboard Success: Skärmdumpen har kopierats till urklipp
-Screenshot Clipboard Error: Det gick inte att kopiera skärmdumpen till urklipp
 SponsorBlock Disabled on Channel: SponsorBlock har inaktiverats för {channel}
 SponsorBlock Enabled on Channel: SponsorBlock har aktiverats för {channel}

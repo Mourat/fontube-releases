@@ -140,11 +140,6 @@ Channels:
   Unsubscribe: ''
   Unsubscribed: ''
   Unsubscribe Prompt: 'Ha sur oc''h e faot deoc''h digoumanantiñ deus "{channelName}" ?'
-Trending:
-  Trending: 'Diouzh ar cʼhiz'
-  Gaming: 'C''hoarioù video'
-  Trending Tabs: 'Ivinelloù ar re diouzh ar c''hiz'
-  Sports: Sport
 Feed:
   Feed Last Updated: '{feedName} hizivadenn diwezhañ ar wazh : {date}'
   Refresh Feed: 'Adkargañ {subscriptionName}'
@@ -269,9 +264,7 @@ Settings:
   # On Settings Page
   Settings: 'Arventennoù'
   Expand All Settings Sections: ''
-  Sort Settings Sections (A-Z): 'Rummañ lodennoù an arventennoù (A-Z)'
   Return to Settings Menu: 'Distreiñ d''al lañser arventennoù'
-  The app needs to restart for changes to take effect. Restart and apply change?: 'Ezhomm en deus an arload da vezañ adloc''het bremañ evit arloañ ar c''hemmoù. Adloc''hañ hag arloañ ar c''hemmoù ?'
   General Settings:
     General Settings: 'Hollek'
     Check for Updates: 'Klask Hizivadurioù'
@@ -294,21 +287,15 @@ Settings:
       End: 'Fin'
       Hidden: 'Kuzhet'
       Blur: 'Ruzed'
-    Region for Trending: 'Bro evit ar videoioù diouzh ar c''hiz'
     #! List countries
     External Link Handling:
       External Link Handling: 'Merañ al liammoù diavaez'
       Open Link: 'Digeriñ an ere'
       Ask Before Opening Link: 'Goulenn a-raok digeriñ ul liamm'
       No Action: 'Netra'
-    Open Deep Links In New Window: Digeriñ an URLoù kaset da FreeTube e-barzh ur prenestr nevez
-    Minimize to system tray: Bihanaat er varenn kemennadennoù
   Theme Settings:
     Theme Settings: 'Tem'
     Match Top Bar with Main Color: 'Lakaat da glotañ liv ar varenn e-krec''h gant al liv pennañ'
-    Disable Smooth Scrolling: 'Diweredekaat an dibunañ flour'
-    UI Scale: 'Skeul an UI'
-    Hide Side Bar Labels: 'Kuzhat tikedennoù ar varrenn gostez'
     Hide FreeTube Header Logo: 'Kuzhat logo FreeTube an talbenn'
     Base Theme:
       Base Theme: 'Tem diazez'
@@ -429,14 +416,8 @@ Settings:
     Autoplay Videos: 'Lenn emgefreek ar videoioù'
     Autoplay Playlists: 'Lenn emgefreek ar rolloù-videoioù'
     Enable Theatre Mode by Default: 'Gweredekaat ar mod sinema dre ziouer'
-    Scroll Volume Over Video Player: 'Kontrol al live-son en ur zibunañ rodellig al logodenn war al lenner video'
-    Scroll Playback Rate Over Video Player: 'Kontrol ar feur lenn en ur zibunañ rodellig al logodenn war al lenner video'
-    Skip by Scrolling Over Video Player: 'Tremen en ur zibunañ rodellig al logodenn war al lenner video'
-    Display Play Button In Video Player: 'Diskouez ar bouton Lenn e-barzh al lenner video'
     Enter Fullscreen on Display Rotate: 'Tremen e skramm leun pa vez troet ar skramm'
     Next Video Interval: 'Munuter evit al lenn emgefreek'
-    Fast-Forward / Rewind Interval: 'Esaouenn evit mont War-raok / War-gil'
-    Default Volume: 'Ment ar son dre ziouer'
     Default Playback Rate: 'Feur lenn dre ziouer'
     Max Video Playback Rate: 'Feur lenn uhelañ ar videoioù'
     Video Playback Rate Interval: 'Esaouenn feur lenn ar videoioù'
@@ -457,42 +438,7 @@ Settings:
       1440p: '1440p'
       4k: '4k'
       8k: '8k'
-    Screenshot:
-      Enable: 'Gweredekaat Tapadennoù-skramm'
-      Format Label: 'Furmad an tapadennoù-skramm'
-      Quality Label: 'Kalite an tapadennoù-skramm'
-      Modes:
-        Ask Path: 'Goulenn war-lerc''h an teuliad enrollañ'
-        Save To Folder: Enrollañ en Teuliad
-        Clipboard: Eilañ er Golver
-      Folder Label: 'Teuliad an tapadennoù-skramm'
-      Folder Button: 'Diuzañ un teuliad'
-      File Name Label: 'Patrom anv restr'
-      File Name Tooltip: 'Gallout a rit implijout an argemmennoù da-heul. %Y Bloavezh 4 sifr. %M Miz 2 sifr. %D Devezh 2 sifr. %H Eur 2 sifr. %N Munutennoù 2 sifr. %S Eilennoù 2 sifr. %T Mili-eilennoù 3 sifr. %s Eilennoù ar video. %t Mili-eilennoù ar video 3 sifr. %i ID ar video.'
-      Error:
-        Forbidden Characters: 'Arouezennoù difennet'
-        Empty File Name: 'Goullo eo anv ar restr'
-      Mode: Mod Tapadenn skramm
     Autoplay Interruption Timer: Munuter evit paouez al lenn emgefreek
-    Default Viewing Mode:
-      Theater: C'hoariva
-      Default Viewing Mode: Mod da welet dre ziouer
-      Full Screen: Skramm Leun
-      Picture in Picture: Mod skeudenn-ouzh-skeudenn
-      External Player: Lenner Diavaez ({externalPlayerName})
-      Full Window (Always On): Prenestr a-bezh (Bepred Gweredekaet)
-      Full Screen (Always On): Skramm a-bezh (Bepred Gweredekaet)
-      Tooltip: An darn vrasañ eus ar modoù gwelet dre ziouer a zo gwir evit penn-kentañ ur prantad lenn nemetken. Ar c'hemmoù bet graet e-pad ur prantad lenn a vo gwir betek fin ar prantad. Ar modoù gweredekaet bepred a vo adlakaet evit pep video nevez, daoust d'ar cheñchamantoù bet graet pa oac'h o sellet ouzh ar video a-raok.
-  External Player Settings:
-    External Player Settings: 'Lenner diavaez'
-    External Player: 'Lenner diavaez'
-    Ignore Unsupported Action Warnings: 'Lezel a-gostez ar c''hemennadennoù evit an obererezhioù nann skoret'
-    Ignore Default Arguments: 'Leuskel arguzennoù dre ziouer a-gostez'
-    Custom External Player Executable: 'Lenner diavaez personelaet'
-    Custom External Player Arguments: 'Arguzennoù al lenner diavaez personelaet'
-    Players:
-      None:
-        Name: 'Hini ebet'
   Privacy Settings:
     Privacy Settings: 'Prevezded'
     Remember History: 'Derc''hel soñj ar roll istor'
@@ -531,7 +477,6 @@ Settings:
   Distraction Free Settings:
     Distraction Free Settings: 'Disoursi'
     Sections:
-      Side Bar: 'Barrenn gostez'
       Subscriptions Page: 'Pajenn ar c''houmanantoù'
       Channel Page: 'Pajenn ar chadenn'
       Watch Page: 'Pajenn evit lenn'
@@ -541,10 +486,8 @@ Settings:
     Hide Channel Subscribers: 'Kuzhat an niver a dud koumanantet d''ar chadennoù'
     Hide Comment Likes: 'Kuzhat an niver a vizied-meud evit an evezhiadennoù'
     Hide Recommended Videos: 'Kuzhat ar videoioù aliet'
-    Hide Trending Videos: 'Kuzhat ar videoioù diouzh ar c''hiz'
     Hide Playlists: 'Kuzhat ar rolloù-videoioù'
     Hide Live Chat: 'Kuzhat ar flapiñ war-eeun'
-    Hide Active Subscriptions: 'Kuzhat ar c''houmanantoù oberiant'
     Hide Video Description: 'Kuzhat deskrivadur ar video'
     Hide Comments: 'Kuzhat an evezhiadennoù'
     Hide Profile Pictures in Comments: 'Kuzhat ar skeudennoù profil e-barzh an evezhiadennoù'
@@ -631,26 +574,7 @@ Settings:
     All settings have been successfully imported: Enporzhiet eo bet an holl arventennoù gant berzh
     All settings have been successfully exported: Ezporzhiet eo bet an holl arventennoù gant berzh
     Setting object has insufficient data, skipping item: Diouer a roadennoù evit an elfenn arventenniñ, o leuskel an elfenn a-gostez
-    Unknown setting key: "Alc'hwez kefluniañ dianav : {key}"
-    Non-transferable setting key: "Alc'hwez kefluniañ dibosupl da dreuzkas : {key}"
     Settings Tooltip: N'haller ket ezporzhiañ pe enporzhiañ arventennoù a denn d'an OS/implijer pe d'ar re arnodel (da sk., proksi, lenner diavaez, teuliad tapadennoù-skramm...)
-  Proxy Settings:
-    Proxy Settings: 'Proksi'
-    Enable Tor / Proxy: 'Gweredekaat Tor / Proksi'
-    Proxy Protocol: 'Komenad ar Proksi'
-    Proxy Host: 'Komenad Servijer'
-    Proxy Port Number: 'Niverenn borzh ar Proksi'
-    Clicking on Test Proxy will send a request to: 'En ur glikañ war Taol-esae Proksi e vo kaset ur goulenn da'
-    Test Proxy: 'Taol-esae Proksi'
-    Your Info: 'Ho titouroù'
-    Ip: 'IP'
-    Country: 'Bro'
-    Region: 'Rannvro'
-    City: 'Kêr'
-    Error getting network information. Is your proxy configured properly?: 'C''hoarvezet ez eus bet ur gudenn en ur glask war-lerc''h titouroù ar rouedad. Ha kefluniet mat eo ho proksi ?'
-    Proxy Warning: N'eus ket ur proksi enframmet gant FreeTube met gallout a ra kennaskañ gant ur proksi diavaez, evel unan o vont en-dro war hoc'h urzhiataer evel Tor pe ur proksi diavaez SOCKS5 pourvezet gant VPNoù zo. Ma vez enaouet, deoc'h da wiriekaat e vez kefluniet mat ho proksi/Tor, mod-all ne vo ket FreeTube evit mont da gerc'hat an traoù.
-    Proxy Password: Ger-tremen ar Proksi
-    Proxy Username: Anv-Implijer ar Proksi
   SponsorBlock Settings:
     SponsorBlock Settings: 'SponsorBlock'
     Enable SponsorBlock: 'Gweredekaat SponsorBlock'
@@ -677,11 +601,6 @@ Settings:
     Hide Search Bar: 'Kuzhat ar varenn glask'
     Hide Uploader on Watch page: Kuzhat ar chadenn war ar bajenn lenn
     Disable Channel Links: Diweredekaat Liammoù ar Chadennoù
-  Experimental Settings:
-    Experimental Settings: 'Arnodel'
-    Warning: 'Arventennoù arnodel eo, gallout a ra ar sistem chom bout pa vezont gweredekaet. Aliet-tre eo ober enrolladennoù. Kendalc’hit en ho riskl hoc’h-unan !'
-    Replace HTTP Cache: 'Erlec''hiañ ar grubuilh HTTP'
-    Disable Hardware Acceleration: Diweredekaat ar Buanadur Periant
   Password Dialog:
     Password: 'Ger-tremen'
     Enter Password To Unlock: 'Enankit ar ger-tremen evit dibrennañ an arventennoù'
@@ -872,20 +791,6 @@ Video:
     music offtopic: 'Sonerezh na glot ket gant an tem'
     recap: 'Berrzastum'
     filler: 'Serrdoull'
-  External Player:
-    OpenInTemplate: 'Digeriñ gant {externalPlayer}'
-    video: 'video'
-    playlist: 'roll-videoioù'
-    OpeningTemplate: 'Digeriñ {videoOrPlaylist} gant {externalPlayer}…'
-    UnsupportedActionTemplate: '{externalPlayer} ne skor ket : {action}'
-    Unsupported Actions:
-      starting video at offset: 'kregiñ gant ar video gant dale'
-      setting a playback rate: 'termenañ ur feur lenn'
-      opening playlists: 'digeriñ rolloù-videoioù'
-      opening specific video in a playlist (falling back to opening the video): 'digeriñ ur video resis en ur roll-videoioù (distreiñ da zigeriñ ar video)'
-      reversing playlists: 'cheñch tu ar rolloù-videoioù'
-      shuffling playlists: 'meskañ ar rolloù-videoioù'
-      looping playlists: 'rodell rolloù-videoioù'
   Player:
     TranslatedCaptionTemplate: '{language} (troet diwar ar "{originalLanguage}")'
     Audio Tracks: 'Tonioù aodio'
@@ -893,7 +798,6 @@ Video:
     Exit Theatre Mode: 'Kuitaat ar mod c''hoariva'
     Full Window: 'Skramm a-bezh'
     Exit Full Window: 'Kuitaat ar skramm a-bezh'
-    Take Screenshot: 'Kemer un dapadenn-skramm'
     Show Stats: 'Diskouez Stadegoù'
     Hide Stats: 'Kuzhat stadegoù'
     Stats:
@@ -1029,22 +933,11 @@ Up Next: 'Da-heul'
 Tooltips:
   General Settings:
     Thumbnail Preference: 'Erlec''hiet e vo an holl skeudennoùigoù war FreeTube gant ur skeudenn tennet eus ar video, kuzhet pe displannet, e-lec''h ar skeudennig dre ziouer.'
-    Region for Trending: 'Gant an dra-se e c''hallit dibab ar vro evit ar videoioù diouzh ar c''hiz a faot deoc''h gwelet.'
     External Link Handling: |
       Choazit an emzalc'h dre ziouer pa vo kliket war ul liamm ha n'hall ket bezañ digoret gant FreeTube.
       Dre ziouer, e vo digoret al liamm e-barzh ho merdeer web.
-    Open Deep Links In New Window: An URLoù kaset da FreeTube gant askouezhioù ur merdeer web pe roet war arroudenn an arc'had, a vo digoret e-barzh ur prenestr nevez.
   Player Settings:
     Default Media Format: 'Arventennañ ar furmadoù implijet pa vez lennet ur video. Ar furmadoù DASH a c''hell bezañ lennet gant ur c''halite uheloc''h. Bevennet eo ar furmadoù Legacy da 360p d''ar muiañ met nebeutoc''h a vann- drafet a vez implijet. Ar furmadoù aodio zo lanvioù aodio hepken.'
-    Scroll Playback Rate Over Video Player: 'Pa vez ar biz-red war ar video, dalc''hit pouezet war an douchenn Ctrl (Command war Mac) ha dibunit rodellig al logodenn war-raok pe war-gil evit cheñch ar feur lenn. Dalc''hit pouezet war an douchenn Ctrl (Command war Mac) ha klikit war bouton kleiz al logodenn a-benn distreiñ buan d''ar feur lenn dre ziouer (1x, nemet ma ''z eo bet kemmet en arventennoù).'
-    Skip by Scrolling Over Video Player: 'Tremen d''ur video d''egile en ur zibunañ rodellig al logodenn war al lenner video, doare MPV.'
-  External Player Settings:
-    External Player: 'Dibab ul lenner diavaez a ziskouezo un ikon war ar skeudennig, evit digeriñ ar video (pe ar roll-videoioù ma vez skoret) el lenner diavaez. Diwallit, arventennoù Invidious n''o deus ket efed ebet war al lenner diavaez.'
-    Custom External Player Executable: 'Dre ziouer e soñjo FreeTube e c''hall mont da glask al lenner diavaez choazet dre an argemmenn endro PATH. Mar bez ezhomm e c''haller lakaat un hent personelaet amañ.'
-    Ignore Warnings: 'Diweredekaat ar c''hemennadennoù pa ne vez ket skoret un obererezh bennak gant al lenner diavaez (da sk. cheñch tu ar rolloù-videoioù, etc.).'
-    Ignore Default Arguments: 'Arabat kas arguzennoù dre ziouer d''al lenner diavaez nemet URL ar video (d.s. feur lenn, URL ar roll-videoioù, etc.). Treuzkaset e vo an arguzennoù personelaet.'
-    Custom External Player Arguments: 'An holl arguzennoù personelaet el linennoù urzhiañ, a faot deoc''h e vefe treuzkaset d''al lenner diavaez.'
-    DefaultCustomArgumentsTemplate: "(Dre ziouer : '{defaultCustomArguments}')"
   Distraction Free Settings:
     Hide Channels: 'Lakait ID ur chadenn evit mirout ouzh an holl videoioù, rolloù-videoioù hag ar chadenn hec''h-unan da vezañ gwelet en enklaskoù, e roll ar videoioù brudetañ, ar re vuiañ karet, hag ar re aliet. Ret eo d''an ID bezañ klot ha ret eo doujañ d''ar pennlizherennoù.'
     Hide Subscriptions Live: 'Erlec''hiet eo an arventenn-mañ gant an arventenn "{appWideSetting}" evit an arload a-bezh, e lodenn "{subsection}" e-barzh "{settingsSection}"'
@@ -1053,9 +946,6 @@ Tooltips:
   Subscription Settings:
     Fetch Feeds from RSS: 'Pa vez gweredekaet e vez implijet RSS gant FreeTube e-lec''h e zoare dre ziouer evit adtapout ho kwazh koumanantiñ. Buanoc''h ez an traoù gant an RSS ha ne vo ket stanket ar chomlec''h IP, met ne ginnig ket titouroù ''zo evel padelezh ar video, statud ar video war-eeun, pe c''hoazh an evezhiadennoù'
     Fetch Automatically: 'Pa vo gweredekaet e vo adtapet ho kwazh koumanantiñ gant FreeTube ent emgefre pa vo lañset pe pa vo digoret ur prenestr nevez.'
-  Experimental Settings:
-    Replace HTTP Cache: 'Diweredekaat ar grubuilh HTTP diazezet war ar bladenn Electron ha gweredekaat krubuilh personelaet ar skeudennoù e-barzh ar memor. Implijet e vo muioc''h a vemor RAM.'
-    Disable Hardware Acceleration: Diweredek ar Buanadur Periant dre GPU. Gallout a ra diskoulmañ kudennoù grafek 'zo, met gwashaet e vo an digonusted.
   SponsorBlock Settings:
     UseDeArrowTitles: 'Erlec''hiañ titloù ar videoioù gant titloù kinniget gant implijerien DeArrow.'
     UseDeArrowThumbnails: 'Erlec''hiañ skeudennoùigoù ar videoioù gant skeudennoùigoù DeArrow.'
@@ -1081,8 +971,6 @@ Age Restricted:
   This channel is age restricted: 'Ur vevenn oad a zo d''ar chadenn-mañ'
   This video is age restricted: 'Ur vevenn oad a zo d''ar video-mañ'
 External link opening has been disabled in the general settings: 'Diweredekaet eo al liammoù diavaez en arventennoù hollek'
-Screenshot Success: 'Enrollet eo bet an dapadenn-skramm'
-Screenshot Error: 'Tapadenn skramm c''hwitet. {error}'
 Channel Hidden: '{channel} ouzhpennet da sil ar chadennoù'
 Channel Unhidden: '{channel} dilamet deus sil ar chadennoù'
 Trimmed input must be at least N characters long: 'An destenn bevennet a rank bezañ 1 arouezenn enni da nebeutañ | An destenn bevennet a rank bezañ {length} arouezenn enni da nebeutañ'
@@ -1096,7 +984,6 @@ Yes: 'Ya'
 No: 'Ket'
 Ok: 'Mat eo'
 Yes, Delete: 'Ya, Dilemel'
-Yes, Restart: 'Ya, Adloc''hañ'
 Yes, Open Link: 'Ya, digeriñ al liamm'
 Cancel: 'Nullañ'
 # symbol used to indicate that an item is correct
@@ -1130,7 +1017,6 @@ KeyboardShortcutPrompt:
   Play: Enaouiñ/lazhañ lenn/ehan
   Mute: Enaouiñ/lazhañ tennañ ar son
   Full Window: Enaouiñ/lazhañ skramm a-bezh
-  Take Screenshot: Kemer un dapadenn skramm
   Minimize Window: Bihanaat ar prenestr
   Close Window: Serriñ ar prenestr
   Search in New Window: Klask e-barzh ur prenestr nevez
@@ -1174,7 +1060,5 @@ Keys:
   arrowup: Bir sevel
 Expand side navigation: Astenn ar merdeiñ kostez
 Compact side navigation: Fetisaat ar merdeiñ kostez
-Screenshot Clipboard Success: Enrollet eo an dapadenn-skramm er golver
-Screenshot Clipboard Error: C'hwitet war enrollañ an dapadenn-skramm er golver
 SponsorBlock Disabled on Channel: Diweredekaet eo SponsorBlock war chadenn {channel}
 SponsorBlock Enabled on Channel: Gweredekaet eo SponsorBlock war chadenn {channel}

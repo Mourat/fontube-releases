@@ -19,6 +19,7 @@ import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.webkit.CookieManager
+import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -62,6 +63,8 @@ class MainActivity : Activity() {
     private val microphone = Microphone()
     /** The message that waits for the permission */
     private var hearing: Int? = null
+    /** The page waits for a file from the user */
+    private var choosing: ValueCallback<Array<Uri>>? = null
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -338,6 +341,26 @@ class MainActivity : Activity() {
             turning.onFullscreen(false)
             showBars(true)
         }
+
+        /** For the import and export of data. Android does not know the types of these files and would not let the user choose them. */
+        override fun onShowFileChooser(view: WebView, callback: ValueCallback<Array<Uri>>, params: FileChooserParams): Boolean {
+            val intent = params.createIntent()
+            val saves = intent.action == Intent.ACTION_CREATE_DOCUMENT
+            intent.type = if (saves) "application/octet-stream" else "*/*"
+            if (saves) intent.putExtra(Intent.EXTRA_TITLE, params.filenameHint)
+            intent.removeExtra(Intent.EXTRA_MIME_TYPES)
+            @Suppress("DEPRECATION")
+            runCatching { startActivityForResult(intent, 4) }.onFailure { return false }
+            choosing = callback
+            return true
+        }
+    }
+
+    @Deprecated("Only the activities of androidx have another way")
+    override fun onActivityResult(code: Int, result: Int, data: Intent?) {
+        @Suppress("DEPRECATION")
+        super.onActivityResult(code, result, data)
+        if (code == 4) choosing?.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result, data)).also { choosing = null }
     }
 
     private fun showBars(shown: Boolean) {

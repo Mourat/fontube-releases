@@ -229,15 +229,6 @@
   pointer-events: none;
 }
 
-.settingsToggle {
-  padding-block: 0;
-  margin-block: 0;
-}
-
-.keyboardShortcutsButton {
-  flex-shrink: 0;
-}
-
 .section {
   /* enables anchor link clicks to land with the section title in the top quarter of the page */
   scroll-margin-block-start: 24vb;

@@ -62,18 +62,6 @@
             @clear="clearSearch"
             @keydown.arrow-down.exact="focusFirstSearchResult"
           />
-          <FtToggleSwitch
-            class="settingsToggle"
-            :label="t('Settings.Sort Settings Sections (A-Z)')"
-            :default-value="settingsSectionSortEnabled"
-            @change="updateSettingsSectionSortEnabled"
-          />
-          <FtButton
-            class="keyboardShortcutsButton"
-            :label="t('KeyboardShortcutPrompt.Show Keyboard Shortcuts')"
-            :icon="['fas', 'keyboard']"
-            @click="showKeyboardShortcutPrompt"
-          />
         </div>
         <div
           v-if="isSearching"
@@ -167,19 +155,14 @@ import GeneralSettings from '../../components/GeneralSettings/GeneralSettings.vu
 import ThemeSettings from '../../components/ThemeSettings.vue'
 import PlayerSettings from '../../components/PlayerSettings/PlayerSettings.vue'
 import VoiceOverSection from '../../components/VoiceOverSettings/VoiceOverSection.vue'
-import ExternalPlayerSettings from '../../components/ExternalPlayerSettings.vue'
 import SubscriptionSettings from '../../components/SubscriptionSettings/SubscriptionSettings.vue'
 import PrivacySettings from '../../components/PrivacySettings.vue'
 import DataSettings from '../../components/DataSettings/DataSettings.vue'
 import DistractionSettings from '../../components/DistractionSettings/DistractionSettings.vue'
-import ProxySettings from '../../components/ProxySettings/ProxySettings.vue'
 import SponsorBlockSettings from '../../components/SponsorBlockSettings.vue'
 import ParentalControlSettings from '../../components/ParentalControlSettings.vue'
-import ExperimentalSettings from '../../components/ExperimentalSettings/ExperimentalSettings.vue'
 import PasswordSettings from '../../components/PasswordSettings/PasswordSettings.vue'
 import PasswordDialog from '../../components/PasswordDialog/PasswordDialog.vue'
-import FtToggleSwitch from '../../components/FtToggleSwitch/FtToggleSwitch.vue'
-import FtButton from '../../components/FtButton/FtButton.vue'
 import FtCard from '../../components/ft-card/ft-card.vue'
 import FtInput from '../../components/FtInput/FtInput.vue'
 import FtSettingsMenu from '../../components/FtSettingsMenu/FtSettingsMenu.vue'
@@ -212,9 +195,6 @@ const updateSearchQueryDebounced = debounce(() => {
 }, SETTINGS_SEARCH_DEBOUNCE_MS)
 const refreshSearchEntriesDebounced = debounce(refreshSearchEntries, SETTINGS_SEARCH_DEBOUNCE_MS)
 
-/** @type {import('vue').ComputedRef<boolean>} */
-const settingsSectionSortEnabled = computed(() => store.getters.getSettingsSectionSortEnabled)
-
 const settingsComponentsData = computed(() => {
   return [
     {
@@ -235,14 +215,6 @@ const settingsComponentsData = computed(() => {
       icon: ['fas', 'yt-translate'],
       component: VoiceOverSection
     },
-    ...(!process.env.IS_ANDROID
-      ? [{
-          type: 'external-player',
-          title: t('Settings.External Player Settings.External Player Settings'),
-          icon: ['fas', 'clapperboard'],
-          component: ExternalPlayerSettings
-        }]
-      : []),
     {
       type: 'subscription',
       title: t('Settings.Subscription Settings.Subscription Settings'),
@@ -273,16 +245,6 @@ const settingsComponentsData = computed(() => {
       icon: ['fas', 'database'],
       component: DataSettings
     },
-    ...(!process.env.IS_ANDROID
-      ? [
-          {
-            type: 'proxy',
-            title: t('Settings.Proxy Settings.Proxy Settings'),
-            icon: ['fas', 'network-wired'],
-            component: ProxySettings
-          }
-        ]
-      : []),
     {
       type: 'sponsor-block',
       title: t('Settings.SponsorBlock Settings.SponsorBlock Settings'),
@@ -296,33 +258,10 @@ const settingsComponentsData = computed(() => {
       icon: ['fas', 'key'],
       component: PasswordSettings
     },
-    ...(!process.env.IS_ANDROID
-      ? [{
-          type: 'experimental',
-          title: t('Settings.Experimental Settings.Experimental Settings'),
-          icon: ['fas', 'flask'],
-          component: ExperimentalSettings
-        }]
-      : []),
   ]
 })
 
-const collator = computed(() => {
-  return new Intl.Collator([locale.value, 'en'], { sensitivity: 'base' })
-})
-
 const settingsSectionComponents = computed(() => {
-  let settingsSections = settingsComponentsData.value
-
-  if (settingsSectionSortEnabled.value) {
-    const collator_ = collator.value
-
-    settingsSections = settingsSections.toSorted((a, b) => {
-      return collator_.compare(a.title, b.title)
-    })
-  }
-
-  // ensure General Settings is placed first regardless of sorting
   const generalSettingsEntry = {
     type: 'general',
     title: t('Settings.General Settings.General Settings'),
@@ -330,7 +269,7 @@ const settingsSectionComponents = computed(() => {
     component: GeneralSettings
   }
 
-  return [generalSettingsEntry, ...settingsSections]
+  return [generalSettingsEntry, ...settingsComponentsData.value]
 })
 
 const matchingSections = computed(() => {
@@ -375,17 +314,6 @@ onBeforeUnmount(() => {
   searchObserver?.disconnect()
   clearSearchHighlight()
 })
-
-function showKeyboardShortcutPrompt() {
-  store.dispatch('showKeyboardShortcutPrompt')
-}
-
-/**
- * @param {boolean} value
- */
-function updateSettingsSectionSortEnabled(value) {
-  store.dispatch('updateSettingsSectionSortEnabled', value)
-}
 
 function handleMounted() {
   handleResize()

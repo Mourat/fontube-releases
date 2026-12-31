@@ -230,9 +230,6 @@ export default defineComponent({
     defaultInterval: function () {
       return this.$store.getters.getDefaultInterval
     },
-    defaultViewingMode: function () {
-      return this.$store.getters.getDefaultViewingMode
-    },
     defaultVideoFormat: function () {
       return this.$store.getters.getDefaultVideoFormat
     },
@@ -476,7 +473,6 @@ export default defineComponent({
 
         this.checkIfTimestamp()
         this.checkIfPlaylist()
-        this.setViewingModeOnRouteChange()
 
         await this.getVideoInformationLocal()
       } finally {
@@ -547,7 +543,6 @@ export default defineComponent({
       this.checkIfPlaylist()
 
       // this has to be below checkIfPlaylist() as theatrePossible needs to know if there is a playlist or not
-      this.setViewingModeOnFirstLoad()
 
       this.getVideoInformationLocal()
 
@@ -567,35 +562,6 @@ export default defineComponent({
         }
       }, 5000)
       this.resetAutoplayInterruptionTimeout()
-    },
-
-    setViewingModeOnFirstLoad: function () {
-      switch (this.defaultViewingMode) {
-        case 'theatre':
-          this.useTheatreMode = this.theatrePossible
-          break
-        case 'fullscreen':
-        case 'fullscreen_always_on':
-          this.startNextVideoInFullscreen = true
-          break
-        case 'fullwindow':
-        case 'fullwindow_always_on':
-          this.startNextVideoInFullwindow = true
-          break
-        case 'pip':
-          this.startNextVideoInPip = true
-      }
-    },
-
-    setViewingModeOnRouteChange: function () {
-      switch (this.defaultViewingMode) {
-        case 'fullscreen_always_on':
-          this.startNextVideoInFullscreen = true
-          break
-        case 'fullwindow_always_on':
-          this.startNextVideoInFullwindow = true
-          break
-      }
     },
 
     changeTimestamp: function (timestamp) {
@@ -1842,14 +1808,6 @@ export default defineComponent({
         language: translationCode,
         mimeType: 'text/srt',
         isAutotranslated: true
-      }
-    },
-
-    pausePlayer: function () {
-      const player = this.$refs.player
-
-      if (player && !player.isPaused()) {
-        player.pause()
       }
     },
 

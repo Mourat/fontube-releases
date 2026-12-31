@@ -151,7 +151,6 @@ onMounted(async () => {
     document.addEventListener('click', handleClick)
     document.addEventListener('auxclick', handleAuxClick)
     enableOpenUrl()
-    store.dispatch('getExternalPlayerCmdArgumentsData')
 
     dataReady.value = true
     if (process.env.IS_ANDROID) {
@@ -398,7 +397,6 @@ async function handleYoutubeLink(href, { doCreateNewWindow = false } = {}) {
       break
     }
 
-    case 'trending':
     case 'subscriptions':
     case 'history':
     case 'userplaylists':

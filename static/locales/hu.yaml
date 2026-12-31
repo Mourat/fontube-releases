@@ -108,11 +108,6 @@ Subscriptions:
   Empty Posts: A feliratkozott csatornáinak jelenleg nincsenek bejegyzései.
   Posts:
     RSS Message: A YouTube nem biztosít RSS-hírcsatornákat a bejegyzésekhez. A bejegyzések megtekintéséhez tiltsa le a(z) „{rssSetting}” beállítást, vagy a lap elrejtéséhez engedélyezze a(z) „{hideSetting}” beállítást.
-Trending:
-  Trending: 'Felkapott'
-  Trending Tabs: Felkapott lapok
-  Gaming: Játék
-  Sports: Sportok
 Playlists: 'Lejátszási listák'
 User Playlists:
   Your Playlists: 'Saját lejátszási listák'
@@ -231,8 +226,6 @@ Settings:
       End: 'Vége'
       Hidden: Rejtett
       Blur: Elhomályosítás
-    Region for Trending: 'Felkapottak régiója'
-        #! List countries
     System Default: Rendszer alapértelmezett
     External Link Handling:
       No Action: Nincs művelet
@@ -242,8 +235,6 @@ Settings:
     Auto Load Next Page:
       Label: Következő oldal automatikus betöltése
       Tooltip: További oldalak és a hozzászólások automatikus betöltése.
-    Open Deep Links In New Window: FreeTube-nak átadott webcímek megnyitása új ablakban
-    Minimize to system tray: Kicsinyítés a tálcára
   Theme Settings:
     Theme Settings: 'Téma'
     Match Top Bar with Main Color: 'Felső sáv színe egyezzen meg a fő színnel'
@@ -360,9 +351,6 @@ Settings:
       Catppuccin Latte Red: Catppuccin Latte piros
     Secondary Color Theme: 'Másodlagos színtéma'
         #* Main Color Theme
-    UI Scale: Felhasználói felület méretezése
-    Disable Smooth Scrolling: Finom görgetés letiltása
-    Hide Side Bar Labels: Gombfeliratok elrejtése az oldalsávról
     Hide FreeTube Header Logo: FreeTube logó elrejtése a fejlécből
   Player Settings:
     Player Settings: 'Lejátszó'
@@ -371,7 +359,6 @@ Settings:
     Autoplay Videos: 'Videók automatikus elindítása'
     Autoplay Playlists: 'Lejátszási lista videóinak automatikus lejátszása'
     Enable Theatre Mode by Default: 'A mozimód bekapcsolása alapértelmezetten'
-    Default Volume: 'Alapértelmezett hangerő'
     Default Playback Rate: 'Alapértelmezett lejátszási sebesség'
     Default Media Format:
       Dash Formats: 'DASH-formátumok'
@@ -391,40 +378,10 @@ Settings:
       4k: '4K'
       8k: '8K'
     Next Video Interval: Automatikus lejátszás időköze
-    Scroll Volume Over Video Player: Hangerő szintjének szabályozása a videólejátszó feletti görgetéssel
-    Display Play Button In Video Player: Lejátszás gomb megjelenítése a videólejátszóban
-    Fast-Forward / Rewind Interval: Gyors előre- és visszatekerés időköze
-    Screenshot:
-      Modes:
-        Ask Path: Mentési mappa kiválasztásának kérése
-        Save To Folder: Mentés mappába
-        Clipboard: Másolás a vágólapra
-      File Name Label: Fájlnév mintája
-      Folder Label: Képernyőképek mappája
-      Folder Button: Mappa kiválasztása
-      Enable: Képernyőkép készítésének engedélyezése
-      Format Label: Képernyőkép formátuma
-      Error:
-        Forbidden Characters: Tiltott karakterek
-        Empty File Name: Üres fájlnév
-      File Name Tooltip: Az alábbi változókat használhatja. %Y 4-számjegyű év. %M 2-számjegyű hónap. %D 2-számjegyű nap. %H 2-számjegyű óra. %N 2-számjegyű perc. %S 2-számjegyű másodperc. %T 3-számjegyű ezredmásodperc. %s Videó másodperc. %t Videó 3-számjegyű ezredmásodperc. %i videóazonosító.
-      Quality Label: Képernyőkép felbontása
-      Mode: Képernyőkép mód
-    Scroll Playback Rate Over Video Player: Lejátszási sebesség görgetése a videólejátszón
     Max Video Playback Rate: Legnagyobb videólejátszási sebesség
     Video Playback Rate Interval: Videólejátszási sebesség időköze
     Enter Fullscreen on Display Rotate: Belépés a teljes képernyős módba a kijelző elforgatásakor
-    Skip by Scrolling Over Video Player: Kihagyás a videólejátszó felett görgetve
     Autoplay Interruption Timer: Automatikus lejátszás megszakításának időköze
-    Default Viewing Mode:
-      Full Screen: Teljes képernyő
-      Theater: Mozi
-      Picture in Picture: Kép a képben
-      External Player: Külső lejátszó ({externalPlayerName})
-      Default Viewing Mode: Alapértelmezett nézetmód
-      Full Window (Always On): Teljes ablak (mindig bekapcsolva)
-      Full Screen (Always On): Teljes képernyő (mindig bekapcsolva)
-      Tooltip: Az alapértelmezett megjelenítési módok többsége csak az egyes megtekintési munkamenetek kezdetén lesz alkalmazva. A munkamenet során végzett módosítások a munkamenet végéig érvényben maradnak. A mindig alkalmazott megjelenítési módok minden új videóra ismét érvényesülnek, függetlenül attól, hogy az előző videó megtekintése közben módosult-e a megjelenítési mód.
   Privacy Settings:
     Privacy Settings: 'Adatvédelem'
     Remember History: 'Megtekintési előzmények megjegyzése'
@@ -506,19 +463,15 @@ Settings:
     All settings have been successfully imported: Az összes beállítás sikeresen importálva
     All settings have been successfully exported: Az összes beállítás sikeresen exportálva
     Setting object has insufficient data, skipping item: Az objektum beállításához nincs elegendő adat, elem kihagyása
-    Unknown setting key: 'Ismeretlen beállítási kulcs: {key}'
-    Non-transferable setting key: 'Nem átruházható beállítási kulcs: {key}'
     Playlists have been successfully imported: Az 1/{total} lejátszási lista sikeresen importálva lett | {count}/{total} lejátszási lista sikeresen importálva lett
   Distraction Free Settings:
     Hide Live Chat: Élő csevegés elrejtése
-    Hide Trending Videos: Felkapott videók elrejtése
     Hide Recommended Videos: Ajánlott videók elrejtése
     Hide Comment Likes: Hozzászólások kedveléseinek elrejtése
     Hide Channel Subscribers: Csatorna feliratkozóinak elrejtése
     Hide Video Likes And Dislikes: Kedvelések és nemtetszések elrejtése a videóknál
     Hide Video Views: Videónézettség elrejtése
     Distraction Free Settings: Ne zavarjanak
-    Hide Active Subscriptions: Elérhető feliratkozások elrejtése
     Hide Playlists: Lejátszási listák elrejtése
     Hide Video Description: Videóleírás elrejtése
     Hide Comments: Hozzászólások elrejtése
@@ -534,7 +487,6 @@ Settings:
     Hide Channel Playlists: „Lejátszási listák” csatornalap elrejtése
     Hide Channel Shorts: „Rövidek” csatornalap elrejtése
     Sections:
-      Side Bar: Oldalsáv
       Channel Page: Csatornalap
       Watch Page: Megtekintési lap
       General: Általános
@@ -560,24 +512,6 @@ Settings:
     Remove: Eltávolítás
     Hide Channel Shows: A „Műsorok” lap elrejtése a csatornán
     More Items Count: +{count} további…
-  The app needs to restart for changes to take effect. Restart and apply change?: Az alkalmazásnak újra kell indulnia, hogy a változtatások életbe lépjenek. Induljon újra és alkalmazza a módosítást?
-  Proxy Settings:
-    City: Helység
-    Region: Körzet
-    Country: Ország
-    Ip: IP-cím
-    Your Info: Saját adatok
-    Clicking on Test Proxy will send a request to: 'A Proxy tesztelés gombra kattintva kérést küld a következő címre'
-    Test Proxy: Proxy tesztelése
-    Proxy Port Number: Proxy port száma
-    Proxy Host: Proxy kiszolgáló
-    Proxy Protocol: Proxy protokoll
-    Enable Tor / Proxy: Tor/Proxy engedélyezése
-    Proxy Settings: Proxy
-    Error getting network information. Is your proxy configured properly?: Hiba a hálózati adatok lekérésekor. Megfelelő a proxy beállítása?
-    Proxy Warning: A FreeTube nem rendelkezik beépített proxyval, de képes csatlakozni egy külső proxyhoz, például egy olyanhoz, amely az Ön gépén fut, mint a Tor, vagy egy külső proxyhoz, például egy SOCKS5 proxyhoz, amelyet egyes VPN-ek biztosítanak. Ha engedélyezve van, győződjön meg arról, hogy a proxy/Tor megfelelően van beállítva, különben a FreeTube nem fog tudni adatokat lekérni.
-    Proxy Username: Proxy felhasználónév
-    Proxy Password: Proxy jelszó
   SponsorBlock Settings:
     Notify when sponsor segment is skipped: Értesítés a szponzorált szakasz kihagyásáról
     'SponsorBlock API Url (Default is https://sponsor.ajay.app)': 'SponsorBlock API webcíme (Alapértelmezett: https://sponsor.ajay.app)'
@@ -597,16 +531,6 @@ Settings:
       Disabled Message: Néhány csatorna azonosító (ID) alapján ki lett zárva, ezért nem lettek feldolgozva. A funkció le van tiltva, amíg ezek az azonosítók frissülnek
       Excluded Channels: Kizárt csatornák
       Tooltip: Adjon meg egy csatornaazonosítót (ID-t), amelynél le szeretné tiltani a SponsorBlockot. Az adott csatorna videóiban található szponzori szegmensek nem lesznek átugorva. A megadott csatornaazonosítónak teljes egyezésűnek kell lennie, és a kis- és nagybetűk különböznek.
-  External Player Settings:
-    Ignore Unsupported Action Warnings: Nem támogatott műveletek figyelmeztetéseinek mellőzése
-    Custom External Player Arguments: Egyéni külső lejátszó argumentumok
-    Custom External Player Executable: Egyéni külső lejátszó végrehajthatója
-    External Player: Külső lejátszó
-    External Player Settings: Külső lejátszó
-    Players:
-      None:
-        Name: Nincs
-    Ignore Default Arguments: Alapértelmezett argumentumok mellőzése
   Parental Control Settings:
     Parental Control Settings: Szülői felügyelet
     Show Family Friendly Only: Csak a családbarát videók megjelenítése
@@ -614,11 +538,6 @@ Settings:
     Hide Unsubscribe Button: Leiratkozás gomb elrejtése
     Hide Uploader on Watch page: Feltöltő nevének elrejtése a megtekintési lapról
     Disable Channel Links: Csatornahivatkozások letiltása
-  Experimental Settings:
-    Replace HTTP Cache: HTTP-gyorsítótár cseréje
-    Experimental Settings: Kísérleti
-    Warning: Ezek a beállítások kísérleti jellegűek, összeomlást okozhatnak, ha engedélyezve vannak. Erősen ajánlott biztonsági mentéseket készíteni. Csak saját felelősségre használja!
-    Disable Hardware Acceleration: Hardveres gyorsítás letiltása
   Password Dialog:
     Enter Password To Unlock: Jelszó megadása a beállítások feloldásához
     Password: Jelszó
@@ -627,7 +546,6 @@ Settings:
     Set Password To Prevent Access: Jelszó megadása a beállításokhoz való hozzáférés megakadályozásához
     Set Password: Jelszó megadása
     Remove Password: Jelszó eltávolítása
-  Sort Settings Sections (A-Z): Beállítások rendezése (A-Z)
   Return to Settings Menu: Vissza a „Beállítások” menübe
   SABR:
     Label: SABR engedélyezése mint DASH-háttérprogram
@@ -809,20 +727,6 @@ Video:
     sponsor: Szponzor
     filler: Kitöltő
     recap: Összegzés
-  External Player:
-    Unsupported Actions:
-      looping playlists: lejátszási lista folyamatos lejátszása
-      shuffling playlists: véletlen sorrendű lejátszási listák
-      reversing playlists: lejátszási listák visszafelé
-      opening specific video in a playlist (falling back to opening the video): adott videó megnyitása a lejátszási listában (visszatérve a videó megnyitására)
-      opening playlists: lejátszási listák megnyitása
-      setting a playback rate: lejátszási sebesség beállítása
-      starting video at offset: videó kezdésének eltolása
-    UnsupportedActionTemplate: 'A(z) {externalPlayer} külső lejátszó nem támogatja a következőt: {action}'
-    OpeningTemplate: '{videoOrPlaylist} megnyitása a következőben: {externalPlayer}...'
-    playlist: lejátszási lista
-    video: videó
-    OpenInTemplate: 'Megnyitás ebben: {externalPlayer}'
   Premieres: Premier előadások
   Show Super Chat Comment: Super Chat hozzászólás megjelenítése
   Scroll to Bottom: Görgetés legalulra
@@ -837,7 +741,6 @@ Video:
     Theatre Mode: Mozi mód
     Full Window: Teljes ablak
     Exit Full Window: Kilépés a teljes ablakból
-    Take Screenshot: Képernyőkép készítése
     Hide Stats: Statisztika elrejtése
     Stats:
       Stats: Statisztikák
@@ -976,27 +879,13 @@ Yes: 'Igen'
 No: 'Nem'
 Tooltips:
   General Settings:
-    Region for Trending: A felkapottak régiója lehetővé teszi a választást, hogy melyik ország felkapott videóit szeretné megtekinteni.
     Thumbnail Preference: A FreeTube-ban minden videó bélyegképe az alapértelmezett miniatűr helyett a videóból kiválasztott képkockára lesz cserélve, amely elmosódott vagy rejtett is lehet.
     External Link Handling: "Válassza ki az alapértelmezett viselkedést, amikor egy olyan hivatkozásra kattint, amelyet FreeTube nem tud megnyitni.\nA FreeTube alapértelmezés szerint megnyitja a kattintott hivatkozást az alapértelmezett böngészőben.\n"
-    Open Deep Links In New Window: A FreeTube-nak átadott webcímek, például a böngészőbővítmények vagy parancssori argumentumok átirányításával, új ablakban nyílnak meg.
   Subscription Settings:
     Fetch Feeds from RSS: Amikor engedélyezve van, a FreeTube az RSS-t fogja használni az alapértelmezett módszer helyett a feliratkozási hírfolyam lekérdezéséhez. Az RSS gyorsabb és megakadályozza az IP-tiltást, de nem tartalmaz bizonyos információkat, például a videó időtartamát, az élő állapotot vagy a bejegyzéseket
     Fetch Automatically: Ha engedélyezve van, a FreeTube automatikusan lekéri a feliratkozási hírcsatornát indításkor, valamint új ablak megnyitásakor.
   Player Settings:
     Default Media Format: A videóhoz használt formátumok beállítása. A DASH-formátumok magasabb minőségű lejátszást tesznek lehetővé. A régebbi formátumok legfeljebb 360p felbontásúak, de kevesebb sávszélességet igényelnek. A hangformátumok kizárólag hangadatfolyamokat tartalmaznak.
-    Scroll Playback Rate Over Video Player: Amíg a kurzor a videó felett van, nyomja meg és tartsa lenyomva a Control billentyűt (Mac számítógépen a Command billentyű), és görgesse az egér görgőjét előre vagy hátra a lejátszási sebesség szabályozásához. Tartsa lenyomva a Control billentyűt (Mac számítógépen a Command billentyű), majd kattintson az egér bal gombjával az alapértelmezett lejátszási sebesség gyors visszatéréséhez (1x, hacsak nem módosították a beállításokban).
-    Skip by Scrolling Over Video Player: Használja az egérgörgőt a videóban való előre- és visszaugráshoz, MPV-stílusban.
-  External Player Settings:
-    Custom External Player Executable: Alapértelmezés szerint a FreeTube feltételezi, hogy a kiválasztott külső lejátszó megtalálható a PATH (ÚTVONAL) környezeti változón keresztül. Szükség esetén itt egyéni útvonal állítható be.
-    Ignore Warnings: Figyelmeztetések mellőzése, amikor a jelenlegi külső lejátszó nem támogatja a jelenlegi műveletet (pl. lejátszási listák megfordítása stb.).
-    Custom External Player Arguments: A külső lejátszónak átadni kívánt egyéni parancssori argumentumok.
-    External Player: Külső lejátszó kiválasztása esetén megjelenik egy ikon a videó (lejátszási lista, ha támogatott) megnyitásához a külső lejátszóban, a bélyegképen. Figyelem! Az Invidious beállításai nincsenek hatással a külső lejátszókra.
-    DefaultCustomArgumentsTemplate: '(Alapértelmezett: „{defaultCustomArguments}”)'
-    Ignore Default Arguments: Ne küldjön semmilyen alapértelmezett argumentumot a külső lejátszónak a videó webcímén kívül (pl. lejátszási sebesség, lejátszási lista webcíme stb.). Az egyéni argumentumok továbbra is átadásra kerülnek.
-  Experimental Settings:
-    Replace HTTP Cache: Letiltja az Electron lemezalapú HTTP-gyorsítótárát, és engedélyezi az egyéni memórián belüli képgyorsítótárat. Megnövekedett RAM-használathoz vezet.
-    Disable Hardware Acceleration: Letiltja a GPU hardveres gyorsítást. Megoldhatja a grafikai problémákat, de valószínűleg rosszabb teljesítményt eredményez.
   Distraction Free Settings:
     Hide Channels: Adjon meg egy csatornaazonosítót, hogy elrejtse az adott csatorna összes videóját, lejátszási listáját, valamint magát a csatornát is a keresési találatokból, a felkapottakból, a legnépszerűbbek közül és az ajánlottakból. A megadott csatornaazonosítónak pontos egyezésnek kell lennie, és kis- és nagybetűérzékeny.
     Hide Subscriptions Live: Ezt a beállítást felülírja az alkalmazásszintű „{appWideSetting}” beállítás a(z) „{settingsSection}” „{subsection}” szakaszában
@@ -1024,14 +913,12 @@ Channels:
   Count: '{number} csatorna találat.'
   Empty: A csatornalistája jelenleg üres.
   Unsubscribe Prompt: Biztosan le szeretne iratkozni a(z) „{channelName}” csatornáról?
-Screenshot Success: Képernyőkép elmentve
 Chapters:
   Chapters: Fejezetek
   Key Moments: Fontos pillanatok
 Clipboard:
   Cannot access clipboard without a secure connection: Biztonságos kapcsolat nélkül nem lehet hozzáférni a vágólaphoz
   Copy failed: A vágólapra másolás sikertelen
-Screenshot Error: Nem sikerült képernyőképet készíteni. {error}
 Preferences: Beállítások
 Ok: OK
 Hashtag:
@@ -1054,7 +941,6 @@ Feed:
 Moments Ago: épp most
 Cancel: Mégse
 Yes, Delete: Igen, törlés
-Yes, Restart: Igen, újraindítás
 Yes, Open Link: Igen, hivatkozás megnyitása
 Search character limit: A keresési lekérdezés túllépte a {searchCharacterLimit} karakterhatárt
 Search Listing:
@@ -1094,7 +980,6 @@ KeyboardShortcutPrompt:
       Situational: 'Alkalmazás: Helyzetfüggő'
       General: 'Alkalmazás: Általános'
   Show Keyboard Shortcuts: Billentyűparancsok megjelenítése
-  Take Screenshot: Képernyőkép készítése
   History Forward: A következő oldalra lépés
   New Window: Új ablak létrehozása
   Navigate to Settings: Ugrás a „Beállítások” oldalra
@@ -1138,7 +1023,5 @@ KeyboardShortcutPrompt:
 shortcutLabelSeparator: ｜
 Compact side navigation: Kompakt oldalsó navigáció
 Expand side navigation: Oldalsó navigáció kibontása
-Screenshot Clipboard Success: Képernyőkép mentve a vágólapra
-Screenshot Clipboard Error: Nem sikerült a képernyőképet a vágólapra másolni
 SponsorBlock Disabled on Channel: 'A SponsorBlock letiltva ennél a csatornánál: {channel}'
 SponsorBlock Enabled on Channel: 'A SponsorBlock engedélyezett ennél a csatornánál: {channel}'

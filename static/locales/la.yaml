@@ -91,10 +91,6 @@ Subscriptions:
   Error Channels: Canales cum erroribus
   Empty Channels: Canales, quibus subscriptus es, visionem ne habent.
   Empty Posts: Canales, quibus subscriptus es, libellum ne habent.
-Trending:
-  Trending: 'Inclinant'
-  Gaming: Ludi computatrales
-  Sports: Disportus
 Playlists: 'Album ludere'
 User Playlists:
   Your Playlists: 'Album Ludere Vestra'
@@ -122,8 +118,6 @@ Settings:
       Beginning: 'Initium'
       Middle: 'Medium'
       End: 'Finis'
-    Region for Trending: 'ad usum inclinanatus regionem'
-        #! List countries
   Theme Settings:
     Theme Settings: 'Occasus Lemma'
     Match Top Bar with Main Color: 'par cacumen cum pelagus color'

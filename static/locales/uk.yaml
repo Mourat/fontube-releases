@@ -106,11 +106,6 @@ Subscriptions:
   Empty Posts: На каналах, на які ви підписані, наразі немає дописів.
   Posts:
     RSS Message: YouTube не надає RSS-стрічок для дописів. Вимкніть налаштування «{rssSetting}», щоб переглядати дописи, або увімкніть налаштування «{hideSetting}», щоб приховати цю вкладку.
-Trending:
-  Trending: 'Популярне'
-  Trending Tabs: Популярні вкладки
-  Gaming: Ігри
-  Sports: Спорт
 Playlists: 'Добірки'
 User Playlists:
   Your Playlists: 'Ваші добірки'
@@ -211,7 +206,6 @@ History:
 Settings:
   # On Settings Page
   Settings: 'Налаштування'
-  The app needs to restart for changes to take effect. Restart and apply change?: 'Щоб зміни набули чинності, необхідно перезавантижити застосунок. Перезавантажити та застосувати зміни?'
   General Settings:
     General Settings: 'Загальні'
     Check for Updates: 'Перевіряти наявність оновлень'
@@ -230,8 +224,6 @@ Settings:
       End: 'У кінці'
       Hidden: Сховано
       Blur: Розмиття
-    Region for Trending: 'Регіон для Популярних'
-        #! List countries
     System Default: За системними налаштуваннями
     External Link Handling:
       No Action: Без дій
@@ -241,13 +233,9 @@ Settings:
     Auto Load Next Page:
       Label: Автозавантаження наступної сторінки
       Tooltip: Автоматично завантажувати додаткові сторінки та коментарі.
-    Open Deep Links In New Window: Відкривати URL-адреси, передані в FreeTube, в новому вікні
-    Minimize to system tray: Згорнути в системний трей
   Theme Settings:
     Theme Settings: 'Теми'
     Match Top Bar with Main Color: 'Верхня панель основного кольору'
-    Disable Smooth Scrolling: 'Вимкнути плавне прокручування'
-    UI Scale: 'Масштаб інтерфейсу'
     Base Theme:
       Base Theme: 'Базова тема'
       Black: 'Чорна'
@@ -360,7 +348,6 @@ Settings:
       Catppuccin Latte Red: Катпучін Латте Червоний
     Secondary Color Theme: 'Другорядна кольорова тема'
         #* Main Color Theme
-    Hide Side Bar Labels: Приховати мітки бічної панелі
     Hide FreeTube Header Logo: Приховати логотип FreeTube із заголовка
   Player Settings:
     Player Settings: 'Програвач'
@@ -369,7 +356,6 @@ Settings:
     Autoplay Videos: 'Автоматично запускати відео'
     Autoplay Playlists: 'Автовідтворювати відео з добірки'
     Enable Theatre Mode by Default: 'Типово увімкнути режим театру'
-    Default Volume: 'Типова гучність'
     Default Playback Rate: 'Типова швидкість відтворення'
     Default Media Format:
       Dash Formats: 'Формати DASH'
@@ -389,40 +375,10 @@ Settings:
       4k: '4k'
       8k: '8k'
     Next Video Interval: Таймер автозапуску
-    Scroll Volume Over Video Player: Змінювати гучність над відеопрогравачем
-    Display Play Button In Video Player: Показувати кнопку відтворення у відеопрогравачі
-    Fast-Forward / Rewind Interval: Інтервал перемотування вперед/назад
-    Scroll Playback Rate Over Video Player: Змінювати швидкість відтворення прокручуванням над відеопрогравачем
     Video Playback Rate Interval: Інтервал швидкості відтворення відео
     Max Video Playback Rate: Максимальна швидкість відтворення відео
-    Screenshot:
-      Folder Label: Тека зі знімками екрана
-      File Name Label: Шаблон назви файлу
-      Error:
-        Forbidden Characters: Заборонені символи
-        Empty File Name: Порожня назва файлу
-      Enable: Увімкнути знімок екрана
-      Format Label: Формат знімка екрана
-      Folder Button: Вибрати теку
-      Quality Label: Якість знімка екрана
-      Modes:
-        Ask Path: Запитувати у якій теці зберігати
-        Save To Folder: Зберегти в папку
-        Clipboard: Копіювати в буфер обміну
-      File Name Tooltip: Нижче ви можете використовувати змінні. %Y Рік 4 цифри. %M Місяць 2 цифри. %D день 2 цифри. %H Година 2 цифри. %N Хвилина 2 цифри. %S Секунда 2 цифри. %T Мілісекунда 3 цифри. %s Секунда відео. %t Мілісекунда відео 3 цифри. %i ID відео.
-      Mode: Режим знімка екрана
     Enter Fullscreen on Display Rotate: Переходити в повноекранний режим за обертання екрана
-    Skip by Scrolling Over Video Player: Пропустити гортанням відеопрогравача
     Autoplay Interruption Timer: Таймер переривання автозапуску
-    Default Viewing Mode:
-      Picture in Picture: Картинка в картинці
-      Theater: Театр
-      External Player: Зовнішній програвач ({externalPlayerName})
-      Default Viewing Mode: Режим перегляду за замовчуванням
-      Full Screen: Повноекранний режим
-      Full Window (Always On): На все вікно (завжди увімкнено)
-      Full Screen (Always On): На весь екран (завжди увімкнено)
-      Tooltip: Більшість стандартних режимів перегляду застосовуються лише на початку кожного сеансу перегляду. Зміни, внесені під час сеансу, зберігаються до його завершення. Режими перегляду, які завжди увімкнені, застосовуються щоразу під час переходу до нового відео, незалежно від змін режиму перегляду, внесених під час перегляду попереднього відео.
   Privacy Settings:
     Privacy Settings: 'Конфіденційність'
     Remember History: 'Зберігати історію переглядів'
@@ -463,9 +419,7 @@ Settings:
     Hide Channel Subscribers: 'Приховати підписників каналу'
     Hide Comment Likes: 'Приховати вподобання коментарів'
     Hide Recommended Videos: 'Приховати рекомендовані відео'
-    Hide Trending Videos: 'Приховати трендові відео'
     Hide Live Chat: 'Приховати живий чат'
-    Hide Active Subscriptions: Приховати активні підписки
     Hide Playlists: Приховати добірки
     Hide Video Description: Приховати опис відео
     Hide Comments: Приховати коментарі
@@ -481,7 +435,6 @@ Settings:
     Hide Channel Playlists: Приховати добірки каналу
     Hide Channel Shorts: Приховати вкладку "Shorts" каналу
     Sections:
-      Side Bar: Бічна панель
       Channel Page: Сторінка каналу
       Watch Page: Сторінка перегляду
       General: Загальні
@@ -555,25 +508,6 @@ Settings:
     All settings have been successfully imported: Усі налаштування успішно імпортовано
     All settings have been successfully exported: Усі налаштування успішно експортовано
     Setting object has insufficient data, skipping item: Об’єкт налаштування містить недостатньо даних, елемент пропущено
-    Unknown setting key: 'Невідомий ключ налаштування: {key}'
-    Non-transferable setting key: 'Ключ налаштування, який не можна перенести: {key}'
-  Proxy Settings:
-    Error getting network information. Is your proxy configured properly?: Помилка отримання відомостей про мережу. Чи правильно налаштовано ваш проксі?
-    City: Місто
-    Region: Регіон
-    Country: Країна
-    Ip: IP
-    Your Info: Ваші дані
-    Test Proxy: Перевірка проксі
-    Clicking on Test Proxy will send a request to: Натискання кнопки Перевірити проксі надішле запит
-    Proxy Port Number: Номер порту проксі
-    Proxy Host: Проксі-вузол
-    Proxy Protocol: Проксі-протокол
-    Enable Tor / Proxy: Увімкнути Tor / Проксі
-    Proxy Settings: Проксі
-    Proxy Warning: FreeTube не має вбудованого проксі, але може підключатися до зовнішнього проксі, такого як Tor, що працює на вашому комп'ютері, або зовнішній проксі, наприклад, SOCKS5 проксі, який надають деякі VPN-сервіси. Якщо ця опція увімкнена, переконайтеся, що ваш проксі/Tor налаштовані правильно, інакше FreeTube не зможе завантажувати дані.
-    Proxy Username: Ім'я користувача проксі-сервера
-    Proxy Password: Пароль проксі-сервера
   SponsorBlock Settings:
     Notify when sponsor segment is skipped: Сповіщати про пропуск спонсорованого відтинка
     'SponsorBlock API Url (Default is https://sponsor.ajay.app)': URL-адреса API SponsorBlock (типово https://sponsor.ajay.app)
@@ -593,16 +527,6 @@ Settings:
       Disabled Message: Деякі канали було виключено за ID і не оброблено. Функція заблокована, поки ці ID оновлюються
       Excluded Channels: Виключені канали
       Tooltip: Введіть ID каналу, щоб вимкнути SponsorBlock. Рекламні сегменти у відео з цього каналу не пропускатимуться. Введений ID каналу має повністю збігатися з оригінальним і враховує регістр символів.
-  External Player Settings:
-    Custom External Player Arguments: Власні аргументи зовнішнього програвача
-    Custom External Player Executable: Власний виконуваний файл зовнішнього програвача
-    Ignore Unsupported Action Warnings: Нехтувати попередженнями про непідтримувані дії
-    External Player: Зовнішній програвач
-    External Player Settings: Зовнішній програвач
-    Players:
-      None:
-        Name: Немає
-    Ignore Default Arguments: Ігнорувати стандартні аргументи
   Parental Control Settings:
     Parental Control Settings: Батьківський контроль
     Hide Unsubscribe Button: Приховати кнопку скасування підписки
@@ -610,11 +534,6 @@ Settings:
     Hide Search Bar: Приховати панель пошуку
     Hide Uploader on Watch page: Приховати канал на сторінці перегляду
     Disable Channel Links: Вимкнути посилання на канали
-  Experimental Settings:
-    Replace HTTP Cache: Заміна кешу HTTP
-    Experimental Settings: Експериментальні
-    Warning: Ці налаштування експериментальні, вони можуть спричиняти збої, якщо їх увімкнути. Наполегливо рекомендується створювати резервні копії. Використовуйте їх на свій страх і ризик!
-    Disable Hardware Acceleration: Вимкнути апаратне прискорення
   Password Dialog:
     Enter Password To Unlock: Введіть пароль, щоб розблокувати налаштування
     Password: Пароль
@@ -624,7 +543,6 @@ Settings:
     Remove Password: Вилучити пароль
     Set Password To Prevent Access: Встановіть пароль, щоб запобігти доступу до налаштувань
   Return to Settings Menu: Повернутися до налаштувань
-  Sort Settings Sections (A-Z): Сортувати розділи налаштувань (А-Я)
   Search Settings: Налаштування пошуку
   Settings found: 1 налаштування знайдено | {count} налаштувань знайдено
   No Matching Settings: За вашим пошуковим запитом налаштувань не знайдено.
@@ -802,20 +720,6 @@ Video:
     sponsor: Спонсор
     recap: Підсумок
     filler: Заповнювач
-  External Player:
-    Unsupported Actions:
-      looping playlists: зациклювання добірок
-      shuffling playlists: перемішування добірок
-      reversing playlists: зміна добірок
-      opening specific video in a playlist (falling back to opening the video): відкриття певного відео у добірці (повернення до відкриття відео)
-      opening playlists: відкриття добірок
-      setting a playback rate: встановлення швидкості відтворення
-      starting video at offset: запуск відео зі зміщенням
-    UnsupportedActionTemplate: '{externalPlayer} не підтримує: {action}'
-    OpeningTemplate: Відкриття {videoOrPlaylist} у {externalPlayer}...
-    playlist: список відтворення
-    video: відео
-    OpenInTemplate: Відкрити у {externalPlayer}
   Premieres: Прем'єри
   Scroll to Bottom: Прокрутити до кінця
   Show Super Chat Comment: Показати коментар із суперчату
@@ -841,7 +745,6 @@ Video:
       CodecsVideoAudioNoItags: 'Кодеки: {videoCodec} / {audioCodec}'
     Show Stats: Показати статистику
     Full Window: Повний екран
-    Take Screenshot: Зробити скріншот
     You appear to be offline: Виглядає, що ви не в мережі.
     Playback will resume automatically when your connection comes back: Відтворення відновиться автоматично, коли ваше підключення відновиться.
     Exit Theatre Mode: Вийти з режиму кінотеатру
@@ -956,28 +859,14 @@ Up Next: 'Далі'
 Tooltips:
   General Settings:
     Thumbnail Preference: 'Усі ескізи у FreeTube будуть замінені на кадр з відео, розмитий або схований замість стандартного ескізу.'
-    Region for Trending: 'Регіон популярного дозволяє вам вибрати популярні відео країни, які ви хочете бачити.'
     External Link Handling: "Визначте типову поведінку, коли натиснено на посилання, яке не можна відкрити у FreeTube.\nТипово FreeTube відкриває натиснуте посилання у вашому типовому переглядачі.\n"
-    Open Deep Links In New Window: URL-адреси, передані в FreeTube, наприклад через розширення для браузера або аргументи командного рядка, відкриваються в новому вікні.
   Player Settings:
     Default Media Format: 'Встановіть формати, що використовуються при відтворенні відео. Формати DASH підтримують вищі якості. Старі формати обмежені максимальним роздільною здатністю 360p, але використовують менше пропускної здатності. Аудіоформати — це потоки тільки з аудіо.'
-    Scroll Playback Rate Over Video Player: Поки курсор знаходиться над відео, натисніть і утримуйте клавішу Control (клавіша Command на Mac) і прокрутіть коліщатко миші вперед або назад, щоб контролювати швидкість відтворення. Натисніть і утримуйте клавішу Control (клавіша Command на Mac) і клацніть лівою кнопкою миші, щоб швидко повернутися до типової швидкості відтворення (1x, якщо вона не була змінена в налаштуваннях).
-    Skip by Scrolling Over Video Player: Використовувати колесо прокрутки для прокручування відео в стилі MPV.
   Subscription Settings:
     Fetch Feeds from RSS: 'При увімкненні, FreeTube використовуватиме RSS замість стандартного методу для отримання вашого фіду підписок. RSS є швидшим і запобігає блокуванню IP-адрес, але не надає певну інформацію, таку як тривалість відео, статус в прямому ефірі або пости'
 
 # Toast Messages
     Fetch Automatically: При увімкненні, FreeTube автоматично завантажуватиме фід ваших підписок під час запуску та коли відкривається нове вікно.
-  External Player Settings:
-    Custom External Player Arguments: Будь-які користувацькі аргументи командного рядка, які ви хочете передати зовнішньому програвачу.
-    Ignore Warnings: Заборонити попередження, якщо поточний зовнішній програвач не підтримує поточну дію (наприклад, зворотна почерговість відтворення добірок тощо).
-    Custom External Player Executable: За замовчуванням FreeTube вважатиме, що вибраний зовнішній програвач можна знайти за допомогою змінної середовища PATH. Якщо потрібно, тут можна призначити нетиповий шлях.
-    External Player: Якщо обрано зовнішній програвач, з'явиться піктограма для відкриття відео (список відтворення, якщо підтримується) у зовнішньому програвачі, на мініатюрі. Увага, налаштування Invidious не застосовуються до сторонніх програвачів.
-    DefaultCustomArgumentsTemplate: "(Типово: '{defaultCustomArguments}')"
-    Ignore Default Arguments: Не надсилати жодних стандартних аргументів зовнішньому програвачу, окрім URL-адреси відео (наприклад, швидкість відтворення, URL-адреса добірки тощо). Користувацькі аргументи все одно будуть передаватися.
-  Experimental Settings:
-    Replace HTTP Cache: Вимикає дисковий HTTP-кеш Electron і вмикає власний кеш зображень у пам'яті. Призведе до збільшення використання оперативної пам'яті.
-    Disable Hardware Acceleration: Вимикає апаратне прискорення графічного процесора (GPU). Може усунути проблеми з графікою, але, ймовірно, погіршить продуктивність.
   Distraction Free Settings:
     Hide Channels: Введіть ідентифікатор каналу, щоб приховати всі відео, списки відтворення та сам канал від відображення в пошуку, трендах, найпопулярніших та рекомендованих. Введений ідентифікатор каналу має бути повним збігом і враховувати регістр.
     Hide Subscriptions Live: Цей параметр перевизначається загальнодоступним налаштуванням "{appWideSetting}" у розділі "{subsection}" "{settingsSection}"
@@ -1011,8 +900,6 @@ Search Bar:
   Search: Пошук
 External link opening has been disabled in the general settings: Відкриття зовнішнього посилання вимкнено в загальних налаштуваннях
 Are you sure you want to open this link?: Ви впевнені, що хочете відкрити це посилання?
-Screenshot Success: Збережений знімок екрана
-Screenshot Error: Не вдалося зробити знімок екрана. {error}
 New Window: Нове вікно
 Channels:
   Count: 'Знайдено каналів: {number}.'
@@ -1071,7 +958,6 @@ Age Restricted:
   This video is age restricted: Це відео має вікові обмеження
 Trimmed input must be at least N characters long: Обрізаний ввід повинен бути хоча б 1 символ довжиною | Обрізаний ввід повинен бути хоча б {length} символів довжиною
 Moments Ago: щойно
-Yes, Restart: Так, перезапустити
 Yes, Open Link: Так, відкрити посилання
 Yes, Delete: Так, видалити
 Cancel: Скасувати
@@ -1103,7 +989,6 @@ KeyboardShortcutPrompt:
   Mute: Перемкнути беззвучний режим
   Increase Video Speed: Збільшити швидкість відео відповідно до інтервалу швидкості відтворення відео
   Full Window: Переключити на повний екран
-  Take Screenshot: Зробити скріншот
   Minimize Window: Згорнути вікно
   Close Window: Закрити вікно
   Refresh: Оновити стрічку з останнім вмістом
@@ -1133,7 +1018,5 @@ KeyboardShortcutPrompt:
 shortcutLabelSeparator: ｜
 Compact side navigation: Згорнути бічну панель
 Expand side navigation: Розгорнути бічну панель
-Screenshot Clipboard Success: Знімок екрану збережено до буферу обміну
-Screenshot Clipboard Error: Не вдалося скопіювати знімок екрана в буфер обміну
 SponsorBlock Disabled on Channel: SponsorBlock вимкнено для {channel}
 SponsorBlock Enabled on Channel: SponsorBlock увімкнено для {channel}

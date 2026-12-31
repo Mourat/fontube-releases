@@ -100,11 +100,6 @@ Subscriptions:
   Empty Posts: 現在、登録しているチャンネルには動画はありません。
   Posts:
     RSS Message: YouTube は投稿の RSS フィードを提供していません。投稿を表示するには "{rssSetting}" 設定を無効にするか、このタブを非表示にするには "{hideSetting}" 設定を有効にしてください。
-Trending:
-  Trending: '急上昇'
-  Trending Tabs: 急上昇のタブ
-  Gaming: ゲーム
-  Sports: スポーツ
 Playlists: '再生リスト'
 User Playlists:
   Your Playlists: 'あなたの再生リスト'
@@ -222,8 +217,6 @@ Settings:
       End: '最後'
       Hidden: 非表示
       Blur: ぼかし
-    Region for Trending: '流行の地域設定'
-        #! List countries
     Check for Updates: 更新の確認
     System Default: システム初期設定
     External Link Handling:
@@ -234,8 +227,6 @@ Settings:
     Auto Load Next Page:
       Label: 次のページを自動で読み込む
       Tooltip: 追加のページやコメント欄の続きを自動的に読み込みます。
-    Open Deep Links In New Window: FreeTube に渡された URL を新しいウィンドウで開く
-    Minimize to system tray: システムトレイに最小化
   Theme Settings:
     Theme Settings: 'テーマ'
     Match Top Bar with Main Color: '上部バーを主要色に合わせる'
@@ -352,9 +343,6 @@ Settings:
       Catppuccin Latte Red: キャプチーノ・ラテ レッド
     Secondary Color Theme: 'テーマのアクセント カラー'
         #* Main Color Theme
-    UI Scale: UIの拡大率
-    Disable Smooth Scrolling: スムーズ スクロールの無効化
-    Hide Side Bar Labels: サイドバー ラベルの非表示
     Hide FreeTube Header Logo: FreeTube ヘッダー ロゴの非表示
   Player Settings:
     Player Settings: 'プレーヤー'
@@ -363,7 +351,6 @@ Settings:
     Autoplay Videos: '動画を自動的に再生する'
     Autoplay Playlists: '再生リスト動画の自動再生'
     Enable Theatre Mode by Default: 'デフォルトでシアターモードを有効にする'
-    Default Volume: 'デフォルトの音量'
     Default Playback Rate: 'デフォルトの再生速度'
     Default Media Format:
       Dash Formats: 'DASH 形式'
@@ -383,40 +370,10 @@ Settings:
       4k: '4K'
       8k: '8K'
     Next Video Interval: 次の動画までの間隔
-    Fast-Forward / Rewind Interval: 早送り/巻き戻し間隔
-    Display Play Button In Video Player: 動画プレーヤーに再生ボタンを表示する
-    Scroll Volume Over Video Player: 動画プレーヤーをスクロールして音量を変更
-    Scroll Playback Rate Over Video Player: 動画プレーヤーをスクロールして再生速度を変更
     Max Video Playback Rate: 最大動画再生速度
     Video Playback Rate Interval: 動画再生速度間隔
-    Screenshot:
-      File Name Label: ファイル名のパターン
-      File Name Tooltip: 以下の変数が使用可能です。%Y 年（4桁）%M 月（2桁）%D 日（2桁）%H 時間（2桁）%N 分（2桁）%S 秒（2桁）%T ミリ秒（3桁）%s 動画の秒数 %t 動画のミリ秒（3桁）%i 動画ID が使用できます。
-      Error:
-        Forbidden Characters: 使用禁止文字
-        Empty File Name: 空のファイル名
-      Folder Label: スクリーンショットの保存先
-      Quality Label: スクリーンショットの品質
-      Enable: スクリーンショットの有効化
-      Format Label: スクリーンショットの形式
-      Modes:
-        Ask Path: 保存フォルダを尋ねる
-        Save To Folder: フォルダーへ保存
-        Clipboard: クリップボードへコピー
-      Folder Button: フォルダの選択
-      Mode: スクリーンショットモード
     Enter Fullscreen on Display Rotate: 画面の回転時に全画面表示にする
-    Skip by Scrolling Over Video Player: 動画プレーヤーをスクロールして動画をスキップ
     Autoplay Interruption Timer: 自動再生の停止タイマー
-    Default Viewing Mode:
-      Theater: シアター
-      Default Viewing Mode: デフォルト表示モード
-      Picture in Picture: 子画面表示
-      Full Screen: フルスクリーン
-      External Player: 外部プレーヤー ({externalPlayerName})
-      Full Window (Always On): ウィンドウ全体 (常にオン)
-      Full Screen (Always On): 全画面 (常にオン)
-      Tooltip: ほとんどのデフォルトの視聴モードは、各視聴セッションの開始時にのみ適用されます。セッション中に変更を加えた場合、その変更はセッションが終了するまで維持されます。一方、「常に有効」な視聴モードは、前の動画の視聴時にモードを変更していたかどうかにかかわらず、新しい動画に切り替えるたびに適用されます。
   Subscription Settings:
     Subscription Settings: '登録チャンネル'
     Fetch Feeds from RSS: RSS から情報取得
@@ -497,19 +454,15 @@ Settings:
     All settings have been successfully imported: すべての設定が正常にインポートされました
     All settings have been successfully exported: すべての設定が正常にエクスポートされました
     Setting object has insufficient data, skipping item: 設定オブジェクトのデータが不十分です。この項目をスキップします
-    Unknown setting key: '不明な設定キー : {key}'
-    Non-transferable setting key: '転送できない設定キー : {key}'
     Playlists have been successfully imported: 1/{total} プレイリストのインポートに成功しました | {count}/{total} プレイリストのインポートに成功しました
   Distraction Free Settings:
     Hide Live Chat: ライブチャットの非表示
-    Hide Trending Videos: 急上昇動画の非表示
     Hide Recommended Videos: おすすめ動画の非表示
     Hide Comment Likes: コメント欄の評価の非表示
     Hide Channel Subscribers: チャンネル登録者数の非表示
     Hide Video Views: 再生数の非表示
     Hide Video Likes And Dislikes: 評価の非表示
     Distraction Free Settings: 集中モード
-    Hide Active Subscriptions: 登録チャンネルの非表示
     Hide Playlists: 再生リストの非表示
     Hide Video Description: 動画概要欄の非表示
     Hide Comments: コメントの非表示
@@ -523,7 +476,6 @@ Settings:
     Display Titles Without Excessive Capitalisation: 過剰な大文字や句読点のないタイトルの表示
     Hide Channel Playlists: チャンネルの「再生リスト」タブを非表示
     Sections:
-      Side Bar: サイドバー
       Channel Page: チャンネル ページ
       Watch Page: 視聴ページ
       General: 一般
@@ -551,24 +503,6 @@ Settings:
     Remove: 削除
     Hide Channel Shows: 「番組」タブを非表示にする
     More Items Count: +{count} 件以上…
-  The app needs to restart for changes to take effect. Restart and apply change?: 変更の反映には、アプリの再起動が必要です。再起動して変更を適用しますか？
-  Proxy Settings:
-    Error getting network information. Is your proxy configured properly?: ネットワーク情報の取得中にエラーが発生しました。プロキシーを正しく設定してますか?
-    City: 都市名
-    Region: 地域
-    Country: 国名
-    Ip: IP
-    Your Info: あなたの情報
-    Test Proxy: プロキシのテスト
-    Clicking on Test Proxy will send a request to: プロキシのテストをクリックして、送信するリクエスト先は
-    Proxy Port Number: プロキシのポート番号
-    Proxy Host: プロキシのホスト
-    Proxy Protocol: プロキシのプロトコル
-    Enable Tor / Proxy: Tor / プロキシの有効化
-    Proxy Settings: プロキシ
-    Proxy Warning: FreeTube にはプロキシは内蔵されていませんが、Tor のようなご使用のマシン上で動作するものや、一部の VPN が提供する SOCKS5 プロキシのような外部プロキシに接続することができます。有効にした場合は、プロキシ/Tor が適切に設定されていることを確認してください。そうでないと、FreeTube はデータを取得できなくなります。
-    Proxy Username: プロキシのユーザー名
-    Proxy Password: プロキシのパスワード
   SponsorBlock Settings:
     Notify when sponsor segment is skipped: スポンサーセグメントがスキップされたときに通知する
     'SponsorBlock API Url (Default is https://sponsor.ajay.app)': スポンサーブロック APIのURL（デフォルト https://sponsor.ajay.app）
@@ -588,16 +522,6 @@ Settings:
       Disabled Message: 一部のチャンネルは ID に基づいて除外され、処理されませんでした。それらの ID の更新中は、この機能は利用できません
       Excluded Channels: 除外されたチャネル
       Tooltip: SponsorBlock を無効にするチャンネル ID を入力してください。このチャンネルの動画に含まれるスポンサーセグメントはスキップされなくなります。入力するチャンネル ID は完全に一致している必要があり、大文字と小文字が区別されます。
-  External Player Settings:
-    Custom External Player Arguments: カスタム外部プレーヤー引数
-    Custom External Player Executable: カスタム外部プレーヤーの実行可能ファイル
-    Ignore Unsupported Action Warnings: 未対応のアクションの警告を無視
-    External Player: 外部プレーヤー
-    External Player Settings: 外部プレーヤー
-    Players:
-      None:
-        Name: なし
-    Ignore Default Arguments: デフォルト引数を無視する
   Parental Control Settings:
     Hide Search Bar: 検索バーの非表示
     Parental Control Settings: 制限付きモード
@@ -605,11 +529,6 @@ Settings:
     Hide Unsubscribe Button: 登録解除ボタンの非表示
     Hide Uploader on Watch page: 視聴ページで投稿者情報を非表示
     Disable Channel Links: チャンネルリンクを無効にする
-  Experimental Settings:
-    Replace HTTP Cache: HTTP キャッシュの置換
-    Experimental Settings: 試験的
-    Warning: これらの設定は実験的なものであり、有効にするとアプリのクラッシュを引き起こす恐れがあります。バックアップをとっておくことを強くお勧めします。自己責任で使用してください！
-    Disable Hardware Acceleration: ハードウェアアクセラレーションを無効にする
   Password Settings:
     Password Settings: パスワード
     Set Password To Prevent Access: 設定にアクセスするためのパスワードの設定
@@ -618,7 +537,6 @@ Settings:
   Password Dialog:
     Enter Password To Unlock: パスワードを入力して設定を解除
     Password: パスワード
-  Sort Settings Sections (A-Z): 設定項目の並べ替え（A-Z）
   Return to Settings Menu: 設定に戻る
   Search Settings: 設定の検索
   Settings found: 1件の設定が見つかりました | {count} 件の設定が見つかりました
@@ -759,20 +677,6 @@ Video:
     intro: イントロ（冒頭）
     recap: 要約
     filler: フィラー（穴埋め）
-  External Player:
-    OpeningTemplate: '{externalPlayer} で {videoOrPlaylist} を開く...'
-    Unsupported Actions:
-      looping playlists: 再生リストのループ
-      shuffling playlists: シャッフル再生リスト
-      reversing playlists: 再生リストを反転させる
-      opening specific video in a playlist (falling back to opening the video): 再生リストで特定の動画を開く (動画を開く前にフォールバック)
-      opening playlists: 再生リストを開く
-      setting a playback rate: 再生レートの設定
-      starting video at offset: オフセットで動画の再生
-    UnsupportedActionTemplate: '{externalPlayer} はサポートしていません： {action}'
-    playlist: 再生リスト
-    video: 動画
-    OpenInTemplate: '{externalPlayer} で開く'
   Premieres: プレミア公開
   Show Super Chat Comment: Super Chat のコメント表示
   Scroll to Bottom: 下までスクロール
@@ -806,7 +710,6 @@ Video:
     Exit Full Window: フルウィンドウを終了
     Full Window: フルウィンドウ
     Hide Stats: 統計を非表示
-    Take Screenshot: スクリーンショットを撮る
     Show Stats: 統計を表示
     Autoplay is off: 自動再生 オフ
     Autoplay is on: 自動再生 オン
@@ -970,23 +873,9 @@ Tooltips:
     Fetch Automatically: 有効にすると、FreeTube は起動時や新しいウィンドウを開いたときに自動的に登録チャンネルフィードを取得します。
   Player Settings:
     Default Media Format: 動画を再生する際に使用する形式を設定します。DASH形式はより高い画質で再生できます。旧形式は最大360pに制限されますが、帯域幅の使用量が少なくなります。音声形式は音声のみです。
-    Scroll Playback Rate Over Video Player: カーソルが動画上にあるとき、Ctrl キー（Mac では Command キー）を押したまま、マウスホイールを前後にスクロールして再生速度を調整します。Control キー（Mac では Command キー）を押したままマウスを左クリックすると、すぐにデフォルトの再生速度（設定を変更していない場合は 1 x）に戻ります。
-    Skip by Scrolling Over Video Player: MPVスタイルでスクロールホイールを使って動画をスキップします。
   General Settings:
     Thumbnail Preference: FreeTube 全体のすべてのサムネイルが、デフォルトのサムネイルの代わりに動画のフレームに置き換えられ、ぼかされるか非表示になります。
-    Region for Trending: 急上昇の地域設定では、急上昇動画を表示する国を選択できます。
     External Link Handling: "FreeTube で開けないリンクをクリックしたときのデフォルトの動作を選択します。\nデフォルトでは、FreeTube はクリックしたリンクをデフォルトのブラウザで開きます。\n"
-    Open Deep Links In New Window: FreeTube に渡された URL は、ブラウザの拡張機能やコマンドライン引数などによって、新しいウィンドウで開かれます。
-  External Player Settings:
-    Custom External Player Arguments: '外部プレーヤーに渡したいカスタムコマンドライン引数。'
-    Ignore Warnings: 現在の外部プレーヤーが、現在のアクションに未対応の場合（再生リストを逆順にするなど）に警告を抑制します。
-    Custom External Player Executable: デフォルトでは、FreeTube は選択した外部プレーヤーが PATH 環境変数を介して見つかると想定します。必要に応じて、カスタム パスをここで設定できます。
-    External Player: 外部プレーヤーを選択すると、動画（対応している場合は再生リスト）を開くためのアイコンがサムネイルに表示されます。警告：Invidious の設定は、外部プレーヤーには影響しません。
-    DefaultCustomArgumentsTemplate: "（デフォルト： '{defaultCustomArguments}'）"
-    Ignore Default Arguments: 動画の URL 以外のデフォルトの引数（再生速度、再生リストの URL など）を外部プレーヤーに送信しないでください。カスタム引数はそのまま引き継がれます。
-  Experimental Settings:
-    Replace HTTP Cache: Electron のディスクに基づく HTTP キャッシュを無効化し、メモリ内で独自の画像キャッシュを使用します。このことにより RAM の使用率は増加します。
-    Disable Hardware Acceleration: GPU ハードウェアアクセラレーションを無効にします。グラフィック関連の問題が解決する可能性がありますが、パフォーマンスは低下する傾向があります。
   Distraction Free Settings:
     Hide Channels: チャンネル ID を入力すると、すべての動画、再生リスト、チャンネル自体が検索や人気、およびおすすめに表示されなくなります。入力するチャンネル ID は、大文字と小文字を区別するので完全に一致させてください。
     Hide Subscriptions Live: この設定は、アプリ全体の "{appWideSetting}" 設定により上書きされます。"{settingsSection}" 項目の "{subsection}" にあります
@@ -1013,8 +902,6 @@ Channels:
   Unsubscribe Prompt: 「{channelName}」のチャンネル登録を解除しますか？
   Count: '{number} 件のチャンネルが見つかりました。'
   Empty: 現在、チャンネル一覧は空です。
-Screenshot Success: スクリーンショットを保存しました
-Screenshot Error: スクリーンショットに失敗しました。{error}
 New Window: 新しいウィンドウ
 Clipboard:
   Copy failed: クリップボードにコピーできませんでした
@@ -1047,7 +934,6 @@ Search Listing:
     New: 最新
     3D: 3D
 Yes, Delete: はい、削除します
-Yes, Restart: はい、再起動します
 Yes, Open Link: はい、リンクを開きます
 Cancel: キャンセル
 checkmark: ✓
@@ -1087,7 +973,6 @@ KeyboardShortcutPrompt:
   Fullscreen: フルスクリーンの切り替え
   Full Window: フルウィンドウの切り替え
   Theatre Mode: シアターモードの切り替え
-  Take Screenshot: スクリーンショットを撮る
   Minimize Window: ウィンドウの最小化
   Play: 再生 / 一時停止 の切り替え
   Large Fast Forward: 10秒進む / 現在の動画再生速度に基づいて動画を早送り
@@ -1128,7 +1013,5 @@ KeyboardShortcutPrompt:
 shortcutLabelSeparator: ｜
 Compact side navigation: サイドナビゲーションを折りたたむ
 Expand side navigation: サイドナビゲーションを展開
-Screenshot Clipboard Success: スクリーンショットをクリップボードに保存しました
-Screenshot Clipboard Error: スクリーンショットのクリップボードへのコピーに失敗しました
 SponsorBlock Disabled on Channel: '{channel} で SponsorBlock が無効化されました'
 SponsorBlock Enabled on Channel: '{channel} で SponsorBlock が有効になりました'

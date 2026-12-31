@@ -144,11 +144,6 @@ Channels:
   Count: '{number} channel(s) found.'
   Empty: Your channel list is currently empty.
   Unsubscribe Prompt: Are you sure you want to unsubscribe from "{channelName}"?
-Trending:
-  Trending: Trending
-  Gaming: Gaming
-  Sports: Sports
-  Trending Tabs: Trending Tabs
 Feed:
   Feed Last Updated: '{feedName} feed last updated: {date}'
   Refresh Feed: Refresh {subscriptionName}
@@ -274,16 +269,11 @@ Settings:
   Search Settings: Search Settings
   Settings found: '1 setting found | {count} settings found'
   No Matching Settings: No settings match your search.
-  Sort Settings Sections (A-Z): Sort Settings Sections (A-Z)
   Return to Settings Menu: Return to Settings Menu
-  The app needs to restart for changes to take effect. Restart and apply change?: The
-    app needs to restart for changes to take effect. Restart and apply change?
   General Settings:
     General Settings: General
     Check for Updates: Check for Updates
     Enable Search Suggestions: Enable Search Suggestions
-    Open Deep Links In New Window: Open URLs Passed to FreeTube in a New Window
-    Minimize to system tray: Minimize to system tray
     Auto Load Next Page:
       Label: Auto Load Next Page
       Tooltip: Load additional pages and comments automatically.
@@ -302,7 +292,6 @@ Settings:
       End: End
       Hidden: Hidden
       Blur: Blur
-    Region for Trending: Region for Trending
     #! List countries
     External Link Handling:
       External Link Handling: External Link Handling
@@ -312,9 +301,6 @@ Settings:
   Theme Settings:
     Theme Settings: Theme
     Match Top Bar with Main Color: Match Top Bar with Main Color
-    Disable Smooth Scrolling: Disable Smooth Scrolling
-    UI Scale: UI Scale
-    Hide Side Bar Labels: Hide Side Bar Labels
     Hide FreeTube Header Logo: Hide FreeTube Header Logo
     Base Theme:
       Base Theme: Base Theme
@@ -435,24 +421,9 @@ Settings:
     Autoplay Playlists: Autoplay Playlist Videos
     Autoplay Videos: Start Videos Automatically
     Turn on Subtitles by Default: Enable Subtitles by Default
-    Default Viewing Mode:
-      Theater: Theater
-      Default Viewing Mode: Default Viewing Mode
-      Full Screen: Full Screen
-      Picture in Picture: Picture in Picture
-      External Player: External Player ({externalPlayerName})
-      Full Window (Always On): Full Window (Always On)
-      Full Screen (Always On): Full Screen (Always On)
-      Tooltip: Most default viewing modes are only applied at the start of each watch session. Changes made during the session persist until it ends. Always-on viewing modes are applied whenever you switch to a new video, regardless of any viewing mode changes made when viewing the previous video.
-    Scroll Volume Over Video Player: Scroll Volume Over Video Player
-    Scroll Playback Rate Over Video Player: Scroll Playback Rate Over Video Player
-    Skip by Scrolling Over Video Player: Skip by Scrolling Over Video Player
-    Display Play Button In Video Player: Display Play Button In Video Player
     Enter Fullscreen on Display Rotate: Enter Fullscreen on Display Rotate
     Next Video Interval: Autoplay Countdown Timer
     Autoplay Interruption Timer: Autoplay Interruption Timer
-    Fast-Forward / Rewind Interval: Fast-Forward / Rewind Interval
-    Default Volume: Default Volume
     Default Playback Rate: Default Playback Rate
     Max Video Playback Rate: Max Video Playback Rate
     Video Playback Rate Interval: Video Playback Rate Interval
@@ -473,34 +444,6 @@ Settings:
       1440p: 1440p
       4k: 4k
       8k: 8k
-    Screenshot:
-      Enable: Enable Screenshot
-      Mode: Screenshot Mode
-      Modes:
-        Ask Path: Ask for Save Folder
-        Save To Folder: Save to Folder
-        Clipboard: Copy to Clipboard
-      Format Label: Screenshot Format
-      Quality Label: Screenshot Quality
-      Folder Label: Screenshot Folder
-      Folder Button: Select Folder
-      File Name Label: Filename Pattern
-      File Name Tooltip: You can use variables below. %Y Year 4 digits. %M Month 2 digits.
-        %D Day 2 digits. %H Hour 2 digits. %N Minute 2 digits. %S Second 2 digits. %T Millisecond 3 digits.
-        %s Video Second. %t Video Millisecond 3 digits. %i Video ID.
-      Error:
-        Forbidden Characters: Forbidden Characters
-        Empty File Name: Empty File Name
-  External Player Settings:
-    External Player Settings: External Player
-    External Player: External Player
-    Ignore Unsupported Action Warnings: Ignore Unsupported Action Warnings
-    Ignore Default Arguments: Ignore Default Arguments
-    Custom External Player Executable: Custom External Player Executable
-    Custom External Player Arguments: Custom External Player Arguments
-    Players:
-      None:
-        Name: None
   Privacy Settings:
     Privacy Settings: Privacy
     Remember History: Remember Watch History
@@ -539,7 +482,6 @@ Settings:
   Distraction Free Settings:
     Distraction Free Settings: Distraction Free
     Sections:
-      Side Bar: Side Bar
       Subscriptions Page: Subscriptions Page
       Channel Page: Channel Page
       Watch Page: Watch Page
@@ -549,10 +491,8 @@ Settings:
     Hide Channel Subscribers: Hide Channel Subscribers
     Hide Comment Likes: Hide Comment Likes
     Hide Recommended Videos: Hide Recommended Videos
-    Hide Trending Videos: Hide Trending Videos
     Hide Playlists: Hide Playlists
     Hide Live Chat: Hide Live Chat
-    Hide Active Subscriptions: Hide Active Subscriptions
     Hide Video Description: Hide Video Description
     Hide Comments: Hide Comments
     Hide Profile Pictures in Comments: Hide Profile Pictures in Comments
@@ -642,27 +582,8 @@ Settings:
     Unable to write file: Unable to write file
     Unknown data key: Unknown data key
     Setting object has insufficient data, skipping item: Setting object has insufficient data, skipping item
-    Unknown setting key: 'Unknown setting key: {key}'
-    Non-transferable setting key: 'Non-transferable setting key: {key}'
     How do I import my subscriptions?: How do I import my subscriptions?
     Manage Subscriptions: Manage Subscriptions
-  Proxy Settings:
-    Proxy Settings: Proxy
-    Proxy Warning: FreeTube doesn't have a built-in proxy but can connect to an external proxy, such as one running on your machine like Tor or an external proxy such-as a SOCKS5 proxy provided by some VPNs. If enabled, make sure your proxy/Tor is configured properly, or FreeTube won't be able to fetch any data.
-    Enable Tor / Proxy: Enable Tor / Proxy
-    Proxy Protocol: Proxy Protocol
-    Proxy Host: Proxy Host
-    Proxy Port Number: Proxy Port Number
-    Proxy Username: Proxy Username
-    Proxy Password: Proxy Password
-    Clicking on Test Proxy will send a request to: Clicking on Test Proxy will send a request to
-    Test Proxy: Test Proxy
-    Your Info: Your Info
-    Ip: Ip
-    Country: Country
-    Region: Region
-    City: City
-    Error getting network information. Is your proxy configured properly?: Error getting network information. Is your proxy configured properly?
   SponsorBlock Settings:
     SponsorBlock Settings: SponsorBlock
     Enable SponsorBlock: Enable SponsorBlock
@@ -690,11 +611,6 @@ Settings:
     Show Family Friendly Only: Show Family Friendly Only
     Hide Search Bar: Hide Search Bar
     Disable Channel Links: Disable Channel Links
-  Experimental Settings:
-    Experimental Settings: Experimental
-    Warning: These settings are experimental, they may cause crashes while enabled. Making backups is highly recommended. Use at your own risk!
-    Replace HTTP Cache: Replace HTTP Cache
-    Disable Hardware Acceleration: Disable Hardware Acceleration
   Password Dialog:
     Password: Password
     Enter Password To Unlock: Enter password to unlock settings
@@ -918,20 +834,6 @@ Video:
     music offtopic: Music Offtopic
     recap: Recap
     filler: Filler
-  External Player:
-    OpenInTemplate: Open in {externalPlayer}
-    video: video
-    playlist: playlist
-    OpeningTemplate: Opening {videoOrPlaylist} in {externalPlayer}...
-    UnsupportedActionTemplate: '{externalPlayer} does not support: {action}'
-    Unsupported Actions:
-      starting video at offset: starting video at offset
-      setting a playback rate: setting a playback rate
-      opening playlists: opening playlists
-      opening specific video in a playlist (falling back to opening the video): opening specific video in a playlist (falling back to opening the video)
-      reversing playlists: reversing playlists
-      shuffling playlists: shuffling playlists
-      looping playlists: looping playlists
   Player:
     TranslatedCaptionTemplate: '{language} (translated from "{originalLanguage}")'
     Audio Tracks: Audio Tracks
@@ -941,7 +843,6 @@ Video:
     Exit Theatre Mode: Exit Theater Mode
     Full Window: Full Window
     Exit Full Window: Exit Full Window
-    Take Screenshot: Take Screenshot
     Show Stats: Show Stats
     Hide Stats: Hide Stats
     Stats:
@@ -1058,35 +959,13 @@ Tooltips:
   General Settings:
     Thumbnail Preference: All thumbnails throughout FreeTube will be replaced with
       a frame of the video, blurred or hidden instead of the default thumbnail.
-    Region for Trending: The region of trends allows you to pick which country's trending
-      videos you want to have displayed.
     External Link Handling: |
       Choose the default behavior when a link, which cannot be opened in FreeTube, is clicked.
       By default FreeTube will open the clicked link in your default browser.
-    Open Deep Links In New Window: URLs passed to FreeTube, such as by redirect
-      browser extensions or command line arguments, are opened in a new window.
   Player Settings:
     Default Media Format: Set the formats used when a video plays. DASH formats can
       play higher qualities. Legacy formats are limited to a max of 360p but use less
       bandwidth. Audio formats are audio only streams.
-    Scroll Playback Rate Over Video Player: While the cursor is over the video, press and
-      hold the Control key (Command Key on Mac) and scroll the mouse wheel forwards or backwards to control
-      the playback rate. Press and hold the Control key (Command Key on Mac) and left click the mouse
-      to quickly return to the default playback rate (1x unless it has been changed in the settings).
-    Skip by Scrolling Over Video Player: Use the scroll wheel to skip through the video, MPV style.
-  External Player Settings:
-    External Player: Choosing an external player will display an icon, for opening the
-      video (playlist if supported) in the external player, on the thumbnail.
-    Custom External Player Executable: By default, FreeTube will assume that the chosen external
-      player can be found via the PATH environment variable. If needed, a custom path can
-      be set here.
-    Ignore Warnings: Suppress warnings for when the current external player does not support
-      the current action (e.g. reversing playlists, etc.).
-    Ignore Default Arguments: Do not send any default arguments to the external player
-      aside from the video URL (e.g. playback rate, playlist URL, etc.).
-      Custom arguments will still be passed on.
-    Custom External Player Arguments: Any custom command line arguments you want to be passed on to the external player.
-    DefaultCustomArgumentsTemplate: "(Default: '{defaultCustomArguments}')"
   Distraction Free Settings:
     Hide Channels: Enter a channel ID to hide all videos, playlists and the channel itself from appearing in search, trending and recommended.
        The channel ID entered must be a complete match and is case sensitive.
@@ -1099,9 +978,6 @@ Tooltips:
       but doesn't provide certain information like video duration, live status or posts
     Fetch Automatically: When enabled, FreeTube will automatically fetch
       your subscription feed on startup and when a new window is opened.
-  Experimental Settings:
-    Replace HTTP Cache: Disables Electron's disk based HTTP cache and enables a custom in-memory image cache. Will lead to increased RAM usage.
-    Disable Hardware Acceleration: Disables GPU hardware acceleration. May fix graphical issues, but will probably perform worse.
   SponsorBlock Settings:
     UseDeArrowTitles: Replace video titles with user-submitted titles from DeArrow.
     UseDeArrowThumbnails: Replace video thumbnails with thumbnails from DeArrow.
@@ -1129,10 +1005,6 @@ Age Restricted:
   This channel is age restricted: This channel is age restricted
   This video is age restricted: This video is age restricted
 External link opening has been disabled in the general settings: 'External link opening has been disabled in the general settings'
-Screenshot Success: Saved screenshot
-Screenshot Clipboard Success: Saved screenshot to clipboard
-Screenshot Error: Screenshot failed. {error}
-Screenshot Clipboard Error: Screenshot copy to clipboard failed
 Channel Hidden: '{channel} added to channel filter'
 Channel Unhidden: '{channel} removed from channel filter'
 SponsorBlock Disabled on Channel: 'SponsorBlock disabled on {channel}'
@@ -1149,7 +1021,6 @@ Yes: Yes
 No: No
 Ok: Ok
 Yes, Delete: Yes, Delete
-Yes, Restart: Yes, Restart
 Yes, Open Link: Yes, Open Link
 Cancel: Cancel
 # symbol used to indicate that an item is correct
@@ -1198,7 +1069,6 @@ KeyboardShortcutPrompt:
   Increase Video Speed: 'Increase video speed based on Video Playback Rate Interval'
   Full Window: Toggle full window
   Theatre Mode: Toggle theater mode
-  Take Screenshot: Take screenshot
   Minimize Window: Miminize window
   Close Window: Close window
   Toggle Developer Tools: Toggle developer tools
@@ -1329,7 +1199,6 @@ App:
   Auto like percent: "Like a video after this part of it"
   Autoplay shorts: "Play the next short automatically"
   Autoplay shorts hint: "When a short ends, the next one starts. When this is off, the short repeats. Each short is a separate request to YouTube."
-  Video previews: "Video previews under the mouse"
   Video previews hint: "Each preview is a separate request to YouTube. After many requests YouTube can block your IP address from watching for some time."
   Turn on the sound: "Turn on the sound"
   Preparing: "Preparing…"

@@ -103,11 +103,6 @@ Subscriptions:
   Subscriptions Tabs: לשוניות מינויים
   Load More Posts: טעינת רשומות נוספות
   Empty Posts: בערוצים אליהם נרשמת אין כרגע רשומות.
-Trending:
-  Trending: 'הסרטונים החמים'
-  Trending Tabs: לשוניות מובילים
-  Gaming: משחקים
-  Sports: ספורט
 Playlists: 'רשימות נגינה'
 User Playlists:
   Your Playlists: 'רשימות הנגינה שלך'
@@ -223,8 +218,6 @@ Settings:
       End: 'סוף'
       Hidden: מוסתר
       Blur: טשטוש
-    Region for Trending: 'אזור לסרטונים חמים'
-        #! List countries
     System Default: ברירת המחדל של המערכת
     External Link Handling:
       Open Link: פתיחת הקישור
@@ -234,8 +227,6 @@ Settings:
     Auto Load Next Page:
       Label: טעינת העמוד הבא אוטומטית
       Tooltip: טען דפים ותגובות נוספים באופן אוטומטי.
-    Open Deep Links In New Window: פתיחת כתובות שהועברו ל־FreeTube בחלון חדש
-    Minimize to system tray: מזעור לשורת המערכת
   Theme Settings:
     Theme Settings: 'ערכת עיצוב'
     Match Top Bar with Main Color: 'התאמת האזור העליון לצבע הראשי'
@@ -351,9 +342,6 @@ Settings:
       Catppuccin Latte Red: קטפוצ׳ין לאטה אדום
     Secondary Color Theme: 'ערכת צבע משנית'
         #* Main Color Theme
-    UI Scale: יחס גודל הממשק
-    Disable Smooth Scrolling: השבתת גלילה חלקה
-    Hide Side Bar Labels: הסתרת התוויות בסרגל הצד
     Hide FreeTube Header Logo: הסתרת הלוגו התחתון של FreeTube
   Player Settings:
     Player Settings: 'נגן'
@@ -362,7 +350,6 @@ Settings:
     Autoplay Videos: 'הפעלת סרטונים אוטומטית'
     Autoplay Playlists: 'הפעלה אוטומטית של סרטוני פלייליסט'
     Enable Theatre Mode by Default: 'הפעלת מצב קולנוע כברירת מחדל'
-    Default Volume: 'ברירת המחדל לעוצמת השמע'
     Default Playback Rate: 'ברירת המחדל למהירות הצפייה'
     Default Media Format:
       Dash Formats: 'תצורות DASH'
@@ -381,34 +368,10 @@ Settings:
       4k: '4k'
       8k: '8k'
     Next Video Interval: מתזמן ספירה לאחור של נגינה אוטומטית
-    Display Play Button In Video Player: הצגת כפתור הניגון בתוך נגן הווידאו
-    Scroll Volume Over Video Player: גלילה על הסרטון לשינוי עוצמת השמע
-    Scroll Playback Rate Over Video Player: גלילת מהירות הנגינה על גבי נגן הווידאו
-    Fast-Forward / Rewind Interval: משך קפיצה / חזרה
     Max Video Playback Rate: קצב מרבי לנגינת וידאו
     Video Playback Rate Interval: הפרש קצב נגינת וידאו
-    Screenshot:
-      Enable: הפעלת צילום מסך
-      Format Label: תצורת צילום מסך
-      Modes:
-        Ask Path: לשאול באיזו תיקייה לשמור
-      File Name Label: תבנית שם קובץ
-      Error:
-        Forbidden Characters: תווים אסורים
-        Empty File Name: שם קובץ ריק
-      Folder Label: תיקיית צילומי מסך
-      Quality Label: איכות צילום מסך
-      Folder Button: בחירת תיקייה
-      File Name Tooltip: אפשר להשתמש במשתנים להלן. ‎%Y שנה ב־4 ספרות. ‎%M חודש ב־2 ספרות. ‎%D יום ב־2 ספרות. ‎%H שעה ב־2 ספרות. ‎%N דקה ב־2 ספרות. ‎%S שניות ב־2 ספרות. ‎%T מילישניות ב־3 ספרות. ‎%s השנייה בסרטון. ‎%t מילישניות בסרטון ב־3 ספרות. ‎%i מזהה הסרטון.
     Enter Fullscreen on Display Rotate: מעבר למסך מלא עם סיבוב התצוגה
-    Skip by Scrolling Over Video Player: אפשר לדלג על ידי גלילה על נגן הווידאו
     Autoplay Interruption Timer: מתזמן הפרעת ניגון אוטומטי
-    Default Viewing Mode:
-      Theater: תיאטרון
-      Default Viewing Mode: מצב צפייה כברירת מחדל
-      Full Screen: מסך מלא
-      Picture in Picture: תמונה בתוך תמונה
-      External Player: נגן חיצוני ({externalPlayerName})
   Privacy Settings:
     Privacy Settings: 'פרטיות'
     Remember History: 'לזכור את היסטוריית הצפייה'
@@ -485,14 +448,12 @@ Settings:
     All search history has been successfully exported: כל היסטוריית החיפוש ייוצאה בהצלחה
   Distraction Free Settings:
     Hide Live Chat: הסתרת צ׳אט חי
-    Hide Trending Videos: הסתרת הסרטונים החמים
     Hide Recommended Videos: הסתרת הסרטונים המומלצים
     Hide Comment Likes: הסתרת לייקים על תגובות
     Hide Channel Subscribers: הסתרת מנויי הערוץ
     Hide Video Likes And Dislikes: הסתרת לייקים ודיסלייקים לסרטון
     Distraction Free Settings: השבתת הסחות
     Hide Video Views: הסתרת תצוגות סרטונים
-    Hide Active Subscriptions: הסתרת מינויים פעילים
     Hide Playlists: הסתרת רשימות נגינה
     Hide Live Streams: הסתרת תזרימים חיים
     Hide Sharing Actions: הסתרת פעולות שיתוף
@@ -510,7 +471,6 @@ Settings:
     Sections:
       Watch Page: עמוד הצפייה
       Channel Page: עמוד ערוץ
-      Side Bar: סרגל צד
       General: כללי
       Subscriptions Page: עמוד מינויים
     Hide Channel Podcasts: הסתרת לשונית ה„הסכתים” של הערוץ
@@ -530,34 +490,6 @@ Settings:
     Hide Channel Posts: הסתר את לשונית "פוסטים" של הערוץ
     Hide Subscriptions Posts: הסתר פוסטים של מנויים
     Hide Channel Courses: הסתר את לשונית "קורסים" של הערוץ
-  The app needs to restart for changes to take effect. Restart and apply change?: צריך להפעיל את היישומון מחדש כדי שהשינויים ייכנסו לתוקף. להפעיל מחדש ולהחיל את השינוי?
-  Proxy Settings:
-    Error getting network information. Is your proxy configured properly?: קבלת פרטי הרשת נכשלה. המתווך שלך מוגדר כראוי?
-    City: עיר
-    Region: אזור
-    Country: מדינה
-    Ip: IP
-    Your Info: הפרטים שלך
-    Test Proxy: בדיקת המתווך
-    Clicking on Test Proxy will send a request to: לחיצה על בדיקת המתווך תשלח בקשה אל
-    Proxy Port Number: מספר פתחת מתווך
-    Proxy Host: מארח מתווך
-    Proxy Protocol: פרוטוקול מתווך
-    Enable Tor / Proxy: הפעלת Tor / מתווך
-    Proxy Settings: מתווך (פרוקסי)
-    Proxy Warning: ל־FreeTube אין מתווך מובנה אבל הוא יכול להתחבר למתווך חיצוני, כמו למשל כזה שרץ על המחשב שלך כמו Tor או מתווך חיצוני כגון מתווך SOCKS5 שמסופק על ידי איזשהו ספק VPN. אם האפשרות פעילה, נא לוודא שהמתווך/Tor שלך מוגדרים כראוי, או ש־FreeTube לא יוכל למשוך נתונים כלל.
-    Proxy Password: סיסמת מתווך
-    Proxy Username: שם משתמש במתווך
-  External Player Settings:
-    External Player: נגן חיצוני
-    External Player Settings: נגן חיצוני
-    Custom External Player Executable: קובץ בר־הרצה מותאם אישית לַנַּגָּן
-    Ignore Unsupported Action Warnings: התעלמות מאזהרות על פעולות שאינן נתמכות
-    Custom External Player Arguments: משתנים לנגן חיצוני בהתאמה אישית
-    Players:
-      None:
-        Name: ללא
-    Ignore Default Arguments: התעלם מפרמטרים ברירת מחדל
   SponsorBlock Settings:
     Notify when sponsor segment is skipped: להודיע לגבי דילוג על קטע החסוּת
     SponsorBlock Settings: חוסם מממנים
@@ -579,10 +511,6 @@ Settings:
     Hide Unsubscribe Button: הסתרת כפתור ביטול מינוי
     Show Family Friendly Only: הצגת דברים ידידותיים למשפחה בלבד
     Hide Uploader on Watch page: הסתרת הגורם המעלה בעמוד המעקב
-  Experimental Settings:
-    Experimental Settings: ניסיוני
-    Replace HTTP Cache: החלפת מטמון HTTP
-    Warning: הגדרות אלו הן ניסיוניות, הן גורמות לקריסות כשהן מופעלות. מומלץ מאוד לבצע גיבויים. השימוש על אחריותך בלבד!
   Password Dialog:
     Password: סיסמה
     Enter Password To Unlock: נא למלא סיסמה כדי לשחרר את ההגדרות
@@ -591,7 +519,6 @@ Settings:
     Set Password: הגדרת סיסמה
     Remove Password: הסרת סיסמה
     Set Password To Prevent Access: יש להגדיר סיסמה כדי למנוע גישה להגדרות
-  Sort Settings Sections (A-Z): מיון אזורי הגדרות (א-ת)
   Return to Settings Menu: חזרה לתפריט ההגדרות
 About:
   #On About page
@@ -762,20 +689,6 @@ Video:
     music offtopic: מוזיקה - לא בהקשר
     filler: ממלא מקום
     recap: סיכום
-  External Player:
-    video: סרטון
-    playlist: רשימת נגינה
-    OpenInTemplate: פתיחה בתוך {externalPlayer}
-    OpeningTemplate: '{videoOrPlaylist} נפתח ב־{externalPlayer}…'
-    UnsupportedActionTemplate: 'ב־{externalPlayer} אין תמיכה בפעולה: {action}'
-    Unsupported Actions:
-      opening playlists: פתיחת רשימות נגינה
-      setting a playback rate: הגדרת מהירות נגינה
-      starting video at offset: התחלת סרטון בהיסט
-      reversing playlists: היפוך סדר רשימות נגינה
-      shuffling playlists: ערבוב רשימות נגינה
-      looping playlists: לולאה על רשימות נגינה
-      opening specific video in a playlist (falling back to opening the video): פתיחת סרטון מסוים ברשימת נגינה (ייסוג לפתיחת הסרטון)
   Premieres: בכורות
   Scroll to Bottom: גלילה לתחתית
   Show Super Chat Comment: הצגת הערת סופר צ׳אט
@@ -788,7 +701,6 @@ Video:
     Exit Theatre Mode: צא ממצב תיאטרון
     Full Window: מסך מלא
     Exit Full Window: צא ממסך מלא
-    Take Screenshot: לעשות צילום מסך
     Show Stats: הצג נתונים
     Stats:
       Video ID: 'ID סרטון: {videoId}'
@@ -913,24 +825,11 @@ Tooltips:
   General Settings:
     Thumbnail Preference: כל התמונות הממוזערות ברחבי FreeTube יוחלפו בתמונית מתוך הסרטון, בצורה מטושטשת או מוסתרת במקום התמונה הממוזערת כברירת המחדל.
     External Link Handling: "נא לבחור את התנהגות ברירת המחדל כשנלחץ קישור שלא ניתן לפתוח ב־FreeTube.\nכברירת מחדל FreeTube יפתח את הקישור שנלחץ בדפדפן ברירת המחדל שלך.\n"
-    Region for Trending: מגמות אזוריות מאפשרות לך לבחור סרטונים חמים של איזו מדינה שמעניין אותך לראות.
-    Open Deep Links In New Window: כתובות שמועברות ל־FreeTube, כגון העברת הרחבות דפדפן או ארגומנטים בשורת הפקודה, תיפתחנה בחלון חדש.
   Player Settings:
     Default Media Format: קביעת התסדירים בעת ניגון סרטונים. תסדירי DASH יכולים להתנגן באיכויות גבוהות יותר. התסדירים המיושנים מוגבלים ל־360 פיקסלים לכל היותר אך משתמשים בפחות רוחב פס. תסדירי שמע הם הזרמות של שמע בלבד.
-    Scroll Playback Rate Over Video Player: כאשר הסמן מעל הסרטון, יש ללחוץ ולהחזיק את מקש ה־Control (או Command ב־Mac) ולגלול עם גלגלת העכבר קדימה או אחורה כדי לשלוט בקצב הנגינה. לחיצה והחזקה של מקש Control (או Command ב־Mac) ולחיצה על הכפתור השמאלי בעכבר מחזירה במהירות לקצב הנגינה כברירת מחדל (1x אלמלא בוצע שינוי בהגדרות).
-    Skip by Scrolling Over Video Player: ניתן להשתמש בגלגלת כדי לדלג בתוך הסרטון, כמו ב־MPV.
   Subscription Settings:
     Fetch Feeds from RSS: כאשר זה מופעל, FreeTube ישתמש ב-RSS במקום בשיטה המוגדרת כברירת מחדל כדי לתפוס את זרם המנויים שלך. RSS מהיר יותר ומונע חסימת IP, אך אינו מספק מידע מסוים כמו משך הווידאו, מצב חי או פוסטים
     Fetch Automatically: כאשר האפשרות מופעלת, FreeTube ימשוך אוטומטית את רשימת המנויים שלך בעת הפעלת התוכנה ובפתיחת חלון חדש.
-  External Player Settings:
-    DefaultCustomArgumentsTemplate: '(ברירת מחדל: ‚{defaultCustomArguments}’)'
-    Ignore Warnings: 'להשבית אזהרות כאשר הנגן החיצוני הנוכחי לא תומך בפעולה הנוכחית (למשל: היפוך רשימת נגינה וכו׳).'
-    External Player: בחירה בנגן חיצוני תציג סמל, לפתיחת הווידאו (רשימת הנגינה אם יש תמיכה) בנגן חיצוני, על גבי התמונה הממוזערת. אזהרה, הגדרות Invidious לא משפיעות על נגנים חיצוניים.
-    Custom External Player Executable: כברירת מחדל FreeTube יניח שהנגן החיצוני הנבחר נגיש דרך משתנה הסביבה PATH. במקרה הצורך, ניתן להגדיר כאן נתיב משלך.
-    Custom External Player Arguments: ארגומנטים כלשהם משלך לשורת הפקודה להעברה הלאה לנגן החיצוני.
-    Ignore Default Arguments: אל תשלח אף ארגומנט סטנדרטי לנגן החיצוני, מלבד כתובת הסרטון (למשל, קצב הפלייבק, כתובת הרשימה, וכו'). ארגומנטים מותאמים ימשיכו להיות מועברים.
-  Experimental Settings:
-    Replace HTTP Cache: משבית את מטמון ה־HTTP מבוסס הכונן ומפעיל מטמון תמונות מותאם אישית בזיכרון. יגדיל את צריכת הזיכרון (RAM).
   Distraction Free Settings:
     Hide Channels: יש למלא את שם או מזהה הערוץ כדי להסתיר את כל הסרטונים, רשימות הנגינה ואת הערוץ עצמו כך שלא יופיע בחיפוש, במובילים, בנפוצים ביותר או במומלצים. שם הערוץ שמילאת צריך להיות תואם במלואו ותואם מבחינת רישיות (אותיות גדולות/קטנות).
     Hide Subscriptions Live: הגדרה זו נדרסת על ידי ההגדרה הכללית „{appWideSetting}”, בסעיף „{subsection}” שב„{settingsSection}”
@@ -948,8 +847,6 @@ Are you sure you want to open this link?: לפתוח את הקישור הזה?
 Unknown YouTube url type, cannot be opened in app: סוג כתובת לא ידוע ל־YouTube, לא ניתן לפתיחה ביישום
 External link opening has been disabled in the general settings: פתיחת הקישורים החיצוניים מושבתת בהגדרות הכלליות
 Playing Next Video Interval: הסרטון הבא יתחיל מייד. לחיצה לביטול. | הסרטון הבא יתנגן בעוד שנייה. לחיצה לביטול. | הסרטון הבא יתנגן בעוד {nextVideoInterval} שניות. לחיצה לביטול.
-Screenshot Success: צילום המסך נשמר
-Screenshot Error: צילום המסך נכשל. {error}
 New Window: חלון חדש
 Channels:
   Search bar placeholder: חיפוש ערוצים
@@ -988,7 +885,6 @@ Feed:
 Age Restricted:
   This video is age restricted: הסרטון הזה מוגבל
   This channel is age restricted: הערוץ הזה מוגבל בגיל
-Yes, Restart: כן, להפעיל מחדש
 Yes, Delete: כן, למחוק
 Yes, Open Link: כן, לפתוח את הקישור
 Cancel: ביטול
@@ -1033,7 +929,6 @@ KeyboardShortcutPrompt:
   Full Window: מסך מלא/רגיל
   Toggle Developer Tools: הצגת/הסתרת כלי פיתוח
   Minimize Window: מזעור החלון
-  Take Screenshot: צילום המסך
   Theatre Mode: מעבר/חזרה ממצב תיאטרון
   Fullscreen: כניסה / יציאה ממסך מלא
   History Backward: חזור אחורה בעמוד אחד

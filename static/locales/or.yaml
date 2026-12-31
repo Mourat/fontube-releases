@@ -38,8 +38,6 @@ More: 'ଅଧିକ'
 Channels:
   Channels: 'ଚ୍ୟାନେଲ'
   Title: 'ଚ୍ୟାନେଲ ତାଲିକା'
-Trending:
-  Gaming: 'ଖେଳ'
 Playlists: 'ଚାଳନାତାଲିକା'
 User Playlists:
   Your Playlists: 'ଆପଣଙ୍କ ଚାଳନାତାଲିକା'
@@ -89,8 +87,6 @@ Settings:
       4k: '୪k'
       8k: '୮k'
   External Player Settings:
-    External Player Settings: 'ବାହ୍ୟ ଚାଳକ ସେଟିଂ'
-    External Player: 'ବାହ୍ୟ ଚାଳକ'
     Players: {}
   Privacy Settings:
     Privacy Settings: 'ଗୋପନୀୟତା ସେଟିଂ'

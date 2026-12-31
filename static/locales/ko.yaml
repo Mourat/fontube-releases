@@ -100,11 +100,6 @@ Subscriptions:
   Subscriptions Tabs: 구독 탭
   Load More Posts: 더 많은 게시물 불러오기
   All Subscription Tabs Hidden: 모든 구독 탭이 숨겨져 있습니다. 여기에 콘텐츠를 보려면 "{settingsSection}"의 "{subsection}" 섹션에서 일부 탭을 표시해 주세요.
-Trending:
-  Trending: '트렌딩'
-  Trending Tabs: 트렌딩 탭
-  Gaming: 게임
-  Sports: 스포츠
 Playlists: '재생 목록'
 User Playlists:
   Your Playlists: '나의 재생 목록'
@@ -125,7 +120,6 @@ History:
 Settings:
   # On Settings Page
   Settings: '설정'
-  The app needs to restart for changes to take effect. Restart and apply change?: '변경된 설정을 적용하려면 재실행해야합니다. 재실행하고 설정을 변경하시겠습니까?'
   General Settings:
     General Settings: '일반 설정'
     Check for Updates: '업데이트 확인하기'
@@ -142,8 +136,6 @@ Settings:
       Beginning: '시작장면'
       Middle: '중간장면'
       End: '마지막장면'
-    Region for Trending: '트렌드 국가'
-        #! List countries
     System Default: 시스템 기본설정
     External Link Handling:
       External Link Handling: 외부 링크 처리
@@ -153,8 +145,6 @@ Settings:
   Theme Settings:
     Theme Settings: '테마 설정'
     Match Top Bar with Main Color: '상단바를 메인컬러와 동기화'
-    Disable Smooth Scrolling: '부드러운 스크롤 사용안하기'
-    UI Scale: 'UI 스케일'
     Base Theme:
       Base Theme: '기본 테마'
       Black: '검정'
@@ -204,7 +194,6 @@ Settings:
       Catppuccin Mocha Sky: 카푸치노 모카 하늘색
     Secondary Color Theme: '보조색상테마'
         #* Main Color Theme
-    Hide Side Bar Labels: 사이드 바 레이블 숨기기
     Hide FreeTube Header Logo: FreeTube 헤더 로고 숨기기
   Player Settings:
     Player Settings: '플레이어 설정'
@@ -213,7 +202,6 @@ Settings:
     Autoplay Videos: '동영상 자동재생'
     Autoplay Playlists: '재생목록 자동재생'
     Enable Theatre Mode by Default: '기본으로 극장모드 설정'
-    Default Volume: '기본 음량'
     Default Playback Rate: '기본 재생속도'
     Default Media Format:
       Dash Formats: 'DASH 포맷'
@@ -231,27 +219,9 @@ Settings:
       1440p: '1440p'
       4k: '4k'
       8k: '8k'
-    Fast-Forward / Rewind Interval: 빨리 감기/되감기 간격
     Next Video Interval: 다음 비디오 재생 간격
-    Scroll Volume Over Video Player: 플레이어 위로 스크롤하여 볼륨조정
-    Display Play Button In Video Player: 비디오 플레이어 위에 재생 버튼 표시
-    Scroll Playback Rate Over Video Player: 비디오 플레이어 위로 스크롤 재생 속도
     Max Video Playback Rate: 최대 비디오 재생 속도
     Video Playback Rate Interval: 비디오 재생 속도 간격
-    Screenshot:
-      Folder Label: 스크린샷 폴더
-      Modes:
-        Ask Path: 폴더 저장 요청
-      Folder Button: 폴더 선택
-      Error:
-        Empty File Name: 빈 파일 이름
-        Forbidden Characters: 금지된 문자
-      Enable: 스크린샷 사용
-      Format Label: 스크린샷 형식
-      Quality Label: 스크린샷 품질
-      File Name Label: 파일 이름 패턴
-      File Name Tooltip: 아래 변수를 사용할 수 있습니다. %Y 년 4자리. %M 월 2자리. %D 일 2자리. %H 시간 2자리. %N 분 2자리. %S 초 2자리. %T 밀리초 3자리. %s 비디오초. %t 비디오 밀리초 3자리. %i 비디오 ID.
-    Skip by Scrolling Over Video Player: 비디오 플레이어를 스크롤하여 건너뛰기
     Enter Fullscreen on Display Rotate: 화면 회전 시 전체화면 활성화하기
   Privacy Settings:
     Privacy Settings: '개인정보 설정'
@@ -276,10 +246,8 @@ Settings:
     Hide Channel Subscribers: '채널 구독자 숨기기'
     Hide Comment Likes: '댓글 좋아요 숨기기'
     Hide Recommended Videos: '추천 비디오 숨기기'
-    Hide Trending Videos: '트렌드 비디오 숨기기'
     Hide Live Chat: '실시간 댓글 숨기기'
     Hide Playlists: 재생 목록 숨기기
-    Hide Active Subscriptions: 활성 구독 숨기기
     Hide Sharing Actions: 공유 작업 숨기기
     Hide Videos on Watch: '시청한 동영상 숨기기'
     Hide Live Streams: 라이브 스트림 숨기기
@@ -321,20 +289,6 @@ Settings:
     Subscription File: 구독 정보 파일
     Playlist File: 재생목록 파일
     History File: 시청기록 파일
-  Proxy Settings:
-    Error getting network information. Is your proxy configured properly?: 네트워크 정보를 가져오는 중 오류가 발생했습니다. 프록시가 올바르게 구성되어 있습니까?
-    City: 도시
-    Region: 지역
-    Country: 국가
-    Ip: Ip
-    Your Info: 사용자 정보
-    Test Proxy: 프록시 테스트
-    Clicking on Test Proxy will send a request to: 프록시 테스트를 클릭하면 다음 주소로 요청이 전송됩니다
-    Proxy Port Number: 프록시 포트 번호
-    Proxy Host: 프록시 호스트
-    Proxy Protocol: 프록시 프로토콜
-    Enable Tor / Proxy: Tor / Proxy 사용
-    Proxy Settings: 프록시 설정
   SponsorBlock Settings:
     SponsorBlock Settings: SponsorBlock 설정
     Enable SponsorBlock: SponsorBlock 사용
@@ -347,15 +301,6 @@ Settings:
       Do Nothing: 아무것도 안 함
       Prompt To Skip: 건너뛰기 확인
     Category Color: 범주 색상
-  External Player Settings:
-    External Player Settings: 외부 플레이어 설정
-    Custom External Player Arguments: 사용자 정의 외부 플레이어 인수
-    Custom External Player Executable: 사용자 정의 외부 플레이어 실행 파일
-    External Player: 외부 플레이어
-    Ignore Unsupported Action Warnings: 지원되지 않는 작업 경고 무시
-    Players:
-      None:
-        Name: 이름 *
   Parental Control Settings:
     Parental Control Settings: 자녀 보호 설정
     Hide Unsubscribe Button: 구독 취소 단추 숨기기
@@ -364,10 +309,6 @@ Settings:
   Password Dialog:
     Password: 비밀번호
     Enter Password To Unlock: 설정을 활성화하기 위해서 비밀번호를 입력하세요
-  Experimental Settings:
-    Experimental Settings: 실험적 기능 설정
-    Warning: 본 설정들은 실험적 기능이며, 활성화 되었을 때 충돌을 유발할 수 있습니다. 백업을 하는 것을 강력히 권장합니다. 모든 책임은 사용자 본인에게 있습니다!
-    Replace HTTP Cache: HTTP 캐시 대체하기
   Password Settings:
     Password Settings: 비밀번호 설정
     Set Password To Prevent Access: 설정 접근에 비밀번호 설정하기
@@ -490,20 +431,6 @@ Video:
   Video has been saved: 동영상이 저장되었습니다
   Video has been removed from your saved list: 저장된 목록에서 동영상이 제거되었습니다
   Save Video: 비디오 저장
-  External Player:
-    Unsupported Actions:
-      opening specific video in a playlist (falling back to opening the video): 재생 목록에서 특정 비디오 열기 (비디오 열기로 되돌아가기)
-      reversing playlists: 재생 목록 되돌리기
-      shuffling playlists: 재생 목록을 뒤섞기
-      looping playlists: 재생 목록 반복
-      starting video at offset: 오프셋에서 비디오 시작
-      setting a playback rate: 재생 속도 설정
-      opening playlists: 재생 목록 열기
-    UnsupportedActionTemplate: '{externalPlayer} 지원하지 않음: {action}'
-    OpenInTemplate: '{externalPlayer}로 열기'
-    OpeningTemplate: '{externalPlayer}에서 {videoOrPlaylist}를 여는 중...'
-    video: 비디오
-    playlist: 재생목록
   Sponsor Block category:
     music offtopic: 음악 주제에서 벗어나기
     recap: 씌우기
@@ -571,22 +498,13 @@ Up Next: '다음 위로'
 Tooltips:
   General Settings:
     Thumbnail Preference: 'FreeTube 전체의 모든 썸네일은 기본 썸네일 대신 비디오 프레임으로 대체됩니다.'
-    Region for Trending: '트렌드 지역을 통해 표시하고 싶은 국가의 트렌드 비디오를 선택할 수 있습니다.'
     External Link Handling: "FreeTube에서 열 수 없는 링크를 클릭할 때 기본 동작을 선택합니다.\n기본적으로 FreeTube는 기본 브라우저에서 클릭한 링크를 엽니다.\n"
   Player Settings:
     Default Media Format: '동영상 재생 시 사용되는 형식을 설정합니다. DASH 형식은 더 높은 품질을 재생할 수 있습니다. 레거시 형식은 최대 720p로 제한되지만 더 적은 대역폭을 사용합니다. 오디오 형식은 오디오 전용 스트림입니다.'
-    Scroll Playback Rate Over Video Player: 커서가 비디오 위에 있는 동안 Control 키( Mac의 경우 Command 키)를 길게 누르고 마우스 휠을 앞뒤로 스크롤하여 재생 속도를 제어합니다. Control 키 (Mac의 경우 Command 키)를 길게 누르고 마우스 왼쪽 버튼을 클릭하여 기본 재생 속도(설정에서 변경되지 않은 경우 1배)로 빠르게 돌아갑니다.
-    Skip by Scrolling Over Video Player: MPV 방식으로 마우스 스크롤을 이용해 영상을 스킵합니다.
   Subscription Settings:
     Fetch Feeds from RSS: '활성화되면 FreeTube는 구독 피드를 가져오는 기본 방법 대신 RSS를 사용합니다. RSS는 더 빠르고 IP 차단을 방지하지만 비디오 길이 또는 라이브 상태와 같은 특정 정보를 제공하지 않습니다'
 
 # Toast Messages
-  External Player Settings:
-    DefaultCustomArgumentsTemplate: "(기본: '{defaultCustomArguments}')"
-    External Player: 외부 플레이어를 선택하면 썸네일에서 비디오 (지원되는 경우 재생 목록)를 열 수 있는 아이콘이 표시됩니다. 경고, 위반 설정은 외부 플레이어에 영향을 주지 않습니다.
-    Custom External Player Executable: 기본적으로 FreeTube는 PATH 환경 변수를 통해 선택한 외부 플레이어를 찾을 수 있다고 가정합니다. 필요한 경우 여기에서 사용자 정의 경로를 설정할 수 있습니다.
-    Ignore Warnings: '현재 외부 플레이어가 현재 작업을 지원하지 않는 경우(예: 재생 목록 반전 등) 경고를 표시하지 않습니다.'
-    Custom External Player Arguments: 외부 플레이어로 전달되기를 원하는사용자 지정 명령줄 인수는 세미콜론(';')으로 구분됩니다.
   Distraction Free Settings:
     Hide Channels: 채널 이름이나 채널 ID를 입력해 해당 채널의 영상이나 재생목록, 채널 자체가 검색이나 인기 영상에 나타나지 않도록 합니다. 입력되는 채널 이름은 완전히 일치해야하며, 대소문자를 구별합니다.
 Local API Error (Click to copy): '로컬 API 오류(복사하려면 클릭)'
@@ -620,8 +538,6 @@ Channels:
   Empty: 채널 목록이 비어 있습니다.
   Unsubscribe Prompt: '"{channelName}"에서 구독을 취소하시겠습니까?'
   Count: '{number}개의 채널이 발견되었습니다.'
-Screenshot Error: 스크린샷이 실패했습니다. {error}
-Screenshot Success: 스크린샷을 "{filePath}"로 저장
 Clipboard:
   Copy failed: 클립보드에 복사 실패
   Cannot access clipboard without a secure connection: 안전한 연결 없이 클립보드에 접근할 수 없습니다

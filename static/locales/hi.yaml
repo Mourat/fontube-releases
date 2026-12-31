@@ -82,11 +82,6 @@ Subscriptions:
   Error Channels: त्रुटि वाले चैनल
   Disabled Automatic Fetching: आपने स्वचालित सदस्यता लाना अक्षम कर दिया है। सदस्यताओं को यहां देखने के लिए उन्हें रीफ़्रेश करें।
   Empty Channels: आपके सब्सक्राइब किए गए चैनल में वर्तमान में कोई वीडियो नहीं है।
-Trending:
-  Trending: 'रुझान में'
-  Trending Tabs: ट्रेंडिंग टैब्स
-  Gaming: गेमिंग
-  Sports: खेल-कूद
 Playlists: 'प्लेलिस्ट'
 User Playlists:
   Your Playlists: 'आपकी प्लेलिस्ट'
@@ -102,7 +97,6 @@ History:
 Settings:
   # On Settings Page
   Settings: 'सेटिंग्स'
-  The app needs to restart for changes to take effect. Restart and apply change?: 'परिवर्तनों को प्रभावी करने के लिए ऐप को पुनः आरंभ करने की आवश्यकता है। पुनः आरंभ करें और परिवर्तन लागू करें?'
   General Settings:
     General Settings: 'जनरल सेटिंग्स'
     Check for Updates: 'अपडेट के लिए जाँच शुरु करें'
@@ -119,8 +113,6 @@ Settings:
       Beginning: 'शुरुआत'
       Middle: 'मध्य'
       End: 'अंत'
-    Region for Trending: 'ट्रेंडिंग के लिए क्षेत्र'
-        #! List countries
     External Link Handling:
       Open Link: लिंक खोलें
       Ask Before Opening Link: लिंक खोलने से पहले पूछें
@@ -130,14 +122,10 @@ Settings:
   Theme Settings:
     Theme Settings: 'थीम सेटिंग्स'
     Match Top Bar with Main Color: 'टॉप बार को मेन कलर से मैच करें'
-About:
   #On About page
 Channel:
   Videos:
     Videos: वीडियो
-Tooltips:
-  External Player Settings:
-    External Player: बाहरी प्लेयर चुनने पर, थंबनेल पर बाहरी प्लेयर में वीडियो खोलने के लिए (प्लेलिस्ट अगर समर्थित है) एक आइकन प्रदर्शित होगा। चेतावनी, द्वेषपूर्ण सेटिंग्स बाहरी खिलाड़ियों को प्रभावित नहीं करती हैं।
 More: अधिक
 New Window: नई विंडो
 Open New Window: नई विंडो खोलें

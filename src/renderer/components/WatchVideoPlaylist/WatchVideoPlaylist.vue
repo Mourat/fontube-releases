@@ -170,7 +170,6 @@
           :is-current-video="currentVideoIndexZeroBased === index"
           appearance="watchPlaylistItem"
           :initial-visible-state="index < (currentVideoIndexZeroBased + 4) && index > (currentVideoIndexZeroBased - 4)"
-          @pause-player="pausePlayer"
         />
         <p
           v-if="playlistUnavailableVideoCount > 0"
@@ -226,8 +225,6 @@ const props = defineProps({
     required: true,
   },
 })
-
-const emit = defineEmits(['pause-player'])
 
 const { locale, t } = useI18n()
 const router = useRouter()
@@ -796,10 +793,6 @@ function scrollToVideo(index) {
 function scrollToCurrentVideo() {
   if (isCollapsed.value) return
   scrollToVideo(currentVideoIndexZeroBased.value)
-}
-
-function pausePlayer() {
-  emit('pause-player')
 }
 
 const playlistProgressBar = useTemplateRef('playlistProgressBar')

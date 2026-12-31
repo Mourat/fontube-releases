@@ -188,14 +188,11 @@ History:
   DateNewestHistory: دیکھنے کی تاریخ (جدید ترین)
 Settings:
   # On Settings Page
-  The app needs to restart for changes to take effect. Restart and apply change?: 'دی تبدیلیاں اثر انداز ہونے کے لیے ایپ کو دوبارہ شروع کرنے کی ضرورت ہے۔ دوبارہ شروع کریں اور تبدیلی کا اطلاق کریں؟'
   General Settings:
     General Settings: 'عام'
     Check for Updates: 'اپ ڈیٹ کے لیے چیک کریں'
     Enable Search Suggestions: 'تلاش کی تجاویز کو فعال کریں'
     Default Landing Page: 'ڈیفالٹ لینڈنگ پیج'
-    Open Deep Links In New Window: فری ٹیوب کو دیے گئے یو آر ایل کو نئی ونڈو میں کھولیں
-    Minimize to system tray: سسٹم ٹرے میں چھوٹا کریں
     Auto Load Next Page:
       Label: اگلا صفحہ خود بخود لوڈ کریں
       Tooltip: اضافی صفحات اور کمنٹس خود بخود لوڈ کریں۔
@@ -213,7 +210,6 @@ Settings:
       End: آخر
       Hidden: پوشیدہ
       Blur: دھندلا
-    Region for Trending: ٹرینڈنگ کے لیے خطہ
     External Link Handling:
       External Link Handling: بیرونی لنکس کا طریقہ کار
       Open Link: لنک کھولیں
@@ -222,9 +218,6 @@ Settings:
   Theme Settings:
     Theme Settings: تھیم
     Match Top Bar with Main Color: اوپری بار کو مین کلر سے ملائیں
-    Disable Smooth Scrolling: اسموتھ اسکرولنگ غیر فعال کریں
-    UI Scale: انٹرفیس (UI) کا اسکیل
-    Hide Side Bar Labels: سائیڈ بار کے لیبلز چھپائیں
     Hide FreeTube Header Logo: فری ٹیوب ہیڈر لوگو چھپائیں
     Base Theme:
       Base Theme: بنیادی تھیم
@@ -338,39 +331,14 @@ Settings:
       Everforest Light Purple: Everforest Light Purple
     Secondary Color Theme: ثانوی کلر تھیم
   Player Settings:
-    Screenshot:
-      File Name Tooltip: 'آپ ذیل میں متغیرات استعمال کر سکتے ہیں۔ %Y سال کے 4 ہندسے۔ %M مہینہ 2 ہندسے۔ %D دن کے 2 ہندسے۔ %H گھنٹے 2 ہندسے۔ %N منٹ 2 ہندسے۔ %S دوسرے 2 ہندسے۔ %T ملی سیکنڈ 3 ہندسے۔ %s ویڈیو سیکنڈ۔ %t ویڈیو ملی سیکنڈ 3 ہندسے۔ %i ویڈیو ID۔ آپ ذیلی فولڈر بنانے کے لیے "\" یا "/" بھی استعمال کر سکتے ہیں۔'
-      Enable: اسکرین شاٹ فعال کریں
-      Format Label: اسکرین شاٹ فارمیٹ
-      Quality Label: اسکرین شاٹ کوالٹی
-      Modes:
-        Ask Path: محفوظ کرنے کے لیے فولڈر کا پوچھیں
-      Folder Label: اسکرین شاٹ فولڈر
-      Folder Button: فولڈر منتخب کریں
-      File Name Label: فائل کا نام رکھنے کا انداز
-      Error:
-        Forbidden Characters: ممنوعہ حروف
-        Empty File Name: خالی فائل کا نام
     Player Settings: پلیئر
     Play Next Video: تجویز کردہ ویڈیوز خود بخود چلائیں
     Autoplay Playlists: پلے لسٹ ویڈیوز خود بخود چلائیں
     Autoplay Videos: ویڈیوز خود بخود شروع کریں
     Turn on Subtitles by Default: ڈیفالٹ کے طور پر سب ٹائٹلز فعال کریں
-    Default Viewing Mode:
-      Theater: تھیٹر
-      Default Viewing Mode: ڈیفالٹ ویونگ موڈ
-      Full Screen: فل سکرین
-      Picture in Picture: پکچر ان پکچر
-      External Player: بیرونی پلیئر ({externalPlayerName})
-    Scroll Volume Over Video Player: ویڈیو پلیئر پر اسکرول کر کے والیوم تبدیل کریں
-    Scroll Playback Rate Over Video Player: ویڈیو پلیئر پر اسکرول کر کے پلے بیک ریٹ تبدیل کریں
-    Skip by Scrolling Over Video Player: ویڈیو پلیئر پر اسکرول کر کے اسکیپ کریں
-    Display Play Button In Video Player: ویڈیو پلیئر میں پلے بٹن دکھائیں
     Enter Fullscreen on Display Rotate: ڈسپلے گھومنے پر فل اسکرین کریں
     Next Video Interval: آٹو پلے کاؤنٹ ڈاؤن ٹائمر
     Autoplay Interruption Timer: آٹو پلے میں رکاوٹ کا ٹائمر
-    Fast-Forward / Rewind Interval: فاسٹ فارورڈ / ریوائنڈ کا وقفہ
-    Default Volume: ڈیفالٹ والیوم
     Default Playback Rate: ڈیفالٹ پلے بیک ریٹ
     Max Video Playback Rate: زیادہ سے زیادہ ویڈیو پلے بیک ریٹ
     Video Playback Rate Interval: ویڈیو پلے بیک ریٹ کا وقفہ
@@ -390,16 +358,6 @@ Settings:
       1440p: 1440p
       4k: 4k
       8k: 8k
-  External Player Settings:
-    Players:
-      None:
-        Name: کوئی نہیں
-    External Player Settings: بیرونی پلیئر
-    External Player: بیرونی پلیئر
-    Ignore Unsupported Action Warnings: غیر تعاون یافتہ ایکشن وارننگز کو نظر انداز کریں
-    Ignore Default Arguments: ڈیفالٹ آرگیومینٹس کو نظر انداز کریں
-    Custom External Player Executable: کسٹم بیرونی پلیئر فائل (Executable)
-    Custom External Player Arguments: کسٹم بیرونی پلیئر آرگیومینٹس
   Data Settings:
     Profile object has insufficient data, skipping item: 'پروفائل آبجیکٹ ناکافی ہے۔ ڈیٹا، آئٹم کو چھوڑنا'
     All subscriptions and profiles have been successfully imported: 'تمام سبسکرپشنز اور پروفائلز کو کامیابی کے ساتھ درآمد کیا گیا ہے'
@@ -453,7 +411,6 @@ Settings:
       Do Nothing: کچھ نہ کریں
     Category Color: زمرہ کا رنگ
   Settings: سیٹنگز
-  Sort Settings Sections (A-Z): Sort Settings Sections (A سے Z)
   Return to Settings Menu: سیٹنگز مینو میں واپس جائیں
   Privacy Settings:
     Privacy Settings: رازداری
@@ -488,7 +445,6 @@ Settings:
   Distraction Free Settings:
     Distraction Free Settings: ڈسٹریکشن فری (Distraction Free)
     Sections:
-      Side Bar: سائیڈ بار
       Subscriptions Page: سبسکرپشنز کا صفحہ
       Channel Page: چینل کا صفحہ
       Watch Page: واچ پیج
@@ -498,10 +454,8 @@ Settings:
     Hide Channel Subscribers: چینل سبسکرائبرز چھپائیں
     Hide Comment Likes: کمنٹس کے لائکس چھپائیں
     Hide Recommended Videos: تجویز کردہ ویڈیوز چھپائیں
-    Hide Trending Videos: ٹرینڈنگ ویڈیوز چھپائیں
     Hide Playlists: پلے لسٹس چھپائیں
     Hide Live Chat: لائیو چیٹ چھپائیں
-    Hide Active Subscriptions: فعال سبسکرپشنز چھپائیں
     Hide Video Description: ویڈیو کی تفصیل چھپائیں
     Hide Comments: کمنٹس چھپائیں
     Hide Profile Pictures in Comments: کمنٹس میں پروفائل تصویریں چھپائیں
@@ -532,33 +486,12 @@ Settings:
     Hide Subscriptions Live: سبسکرپشن لائیو چھپائیں
     Hide Subscriptions Posts: سبسکرپشن پوسٹس چھپائیں
     Show Added Items: شامل کردہ آئٹمز دکھائیں
-  Proxy Settings:
-    Proxy Settings: پراکسی
-    Proxy Warning: FreeTube میں پہلے سے موجود پراکسی نہیں ہے لیکن یہ کسی بیرونی پراکسی سے منسلک ہو سکتا ہے، جیسے کہ آپ کی مشین پر چلنے والا Tor یا SOCKS5 پراکسی جو کچھ VPNs فراہم کرتے ہیں۔ اگر فعال ہو، تو یقینی بنائیں کہ آپ کی پراکسی/Tor درست طریقے سے کنفیگر ہے، ورنہ FreeTube کوئی ڈیٹا حاصل نہیں کر سکے گا۔
-    Enable Tor / Proxy: ٹور / پراکسی فعال کریں
-    Proxy Protocol: پراکسی پروٹوکول
-    Proxy Host: پراکسی ہوسٹ
-    Proxy Port Number: پراکسی پورٹ نمبر
-    Proxy Username: پراکسی یوزر نیم
-    Proxy Password: پراکسی پاس ورڈ
-    Clicking on Test Proxy will send a request to: 'ٹیسٹ پراکسی پر کلک کرنے سے ایک درخواست اس پر بھیجی جائے گی'
-    Test Proxy: پراکسی ٹیسٹ کریں
-    Your Info: آپ کی معلومات
-    Ip: آئی پی (Ip)
-    Country: ملک
-    Region: خطہ
-    City: شہر
-    Error getting network information. Is your proxy configured properly?: نیٹ ورک کی معلومات حاصل کرنے میں غلطی۔ کیا آپ کی پراکسی درست طریقے سے کنفیگر ہے؟
   Parental Control Settings:
     Parental Control Settings: پیرنٹل کنٹرول
     Hide Unsubscribe Button: ان سبسکرائب بٹن چھپائیں
     Hide Uploader on Watch page: واچ پیج پر اپ لوڈر کو چھپائیں
     Show Family Friendly Only: صرف فیملی فرینڈلی دکھائیں
     Hide Search Bar: سرچ بار چھپائیں
-  Experimental Settings:
-    Experimental Settings: تجرباتی
-    Warning: یہ سیٹنگز تجرباتی ہیں، ان کے فعال ہونے پر ایپ کریش ہو سکتی ہے۔ بیک اپ بنانے کی سختی سے سفارش کی جاتی ہے۔ اپنے خطرے پر استعمال کریں!
-    Replace HTTP Cache: ۔HTTP کیشے کو تبدیل کریں
   Password Dialog:
     Password: پاس ورڈ
     Enter Password To Unlock: سیٹنگز ان لاک کرنے کے لیے پاس ورڈ درج کریں
@@ -751,20 +684,6 @@ Video:
     music offtopic: غیر متعلقہ موسیقی
     recap: خلاصہ (Recap)
     filler: فلر (Filler)
-  External Player:
-    OpenInTemplate: '{externalPlayer} میں کھولیں'
-    video: ویڈیو
-    playlist: پلے لسٹ
-    OpeningTemplate: '{videoOrPlaylist} کو {externalPlayer} میں کھولا جا رہا ہے...'
-    UnsupportedActionTemplate: '{externalPlayer} اس کی اجازت نہیں دیتا: {action}'
-    Unsupported Actions:
-      starting video at offset: ویڈیو کو مخصوص وقت سے شروع کرنا
-      setting a playback rate: پلے بیک کی رفتار سیٹ کرنا
-      opening playlists: پلے لسٹس کھولنا
-      opening specific video in a playlist (falling back to opening the video): پلے لسٹ میں مخصوص ویڈیو کھولنا (صرف ویڈیو کھولنے کی طرف واپس جا رہا ہے)
-      reversing playlists: پلے لسٹس کو الٹنا
-      shuffling playlists: پلے لسٹس کو شفل کرنا
-      looping playlists: پلے لسٹس کو لوپ کرنا
   Player:
     TranslatedCaptionTemplate: '{language} (”{originalLanguage}“ سے ترجمہ شدہ)'
     Audio Tracks: آڈیو ٹریکس
@@ -774,7 +693,6 @@ Video:
     Exit Theatre Mode: تھیٹر موڈ سے باہر نکلیں
     Full Window: مکمل ونڈو
     Exit Full Window: مکمل ونڈو سے باہر نکلیں
-    Take Screenshot: اسکرین شاٹ لیں
     Show Stats: اعداد و شمار دکھائیں
     Hide Stats: اعداد و شمار چھپائیں
     Stats:
@@ -803,19 +721,8 @@ Tooltips:
     External Link Handling: |
       'جب کوئی لنک، جسے FreeTube میں نہیں کھولا جا سکتا، پر کلک کیا جاتا ہے تو پہلے سے طے شدہ طرز عمل کا انتخاب کریں۔
        بطور ڈیفالٹ FreeTube آپ کے ڈیفالٹ براؤزر میں کلک کردہ لنک کو کھول دے گا۔'
-    Region for Trending: ٹرینڈز کا خطہ آپ کو یہ انتخاب کرنے دیتا ہے کہ آپ کس ملک کی ٹرینڈنگ ویڈیوز دیکھنا چاہتے ہیں۔
-    Open Deep Links In New Window: FreeTube کو بھیجے گئے لنکس (URLs)، جیسے کہ براؤزر ایکسٹینشنز یا کمانڈ لائن کے ذریعے، نئی ونڈو میں کھولے جاتے ہیں۔
   Player Settings:
     Default Media Format: 'ویڈیو چلتے وقت استعمال ہونے والے فارمیٹس کو سیٹ کریں۔ DASH فارمیٹس کر سکتے ہیں۔ اعلی خصوصیات کو کھیلیں. لیگیسی فارمیٹس زیادہ سے زیادہ 720p تک محدود ہیں لیکن کم استعمال کرتے ہیں۔ بینڈوڈتھ. آڈیو فارمیٹس صرف آڈیو سلسلے ہیں۔'
-    Scroll Playback Rate Over Video Player: 'جب کرسر ویڈیو پر ہے، دبائیں اور کنٹرول کلید (میک پر کمانڈ کی) کو تھامیں اور کنٹرول کرنے کے لیے ماؤس وہیل کو آگے یا پیچھے کی طرف اسکرول کریں۔ پلے بیک کی شرح. کنٹرول کی (میک پر کمانڈ کی) کو دبائیں اور تھامیں اور ماؤس پر بائیں کلک کریں۔ ڈیفالٹ پلے بیک ریٹ پر تیزی سے واپس آنے کے لیے (1x جب تک اسے سیٹنگز میں تبدیل نہ کیا گیا ہو)۔'
-    Skip by Scrolling Over Video Player: ویڈیو کو اسکیپ کرنے کے لیے اسکرول وہیل کا استعمال کریں، MPV اسٹائل میں۔
-  External Player Settings:
-    External Player: 'ایک بیرونی کھلاڑی کا انتخاب ایک آئیکن ظاہر کرے گا، کھولنے کے لیے تھمب نیل پر، بیرونی پلیئر میں ویڈیو (اگر سپورٹ ہو تو پلے لسٹ)۔ انتباہ، ناگوار ترتیبات بیرونی کھلاڑیوں کو متاثر نہیں کرتی ہیں۔'
-    Custom External Player Executable: 'پہلے سے طے شدہ طور پر، FreeTube یہ فرض کرے گا کہ منتخب کردہ بیرونی پلیئر کو PATH ماحولیاتی متغیر کے ذریعے پایا جا سکتا ہے۔ اگر ضرورت ہو تو، ایک اپنی مرضی کے مطابق راستہ کر سکتے ہیں یہاں مقرر کیا جائے.'
-    Ignore Warnings: 'انتباہات کو دبائیں جب موجودہ بیرونی کھلاڑی تعاون نہیں کرتا ہے۔ موجودہ کارروائی (مثلاً پلے لسٹ کو تبدیل کرنا، وغیرہ)۔'
-    Custom External Player Arguments: کوئی بھی حسب ضرورت کمانڈ لائن آرگومنٹس، جو سیمیکولنز (';') سے الگ کیے گئے ہیں، آپ بیرونی کھلاڑی کو منتقل کرنا چاہتے ہیں۔
-    DefaultCustomArgumentsTemplate: '(پہلے سے طے شدہ: ''{defaultCustomArguments}'')'
-    Ignore Default Arguments: ویڈیو لنک کے علاوہ بیرونی پلیئر کو کوئی ڈیفالٹ آرگیومینٹس نہ بھیجیں (جیسے پلے بیک رفتار، پلے لسٹ لنک وغیرہ)۔ کسٹم آرگیومینٹس اب بھی بھیجے جائیں گے۔
   Subscription Settings:
     Fetch Feeds from RSS: 'فعال ہونے پر، FreeTube آپ کے سبسکرپشن فیڈ کو حاصل کرنے کے لیے اپنے پہلے سے طے شدہ طریقہ کے بجائے RSS کا استعمال کرے گا۔ RSS تیز ہے اور آئی پی کو بلاک کرنے سے روکتا ہے، لیکن کچھ معلومات فراہم نہیں کرتا ہے جیسے ویڈیو کا دورانیہ، لائیو اسٹیٹس یا کمیونٹی پوسٹس'
 
@@ -826,8 +733,6 @@ Tooltips:
     Hide Subscriptions Live: یہ سیٹنگ ایپ بھر کی ”{appWideSetting}“ سیٹنگ کے ذریعے تبدیل کر دی گئی ہے، جو کہ ”{settingsSection}“ کے ”{subsection}“ سیکشن میں ہے
     Hide Videos, Playlists and Channels Containing Text: کسی لفظ، جملے یا لفظ کے حصے کے ذریعے ان تمام ویڈیوز، پلے لسٹس اور چینلز کو چھپائیں جن کے عنوان میں وہ موجود ہو (سوائے ہسٹری، آپ کی پلے لسٹس اور پلے لسٹس کے اندر موجود ویڈیوز کے)۔
     Hide Videos on Watch: سبسکرپشن اور چینل کے صفحات پر ویڈیوز، شارٹس اور لائیو ٹیبز سے دیکھی گئی ویڈیوز کو چھپاتا ہے۔ یہ چینل صفحات کے ہوم ٹیب پر اثر انداز نہیں ہوتا
-  Experimental Settings:
-    Replace HTTP Cache: Electron کے ڈسک پر مبنی HTTP کیشے کو غیر فعال کرتا ہے اور کسٹم میموری امیج کیشے کو فعال کرتا ہے۔ اس سے ریم (RAM) کا استعمال بڑھ سکتا ہے۔
   SponsorBlock Settings:
     UseDeArrowTitles: ویڈیو کے عنوانات کو DeArrow کے صارفین کے فراہم کردہ عنوانات سے تبدیل کریں۔
     UseDeArrowThumbnails: ویڈیو تھمب نیلز کو DeArrow کے تھمب نیلز سے تبدیل کریں۔
@@ -844,7 +749,6 @@ Playing Next Video Interval: 'اگلی ویڈیو بغیر کسی وقت چلا�
 Canceled next video autoplay: 'اگلا ویڈیو آٹو پلے منسوخ کر دی گئی'
 'The playlist has ended. Enable loop to continue playing': 'پلے لسٹ ختم ہو گئی ہے۔ فعال کھیل جاری رکھنے کے لیے لوپ'
 External link opening has been disabled in the general settings: 'عام ترتیبات میں بیرونی لنک کھولنے کو غیر فعال کر دیا گیا ہے'
-Screenshot Error: 'اسکرین شاٹ ناکام ہو گیا۔ {error}'
 Version {versionNumber} is now available!  Click for more details: ورژن {versionNumber} اب دستیاب ہے! . . مزید تفصیلات کے لیے کلک کریں
 Global:
   Counts:
@@ -905,7 +809,6 @@ KeyboardShortcutPrompt:
   Increase Video Speed: پلے بیک رفتار کے وقفے کے مطابق ویڈیو کی رفتار زیادہ کریں
   Full Window: فل ونڈو تبدیل کریں
   Theatre Mode: تھیٹر موڈ تبدیل کریں
-  Take Screenshot: اسکرین شاٹ لیں
   Minimize Window: ونڈو چھوٹی کریں
   Close Window: ونڈو بند کریں
   Reset Zoom: زوم لیول / UI اسکیل ری سیٹ کریں
@@ -928,11 +831,6 @@ Compact side navigation: سائیڈ نیویگیشن چھوٹا کریں
 Expand side navigation: سائیڈ نیویگیشن پھیلائیں
 Right-click or hold to see history: ہسٹری دیکھنے کے لیے رائٹ کلک کریں یا دبائے رکھیں
 Search character limit: تلاش کے الفاظ {searchCharacterLimit} حروف کی حد سے زیادہ ہے
-Trending:
-  Trending: ٹرینڈنگ
-  Gaming: گیمنگ
-  Sports: کھیل
-  Trending Tabs: ٹرینڈنگ ٹیبز
 Feed:
   Feed Last Updated: '{feedName} فیڈ آخری بار اپ ڈیٹ ہوئی: {date}'
   Refresh Feed: '{subscriptionName} ریفریش کریں'
@@ -1009,7 +907,6 @@ Autoplay Interruption Timer: آٹو پلے {autoplayInterruptionIntervalHours} �
 Age Restricted:
   This channel is age restricted: یہ چینل عمر کی حد کی وجہ سے محدود ہے
   This video is age restricted: یہ ویڈیو عمر کی حد کی وجہ سے محدود ہے
-Screenshot Success: اسکرین شاٹ محفوظ کر لیا گیا
 Channel Hidden: '{channel} کو چینل فلٹر میں شامل کر دیا گیا'
 Channel Unhidden: '{channel} کو چینل فلٹر سے ہٹا دیا گیا'
 Trimmed input must be at least N characters long: ان پٹ کم از کم 1 حرف پر مشتمل ہونا چاہیے | ان پٹ کم از کم {length} حروف پر مشتمل ہونا چاہیے
@@ -1022,7 +919,6 @@ Yes: جی ہاں
 No: نہیں
 Ok: ٹھیک ہے
 Yes, Delete: جی ہاں، حذف کریں
-Yes, Restart: جی ہاں، دوبارہ شروع کریں
 Yes, Open Link: جی ہاں، لنک کھولیں
 Cancel: منسوخ کریں
 checkmark: ✓

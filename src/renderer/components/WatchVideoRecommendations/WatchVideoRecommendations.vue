@@ -9,7 +9,6 @@
       appearance="recommendation"
       force-list-type="list"
       :use-channels-hidden-preference="true"
-      @pause-player="pausePlayer"
     />
   </FtCard>
 </template>
@@ -26,11 +25,6 @@ defineProps({
   }
 })
 
-const emit = defineEmits(['pause-player'])
-
-function pausePlayer() {
-  emit('pause-player')
-}
 </script>
 
 <style scoped src="./WatchVideoRecommendations.css" />

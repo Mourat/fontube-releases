@@ -94,11 +94,6 @@ Channels:
   Count: 'ნაპოვნია {number} არხი.'
   Empty: 'თქვენი არხების სია ამჟამად ცარიელია.'
   Unsubscribe Prompt: 'დარწმუნებული ხართ, რომ გსურთ "{channelName}"ის გამოწერის გაუქმება?'
-Trending:
-  Trending: 'პოპულარული'
-  Gaming: 'თამაშები'
-  Trending Tabs: 'პოპულარული'
-  Sports: სპორტი
 Playlists: 'დასაკრავი სიები'
 User Playlists:
   Your Playlists: 'თქვენი დასაკრავი სიები'
@@ -114,7 +109,6 @@ History:
 Settings:
   # On Settings Page
   Settings: 'პარამეტრები'
-  The app needs to restart for changes to take effect. Restart and apply change?: 'ცვლილებების ძალაში შესასვლელად საჭიროა აპლიკაციის გადატვირთვა. გსურთ რომ გადატვირთოთ და დაადასტუროთ შეტანილი ცვლილებები?'
   General Settings:
     General Settings: 'ზოგადი'
     Check for Updates: 'განახლებების შემოწმება'
@@ -132,7 +126,6 @@ Settings:
       Beginning: 'დასაწყისში'
       Middle: 'შუაში'
       End: 'ბოლოში'
-    Region for Trending: 'პოპულარული ვიდეოების არეალი'
     #! List countries
     External Link Handling:
       External Link Handling: 'გარე ბმულების დამუშავება'
@@ -142,9 +135,6 @@ Settings:
   Theme Settings:
     Theme Settings: 'თემა'
     Match Top Bar with Main Color: 'ზედა ზოლისთვის მთავარი ფერის გამოყენება'
-    Disable Smooth Scrolling: 'გლუვი გადახვევის გამორთვა'
-    UI Scale: 'ინტერფეისის მასშტაბი'
-    Hide Side Bar Labels: 'გვერდითი პანელის ლეიბლების დამალვა'
     Base Theme:
       Base Theme: 'მთავარი თემა'
       Black: 'შავი'
@@ -192,7 +182,6 @@ Channel:
 Video:
   External Player: {}
 Tooltips: {}
-About:
 Search Listing:
   Label:
     4K: 4K

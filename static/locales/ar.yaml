@@ -100,11 +100,6 @@ Subscriptions:
   Subscriptions Tabs: تبويب الاشتراكات
   Load More Posts: تحميل المزيد من المشاركات
   Empty Posts: القنوات التي اشتركت بها حاليا لا تحتوي على أي مشاركات.
-Trending:
-  Trending: 'المحتوى الرائج'
-  Trending Tabs: علامات التبويب الشائعة
-  Gaming: الالعاب
-  Sports: رياضة
 Playlists: 'قوائم التشغيل'
 User Playlists:
   Your Playlists: 'قوائم التشغيل الخاصة بك'
@@ -219,8 +214,6 @@ Settings:
       End: 'نهاية'
       Hidden: مخفي
       Blur: الضبابية
-    Region for Trending: 'المنطقة للأكثر شيوعاً'
-        #! List countries
     Check for Updates: تحقّق من وجود تحديثات
     System Default: افتراضي النظام
     External Link Handling:
@@ -231,8 +224,6 @@ Settings:
     Auto Load Next Page:
       Label: تحميل تلقائي للصفحة التالية
       Tooltip: قم بتحميل الصفحات والتعليقات الإضافية تلقائيًا.
-    Open Deep Links In New Window: افتح عناوين URL التي تم تمريرها إلى FreeTube في نافذة جديدة
-    Minimize to system tray: تصفير إلى علبة النظام
   Theme Settings:
     Theme Settings: 'السِمة'
     Match Top Bar with Main Color: 'طابق الشريط العلوي مع اللون الأساسي'
@@ -348,9 +339,6 @@ Settings:
       Catppuccin Latte Red: لاتيه كاتشبوتشي أحمر
     Secondary Color Theme: 'لون السِمة الثانوي'
         #* Main Color Theme
-    UI Scale: مقياس واجهة المستخدم
-    Disable Smooth Scrolling: عطّل التمرير المتجانس
-    Hide Side Bar Labels: إخفاء تسميات الشريط الجانبي
     Hide FreeTube Header Logo: إخفاء شعار رأس FreeTube
   Player Settings:
     Player Settings: 'المشغل'
@@ -359,7 +347,6 @@ Settings:
     Autoplay Videos: 'شغًل مقاطع الفيديو تلقائياً'
     Autoplay Playlists: 'شغّل قوائم التشغيل تلقائياً'
     Enable Theatre Mode by Default: 'فعّل وضع المسرح بشكل افتراضي'
-    Default Volume: 'مستوى الصوت الافتراضي'
     Default Playback Rate: 'معدّل سرعة التشغيل الافتراضية'
     Default Media Format:
       Dash Formats: 'تنسيقات DASH'
@@ -378,36 +365,9 @@ Settings:
       4k: '4k'
       8k: '‍8k'
     Next Video Interval: العد التنازلي للتشغيل التلقائي
-    Scroll Volume Over Video Player: تمرير مستوى الصوت عبر مشغل الفيديو
-    Display Play Button In Video Player: عرض زر التشغيل في مشغل الفيديو
-    Fast-Forward / Rewind Interval: الفاصل الزمني السريع للأمام / الترجيع
-    Scroll Playback Rate Over Video Player: معدل تمرير التشغيل عبر مشغل الفيديو
     Max Video Playback Rate: أقصى معدل تشغيل الفيديو
     Video Playback Rate Interval: الفاصل الزمني لمعدل تشغيل الفيديو
-    Screenshot:
-      Enable: تفعيل لقطة الشاشة
-      Error:
-        Forbidden Characters: أحرف ممنوعة
-        Empty File Name: اسم المِلَفّ فارغ
-      Folder Button: اختر مجلد
-      File Name Label: نمط اسم المِلَفّ
-      Modes:
-        Ask Path: اسأل عن موقع الحفظ
-        Save To Folder: حفظ في مجلد
-        Clipboard: انسخ إلى الحافظة
-      Folder Label: موقع لقطة الشاشة
-      Format Label: صيغة لقطة الشاشة
-      Quality Label: جودة لقطة الشاشة
-      File Name Tooltip: يمكنك استخدام المتغيرات أدناه. %Y السنة 4 أرقام. %M الشهر رقمان. %D اليوم رقمان. %H الساعة رقمان. %N الدقيقة رقمان. %S الثانية رقمان. %T الجزء من الثانية 3 أرقام. %s الثانية للفيديو رقمان. %t الجزء من الثانية للفيديو 3 أرقام. %i رقم معرف الفيديو.
-      Mode: ­وضع لقطة الشاشة
     Enter Fullscreen on Display Rotate: وضع ملء الشاشة عند تدوير الشاشة
-    Skip by Scrolling Over Video Player: تخطي بالتمرير فوق مشغل الفيديو
-    Default Viewing Mode:
-      Picture in Picture: صورة في صورة
-      External Player: مشغل خارجي ({externalPlayerName})
-      Default Viewing Mode: وضع العرض الافتراضي
-      Theater: مسرح
-      Full Screen: ملء الشاشة
     Autoplay Interruption Timer: مؤقت مقاطعة التشغيل التلقائي
   Privacy Settings:
     Privacy Settings: 'الخصوصية'
@@ -485,14 +445,12 @@ Settings:
     All search history has been successfully exported: ­تم تصدير جميع سجلات البحث بنجاح.
   Distraction Free Settings:
     Hide Live Chat: اخفي الدردشة المباشرة
-    Hide Trending Videos: اخفي الفيديوهات الرائجة
     Hide Recommended Videos: اخفي الفيديوهات الموصّى بها
     Hide Comment Likes: اخفي اعجابات التعليقات
     Hide Channel Subscribers: اخف عدد اشتراكات القناة
     Hide Video Views: اخف عدد مشاهدات الفيديو
     Hide Video Likes And Dislikes: إخفاء الإعجاب وعدم الإعجاب للفيديو
     Distraction Free Settings: عدم الإزعاج
-    Hide Active Subscriptions: اخفي الإشتراكات الناشطة
     Hide Playlists: إخفاء قوائم التشغيل
     Hide Video Description: إخفاء وصف الفيديو
     Hide Comments: إخفاء التعليقات
@@ -508,7 +466,6 @@ Settings:
     Hide Channel Playlists: إخفاء علامة التبويب "قوائم التشغيل" للقناة
     Hide Channel Shorts: إخفاء علامة التبويب "المقاطع القصيرة" للقناة
     Sections:
-      Side Bar: الشريط الجانبي
       Channel Page: صفحة القناة
       Watch Page: صفحة المشاهدة
       General: عام
@@ -530,24 +487,6 @@ Settings:
     Hide Channel Courses: إخفاء علامة التبويب "دورات" القناة
     Hide Channel Posts: إخفاء علامة تبويب "المنشورات" للقناة
     Hide Subscriptions Posts: إخفاء منشورات الاشتراكات
-  The app needs to restart for changes to take effect. Restart and apply change?: البرنامج يحتاج لإعادة التشغيل كي يسري مفعول التغييرات. هل تريد إعادة التشغيل و تطبيق التغييرات؟
-  Proxy Settings:
-    City: المدينة
-    Region: المنطقة
-    Country: البلد
-    Ip: عنوان الإيبي
-    Your Info: معلوماتك
-    Test Proxy: اختبار البروكسي
-    Proxy Port Number: رقم منفذ البروكسي
-    Proxy Host: خادوم البروكسي
-    Proxy Protocol: بروتوكول البروكسي
-    Enable Tor / Proxy: تفعيل تور / البروكسي
-    Proxy Settings: البروكسي
-    Error getting network information. Is your proxy configured properly?: هنالك خطأ في جلب معلومات الشبكة. هل ضبطت إعدادات وكيلك بصورة صحيحة؟
-    Clicking on Test Proxy will send a request to: النقر على اختبار البروكسي سيؤدي إلى إرسال طلب إلى
-    Proxy Warning: لا يحتوي FreeTube على وكيل مدمج ولكن يمكنه الاتصال بوكيل خارجي، مثل وكيل يعمل على جهازك مثل Tor أو وكيل خارجي مثل وكيل SOCKS5 الذي توفره بعض شبكات VPN. إذا تم التمكين، فتأكد من تكوين الوكيل/الاختصاص الخاص بك بشكل صحيح، وإلا فلن يتمكن FreeTube من جلب أي بيانات.
-    Proxy Username: اسم مستخدم الوكيل
-    Proxy Password: كلمة مرور الوكيل
   SponsorBlock Settings:
     Notify when sponsor segment is skipped: تنبيه عندما يتم تخطي شريحة الراعي
     'SponsorBlock API Url (Default is https://sponsor.ajay.app)': SponsorBlock API عنوان (الافتراضي هو https://sponsor.ajay.app)
@@ -563,26 +502,12 @@ Settings:
     UseDeArrowTitles: استخدام عناوين فيديو DeArrow
     'DeArrow Thumbnail Generator API Url (Default is https://dearrow-thumb.ajay.app)': عنوان URL لواجهة برمجة التطبيقات DeArrow Thumbnail Generator (الافتراضي هو https://dearrow-thumb.ajay.app)
     UseDeArrowThumbnails: استخدم DeArarrow للصور المصغرة
-  External Player Settings:
-    External Player: المشغل الخارجي
-    Custom External Player Arguments: وسيطات المشغل الخارجي المخصصة
-    Custom External Player Executable: مشغل خارجي مخصص قابل للتنفيذ
-    Ignore Unsupported Action Warnings: تجاهل تحذيرات الإجراءات غير المدعومة
-    External Player Settings: المشغل الخارجي
-    Players:
-      None:
-        Name: لاشيء
-    Ignore Default Arguments: تجاهل الحجج الافتراضية
   Parental Control Settings:
     Hide Search Bar: إخفاء شريط البحث
     Parental Control Settings: الرقابة الأبوية
     Hide Unsubscribe Button: إخفاء زر إلغاء الاشتراك
     Show Family Friendly Only: عرض مناسب للعائلة فقط
     Hide Uploader on Watch page: إخفاء الرافع من صفحة المشاهدة
-  Experimental Settings:
-    Replace HTTP Cache: استبدال ذاكرة التخزين المؤقت HTTP
-    Experimental Settings: الاختبارية
-    Warning: هذه الإعدادات تجريبية ، فهي تسبب أعطال أثناء تمكينها. يوصى بشدة بعمل نسخ احتياطية. استخدمها على مسؤوليتك الخاصة!
   Password Settings:
     Set Password To Prevent Access: تعيين كلمة مرور لمنع الوصول إلى الإعدادات
     Remove Password: إزالة كلمة المرور
@@ -591,7 +516,6 @@ Settings:
   Password Dialog:
     Password: كلمة السر
     Enter Password To Unlock: أدخل كلمة المرور لإلغاء قفل الإعدادات
-  Sort Settings Sections (A-Z): أقسام إعدادات الفرز (من الألف إلى الياء)
   Return to Settings Menu: العودة إلى قائمة الإعدادات
 About:
   #On About page
@@ -761,20 +685,6 @@ Video:
     sponsor: الرعاة
     filler: حشو
     recap: الخلاصة
-  External Player:
-    Unsupported Actions:
-      looping playlists: تكرار قوائم التشغيل
-      shuffling playlists: خلط قوائم التشغيل
-      reversing playlists: عكس قوائم التشغيل
-      opening specific video in a playlist (falling back to opening the video): فتح فيديو محدد في قائمة التشغيل (العودة إلى فتح الفيديو)
-      opening playlists: فتح قوائم التشغيل
-      setting a playback rate: ضبط معدل التشغيل
-      starting video at offset: بدء تشغيل الفيديو عند الإزاحة
-    UnsupportedActionTemplate: '{externalPlayer} لا يدعم: {action}'
-    OpeningTemplate: 'جارٍ فتح {videoOrPlaylist} في {externalPlayer} ...'
-    playlist: قائمة التشغيل
-    video: فيديو
-    OpenInTemplate: فتح في {externalPlayer}
   Premieres: العرض الأولي
   Scroll to Bottom: انتقل إلى الأسفل
   Show Super Chat Comment: إظهار تعليق Super Chat
@@ -808,7 +718,6 @@ Video:
     Audio Tracks: المسارات الصوتية
     Full Window: الشاشة كاملة
     Exit Full Window: الخروج من وضع الشاشة الكاملة
-    Take Screenshot: اخذ لقطة الشاشة
     Hide Stats: اخفاء الاحصائيات
     Autoplay is off: التشغيل التلقائي متوقف
     Autoplay is on: التشغيل التلقائي مفعل
@@ -913,24 +822,11 @@ Tooltips:
   General Settings:
     Thumbnail Preference: كلّ الصّور المصغّرة في FreeTube سيتمّ استبدالها بإطار من الفيديو، يكون ضبابيًا أو مخفيًا، بدل من الصّورة المصغّرة الافتراضيّة.
     External Link Handling: "اختر السلوك الافتراضي عند النقر فوق رابط، لا يمكن فتحه في FreeTube.\nبشكل افتراضي، سيفتح FreeTube الرابط الذي تم النقر عليه في المتصفح الافتراضي.\n"
-    Region for Trending: الانتشار المحلي (Trend) يسمح لك بأن تشاهد الفيديوهات الأكثر انتشارا حسب الدولة. ليست كل الدول المعروضة في هذه القائمة مدعومة من طرف يوتيوب.
-    Open Deep Links In New Window: يتم فتح عناوين URL التي تم تمريرها إلى FreeTube، مثل إعادة توجيه ملحقات المتصفح أو حجج سطر الأوامر، في نافذة جديدة.
   Player Settings:
     Default Media Format: حدّد التنسيقات المستخدمة عند تشغيل الفيديو. تنسيق داش (التدفق الميكانيكي المتكيّف عبر بروتوكول نقل النص التشعبي) يمكنها أن تُشغِّل جودات أعلى. التنسيقات القديمة محدودة بجودة 360p كحدّ أقصى لكنها تستخدم عرضًا أقل للنطاق. التنسيقات الصوتية هي للتدفق الصوتي فقط.
-    Scroll Playback Rate Over Video Player: أثناء وجود المؤشر فوق الفيديو، اضغط مع الاستمرار على مفتاح التحكم (مفتاح القيادة على Mac) ومرر عجلة الماوس للأمام أو للخلف للتحكم في معدل التشغيل. اضغط مع الاستمرار على مفتاح التحكم (مفتاح الأوامر على Mac) ثم انقر فوق الماوس للعودة بسرعة إلى معدل التشغيل الافتراضي (1x ما لم يتم تغييره في الإعدادات).
-    Skip by Scrolling Over Video Player: استخدم عجلة التمرير لتخطي الفيديو بنمط MPV.
   Subscription Settings:
     Fetch Feeds from RSS: عند التفعيل، سيستخدم FreeTube بروتوكول RSS بدلاً من طريقته الافتراضية لجلب خلاصة الاشتراكات. يعتبر RSS أسرع ويساعد على منع حظر عنوان الـIP، لكنه لا يوفر بعض المعلومات مثل مدة الفيديو، حالة البث المباشر أو المنشورات
     Fetch Automatically: عند التفعيل، سيقوم FreeTube تلقائيًا بجلب خلاصة الاشتراكات عند بدء التشغيل وعند فتح نافذة جديدة.
-  External Player Settings:
-    Custom External Player Arguments: أي وسيطات سطر أوامر مخصصة تريد تمريرها إلى المشغل الخارجي.
-    Ignore Warnings: منع التحذيرات عندما لا يدعم اللاعب الخارجي الحالي الإجراء الحالي (على سبيل المثال، عكس قوائم التشغيل، وما إلى ذلك).
-    Custom External Player Executable: بشكل افتراضي ، ستفترض FreeTube أنه يمكن العثور على المشغل الخارجي المختار عبر متغير بيئة PATH. إذا لزم الأمر ، يمكن تعيين مسار مخصص هنا.
-    External Player: سيؤدي اختيار مشغل خارجي إلى عرض رمز لفتح الفيديو (قائمة التشغيل إذا كانت مدعومة) في المشغل الخارجي على الصورة المصغرة. تحذير ، لا تؤثر إعدادات Invidious على المشغلات الخارجية.
-    DefaultCustomArgumentsTemplate: "(الافتراضي: '{defaultCustomArguments}')"
-    Ignore Default Arguments: لا ترسل أي وسائط افتراضية إلى المشغل الخارجي بخلاف عنوان URL للفيديو (مثل معدل التشغيل وعنوان URL لقائمة التشغيل وما إلى ذلك). سيستمر تمرير الوسائط المخصصة.
-  Experimental Settings:
-    Replace HTTP Cache: تعطيل ذاكرة التخزين المؤقت HTTP المستندة إلى قرص Electron وتمكين ذاكرة تخزين مؤقت للصور في الذاكرة. سيؤدي إلى زيادة استخدام ذاكرة الوصول العشوائي.
   Distraction Free Settings:
     Hide Channels: أدخل معرف القناة لإخفاء جميع مقاطع الفيديو وقوائم التشغيل والقناة نفسها من الظهور في نتائج البحث والشائعة والأكثر شهرة والموصى بها. يجب أن يكون معرف القناة الذي تم إدخاله متطابقًا تمامًا وأن يكون حساسًا لحالة الأحرف.
     Hide Subscriptions Live: يتم تجاوز هذا الإعداد من خلال إعداد "{appWideSetting}" على مستوى التطبيق، في قسم "{subsection}" من "{settingsSection}"
@@ -949,8 +845,6 @@ Search Bar:
   Remove: إزالة
 External link opening has been disabled in the general settings: تم تعطيل فتح الارتباط الخارجي في الإعدادات العامة
 Are you sure you want to open this link?: هل أنت متأكد أنك تريد فتح هذا الرابط؟
-Screenshot Success: تم حفظ لقطة الشاشة
-Screenshot Error: فشل أخذ لقطة للشاشة. {error}
 New Window: نافذة جديدة
 Channels:
   Count: تم العثور على قناة (قنوات) {number}.
@@ -986,7 +880,6 @@ Feed:
   Feed Last Updated: 'آخر تحديث لخلاصة {feedName}: {date}'
   Refresh Feed: تحديث {subscriptionName}
 Yes, Delete: نعم ، احذف
-Yes, Restart: نعم، إعادة تشغيل
 Yes, Open Link: نعم، افتح الرابط
 Cancel: إلغاء
 Search character limit: تجاوز استعلام البحث حد الأحرف {searchCharacterLimit}
@@ -1037,7 +930,6 @@ KeyboardShortcutPrompt:
   Increase Video Speed: زيادة سرعة الفيديو استنادا إلى الفاصل الزمني لمعدل تشغيل الفيديو
   Full Window: تبديل النافذة الكاملة
   Theatre Mode: تبديل وضع المسرح
-  Take Screenshot: أخذ لقطة شاشة
   History Forward: انتقل إلى الأمام صفحة واحدة
   New Window: إنشاء نافذة جديدة
   Navigate to Settings: انتقل إلى صفحة الإعدادات
@@ -1071,5 +963,3 @@ shortcutLabelSeparator: '{''|''}'
 KeyboardShortcutTemplate: '{label} ({shortcut})'
 Compact side navigation: قائمة جانبية مُختصرة
 Expand side navigation: عرض تفاصيل القائمة
-Screenshot Clipboard Success: تم حفظ لقطة الشاشة في الحافظة
-Screenshot Clipboard Error: فشلت عملية نسخ لقطة الشاشة إلى الحافظة

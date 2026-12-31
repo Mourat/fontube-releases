@@ -125,11 +125,6 @@ Channels:
   Count: 'Wedi canfod {number} sianel.'
   Empty: 'Mae eich rhestr sianeli yn wag ar hyn o bryd.'
   Unsubscribe Prompt: 'Ydych chi''n siŵr eich bod am ddad-danysgrifio o "{channelName}"?'
-Trending:
-  Trending: 'Trendio'
-  Gaming: 'Gemau'
-  Trending Tabs: 'Tabiau Trendio'
-  Sports: Chwaraeon
 Playlists: 'Rhestrau'
 User Playlists:
   Your Playlists: 'Eich Rhestrau Chwarae'
@@ -229,7 +224,6 @@ History:
 Settings:
   # On Settings Page
   Settings: 'Gosodiadau'
-  The app needs to restart for changes to take effect. Restart and apply change?: 'Mae angen i''r ap ailgychwyn er mwyn i newidiadau ddod i rym. Ailgychwyn a gosod y newidiadau?'
   General Settings:
     General Settings: 'Cyffredinol'
     Check for Updates: 'Chwilio am Ddiweddariadau'
@@ -249,7 +243,6 @@ Settings:
       End: 'Diwedd'
       Hidden: 'Cuddiedig'
       Blur: 'Pŵl'
-    Region for Trending: 'Rhanbarth Trendio'
     #! List countries
     External Link Handling:
       External Link Handling: 'Trin Cyswllt Allanol'
@@ -259,14 +252,9 @@ Settings:
     Auto Load Next Page:
       Label: Llwytho'r Dudalen Nesaf yn Awtomatig
       Tooltip: Llwytho tudalennau a sylwadau ychwanegol yn awtomatig.
-    Open Deep Links In New Window: Agor URLs Wedi'u Pasio i FreeTube mewn Ffenest Newydd
-    Minimize to system tray: Lleihau i ddror y system
   Theme Settings:
     Theme Settings: 'Thema'
     Match Top Bar with Main Color: 'Cydweddu Bar Uchaf gyda Phrif Lliw'
-    Disable Smooth Scrolling: 'Analluogi Sgrolio Llyfn'
-    UI Scale: 'Graddfa UI'
-    Hide Side Bar Labels: 'Cuddio Labeli Bar Ochr'
     Hide FreeTube Header Logo: 'Cuddio Logo Pennawd FreeTube'
     Base Theme:
       Base Theme: 'Thema Sylfaenol'
@@ -387,14 +375,8 @@ Settings:
     Autoplay Videos: 'Cychwyn Fideos yn Awtomatig'
     Autoplay Playlists: 'Awtochwarae Fideos Rhestrau Chwarae'
     Enable Theatre Mode by Default: 'Galluogi Modd Theatr fel rhagosodiad'
-    Scroll Volume Over Video Player: 'Sgrolio Sain Dros Chwaraewr Fideo'
-    Scroll Playback Rate Over Video Player: 'Sgrolio Graddfa Chwarae Nôl Dros Chwaraewr Fideo'
-    Skip by Scrolling Over Video Player: 'Symud drwy Sgrolio Dros Chwaraewr Fideo'
-    Display Play Button In Video Player: 'Dangos Botwm Chwarae yn y Chwaraewr Fideo'
     Enter Fullscreen on Display Rotate: 'Mynd i''r Sgrin Lawn wrth Cylchdroi Dangosydd'
     Next Video Interval: 'Amserydd Cyfrif Lawr Awtochwarae'
-    Fast-Forward / Rewind Interval: 'Ysbaid Ymlaen / Nôl Cyflym'
-    Default Volume: 'Sain Rhagosodedig'
     Default Playback Rate: 'Cyfradd Chwarae Rhagosodedig'
     Max Video Playback Rate: 'Cyfradd Uchaf Chwarae Fideo'
     Video Playback Rate Interval: 'Ysbaid Cyfradd Chwarae Fideo'
@@ -414,42 +396,7 @@ Settings:
       1440p: '1440p'
       4k: '4k'
       8k: '8k'
-    Screenshot:
-      Enable: 'Galluogi Lluniau Sgrin'
-      Format Label: 'Fformat Lluniau Sgrin'
-      Quality Label: 'Ansawdd Llun Sgrin'
-      Modes:
-        Ask Path: 'Gofyn am Ffolder Cadw'
-        Save To Folder: Cadw i Ffolder
-        Clipboard: Copïo i'r Clipfwrdd
-      Folder Label: 'Ffolder Llun Sgrin'
-      Folder Button: 'Dewis Ffolder'
-      File Name Label: 'Patrwm Enw Ffeil'
-      File Name Tooltip: 'Gallwch ddefnyddio newidynnau isod. %Y Blwyddyn 4 digid. % M Mis 2 ddigid. %D Diwrnod 2 ddigid. % H Awr 2 ddigid. % N Munud 2 ddigid. %S Ail 2 ddigid. % T Millisecond 3 digid. %s Eiliad Fideo. %t Fideo Millisecond 3 digid. %i ID fideo.'
-      Error:
-        Forbidden Characters: 'Nodau Gwaharddedig'
-        Empty File Name: 'Enw Ffeil Gwag'
-      Mode: Modd Llun Sgrin
     Autoplay Interruption Timer: Amserydd Oedi Awtochwarae
-    Default Viewing Mode:
-      Default Viewing Mode: Y Modd Gwylio Rhagosodedig
-      Full Screen: Sgrin Lawn
-      Picture in Picture: Llun mewn Llun
-      External Player: Chwaraewr Allanol ({externalPlayerName})
-      Theater: Theatr
-      Full Window (Always On): Ffenestr Lawn (Ymlaen o Hyd)
-      Full Screen (Always On): Sgrin Lawn (Ymlaen o Hyd)
-      Tooltip: Mae'r rhan fwyaf o foddau gwylio arferol yn cael eu gosod ar ddechrau pob sesiwn gwylio. Bydd newidiadau sy'n cael eu gwneud yn ystod y sesiwn yn parhau tan ei ddiwedd. Mae moddau gwylio ymlaen o hyd yn cael eu gosod pryd bynnag fyddwch yn newid i fideo newydd, beth bynnag am unrhyw newidiadau moddau gwylio sydd wedi'u gwneud wrth wylio'r fideo blaenorol.
-  External Player Settings:
-    External Player Settings: 'Chwaraewr Allanol'
-    External Player: 'Chwaraewr Allanol'
-    Ignore Unsupported Action Warnings: 'Anwybyddu Rhybuddion Gweithredu Heb Gefnogaeth'
-    Custom External Player Executable: 'Gweithredwr Chwaraewr Allanol Cyfaddas'
-    Custom External Player Arguments: 'Ymresymiadau Chwaraewr Allanol Cyfaddas'
-    Players:
-      None:
-        Name: 'Dim'
-    Ignore Default Arguments: Anwybyddu Ymresymiadau Rhagosodedig
   Privacy Settings:
     Privacy Settings: 'Preifatrwydd'
     Remember History: 'Cofio Hanes Gwylio'
@@ -486,7 +433,6 @@ Settings:
   Distraction Free Settings:
     Distraction Free Settings: 'Dim Tarfu'
     Sections:
-      Side Bar: 'Bar Ochr'
       Subscriptions Page: 'Tudalen Tanysgrifiadau'
       Channel Page: 'Tudalen Sianel'
       Watch Page: 'Tudalen Wylio'
@@ -496,10 +442,8 @@ Settings:
     Hide Channel Subscribers: 'Cuddio Tanysgrifwyr Sianel'
     Hide Comment Likes: 'Cuddio Sylwadau Hoffi'
     Hide Recommended Videos: 'Cuddio Fideos Da'
-    Hide Trending Videos: 'Cuddio Fideos Trendio'
     Hide Playlists: 'Cuddio Rhestrau Chwarae'
     Hide Live Chat: 'Cuddio Sgwrsio Byw'
-    Hide Active Subscriptions: 'Cuddio Tanysgrifiadau Gweithredol'
     Hide Video Description: 'Cuddio Disgrifiad Fideo'
     Hide Comments: 'Cuddio Sylwadau'
     Hide Profile Pictures in Comments: 'Cuddio Lluniau Proffil mewn Sylwadau'
@@ -579,25 +523,6 @@ Settings:
     All settings have been successfully imported: Mae'r holl osodiadau wedi'u mewnforio'n llwyddiannus
     All settings have been successfully exported: Mae'r holl osodiadau wedi'u allforio'n llwyddiannus
     Setting object has insufficient data, skipping item: Does gan wrthrych y gosodiad ddim ddigon o ddata, yn ei hepgor
-    Unknown setting key: 'Allwedd gosodiad anhysbys: {key}'
-    Non-transferable setting key: 'Allwedd gosodiad anhrosglwyddadwy: {key}'
-  Proxy Settings:
-    Proxy Settings: 'Dirprwy'
-    Enable Tor / Proxy: 'Galluogi Tor/Dirprwy'
-    Proxy Protocol: 'Protocol Dirprwy'
-    Proxy Host: 'Gweinydd Dirprwy'
-    Proxy Port Number: 'Rhif Porth Dirprwy'
-    Clicking on Test Proxy will send a request to: 'Bydd clicio ar Test Proxy yn anfon cais at'
-    Test Proxy: 'Profi Dirprwy'
-    Your Info: 'Eich Manylion'
-    Ip: 'Ip'
-    Country: 'Gwlad'
-    Region: 'Rhanbarth'
-    City: 'Dinas'
-    Error getting network information. Is your proxy configured properly?: 'Gwall wrth gael manylion rhwydwaith. A yw eich dirprwy wedi''i ffurfweddu''n gywir?'
-    Proxy Warning: Nid oes gan FreeTube ddirprwy mewnol ond gall gysylltu â dirprwy allanol, fel un sy'n rhedeg ar eich peiriant fel Tor neu ddirprwy allanol fel dirprwy SOCKS5 a ddarperir gan rai VPNs. Os yw wedi'i alluogi, gwnewch yn siŵr bod eich dirprwy/Tor wedi'i ffurfweddu'n gywir, neu ni fydd FreeTube yn gallu nôl unrhyw ddata.
-    Proxy Username: Enw defnyddiwr Dirprwy
-    Proxy Password: Cyfrinair Dirprwy
   SponsorBlock Settings:
     SponsorBlock Settings: 'SponsorBlock'
     Enable SponsorBlock: 'Galluogi SponsorBlock'
@@ -623,10 +548,6 @@ Settings:
     Hide Search Bar: 'Cuddio''r Bar Chwilio'
     Hide Uploader on Watch page: Cuddio'r Llwythwr ar y dudalen Gwylio
     Disable Channel Links: Analluogi Dolenni Sianeli
-  Experimental Settings:
-    Experimental Settings: 'Arbrofol'
-    Warning: 'Mae''r gosodiadau hyn yn arbrofol, gallan nhw achosi chwalu wrth eu galluogi. Rydym yn argymell yn gryf gwneud copïau wrth gefn. Defnyddiwch ar eich menter eich hun!'
-    Replace HTTP Cache: 'Disodli Cache HTTP'
   Password Dialog:
     Password: 'Cyfrinair'
     Enter Password To Unlock: 'Rhowch gyfrinair i ddatgloi gosodiadau'
@@ -636,7 +557,6 @@ Settings:
     Set Password: 'Gosod Cyfrinair'
     Remove Password: 'Tynnu Cyfrinair'
   Return to Settings Menu: Nôl i'r Ddewislen Gosodiadau
-  Sort Settings Sections (A-Z): Adrannau Gosodiadau Trefnu (A-Z)
 About:
   #On About page
   About: 'Ynghylch'
@@ -812,23 +732,8 @@ Video:
     music offtopic: 'Cerddoriaeth Amrywiol'
     recap: 'Adolygu'
     filler: 'Llenwydd'
-  External Player:
-    OpenInTemplate: 'Agor yn {externalPlayer}'
-    video: 'fideo'
-    playlist: 'rhestr chwarae'
-    OpeningTemplate: 'Yn agor {videoOrPlaylist} yn {externalPlayer}...'
-    UnsupportedActionTemplate: 'Nid yw {externalPlayer} yn cefnogi: {action}'
-    Unsupported Actions:
-      starting video at offset: 'dechrau fideo wrth wrthbwyso'
-      setting a playback rate: 'gosod cyfradd chwarae yn ôl'
-      opening playlists: 'agor rhestrau chwarae'
-      opening specific video in a playlist (falling back to opening the video): 'agor fideo penodol mewn rhestr chwarae (gan ddychwelyd i agor y fideo)'
-      reversing playlists: 'gwrthdroi rhestrau chwarae'
-      shuffling playlists: 'cymysgu rhestrau chwarae'
-      looping playlists: 'cylchu rhestrau chwarae'
 #& Videos
   Player:
-    Take Screenshot: Tynnu Llun Sgrin
     Stats:
       Resolution: 'Cydraniad: {width}x{height}{''@''}{frameRate}'
       Bitrate: 'Cyfradd didau: {bitrate} kbps'
@@ -951,22 +856,11 @@ Up Next: 'Nesaf'
 Tooltips:
   General Settings:
     Thumbnail Preference: 'Bydd holl luniau bach FreeTube yn cael eu newid i ffrâm o''r fideo, pŵl neu gudd yn lle''r llun bach rhagosodedig.'
-    Region for Trending: 'Mae''r rhanbarth o dueddiadau yn caniatáu ichi ddewis fideos tueddiadol o''r wlad rydych chi am eu gweld.'
     External Link Handling: |
       Dewiswch yr ymddygiad rhagosodedig pan fydd dolen, nad oes modd ei hagor yn FreeTube, yn cael ei chlicio.
       Fel rhagosodiad bydd FreeTube yn agor y ddolen a gliciwyd yn eich porwr rhagosodedig.
-    Open Deep Links In New Window: Mae URLau wedi'u trosglwyddo i FreeTube, megis trwy ailgyfeirio estyniadau porwr neu ymresymiadau llinell orchymyn, yn cael eu hagor mewn ffenestr newydd.
   Player Settings:
     Default Media Format: 'Gosodwch y fformatau i''w defnyddio pan fydd fideo yn chwarae. Gall fformatau DASH chwarae ansoddau uwch. Mae hen fformatau wedi''u cyfyngu i uchafswm o 360p ond yn defnyddio llai o led band. Mae fformatau sain yn ffrydiau sain yn unig.'
-    Scroll Playback Rate Over Video Player: 'Tra bod y cyrchwr dros y fideo, pwyswch a daliwch y fysell Control (Command Key ar Mac) a sgroliwch olwyn y llygoden ymlaen neu yn ôl i reoli''r gyfradd chwarae. Pwyswch a dal y fysell Rheoli (Command Key ar Mac) a chliciwch i''r chwith ar y llygoden i ddychwelyd yn gyflym i''r gyfradd chwarae rhagosodedig (1x oni bai ei fod wedi''i newid yn y gosodiadau).'
-    Skip by Scrolling Over Video Player: 'Defnyddiwch yr olwyn sgrolio i symud yn gyflym trwy''r fideo, arddull MPV.'
-  External Player Settings:
-    External Player: 'Bydd dewis chwaraewr allanol yn dangos eicon, ar gyfer agor y fideo (rhestr chwarae os yw''n cael ei gefnogi) yn y chwaraewr allanol, ar y llun bach. Rhybudd, nid yw gosodiadau Invidious yn effeithio ar chwaraewyr allanol.'
-    Custom External Player Executable: 'Fel rhagosodiad, bydd FreeTube yn cymryd y bydd modd dod o hyd i''r chwaraewr allanol a ddewiswyd trwy''r newidyn amgylchedd PATH. Os oes angen, mae modd gosod llwybr cyfaddas yma.'
-    Ignore Warnings: 'Atal rhybuddion pan nad yw''r chwaraewr allanol cyfredol yn cefnogi''r weithred gyfredol (e.e. gwrthdroi rhestri chwarae, ac ati).'
-    Custom External Player Arguments: 'Unrhyw ymresymiadau llinell orchymyn cyfaddas rydych am eu trosglwyddo i''r chwaraewr allanol.'
-    DefaultCustomArgumentsTemplate: "(Rhagosodiad: '{defaultCustomArguments}')"
-    Ignore Default Arguments: Peidiwch ag anfon unrhyw ymresymiadau rhagosodedig at y chwaraewr allanol ar wahân i'r URL fideo (e.e. cyfradd chwarae, URL rhestr chwarae, ac ati). Bydd ymresymiadau cyfaddas yn dal i gael eu trosglwyddo.
   Distraction Free Settings:
     Hide Channels: 'Rhowch ID sianel i guddio''r holl fideos, rhestri chwarae a''r sianel ei hun rhag ymddangos wrth chwilio, tueddu, mwyaf poblogaidd ac argymell. Rhaid i ID y sianel fod yn cyfateb yn llwyr ac mae''n sensitif i faint nodau.'
     Hide Subscriptions Live: 'Mae''r gosodiad hwn wedi''i ddiystyru gan y gosodiad "{appWideSetting}" ar draws yr ap, yn adran "{subsection}" y "{settingsSection}"'
@@ -975,8 +869,6 @@ Tooltips:
   Subscription Settings:
     Fetch Feeds from RSS: 'Pan fydd wedi''i alluogi, bydd FreeTube yn defnyddio RSS yn lle ei ddull rhagosodedig ar gyfer cydio yn eich ffrwd tanysgrifio. Mae RSS yn gyflymach ac yn atal rhwystro IP, ond nid yw''n darparu gwybodaeth benodol fel hyd fideo, statws byw neu bostiadau'
     Fetch Automatically: 'Pan fydd wedi''i alluogi, bydd FreeTube yn nôl eich ffrwd tanysgrifio yn awtomatig wrth gychwyn a phan fydd ffenestr newydd yn cael ei hagor.'
-  Experimental Settings:
-    Replace HTTP Cache: 'Yn analluogi storfa HTTP ar ddisg Electron ac yn galluogi storfa delwedd mewn cof cyfaddas. Bydd yn arwain at fwy o ddefnydd o RAM.'
   SponsorBlock Settings:
     UseDeArrowTitles: 'Amnewid teitlau fideo gyda theitlau a gyflwynwyd gan ddefnyddwyr o DeArrow.'
 
@@ -997,8 +889,6 @@ Canceled next video autoplay: 'Wedi diddymu awtochwarae fideo nesaf'
 
 'The playlist has ended. Enable loop to continue playing': 'Mae''r rhestr chwarae wedi dod i ben.  Galluogwch gylchu i barhau i chwarae'
 External link opening has been disabled in the general settings: 'Mae agor dolen allanol wedi''i analluogi yn y gosodiadau cyffredinol'
-Screenshot Success: 'Llun sgrin wedi''i gadw'
-Screenshot Error: 'Methodd y llun sgrin. {error}'
 Channel Hidden: 'Mae {channel} wedi''i ychwanegu at hidlydd sianeli'
 Channel Unhidden: '{channel} wedi''i dynnu o''r hidlydd sianeli'
 
@@ -1025,7 +915,6 @@ Feed:
   Refresh Feed: Adnewyddu {subscriptionName}
 Close Banner: Cau'r Faner
 Yes, Delete: Iawn, Dileu
-Yes, Restart: Iawn, Ailgychwyn
 Yes, Open Link: Iawn, Agor Dolen
 Age Restricted:
   This channel is age restricted: Mae cyfyngiad oedran ar y sianel hon
@@ -1063,7 +952,6 @@ KeyboardShortcutPrompt:
   Decrease Video Speed: Lleihau cyflymder fideo yn seiliedig ar Ysbaid Cyfradd Chwarae Fideo
   Full Window: Toglo ffenestr lawn
   Skip by Tenths: Symud trwy fideo yn ôl canran (3 symudiad i 30% o'i hyd )
-  Take Screenshot: Tynnu llun sgrin
   History Backward: Nôl un dudalen
   Navigate to Settings: Llywio i'r dudalen Gosodiadau
   Navigate to History: Llywio i'r dudalen Hanes
@@ -1106,5 +994,3 @@ Autoplay Interruption Timer: Diddymwyd awtochwarae oherwydd {autoplayInterruptio
 shortcutLabelSeparator: ｜
 Compact side navigation: Ochr llywio cryno
 Expand side navigation: Ehangu llywio ochr
-Screenshot Clipboard Success: Wedi cadw llun sgrin i'r clipfwrdd
-Screenshot Clipboard Error: Methodd copïo llun sgrin i'r clipfwrdd

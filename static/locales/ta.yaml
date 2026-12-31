@@ -133,11 +133,6 @@ Channels:
   Count: '{number} சேனல் (கள்) காணப்படுகிறது.'
   Empty: 'உங்கள் சேனல் பட்டியல் தற்போது காலியாக உள்ளது.'
   Unsubscribe Prompt: '"{channelName}" இலிருந்து குழுவிலக விரும்புகிறீர்களா?'
-Trending:
-  Trending: 'டிரெண்டிங்'
-  Gaming: 'கேமிங்'
-  Trending Tabs: 'பிரபலமான தாவல்கள்'
-  Sports: விளையாட்டு
 Feed:
   Feed Last Updated: '{feedName} கடைசியாக புதுப்பிக்கப்பட்டது: {date}'
   Refresh Feed: 'புதுப்பிக்கவும் {subscriptionName}'
@@ -258,9 +253,7 @@ History:
 Settings:
   # On Settings Page
   Settings: 'அமைப்புகள்'
-  Sort Settings Sections (A-Z): 'அமைப்புகள் பிரிவுகளை வரிசைப்படுத்துங்கள் (A-Z)'
   Return to Settings Menu: 'அமைப்புகள் மெனுவுக்குத் திரும்பு'
-  The app needs to restart for changes to take effect. Restart and apply change?: 'மாற்றங்கள் நடைமுறைக்கு வருவதற்கு பயன்பாடு மறுதொடக்கம் செய்ய வேண்டும். மறுதொடக்கம் செய்து மாற்றத்தை பயன்படுத்தவா?'
   General Settings:
     General Settings: 'பொது'
     Check for Updates: 'புதுப்பிப்புகளை சரிபார்க்கவும்'
@@ -283,21 +276,15 @@ Settings:
       End: 'முடிவு'
       Hidden: 'மறைக்கப்பட்ட'
       Blur: 'மங்கலானது'
-    Region for Trending: 'பிரபலமான பகுதி'
     #! List countries
     External Link Handling:
       External Link Handling: 'வெளிப்புற இணைப்பு கையாளுதல்'
       Open Link: 'இணைப்பை திற'
       Ask Before Opening Link: 'இணைப்பைத் திறப்பதற்கு முன் கேளுங்கள்'
       No Action: 'நடவடிக்கை இல்லை'
-    Open Deep Links In New Window: திறந்த முகவரி கள் புதிய சாளரத்தில் ஃப்ரீட்யூப்பிற்கு அனுப்பப்பட்டன
-    Minimize to system tray: கணினி தட்டில் குறை
   Theme Settings:
     Theme Settings: 'கருப்பொருள்'
     Match Top Bar with Main Color: 'முதன்மையான வண்ணத்துடன் மேல் பட்டியை பொருத்துங்கள்'
-    Disable Smooth Scrolling: 'மென்மையான ச்க்ரோலிங் முடக்கு'
-    UI Scale: 'இடைமுகம் அளவுகோல்'
-    Hide Side Bar Labels: 'பக்க பார் லேபிள்களை மறைக்கவும்'
     Hide FreeTube Header Logo: 'ஃப்ரீட்யூப் தலைப்பு லோகோவை மறைக்கவும்'
     Base Theme:
       Base Theme: 'அடிப்படை கருப்பொருள்'
@@ -418,14 +405,8 @@ Settings:
     Autoplay Videos: 'வீடியோக்களை தானாகத் தொடங்கவும்'
     Autoplay Playlists: 'ஆட்டோபிளே பிளேலிச்ட் வீடியோக்கள்'
     Enable Theatre Mode by Default: 'இயல்பாக தியேட்டர் பயன்முறையை இயக்கவும்'
-    Scroll Volume Over Video Player: 'வீடியோ பிளேயர் மீது அளவை உருட்டவும்'
-    Scroll Playback Rate Over Video Player: 'வீடியோ பிளேயரில் உருட்டல் பிளேபேக் வீதத்தை உருட்டவும்'
-    Skip by Scrolling Over Video Player: 'வீடியோ பிளேயரை ச்க்ரோலிங் செய்வதன் மூலம் தவிர்க்கவும்'
-    Display Play Button In Video Player: 'வீடியோ பிளேயரில் ப்ளே பொத்தானைக் காண்பி'
     Enter Fullscreen on Display Rotate: 'காட்சி சுழற்சியில் முழுத்திரை உள்ளிடவும்'
     Next Video Interval: 'ஆட்டோபிளே கவுண்டவுன் நேரங்குறிகருவி'
-    Fast-Forward / Rewind Interval: 'வேகமாக முன்னோக்கி / முன்னாடி இடைவெளி'
-    Default Volume: 'இயல்புநிலை தொகுதி'
     Default Playback Rate: 'இயல்புநிலை பின்னணி வீதம்'
     Max Video Playback Rate: 'அதிகபட்ச வீடியோ பிளேபேக் வீதம்'
     Video Playback Rate Interval: 'வீடியோ பிளேபேக் வீத இடைவெளி'
@@ -445,38 +426,7 @@ Settings:
       1440p: '1440 ப'
       4k: 'Chc'
       8k: '8 கே'
-    Screenshot:
-      Enable: 'ச்கிரீன்சாட்டை இயக்கவும்'
-      Format Label: 'திரைக்காட்சி வடிவம்'
-      Quality Label: 'திரைக்காட்சி தகுதி'
-      Modes:
-        Ask Path: 'சேமி கோப்புறையைக் கேளுங்கள்'
-      Folder Label: 'திரைக்காட்சி கோப்புறை'
-      Folder Button: 'கோப்புறையைத் தேர்ந்தெடு'
-      File Name Label: 'கோப்பு பெயர் முறை'
-      File Name Tooltip: 'நீங்கள் கீழே மாறிகளைப் பயன்படுத்தலாம். %Y ஆண்டு 4 இலக்கங்கள். %மீ மாதம் 2 இலக்கங்கள். %D நாள் 2 இலக்கங்கள். %H மணி 2 இலக்கங்கள். %N மணித்துளி 2 இலக்கங்கள். %s இரண்டாவது 2 இலக்கங்கள். %டி மில்லி நொடி 3 இலக்கங்கள். %s வீடியோ இரண்டாவது. %டி வீடியோ மில்லி நொடி 3 இலக்கங்கள். %நான் வீடியோ ஐடி.'
-      Error:
-        Forbidden Characters: 'தடைசெய்யப்பட்ட எழுத்துக்கள்'
-        Empty File Name: 'வெற்று கோப்பு பெயர்'
     Autoplay Interruption Timer: ஆட்டோபிளே குறுக்கீடு நேரங்குறிகருவி
-    Default Viewing Mode:
-      Theater: தியேட்டர்
-      Default Viewing Mode: இயல்புநிலை பார்க்கும் முறை
-      Full Screen: முழுத் திரை
-      Picture in Picture: படத்தில் படம்
-      External Player: வெளிப்புற பிளேயர் ({externalPlayerName})
-      Full Window (Always On): முழுச் சாளரம் (எப்போதும் இயங்கும்)
-      Full Screen (Always On): முழுத் திரை (எப்போதும் இயங்கும்)
-  External Player Settings:
-    External Player Settings: 'வெளிப்புற பிளேயர்'
-    External Player: 'வெளிப்புற பிளேயர்'
-    Ignore Unsupported Action Warnings: 'ஆதரிக்கப்படாத செயல் எச்சரிக்கைகளை புறக்கணிக்கவும்'
-    Ignore Default Arguments: 'இயல்புநிலை வாதங்களை புறக்கணிக்கவும்'
-    Custom External Player Executable: 'தனிப்பயன் வெளிப்புற பிளேயர் இயங்கக்கூடியது'
-    Custom External Player Arguments: 'தனிப்பயன் வெளிப்புற பிளேயர் வாதங்கள்'
-    Players:
-      None:
-        Name: 'எதுவுமில்லை'
   Privacy Settings:
     Privacy Settings: 'தனியுரிமை'
     Remember History: 'வாட்ச் இச்டரி நினைவில் கொள்ளுங்கள்'
@@ -514,7 +464,6 @@ Settings:
   Distraction Free Settings:
     Distraction Free Settings: 'கவனச்சிதறல் இல்லாதது'
     Sections:
-      Side Bar: 'பக்க பட்டி'
       Subscriptions Page: 'சந்தா பக்கம்'
       Channel Page: 'சேனல் பக்கம்'
       Watch Page: 'பார்க்கும் பக்கம்'
@@ -524,10 +473,8 @@ Settings:
     Hide Channel Subscribers: 'சேனல் சந்தாதாரர்களை மறைக்கவும்'
     Hide Comment Likes: 'கருத்து விருப்பங்களை மறைக்கவும்'
     Hide Recommended Videos: 'பரிந்துரைக்கப்பட்ட வீடியோக்களை மறைக்கவும்'
-    Hide Trending Videos: 'பிரபலமான வீடியோக்களை மறைக்கவும்'
     Hide Playlists: 'பிளேலிச்ட்களை மறைக்கவும்'
     Hide Live Chat: 'நேரடி அரட்டையை மறைக்கவும்'
-    Hide Active Subscriptions: 'செயலில் உள்ள சந்தாக்களை மறைக்கவும்'
     Hide Video Description: 'வீடியோ விளக்கத்தை மறைக்கவும்'
     Hide Comments: 'கருத்துகளை மறைக்கவும்'
     Hide Profile Pictures in Comments: 'கருத்துகளில் சுயவிவர படங்களை மறைக்கவும்'
@@ -604,23 +551,6 @@ Settings:
     Export search history: தேடல் வரலாறு ஏற்றுமதி
     All search history has been successfully imported: அனைத்து தேடல் வரலாறும் வெற்றிகரமாக இறக்குமதி செய்யப்பட்டது
     All search history has been successfully exported: அனைத்து தேடல் வரலாறும் வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டது
-  Proxy Settings:
-    Proxy Settings: 'பதிலாள்'
-    Enable Tor / Proxy: 'டோர் / ப்ராக்சியை இயக்கவும்'
-    Proxy Protocol: 'பதிலாள் நெறிமுறை'
-    Proxy Host: 'பதிலாள் புரவலன்'
-    Proxy Port Number: 'பதிலாள் துறைமுகம் எண்'
-    Clicking on Test Proxy will send a request to: 'டெச்ட் ப்ராக்சியைக் சொடுக்கு செய்தால் ஒரு கோரிக்கையை அனுப்பும்'
-    Test Proxy: 'சோதனை பதிலாள்'
-    Your Info: 'உங்கள் செய்தி'
-    Ip: 'ஐபி'
-    Country: 'நாடு'
-    Region: 'பகுதி'
-    City: 'நகரம்'
-    Error getting network information. Is your proxy configured properly?: 'பிணைய தகவல்களைப் பெறுவதில் பிழை. உங்கள் பதிலாள் சரியாக கட்டமைக்கப்பட்டுள்ளதா?'
-    Proxy Warning: ஃப்ரீட்யூப்பில் ஒரு உள்ளமைக்கப்பட்ட பதிலாள் இல்லை, ஆனால் வெளிப்புற ப்ராக்சியுடன் இணைக்க முடியும், அதாவது உங்கள் கணினியில் டோர் போன்றவை அல்லது வெளிப்புற பதிலாள் போன்றவை-சில விபிஎன்களால் வழங்கப்பட்ட சாக்ச் 5 பதிலாள் போன்றவை. இயக்கப்பட்டிருந்தால், உங்கள் ப்ராக்சி/டோர் சரியாக கட்டமைக்கப்பட்டுள்ளதா என்பதை உறுதிப்படுத்திக் கொள்ளுங்கள், அல்லது ஃப்ரீட்யூப் எந்த தரவையும் பெற முடியாது.
-    Proxy Username: பதிலாள் பயனர்பெயர்
-    Proxy Password: பதிலாள் கடவுச்சொல்
   SponsorBlock Settings:
     SponsorBlock Settings: 'ஒப்புரவாளர் தொகுதி'
     Enable SponsorBlock: 'ஒப்புரவாளர் பிளாக் இயக்கவும்'
@@ -642,10 +572,6 @@ Settings:
     Show Family Friendly Only: 'குடும்ப நட்பை மட்டும் காட்டு'
     Hide Search Bar: 'தேடல் பட்டியை மறைக்கவும்'
     Hide Uploader on Watch page: கண்காணிப்புப் பக்கத்தில் பதிவேற்றியவரை மறை
-  Experimental Settings:
-    Experimental Settings: 'சோதனை'
-    Warning: 'இந்த அமைப்புகள் சோதனைக்குரியவை, அவை இயக்கப்பட்டிருக்கும் போது செயலிழப்பை ஏற்படுத்தக்கூடும். காப்புப்பிரதிகளை உருவாக்குவது மிகவும் பரிந்துரைக்கப்படுகிறது. உங்கள் சொந்த ஆபத்தில் பயன்படுத்தவும்!'
-    Replace HTTP Cache: 'HTTP தற்காலிக சேமிப்பை மாற்றவும்'
   Password Dialog:
     Password: 'கடவுச்சொல்'
     Enter Password To Unlock: 'அமைப்புகளைத் திறக்க கடவுச்சொல்லை உள்ளிடவும்'
@@ -862,20 +788,6 @@ Video:
     music offtopic: 'மியூசிக் ஆஃப் டோபிக்'
     recap: 'மறுபரிசீலனை செய்யுங்கள்'
     filler: 'தடி'
-  External Player:
-    OpenInTemplate: '{externalPlayer} இல் திறக்கவும்'
-    video: 'ஒளிதோற்றம்'
-    playlist: 'பிளேலிச்ட்'
-    OpeningTemplate: '{videoOrPlaylist} இல் {externalPlayer} ஐ திறக்கிறது ...'
-    UnsupportedActionTemplate: '{externalPlayer} ஆதரிக்கவில்லை: {action}'
-    Unsupported Actions:
-      starting video at offset: 'ஆஃப்செட்டில் வீடியோவைத் தொடங்குகிறது'
-      setting a playback rate: 'பிளேபேக் வீதத்தை அமைத்தல்'
-      opening playlists: 'பிளேலிச்ட்களைத் திறக்கிறது'
-      opening specific video in a playlist (falling back to opening the video): 'ஒரு பிளேலிச்ட்டில் குறிப்பிட்ட வீடியோவைத் திறக்கிறது (வீடியோவைத் திறக்க மீண்டும் விழுகிறது)'
-      reversing playlists: 'பிளேலிச்ட்களை மாற்றியமைத்தல்'
-      shuffling playlists: 'பிளேலிச்ட்களை மாற்றவும்'
-      looping playlists: 'பிளேலிச்ட்கள் வளையங்கள்'
   Player:
     TranslatedCaptionTemplate: '{language} ("{originalLanguage}" இலிருந்து மொழிபெயர்க்கப்பட்டுள்ளது)'
     Audio Tracks: 'ஆடியோ தடங்கள்'
@@ -883,7 +795,6 @@ Video:
     Exit Theatre Mode: 'தியேட்டர் பயன்முறையில் இருந்து வெளியேறவும்'
     Full Window: 'முழு சாளரம்'
     Exit Full Window: 'முழு சாளரத்திலிருந்து வெளியேறவும்'
-    Take Screenshot: 'திரைக்காட்சி எடுத்துக் கொள்ளுங்கள்'
     Show Stats: 'புள்ளிவிவரங்களைக் காட்டு'
     Hide Stats: 'புள்ளிவிவரங்களை மறைக்கவும்'
     Stats:
@@ -995,22 +906,11 @@ Up Next: 'அடுத்து'
 Tooltips:
   General Settings:
     Thumbnail Preference: 'ஃப்ரீட்யூப் முழுவதும் உள்ள அனைத்து சிறு உருவங்களும் வீடியோவின் சட்டத்துடன் மாற்றப்படும், இயல்புநிலை சிறுபடத்திற்கு பதிலாக மங்கலாக அல்லது மறைக்கப்படும்.'
-    Region for Trending: 'நீங்கள் காண்பிக்க விரும்பும் நாட்டின் பிரபலமான வீடியோக்களைத் தேர்வுசெய்ய போக்குகளின் பகுதி உங்களை அனுமதிக்கிறது.'
     External Link Handling: |
       ஃப்ரீட்யூப்பில் திறக்க முடியாத ஒரு இணைப்பு சொடுக்கு செய்யப்படும்போது இயல்புநிலை நடத்தையைத் தேர்வுசெய்க.
        இயல்பாக ஃப்ரீட்யூப் உங்கள் இயல்புநிலை உலாவியில் சொடுக்கு செய்யப்பட்ட இணைப்பைத் திறக்கும்.
-    Open Deep Links In New Window: முகவரி கள் ஃப்ரீட்யூப்பிற்கு அனுப்பப்பட்டன, அதாவது திருப்பி உலாவி நீட்டிப்புகள் அல்லது கட்டளை வரி வாதங்கள் போன்றவை புதிய சாளரத்தில் திறக்கப்படுகின்றன.
   Player Settings:
     Default Media Format: 'வீடியோ விளையாடும்போது பயன்படுத்தப்படும் வடிவங்களை அமைக்கவும். கோடு வடிவங்கள் அதிக குணங்களை விளையாடலாம். மரபு வடிவங்கள் அதிகபட்சம் 360p க்கு மட்டுப்படுத்தப்பட்டுள்ளன, ஆனால் குறைந்த அலைவரிசையைப் பயன்படுத்துகின்றன. ஆடியோ வடிவங்கள் ஆடியோ மட்டுமே ச்ட்ரீம்கள்.'
-    Scroll Playback Rate Over Video Player: 'கர்சர் வீடியோவின் மேல் இருக்கும்போது, கட்டுப்பாட்டு விசையை (மேக்கில் கட்டளை விசை) அழுத்திப் பிடித்து, பின்னணி விகிதத்தைக் கட்டுப்படுத்த சுட்டி சக்கரத்தை முன்னோக்கி அல்லது பின்னோக்கி உருட்டவும். கட்டுப்பாட்டு விசையை (மேக்கில் கட்டளை விசை) அழுத்திப் பிடித்துக் கொள்ளுங்கள் மற்றும் இயல்புநிலை பின்னணி விகிதத்திற்கு விரைவாக திரும்புவதற்கு சுட்டியைக் சொடுக்கு செய்க (அமைப்புகளில் மாற்றப்படாவிட்டால் 1x).'
-    Skip by Scrolling Over Video Player: 'வீடியோ, எம்.பி.வி பாணி மூலம் தவிர்க்க உருள் சக்கரத்தைப் பயன்படுத்தவும்.'
-  External Player Settings:
-    External Player: 'வெளிப்புற பிளேயரைத் தேர்ந்தெடுப்பது ஒரு ஐகானைக் காண்பிக்கும், சிறுபடத்தில் வெளிப்புற பிளேயரில் வீடியோவை (பிளேலிச்ட் என்றால்) திறக்க வேண்டும். எச்சரிக்கை, அடக்கமற்ற அமைப்புகள் வெளிப்புற வீரர்களை பாதிக்காது.'
-    Custom External Player Executable: 'இயல்பாக, தேர்ந்தெடுக்கப்பட்ட வெளிப்புற பிளேயரை பாதை சூழல் மாறி வழியாகக் காணலாம் என்று ஃப்ரீட்யூப் கருதுகிறது. தேவைப்பட்டால், தனிப்பயன் பாதையை இங்கே அமைக்கலாம்.'
-    Ignore Warnings: 'தற்போதைய வெளிப்புற பிளேயர் தற்போதைய செயலை ஆதரிக்காதபோது எச்சரிக்கைகளை அடக்கவும் (எ.கா. பிளேலிச்ட்களை மாற்றியமைத்தல் போன்றவை).'
-    Ignore Default Arguments: 'வீடியோ முகவரி (எ.கா. பிளேபேக் வீதம், பிளேலிச்ட் முகவரி, முதலியன) தவிர்த்து வெளிப்புற பிளேயருக்கு எந்த இயல்புநிலை வாதங்களையும் அனுப்ப வேண்டாம். தனிப்பயன் வாதங்கள் இன்னும் அனுப்பப்படும்.'
-    Custom External Player Arguments: 'எந்தவொரு தனிப்பயன் கட்டளை வரி வாதங்களும் நீங்கள் வெளிப்புற பிளேயருக்கு அனுப்பப்பட வேண்டும்.'
-    DefaultCustomArgumentsTemplate: "(இயல்புநிலை: '{defaultCustomArguments}')"
   Distraction Free Settings:
     Hide Channels: 'அனைத்து வீடியோக்கள், பிளேலிச்ட்கள் மற்றும் சேனலை தேட, பிரபலமான, மிகவும் பிரபலமான மற்றும் பரிந்துரைக்கப்படுவதிலிருந்து மறைக்க ஒரு சேனல் ஐடியை உள்ளிடவும். உள்ளிடப்பட்ட சேனல் ஐடி ஒரு முழுமையான பொருத்தமாக இருக்க வேண்டும் மற்றும் வழக்கு உணர்திறன் கொண்டது.'
     Hide Subscriptions Live: 'இந்த அமைப்பு "{appWideSetting}" இன் "{subsection}" பிரிவில், பயன்பாட்டு அளவிலான "{settingsSection}" அமைப்பால் மீறப்பட்டுள்ளது'
@@ -1019,8 +919,6 @@ Tooltips:
   Subscription Settings:
     Fetch Feeds from RSS: 'இயக்கப்பட்டால், உங்கள் சந்தா ஊட்டத்தைப் பிடிக்க அதன் இயல்புநிலை முறைக்கு பதிலாக RSS ஐப் பயன்படுத்தும். ஆர்எச்எச் வேகமானது மற்றும் ஐபி தடுப்பதைத் தடுக்கிறது, ஆனால் வீடியோ காலம், நேரடி நிலை அல்லது இடுகைகள் போன்ற சில தகவல்களை வழங்காது'
     Fetch Automatically: 'இயக்கப்பட்டால், தொடக்கத்தில் உங்கள் சந்தா ஊட்டத்தையும் புதிய சாளரம் திறக்கப்படும் போது ஃப்ரீட்யூப் தானாகவே பெறும்.'
-  Experimental Settings:
-    Replace HTTP Cache: 'எலக்ட்ரானின் வட்டு அடிப்படையிலான HTTP தற்காலிக சேமிப்பை முடக்குகிறது மற்றும் தனிப்பயன் இன்-மெமரி பட தற்காலிக சேமிப்பை செயல்படுத்துகிறது. ரேம் பயன்பாடு அதிகரிக்க வழிவகுக்கும்.'
   SponsorBlock Settings:
     UseDeArrowTitles: 'டியரோவிலிருந்து பயனர் சமர்ப்பித்த தலைப்புகளுடன் வீடியோ தலைப்புகளை மாற்றவும்.'
     UseDeArrowThumbnails: 'டியர்ரோவிலிருந்து சிறுபடங்களுடன் வீடியோ சிறு உருவங்களை மாற்றவும்.'
@@ -1044,8 +942,6 @@ Age Restricted:
   This channel is age restricted: 'இந்த சேனல் அகவை தடைசெய்யப்பட்டுள்ளது'
   This video is age restricted: 'இந்த வீடியோ அகவை தடைசெய்யப்பட்டுள்ளது'
 External link opening has been disabled in the general settings: 'பொது அமைப்புகளில் வெளிப்புற இணைப்பு திறப்பு முடக்கப்பட்டுள்ளது'
-Screenshot Success: 'சேமித்த திரை காட்சி'
-Screenshot Error: 'திரைக்காட்சி தோல்வியடைந்தது. {error}'
 Channel Hidden: '{channel} the சேனல் வடிகட்டியில் சேர்க்கப்பட்டுள்ளது'
 Channel Unhidden: '{channel} the சேனல் வடிகட்டியிலிருந்து அகற்றப்பட்டது'
 Trimmed input must be at least N characters long: 'ஒழுங்கமைக்கப்பட்ட உள்ளீடு குறைந்தது 1 எழுத்து நீளமாக இருக்க வேண்டும் | ஒழுங்கமைக்கப்பட்ட உள்ளீடு குறைந்தது {length} எழுத்துக்கள் நீளமாக இருக்க வேண்டும்'
@@ -1059,7 +955,6 @@ Yes: 'ஆம்'
 No: 'இல்லை'
 Ok: 'சரி'
 Yes, Delete: 'ஆம், நீக்கு'
-Yes, Restart: 'ஆம், மறுதொடக்கம் செய்யுங்கள்'
 Yes, Open Link: 'ஆம், திறந்த இணைப்பு'
 Cancel: 'ரத்துசெய்'
 # symbol used to indicate that an item is correct
@@ -1115,7 +1010,6 @@ KeyboardShortcutPrompt:
   Increase Video Speed: வீடியோ பிளேபேக் வீத இடைவெளியின் அடிப்படையில் வீடியோ வேகத்தை அதிகரிக்கவும்
   Full Window: முழு சாளரத்தையும் மாற்றவும்
   Theatre Mode: தியேட்டர் பயன்முறையை மாற்றவும்
-  Take Screenshot: திரைக்காட்சி எடுத்துக் கொள்ளுங்கள்
   Minimize Window: சாளரத்தைக் குறைக்கவும்
   Close Window: சாளரத்தை மூடு
   Reset Zoom: சூம் நிலை / இடைமுகம் அளவை மீட்டமைக்கவும்

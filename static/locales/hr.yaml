@@ -101,11 +101,6 @@ Subscriptions:
   All Subscription Tabs Hidden: Sve kartice pretplata su skrivene. Za prikaz sadržaja na ovom mjestu, sakrij neke kartice u pododjeljku „{subsection}” u „{settingsSection}”.
   Empty Posts: Kanali na koje si pretplaćen/a trenutačno nemaju objave.
   Load More Posts: Učitaj još objava
-Trending:
-  Trending: 'U trendu'
-  Trending Tabs: Kartice „U trendu”
-  Gaming: Igre
-  Sports: Sportovi
 Playlists: 'Zbirke'
 User Playlists:
   Your Playlists: 'Tvoje zbirke'
@@ -223,8 +218,6 @@ Settings:
       End: 'Kraj'
       Hidden: Skriveno
       Blur: Neoštro
-    Region for Trending: 'Regija za videa u trendu'
-        #! List countries
     Check for Updates: Traži nove verzije
     System Default: Standard sustava
     External Link Handling:
@@ -235,8 +228,6 @@ Settings:
     Auto Load Next Page:
       Label: Automatski učitaj sljedeću stranicu
       Tooltip: Automatski učitaj dodatne stranice i komentare.
-    Open Deep Links In New Window: Otvori URL-ove proslijeđene FreeTubeu u novom prozoru
-    Minimize to system tray: Smanji na programsku traku
   Theme Settings:
     Theme Settings: 'Tema'
     Match Top Bar with Main Color: 'Uskladi gornju traku s glavnom bojom'
@@ -352,9 +343,6 @@ Settings:
       Catppuccin Latte Red: Catppuccin Latte crvena
     Secondary Color Theme: 'Sekundarna boja teme'
         #* Main Color Theme
-    UI Scale: Uvećanje korisničkog sučelja
-    Disable Smooth Scrolling: Deaktiviraj neisprekidano pomicanje
-    Hide Side Bar Labels: Sakrij oznake bočnih traka
     Hide FreeTube Header Logo: Sakrij FreeTube logotip u zaglavlju
   Player Settings:
     Player Settings: 'Player'
@@ -363,7 +351,6 @@ Settings:
     Autoplay Videos: 'Pokreni videa automatski'
     Autoplay Playlists: 'Automatski reproduciraj videa zbirki'
     Enable Theatre Mode by Default: 'Standardno aktiviraj kazališni modus'
-    Default Volume: 'Standardna glasnoća'
     Default Playback Rate: 'Standardna brzina reprodukcije'
     Default Media Format:
       Dash Formats: 'DASH formati'
@@ -383,40 +370,10 @@ Settings:
       4k: '4k'
       8k: '8k'
     Next Video Interval: Timer za odbrojavanje automatske reprodukcije
-    Scroll Volume Over Video Player: Mijenjaj glasnoću u video playeru
-    Display Play Button In Video Player: Prikaži gumb za pokretanje u video playeru
-    Fast-Forward / Rewind Interval: Interval za premotavanje naprijed/natrag
-    Scroll Playback Rate Over Video Player: Mijenjaj brzinu reprodukcije u video playeru
     Video Playback Rate Interval: Interval brzine reprodukcije videa
     Max Video Playback Rate: Maksimalna brzina reprodukcije videa
-    Screenshot:
-      Enable: Aktiviraj snimanje ekrana
-      Format Label: Format snimke ekrana
-      Quality Label: Kvaliteta snimke ekrana
-      Error:
-        Forbidden Characters: Zabranjeni znakovi
-        Empty File Name: Prazno ime datoteke
-      Folder Label: Mapa snimke ekrana
-      Folder Button: Odaberi mapu
-      Modes:
-        Ask Path: Zatraži mapu za spremanje
-        Save To Folder: Spremi u mapu
-        Clipboard: Kopiraj u međuspremnik
-      File Name Label: Format imena datoteke
-      File Name Tooltip: Možeš koristiti sljedeće varijable. %Y godina 4 znamenke. %M mjesec 2 znamenke. %D dan 2 znamenke. %H sat 2 znamenke. %N minuta 2 znamenke. %S sekunda 2 znamenke. %T milisekunda 3 znamenke. %s video sekunda. %t milisekunda videa 3 znamenke. %i ID videa.
-      Mode: Modus snimanja ekrana
     Enter Fullscreen on Display Rotate: Koristi cjeloekranski prikaz pri okretanju ekrana
-    Skip by Scrolling Over Video Player: Preskoči pomicanjem preko video playera
     Autoplay Interruption Timer: Timer za prekidanje automatske reprodukcije
-    Default Viewing Mode:
-      Theater: Kino
-      Default Viewing Mode: Standardni modus gledanja
-      Full Screen: Cijeli ekran
-      Picture in Picture: Slika u slici
-      External Player: Eksterni player ({externalPlayerName})
-      Full Window (Always On): Cijeli prozor (uvijek uključeno)
-      Full Screen (Always On): Cijeli ekran (uvijek uključeno)
-      Tooltip: Većina standardnih modusa gledanja primjenjuje se samo na početku svake sesije gledanja. Učinjene promjene tijekom sesije ostaju do njenog završetka. Modusi gledanja „Uvijek uključeno” primjenjuju se svaki put kada prijeđeš na novi video, bez obzira na bilo koje učinjene promjene u modusa gledanja tijekom gledanja prethodnog videa.
   Privacy Settings:
     Privacy Settings: 'Privatnost'
     Remember History: 'Zapamti povijest gledanja'
@@ -498,10 +455,7 @@ Settings:
     All settings have been successfully imported: Sve postavke su uspješno uvezene
     All settings have been successfully exported: Sve postavke su uspješno izvezene
     Setting object has insufficient data, skipping item: Objekt postavke nema dovoljno podataka, stavka se preskače
-    Unknown setting key: 'Nepoznati ključ postavke: {key}'
-    Non-transferable setting key: 'Neprenosivi ključ postavke: {key}'
   Distraction Free Settings:
-    Hide Trending Videos: Sakrij videa u trendu
     Hide Recommended Videos: Sakrij preporučena videa
     Hide Channel Subscribers: Sakrij pretplatnike na kanal
     Hide Live Chat: Sakrij razgovor uživo
@@ -509,7 +463,6 @@ Settings:
     Hide Video Likes And Dislikes: Sakrij broj sviđanja videa
     Hide Video Views: Sakrij broj gledanja videa
     Distraction Free Settings: Nesmetan rad
-    Hide Active Subscriptions: Sakrij aktivne pretplate
     Hide Playlists: Sakrij zbirke
     Hide Comments: Sakrij komentare
     Hide Sharing Actions: Sakrij radnje dijeljenja
@@ -527,7 +480,6 @@ Settings:
     Sections:
       Watch Page: Stranica gledanja
       General: Opće
-      Side Bar: Bočna traka
       Channel Page: Stranica kanala
       Subscriptions Page: Stranica pretplata
     Hide Channel Podcasts: Sakrij karticu „Podcasti” kanala
@@ -547,24 +499,6 @@ Settings:
     Hide Channel Courses: Sakrij karticu "Tečajevi" kanala
     Hide Channel Posts: Sakrij karticu „Objave” kanala
     Hide Subscriptions Posts: Sakrij objave o pretplatama
-  The app needs to restart for changes to take effect. Restart and apply change?: Promjene će se primijeniti nakon ponovnog pokeretanja programa. Ponovo pokrenuti program?
-  Proxy Settings:
-    Country: Zemlja
-    Error getting network information. Is your proxy configured properly?: Greška pri dohvaćanju mrežnih podataka. Je li tvoj proxy pravilno konfiguriran?
-    City: Grad
-    Region: Regija
-    Ip: IP
-    Your Info: Tvoji podaci
-    Test Proxy: Testiraj proxy
-    Clicking on Test Proxy will send a request to: Pritiskom gumba „Testiraj proxy” šalje se zahtjev na
-    Proxy Port Number: Proxy broj porta
-    Proxy Host: Proxy računalo
-    Proxy Protocol: Proxy protokol
-    Enable Tor / Proxy: Aktiviraj Tor/Proxy
-    Proxy Settings: Proxy
-    Proxy Warning: FreeTube nema ugrađeni proxy, ali se može povezati s eksternim proxyjem, poput onog koji radi na tvom računalu poput Tor-a ili eksternog proxyja, poput SOCKS5 proxyja koji pružaju neki VPN-ovi. Ako je aktiviran, provjeri je li tvoj proxy/Tor pravilno konfiguriran, inače FreeTube neće moći dohvatiti nikoje podatke.
-    Proxy Username: Proxy korisničko ime
-    Proxy Password: Proxy lozinka
   SponsorBlock Settings:
     Notify when sponsor segment is skipped: Obavijesti kad se preskoči segment sponzora
     'SponsorBlock API Url (Default is https://sponsor.ajay.app)': URL API-a za blokiranja sponzora (standardno je https://sponsor.ajay.app)
@@ -580,16 +514,6 @@ Settings:
     UseDeArrowTitles: Koristi DeArrow Video naslove
     'DeArrow Thumbnail Generator API Url (Default is https://dearrow-thumb.ajay.app)': 'URL za API DeArrow generatora minijatura (Standardna adresa je: https://dearrow-thumb.ajay.app)'
     UseDeArrowThumbnails: Koristi DeArrow za minijature
-  External Player Settings:
-    Custom External Player Arguments: Argumenti prilagođenog eksternog playera
-    Custom External Player Executable: Izvršna datoteka prilagođenog eksternog playera
-    Ignore Unsupported Action Warnings: Zanemari upozorenja o nepodržanim radnjama
-    External Player: Eksterni player
-    External Player Settings: Eksterni player
-    Players:
-      None:
-        Name: Bez
-    Ignore Default Arguments: Zanemari zadane argumente
   Parental Control Settings:
     Parental Control Settings: Roditeljski nadzor
     Hide Unsubscribe Button: Sakrij gumb za odjavu
@@ -597,10 +521,6 @@ Settings:
     Show Family Friendly Only: Prikaži samo prikladne za obitelji
     Hide Uploader on Watch page: Sakrij prenositelja na stranici gledanja
     Disable Channel Links: Deaktiviraj poveznice kanala
-  Experimental Settings:
-    Warning: Ovo su eksperimentalne postavke. Kad su aktivirane mogu prouzročiti prekid programa. Preporučujemo spremanje sigurnosnih kopija. Koristi na vlastitu odgovornost!
-    Experimental Settings: Eksperimentalno
-    Replace HTTP Cache: Zamijeni HTTP predmemoriju
   Password Dialog:
     Enter Password To Unlock: Za otključavanje postavki upiši lozinku
     Password: Lozinka
@@ -609,7 +529,6 @@ Settings:
     Set Password: Postavi lozinku
     Remove Password: Ukloni lozinku
     Set Password To Prevent Access: Postavi lozinku za sprečavanja pristupa postavkama
-  Sort Settings Sections (A-Z): Razvrstaj odjeljke postavki (A-Z)
   Return to Settings Menu: Vrati se na izbornik postavki
   Search Settings: Traži postavke
   Settings found: Pronađena je 1 postavka | Pronađene su {count} postavke | Pronađeno je {count} postavaka
@@ -783,20 +702,6 @@ Video:
     sponsor: Sponzor
     recap: Rekapitulacija
     filler: Dodatni materijal
-  External Player:
-    Unsupported Actions:
-      starting video at offset: pokretanje videa pri odmaku
-      looping playlists: ponavljanje zbirki
-      shuffling playlists: slučajni redoslijed zbirki
-      reversing playlists: preokretanje redoslijeda zbirki
-      opening playlists: otvaranje zbirki
-      opening specific video in a playlist (falling back to opening the video): otvaranje određenog videa u zbirki (vraćanje na otvaranje videa)
-      setting a playback rate: postavljanje brzine reprodukcije
-    UnsupportedActionTemplate: '{externalPlayer} ne podržava: {action}'
-    OpeningTemplate: Otvara se {videoOrPlaylist} u {externalPlayer} …
-    playlist: zbirka
-    video: video
-    OpenInTemplate: Otvori u {externalPlayer}
   Premieres: Premijere
   Show Super Chat Comment: Prikaži Super Chat komentar
   Scroll to Bottom: Pomakni se skroz dolje
@@ -822,7 +727,6 @@ Video:
       Buffered: 'Učitano: {bufferedPercentage}%'
     You appear to be offline: Čini se da ne postoji veza s internetom.
     Skipped segment: Preskočen segment „{segmentCategory}”
-    Take Screenshot: Snimi snimku ekrana
     Show Stats: Prikaži statistiku
     Hide Stats: Sakrij statistiku
     Playback will resume automatically when your connection comes back: Reprodukcija će se automatski nastaviti nakon što se veza ponovo uspostavi.
@@ -937,25 +841,12 @@ This video is unavailable because of missing formats. This can happen due to cou
 Tooltips:
   Player Settings:
     Default Media Format: Postavi formate za reprodukciju videa. DASH formati mogu reproducirati višu kvalitetu slike. Stari formati su ograničeni na 360 p, ali su zato brži. Audioformati sadrže samo prijenose audiosnimaka.
-    Scroll Playback Rate Over Video Player: Dok se pokazivač nalazi na videu, pritisni i drži tipku Control (Command tipka na Macu) i pomiči kotačić miša naprijed ili natrag za upravljanje brzine reprodukcije. Pritisni i drži tipku Control (Command tipka na Macu) i pritisni lijevom tipkom miša za brzo vraćanje na standardnu brzinu reprodukcije (jednostruka brzina, ukoliko nije promijenjena u postavkama).
-    Skip by Scrolling Over Video Player: Koristi kotačić za pregledavanje videa, MPV stil.
   General Settings:
     Thumbnail Preference: U FreeTubeu će se sve minijature zamijeniti s jednim kadrom videa – zamućeno ili skriveno – umjesto standardne minijature.
-    Region for Trending: 'Regija trendova omogućuje biranje prikaza videa u trendu za određenu zemlju.'
     External Link Handling: "Odaberi standardno ponašanje kad se pritisne poveznica koja se ne može otvoriti u FreeTubeu.\nFreeTube takve poveznice otvara u tvom standardnom pregledniku.\n"
-    Open Deep Links In New Window: URL adrese koje su proslijeđene na FreeTube, kao što su proširenja preglednika za preusmjeravanje ili argumenti naredbenog retka, otvaraju se u novom prozoru.
   Subscription Settings:
     Fetch Feeds from RSS: Kada je aktivirano, FreeTube će koristiti RSS umjesto vlastite standardne metode za dohvaćanje podataka tvoje pretplate. RSS je brži i sprečava blokiranje IP adresa, ali ne pruža određene podatke kao što su trajanje videa, stanje „uživo” ili postovi
     Fetch Automatically: Kada je aktivirano, FreeTube će automatski dohvatiti feed tvoje pretplate pri pokretanju programa i kada se otvori novi prozor.
-  External Player Settings:
-    External Player: Biranjem eksternog playera prikazat će se ikona, za otvaranje videa (zbirka, ako je podržana) u vanjskom playeru, na minijaturi. Upozorenje, Invidious postavke ne utječu na eksterne playere.
-    Custom External Player Arguments: Svi prilagođeni argumenti naredbenog retka, koje želiš da se proslijede eksternom playeru.
-    Ignore Warnings: Nemoj prikazati upozorenja kad trenutačni eksterni player ne podržava trenutačnu radnju (npr. preokretanje redoslijeda zbirke itd.).
-    Custom External Player Executable: Prema standardnim postavkama, FreeTube će pretpostaviti da se odabrani eksterni player može pronaći putem varijable okruženja PATH (putanja). Ako je potrebno, ovdje se može postaviti prilagođena putanja.
-    DefaultCustomArgumentsTemplate: '(Standardno: „{defaultCustomArguments}”)'
-    Ignore Default Arguments: Ne šalji bilo koje standardne argumente eksternom playeru osim URL-a videa (npr. brzina reprodukcije, URL zbirke itd.). Prilagođeni argumenti će se i dalje prosljediti.
-  Experimental Settings:
-    Replace HTTP Cache: Deaktivira Electronovu HTTP predmemoriju temeljenu na disku i aktivira prilagođenu predmemoriju slika u memoriji. Povećava korištenje RAM-a.
   Distraction Free Settings:
     Hide Channels: Upiši ID kanala za skrivanje svih videa, zbirki kao i samog kanala u prikazu pretrage, trendova, najpopularniji i preporučeni. Upisani ID kanala se mora potpuno poklapati i razlikuje velika i mala slova.
     Hide Subscriptions Live: Ovu postavku nadjačava programska postavka „{appWideSetting}”, u odjeljku „{subsection}” u „{settingsSection}”
@@ -975,8 +866,6 @@ Search Bar:
   Open Search Container: Otvori kontejner za pretragu
   Search: Traži
 Are you sure you want to open this link?: Stvarno želiš otvoriti ovu poveznicu?
-Screenshot Success: Snimka ekrana je spremljena
-Screenshot Error: Snimka ekrana nije uspjela. {error}
 New Window: Novi prozor
 Channels:
   Channels: Kanali
@@ -1014,7 +903,6 @@ Moments Ago: nedavno
 Yes, Delete: Da, izbriši
 Yes, Open Link: Da, otvori poveznicu
 Cancel: Odustani
-Yes, Restart: Da, pokreni ponovo
 Search character limit: Upit pretrage premašuje ograničenje od {searchCharacterLimit} znakova
 Search Listing:
   Label:
@@ -1049,7 +937,6 @@ KeyboardShortcutPrompt:
   Play: Uključi/Isključi reprodukciju/pauza
   Full Window: Uključi/Isključi prikaz u cijelom prozoru
   Theatre Mode: Uključi/Isključi kinematografski modus
-  Take Screenshot: Snimi snimku ekrana
   Minimize Window: Sklopi prozor
   Focus Search: Fokusiraj traku pretrage
   Search in New Window: Traži u novom prozoru
@@ -1097,5 +984,3 @@ Autoplay Interruption Timer: Automatska reprodukcija je prekinuta zbog {autoplay
 shortcutLabelSeparator: ｜
 Compact side navigation: Sažmi bočnu navigaciju
 Expand side navigation: Proširi bočnu navigaciju
-Screenshot Clipboard Success: Snimka ekrana je spremljena u međuspremnik
-Screenshot Clipboard Error: Kopiranje snimka ekrana u međuspremnik nije uspjelo

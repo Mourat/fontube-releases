@@ -103,11 +103,6 @@ Subscriptions:
   Load More Posts: Cargar máis publicacións
   Subscriptions Tabs: Lapelas de subscricións
   All Subscription Tabs Hidden: Tódalas lapelas de subscrición están agochadas. Para ver contido aquí, amosa algunhas lapelas na sección "{subsection}" en "{settingsSection}".
-Trending:
-  Trending: 'Tendencias'
-  Gaming: Xogos
-  Trending Tabs: Pestanas das tendencias
-  Sports: Deportes
 Playlists: 'Listaxes de reprodución'
 User Playlists:
   Your Playlists: 'As túas listaxes de reprodución'
@@ -205,7 +200,6 @@ History:
 Settings:
   # On Settings Page
   Settings: 'Axustes'
-  The app needs to restart for changes to take effect. Restart and apply change?: 'Queres reiniciar a aplicación para aplicar os cambios?'
   General Settings:
     General Settings: 'Xeral'
     Check for Updates: 'Comprobar actualizacións'
@@ -224,24 +218,18 @@ Settings:
       End: 'Final'
       Hidden: Agochado
       Blur: Desenfoque
-    Region for Trending: 'Rexión para as tendencias'
-        #! List countries
     System Default: Sistema predeterminado
     External Link Handling:
       No Action: Ningunha acción
       Ask Before Opening Link: Pregunta antes de abrila ligazón
       External Link Handling: Manexo das ligazóns externas
       Open Link: Abrir ligazón
-    Open Deep Links In New Window: Abrir as URL pasadas a FreeTube nunha nova xanela
-    Minimize to system tray: Minimizar á bandexa do sistema
     Auto Load Next Page:
       Label: Cargar automaticamente a seguinte páxina
       Tooltip: Cargar páxinas adicionais e comentarios automaticamente.
   Theme Settings:
     Theme Settings: 'Tema'
     Match Top Bar with Main Color: 'Combinar cor principal coa barra superior'
-    Disable Smooth Scrolling: 'Desactivar desprazamento suavizado'
-    UI Scale: 'Escala da interface'
     Base Theme:
       Base Theme: 'Tema base'
       Black: 'Negro'
@@ -354,7 +342,6 @@ Settings:
       Everforest Light Purple: Everforest claro púrpura
     Secondary Color Theme: 'Cor secundaria'
         #* Main Color Theme
-    Hide Side Bar Labels: Ocultalas etiquetas da barra lateral
     Hide FreeTube Header Logo: Ocultalo logotipo de Freetube na cabeceira
   Player Settings:
     Player Settings: 'Reprodutor'
@@ -363,7 +350,6 @@ Settings:
     Autoplay Videos: 'Comezar vídeos automaticamente'
     Autoplay Playlists: 'Reproducir automaticamente vídeos da lista de reprodución'
     Enable Theatre Mode by Default: 'Activar modo cinema por defecto'
-    Default Volume: 'Volume predeterminado'
     Default Playback Rate: 'Velocidade de reprodución predeterminada'
     Default Media Format:
       Dash Formats: 'Formato dash'
@@ -382,36 +368,9 @@ Settings:
       4k: '4k'
       8k: '8k'
     Next Video Interval: Temporizador de conta atrás de reprodución automática
-    Display Play Button In Video Player: Amosar o botón de Reprodución no reprodutor de vídeo
-    Scroll Volume Over Video Player: Desprazar o volume do reprodutor de vídeo
-    Screenshot:
-      Folder Label: Cartafol das capturas da pantalla
-      Error:
-        Forbidden Characters: Personaxes prohibidos
-        Empty File Name: Nome do ficheiro baleiro
-      Quality Label: Calidade da captura da pantalla
-      Format Label: Formato da captura da pantalla
-      Modes:
-        Ask Path: Pregunta onde se garda o cartafol
-        Save To Folder: Gardar en cartafol
-        Clipboard: Copiar ao portapapeis
-      File Name Tooltip: Podes usalas variables a continuación. %Y 4 díxitos do ano. %M Mes 2 díxitos. %D Día 2 díxitos. %H Hora 2 díxitos. %N minutos 2 díxitos. %S Segundo 2 díxitos. %T Milisegundos 3 díxitos. %s segundo de vídeo. %t Video Milisegundos 3 díxitos. ID de vídeo %i.
-      Folder Button: Seleccione un cartafol
-      File Name Label: Patrón do nome do fixeiro
-      Enable: Activalas capturas da pantalla
-      Mode: Modo captura de pantalla
     Video Playback Rate Interval: Intervalo da taxa da reprodución do vídeo
-    Fast-Forward / Rewind Interval: Intervalo do avance/retroceso rápido
-    Scroll Playback Rate Over Video Player: Desprácese a taxa da reprodución sobre a reproducción do vídeo
     Max Video Playback Rate: Velocidade máxima da reprodución do vídeo
     Enter Fullscreen on Display Rotate: Poñase a pantalla enteira o xirala pantalla
-    Skip by Scrolling Over Video Player: Saltar desprazándose polo reprodutor de vídeo
-    Default Viewing Mode:
-      Full Screen: Pantalla Completa
-      Theater: Teatro
-      Default Viewing Mode: Modo de visualización predeterminado
-      Picture in Picture: Imaxe en imaxe
-      External Player: Reprodutor externo ({externalPlayerName})
     Autoplay Interruption Timer: Temporizador de interrupción de reprodución automática
   Privacy Settings:
     Privacy Settings: 'Privacidade'
@@ -453,9 +412,7 @@ Settings:
     Hide Channel Subscribers: 'Agochar subscritores nas canles'
     Hide Comment Likes: 'Agochar likes dos comentarios'
     Hide Recommended Videos: 'Agochar vídeos recomendados'
-    Hide Trending Videos: 'Agochar vídeos en tendencias'
     Hide Live Chat: 'Agochar conversa en vivo'
-    Hide Active Subscriptions: Agochar subscricións activas
     Hide Playlists: Agochar listas de reprodución
     Hide Live Streams: Ocultalas emisións en directo
     Hide Sharing Actions: Ocultalas accións do uso compartido
@@ -468,7 +425,6 @@ Settings:
     Hide Channels Placeholder: ID da canle
     Display Titles Without Excessive Capitalisation: Amosalos títulos sen maiúsculas nin signos de puntuación excesivos
     Sections:
-      Side Bar: Barra lateral
       Subscriptions Page: Páxina de subscricións
       Channel Page: Páxina da canle
       Watch Page: Ver a páxina
@@ -546,43 +502,12 @@ Settings:
     UseDeArrowTitles: Usar títulos de vídeo DeArrow
     UseDeArrowThumbnails: Usar DeArrow para miniaturas
     'DeArrow Thumbnail Generator API Url (Default is https://dearrow-thumb.ajay.app)': URL da API do xerador de miniaturas DeArrow (por defecto é https://dearrow-thumb.ajay.app)
-  Proxy Settings:
-    Error getting network information. Is your proxy configured properly?: Erro ao obter información de rede. O teu proxy está configurado correctamente?
-    City: Cidade
-    Region: Rexión
-    Country: País
-    Ip: IP
-    Your Info: A túa información
-    Test Proxy: Probar Proxy
-    Clicking on Test Proxy will send a request to: Ao premer en Probar Proxy, enviarase unha solicitude a
-    Proxy Port Number: Número do porto de Proxy
-    Proxy Host: Anfitrión de Proxy
-    Proxy Protocol: Protocolo do Proxy
-    Enable Tor / Proxy: Activar Tor / Proxy
-    Proxy Settings: Proxy
-    Proxy Warning: FreeTube non ten un proxy integrado, pero pode conectarse a un proxy externo, como un que se execute na túa máquina como Tor ou un proxy externo como un proxy SOCKS5 proporcionado por algúns VPN. Se o activas, asegúrate de que o teu proxy/Tor estea configurado correctamente, ou FreeTube non poderá obter datos.
-    Proxy Username: Nome de usuario do proxy
-    Proxy Password: Contrasinal do proxy
-  External Player Settings:
-    Custom External Player Arguments: Argumentos do reprodutor externo personalizado
-    Custom External Player Executable: Reprodutor externo personalizado executable
-    Ignore Unsupported Action Warnings: Ignorar as advertencias de accións non soportadas
-    External Player: Reprodutor externo
-    External Player Settings: Reprodutor externo
-    Players:
-      None:
-        Name: Ningún
-    Ignore Default Arguments: Ignorar argumentos predeterminados
   Parental Control Settings:
     Parental Control Settings: Control parental
     Hide Unsubscribe Button: Ocultalo botón para cancelala subscrición
     Show Family Friendly Only: Mostrar só para as familias
     Hide Search Bar: Ocultala barra de busca
     Hide Uploader on Watch page: Agochar o subidor na páxina de reprodución
-  Experimental Settings:
-    Experimental Settings: Experimental
-    Warning: Estas opcións de configuración son experimentais, poden causar fallos mentres están activadas. É moi recomendable facer copias de seguridade. Use baixo o seu propio risco!
-    Replace HTTP Cache: Substitúe a caché HTTP
   Password Settings:
     Password Settings: Contrasinal
     Set Password To Prevent Access: Establece un contrasinal para impedilo acceso á configuración
@@ -591,7 +516,6 @@ Settings:
   Password Dialog:
     Password: Contrasinal
     Enter Password To Unlock: Introduce o contrasinal para desbloqueala configuración
-  Sort Settings Sections (A-Z): Ordenar seccións de configuración (A - Z)
   Return to Settings Menu: Voltar ao menú de configuración
 About:
   #On About page
@@ -749,20 +673,6 @@ Video:
   Streamed on: 'Transmitido'
   Started streaming on: 'A transmisión comezou'
 #& Videos
-  External Player:
-    Unsupported Actions:
-      looping playlists: listas de reprodución en bucle
-      shuffling playlists: Listas de reprodución en aleatorio
-      reversing playlists: inverter as listas de reprodución
-      opening specific video in a playlist (falling back to opening the video): abrir vídeo específico nunha lista de reprodución (volvendo a abrir o vídeo)
-      opening playlists: abrindo as listas de reprodución
-      setting a playback rate: axustar unha taxa de reprodución
-      starting video at offset: vídeo de inicio en compensado
-    UnsupportedActionTemplate: '{externalPlayer} non admite: {action}'
-    OpeningTemplate: Abrindo {videoOrPlaylist} en {externalPlayer}...
-    playlist: lista de reprodución
-    video: vídeo
-    OpenInTemplate: Aberto en {externalPlayer}
   Sponsor Block category:
     music offtopic: Música Offtopic
     interaction: Interacción
@@ -804,7 +714,6 @@ Video:
     Exit Theatre Mode: Saír do modo teatro
     Full Window: Xanela completa
     Exit Full Window: Saír da xanela completa
-    Take Screenshot: Facer captura de pantalla
     Show Stats: Amosar estatísticas
     Hide Stats: Agochar estatísticas
     Stats:
@@ -898,27 +807,14 @@ Up Next: 'Seguintes'
 Tooltips:
   General Settings:
     Thumbnail Preference: 'Tódalas miniaturas de FreeTube substituiranse por un fotograma do vídeo, borroso ou oculto en lugar da miniatura predeterminada.'
-    Region for Trending: 'A rexión das tendencias permíteche escoller os vídeos máis populares nun Estado.'
     External Link Handling: "Escolla o comportamento predeterminado cando se fai clic nunha ligazón, que non se pode abrir en FreeTube.\nDe forma predeterminada, FreeTube abrirá a ligazón na que premeches no teu navegador predeterminado.\n"
-    Open Deep Links In New Window: As URL enviadas a FreeTube, como as que proveñen de extensións do navegador ou argumentos da liña de comandos, ábrense nunha nova xanela.
   Player Settings:
     Default Media Format: 'Establece os formatos usados cando se reproduce un vídeo. Os formatos DASH poden reproducir calidades máis altas. Os formatos legados están limitados a un máximo de 360p, pero usan menos ancho de banda. Os formatos de audio son fluxos só de son.'
-    Scroll Playback Rate Over Video Player: Mentres o cursor está sobre o vídeo, manteña premida a tecla Control (tecla Comando no Mac) e desprácese coa roda do rato cara adiante ou cara atrás para controlala velocidade da reprodución. Manteña premida a tecla Control (tecla Comando no Mac) e prema co botón esquerdo do rato para voltar rapidamente á taxa de reprodución predeterminada (1x a menos que o modificase na configuración).
-    Skip by Scrolling Over Video Player: Usala roda de desprazamento para saltalo vídeo, estilo MPV.
   Subscription Settings:
     Fetch Feeds from RSS: 'Cando está activado, FreeTube usará RSS en vez do seu método predeterminado para obter o teu feed de subscricións. RSS é máis rápido e evita bloqueos de IP, pero non fornece certa información como a duración dos vídeos, o estado de directo ou as publicacións'
 
 # Toast Messages
     Fetch Automatically: Cando está activado, FreeTube obterá automaticamente o teu feed de subscricións ao iniciarse e cando se abra unha nova xanela.
-  External Player Settings:
-    Custom External Player Arguments: Calquera argumento de liña de comandos personalizado, que desexa que se pase ao reprodutor externo.
-    Ignore Warnings: Suprime avisos para cando os reprodutores externos actuais non apoian a acción actual (e.g. Invertendo listas de reprodución, etc.).
-    Custom External Player Executable: Por defecto, FreeTube asumirá que o reprodutor externo elixido pode atoparse a través da variable de entorno PATH. Se é necesario, pódese establecer un camiño personalizado aquí.
-    External Player: Ao escoller un reprodutor externo, aparecerá unha icona para abrilo vídeo (lista de reprodución se é compatible) no reprodutor externo, na miniatura. Aviso, a configuración de Invidious non afecta aos reprodutores externos.
-    DefaultCustomArgumentsTemplate: "(Default: '{defaultCustomArguments}')"
-    Ignore Default Arguments: 'Non enviar ningún argumento predeterminado ao reprodutor externo agás a URL do vídeo (por exemplo: velocidade de reprodución, URL da lista de reprodución, etc.). Os argumentos personalizados seguiranse enviando.'
-  Experimental Settings:
-    Replace HTTP Cache: Desactivouse a caché HTTP baseada no disco de Electrons e habilita unha caché das imaxes persoalizadas na memoria. Levará a un aumento no uso da RAM.
   Distraction Free Settings:
     Hide Channels: Insire un ID de canle para ocultar todos os vídeos, as listas de reprodución e a propia canle para que non aparezan nos buscadores, nas tendencias, nos máis populares e nos recomendados. O ID de canle introducido debe coincidir completamente e debe distinguir entre maiúsculas e minúsculas.
     Hide Subscriptions Live: Esta configuración está anulada pola opción global “{appWideSetting}” na sección “{subsection}” de “{settingsSection}”
@@ -959,14 +855,12 @@ Search Bar:
 Are you sure you want to open this link?: Estás seguro de que queres abrir esta ligazón?
 Preferences: Preferencias
 External link opening has been disabled in the general settings: A apertura das ligazóns externas desactivouse na configuración xeral
-Screenshot Error: Produciuse un erro na captura de pantalla. {error}
 Clipboard:
   Copy failed: Produciuse un erro ao copialo no portapapeis
   Cannot access clipboard without a secure connection: Non se pode acceder ao portapapeis sen unha conexión segura
 Chapters:
   Chapters: Capítulos
   Key Moments: Momentos clave
-Screenshot Success: Captura da pantalla gardada
 Ok: De acordo
 Go to page: Ir a {page}
 KeyboardShortcutPrompt:
@@ -1001,7 +895,6 @@ KeyboardShortcutPrompt:
   Increase Video Speed: Aumentar a velocidade do vídeo segundo o intervalo de velocidade de reprodución
   Full Window: Activar/desactivar xanela completa
   Theatre Mode: Activar/desactivar modo teatro
-  Take Screenshot: Facer captura de pantalla
   Minimize Window: Minimizar xanela
   Close Window: Pechar xanela
   Reset Zoom: Restablecer nivel de zoom / escala da interface
@@ -1061,8 +954,6 @@ Autoplay Interruption Timer: Reprodución automática cancelada debido a {autopl
 Age Restricted:
   This channel is age restricted: Esta canle está restrinxida por idade
   This video is age restricted: Este vídeo está restrinxido por idade
-Screenshot Clipboard Success: Captura gardada no portapapeis
-Screenshot Clipboard Error: Fallou a copia da captura ao portapapeis
 Channel Hidden: '{channel} engadido ao filtro de canles'
 Channel Unhidden: '{channel} eliminado do filtro de canles'
 Trimmed input must be at least N characters long: A entrada recortada debe ter polo menos 1 carácter | A entrada recortada debe ter polo menos {length} caracteres
@@ -1072,5 +963,4 @@ Hashtag:
   This hashtag does not currently have any videos: Este cancelo non ten vídeos actualmente
 Moments Ago: hai uns momentos
 Yes, Delete: Si, eliminar
-Yes, Restart: Si, reiniciar
 Yes, Open Link: Si, abrir ligazón
