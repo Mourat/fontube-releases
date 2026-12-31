@@ -39,6 +39,8 @@
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
 
+import { followDrag } from '../../../android/drag'
+
 defineProps({
   title: {
     type: String,
@@ -54,29 +56,25 @@ const emit = defineEmits(['close'])
 
 const panel = useTemplateRef('panel')
 
-if (process.env.IS_ANDROID) {
-  let forgetBack
-  onMounted(async () => {
-    const { closeWithBack } = await import(/* webpackMode: "eager" */ '../../../android/navigation')
-    const { followDrag } = await import(/* webpackMode: "eager" */ '../../../android/drag')
-    if (!panel.value) { return }
-
-    forgetBack = closeWithBack(() => emit('close'))
-    followDrag(panel.value, {
-      canStart: (direction, target) => direction === 1 && !target.closest('.body')?.scrollTop,
-      onMove: (distance) => { panel.value.style.transform = `translateY(${Math.max(distance, 0)}px)` },
-      onEnd: (distance, speed) => {
-        if (distance > 120 || speed > 0.5) {
-          emit('close')
-        } else {
-          panel.value.animate({ transform: [panel.value.style.transform, 'none'] }, 150)
-          panel.value.style.transform = ''
-        }
+let forgetBack
+onMounted(() => {
+  // Later: it needs the router, and the router needs the pages
+  const { closeWithBack } = require('../../../android/navigation')
+  forgetBack = closeWithBack(() => emit('close'))
+  followDrag(panel.value, {
+    canStart: (direction, target) => direction === 1 && !target.closest('.body')?.scrollTop,
+    onMove: (distance) => { panel.value.style.transform = `translateY(${Math.max(distance, 0)}px)` },
+    onEnd: (distance, speed) => {
+      if (distance > 120 || speed > 0.5) {
+        emit('close')
+      } else {
+        panel.value.animate({ transform: [panel.value.style.transform, 'none'] }, 150)
+        panel.value.style.transform = ''
       }
-    })
+    }
   })
-  onBeforeUnmount(() => forgetBack?.())
-}
+})
+onBeforeUnmount(() => forgetBack?.())
 </script>
 
 <style scoped src="./ShortsPanel.css" />

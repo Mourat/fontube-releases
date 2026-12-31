@@ -83,8 +83,7 @@ const ShakaError = shaka.util.Error
 
 /** @typedef {'SABR_ERROR' | 'SABR_REDIRECT' | 'RELOAD_PLAYER_RESPONSE' | 'STREAM_PROTECTION_STATUS' | 'RELOAD_DUE_TO_BACKOFF' | 'RELOAD_DUE_TO_BACKOFF' | 'BACKOFF_DETECTED'} SabrDebugMsgType */
 
-// A WebView asks for permission with a request of its own before each one that has this header, and YouTube does not need it
-const CONTENT_TYPE = process.env.IS_ANDROID ? {} : { 'content-type': 'application/x-protobuf' }
+// The requests have no content-type: for one with it a WebView asks permission with a request of its own first, and YouTube does not need it
 
 /**
  * @param {SabrDebugMsgType} messageType
@@ -619,7 +618,6 @@ async function doRequest(
       body,
       method: 'POST',
       headers: {
-        ...CONTENT_TYPE,
         'accept-encoding': 'identity',
         accept: 'application/vnd.yt-ump',
       },
@@ -822,7 +820,6 @@ function startRequest(session, uri, request, requestType, headersReceived, choic
     body,
     method: 'POST',
     headers: {
-      ...CONTENT_TYPE,
       'accept-encoding': 'identity',
       accept: 'application/vnd.yt-ump',
     },

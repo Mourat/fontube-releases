@@ -68,7 +68,7 @@ function convert(data) {
   })
   page.playlists.forEach(playlist => { playlist.dataSource = 'local' })
   // They have their place in the music
-  if (process.env.IS_ANDROID) { page.playlists = page.playlists.filter(({ title }) => !isMusicTitle(title)) }
+  page.playlists = page.playlists.filter(({ title }) => !isMusicTitle(title))
 
   return page
 }
@@ -150,7 +150,7 @@ export async function setInPlaylist(playlistId, videoId, added) {
  */
 export async function getPlaylistsForVideo(videoId) {
   const playlists = await askPlaylists(videoId)
-  return process.env.IS_ANDROID ? playlists.filter(({ title }) => !isMusicTitle(title)) : playlists
+  return playlists.filter(({ title }) => !isMusicTitle(title))
 }
 
 const askPlaylists = async (videoId) => parseAddToPlaylist(await window.ftElectron.accountRequest('playlist/get_add_to_playlist', { videoIds: [videoId] }))

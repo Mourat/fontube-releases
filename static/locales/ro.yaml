@@ -211,10 +211,6 @@ Settings:
     Enable Search Suggestions: 'Activează sugestiile de căutare'
     Default Landing Page: 'Pagina de pornire implicită'
     Locale Preference: 'Preferință pentru setările regionale'
-    Video View Type:
-      Video View Type: 'Mod de afișare a videoclipurilor'
-      Grid: 'Grilă'
-      List: 'Listă'
     Thumbnail Preference:
       Thumbnail Preference: 'Preferință pentru miniatură'
       Default: 'Implicită'
@@ -730,33 +726,15 @@ Video:
   Unhide Channel: Arată canalul
 #& Playlists
   Player:
-    Theatre Mode: Modul teatru
     Audio Tracks: Piese audio
-    Exit Theatre Mode: Ieșire din modul teatru
     Autoplay is off: Redarea automată este oprită
     Autoplay is on: Redarea automată este pornită
     Stats:
-      Resolution: 'Rezoluție: {width}x{height}{''@''}{frameRate}'
-      Player Dimensions: 'Dimensiuni player: {width}x{height}'
-      Dropped Frames / Total Frames: 'Cadre eliminate: {droppedFrames} / Total cadre: {totalFrames}'
-      CodecsVideoAudio: 'Codecuri: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecAudio: 'Codec: {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'Codecuri: {videoCodec} / {audioCodec}'
       Stats: Statistici
-      Video ID: 'ID videoclip: {videoId}'
-      Media Formats: 'Formate media: {formats}'
-      Bitrate: 'Rata de biți: {bitrate} kbps'
-      Volume: 'Volum: {volumePercentage}%'
-      Bandwidth: 'Lățime de bandă: {bandwidth} kbps'
-      Buffered: 'Descărcat: {bufferedPercentage}%'
-    Show Stats: Afișează statistici
-    Hide Stats: ascunde statistici
     You appear to be offline: Pari a fi offline.
     Playback will resume automatically when your connection comes back: Redarea se va relua automat când se reia conexiunea.
     Skipped segment: Segment {segmentCategory} omis
     TranslatedCaptionTemplate: '{language} (tradus din „{originalLanguage}”)'
-    Full Window: Fereastra plină
-    Exit Full Window: Ieși din fereastra completă
   More Options: Mai multe opțiuni
   AgeRestricted: Videoclipurile cu restricții de vârstă nu pot fi vizionate cu FreeTube, deoarece necesită autentificare la Google și utilizarea unui cont YouTube verificat în funcție de vârstă.
   Unlisted: nelistate
@@ -818,11 +796,6 @@ Change Format:
 Share:
   Share Video: 'Distribuire videoclipuri'
   Share Playlist: 'Distribuie lista de redare'
-  Include Timestamp: 'Includeți timpul de începere'
-  Copy Link: 'Copiați linkul'
-  Open Link: 'Deschideți linkul'
-  Copy Embed: 'Copiați încorporarea'
-  Open Embed: 'Deschideți încorporarea'
   # On Click
   YouTube URL copied to clipboard: 'URL-ul YouTube copiat în clipboard'
   YouTube Embed URL copied to clipboard: 'URL de încorporare YouTube copiat în clipboard'
@@ -941,79 +914,16 @@ Feed:
   Feed Last Updated: 'Ultima actualizare a fluxului {feedName}: {date}'
 Right-click or hold to see history: Fă clic dreapta sau ține apăsat pentru a vedea istoricul
 Search character limit: Textul căutat depășește limita de {searchCharacterLimit} (de) caractere
-KeyboardShortcutPrompt:
-  Fullscreen: Comutați ecranul complet
-  Picture in Picture: Comutați modul Imagine în imagine
-  Play: Comutați redare/pauză
-  Full Window: Comutați fereastra completă
-  Theatre Mode: Comutați modul teatru
-  Mute: Comutați în modul fără sunet
-  Toggle Developer Tools: Comutați instrumentele pentru dezvoltatori
-  Captions: Activarea/Dezactivarea subtitrărilor
-  Navigate to History: Navigați la pagina Istoric
-  Large Rewind: Derulați înapoi 10 secunde / Derulați înapoi videoclipul în funcție de rata de redare video curentă
-  Keyboard Shortcuts: Comenzi rapide de la tastatură
-  Sections:
-    Video:
-      Playback: 'Video: Redare'
-      General: 'Video: General'
-    App:
-      General: 'Aplicație: General'
-      Situational: 'Aplicație: Situațional'
-  Show Keyboard Shortcuts: Afișați comenzile rapide de la tastatură
-  History Backward: Mergeți înapoi cu o pagină
-  History Forward: Mergi înainte cu o pagină
-  New Window: Creați o fereastră nouă
-  Navigate to Settings: Navigați la pagina Setări
-  Refresh: Actualizați feed-ul cu cel mai recent conținut
-  Focus Secondary Search: Concentrați-vă pe bara de căutare secundară (dacă există una)
-  Stats: Afișați statisticile video
-  Large Fast Forward: Înainte 10 secunde / Derulare rapidă pe baza vitezei actuale de redare video
-  Search in New Window: Căutare într-o fereastră nouă
-  Increase Video Speed: Creșteți viteza video în funcție de intervalul ratei de redare video
-  Small Rewind: Derulează înapoi X secunde pe baza intervalului de derulare înapoi și a vitezei actuale de redare video
-  Last Chapter: Ultimul capitol
-  Decrease Video Speed: Reducerea vitezei video în funcție de intervalul ratei de redare video
-  Volume Up: Creșterea volumului
-  Skip by Tenths: Salt prin video în funcție de procent (3 salturi la 30% din durată)
-  Focus Search: Concentrați-vă pe bara de căutare
-  Last Frame: Cadrul anterior (în timpul pauzei)
-  Next Frame: Următorul cadru (în timpul pauzei)
-  Small Fast Forward: Derulare rapidă X secunde pe baza intervalului de derulare rapidă și a vitezei actuale de redare video
-  Next Chapter: Capitolul următor
-  Zoom In: zoom in
-  Zoom Out: micșorați imaginea
-  Minimize Window: Miminizarea ferestrei
-  Close Window: Închideți fereastra
-  Reset Zoom: Resetați nivelul de zoom / scala UI
-  Volume Down: scăderea volumului
-  Home: Treci la începutul videoclipului
-  End: Treci la finalul videoclipului
-  Skip to Next Video: Treci la următorul videoclip din playlist sau la următorul videoclip recomandat
-  Skip to Previous Video: Treci la videoclipul anterior din playlist
 Moments Ago: acum câteva momente
 Autoplay Interruption Timer: Redarea automată anulată din cauza a {autoplayInterruptionIntervalHours} ore de inactivitate
-shortcutLabelSeparator: ｜
 Cancel: Anulează
 Description:
   Expand Description: '...Mai mult'
   Collapse Description: arata mai putin
-Keys:
-  arrowleft: Săgeată stânga
-  arrowup: sus Săgeată
-  enter: Introduceți
-  plus: plus
-  arrowright: dreapta Săgeată
-  shift: schimbare
-  alt: Alte
-  ctrl: ctrl
-  arrowdown: Săgeată în jos
 checkmark: ✓
 Yes, Delete: da, șterge
 Yes, Open Link: Da, Link deschis
 Display Label: '{label}: {value}'
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
 Compact side navigation: Meniu lateral compact
 Expand side navigation: Extinde meniul de navigare lateral
 SponsorBlock Enabled on Channel: SponsorBlock este activat pe canalul {channel}

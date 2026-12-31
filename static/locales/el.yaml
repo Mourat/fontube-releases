@@ -207,10 +207,6 @@ Settings:
     Enable Search Suggestions: 'Ενεργοποίηση προτάσεων αναζήτησης'
     Default Landing Page: 'Προεπιλεγμένη σελίδα προορισμού'
     Locale Preference: 'Προτιμήσεις γλώσσας'
-    Video View Type:
-      Video View Type: 'Τύπος προβολής βίντεο'
-      Grid: 'Πλέγμα'
-      List: 'Λίστα'
     Thumbnail Preference:
       Thumbnail Preference: 'Προτίμηση μικρογραφιών'
       Default: 'Προεπιλογή'
@@ -715,27 +711,9 @@ Video:
   Player:
     Autoplay is off: Η αυτόματη αναπαραγωγή είναι απενεργοποιημένη
     Autoplay is on: Η αυτόματη αναπαραγωγή είναι ενεργοποιημένη
-    Exit Full Window: Έξοδος πλήρους παραθύρου
     Stats:
-      Video ID: 'Αναγνωριστικό βίντεο: {videoId}'
-      Player Dimensions: 'Διαστάσεις Αναπαραγωγέα: {width}x{height}'
-      CodecsVideoAudio: 'Κωδικοποιητές: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      Bandwidth: 'Εύρος ζώνης: {bandwidth} kbps'
-      Dropped Frames / Total Frames: 'Πεσμένα καρέ: {droppedFrames} / Σύνολο καρέ: {totalFrames}'
       Stats: Στατιστικά στοιχεία
-      Media Formats: 'Μορφές πολυμέσων: {formats}'
-      Volume: 'Ήχος: {volumePercentage}%'
-      CodecsVideoAudioNoItags: 'Κωδικοποιητές: {videoCodec} / {audioCodec}'
-      CodecAudio: 'Κωδικοποιητής: {audioCodec} ({audioItag})'
-      Bitrate: 'Ρυθμός μετάδοσης δεδομένων: {bitrate} kbps'
-      Resolution: 'Διαστάσεις: {width}x{height}{''@''}{frameRate}'
-      Buffered: 'Αποθηκευμένη: {bufferedPercentage}%'
-    Theatre Mode: Λειτουργία Θεάτρου
-    Full Window: Πλήρες Παράθυρο
     TranslatedCaptionTemplate: '{language} (μεταφρασμένο από «{originalLanguage}»)'
-    Exit Theatre Mode: Έξοδος από λειτουργία θεάτρου
-    Show Stats: Εμφάνιση στατιστικών στοιχείων
-    Hide Stats: Απόκρυψη στατιστικών
     Audio Tracks: Κομμάτια ήχου
     Skipped segment: Παραλείφθηκε το τμήμα {segmentCategory}
     Playback will resume automatically when your connection comes back: Η αναπαραγωγή θα συνεχιστεί αυτόματα όταν επανέλθει η σύνδεσή σας.
@@ -796,11 +774,6 @@ Change Format:
 Share:
   Share Video: 'Κοινοποίηση βίντεο'
   Share Playlist: 'Κοινοποίηση λίστας αναπαραγωγής'
-  Include Timestamp: 'Συμπερίληψη χρονικής σήμανσης/στιγμής'
-  Copy Link: 'Αντιγραφή συνδέσμου'
-  Open Link: 'Άνοιγμα Συνδέσμου'
-  Copy Embed: 'Αντιγραφή ενσωματωμένης έκδοσης'
-  Open Embed: 'Άνοιγμα ενσωματωμένης έκδοσης'
   # On Click
   YouTube URL copied to clipboard: 'Η διεύθυνση YouTube αντιγράφηκε στο πρόχειρο'
   YouTube Embed URL copied to clipboard: 'Η ενσωματωμένη διεύθυνση Youtube αντιγράφηκε στο πρόχειρο'
@@ -915,83 +888,20 @@ Close Banner: Κλείσιμο Βanner
 Feed:
   Refresh Feed: Ανανέωση {subscriptionName}
   Feed Last Updated: '{feedName}Η τροφοδοσίας ενημερώθηκε τελευταία : {date}'
-KeyboardShortcutPrompt:
-  Toggle Developer Tools: Εναλλαγή εργαλείων προγραμματιστή
-  Focus Search: Επικεντρωθείτε στη γραμμή αναζήτησης
-  Search in New Window: Αναζήτηση σε νέο παράθυρο
-  Minimize Window: Ελαχιστοποίηση παραθύρου
-  Close Window: Κλείσιμο παραθύρου
-  Skip by Tenths: Μεταπήδηση στο βίντεο ανά ποσοστό (3 μεταπηδήσεις στο 30% της διάρκειας)
-  Sections:
-    Video:
-      General: 'Βίντεο: Γενικά'
-      Playback: 'Βίντεο: Αναπαραγωγή'
-    App:
-      General: 'App: Γενικά'
-      Situational: 'Εφαρμογή: Καταστασιακή'
-  History Backward: Πήγαινε μια σελίδα πίσω
-  Large Rewind: Επανάληψη 10 δευτερολέπτων / Επανάληψη βίντεο με βάση τον τρέχοντα ρυθμό αναπαραγωγής βίντεο
-  Mute: Εναλλαγή σίγασης
-  Decrease Video Speed: Μείωση της ταχύτητας βίντεο βάσει του διαστήματος ρυθμού αναπαραγωγής βίντεο
-  Reset Zoom: Επαναφορά επιπέδου ζουμ / κλίμακας UI
-  Zoom In: Μεγέθυνση
-  Small Fast Forward: Γρήγορη προώθηση X δευτερόλεπτα βάσει του διαστήματος γρήγορης προώθησης και του τρέχοντος ρυθμού αναπαραγωγής βίντεο
-  Next Frame: Επόμενο καρέ (σε παύση)
-  History Forward: Πήγαινε μια σελίδα μπροστά
-  Volume Down: Μείωση έντασης
-  Next Chapter: Επόμενο κεφάλαιο
-  Large Fast Forward: Προώθηση 10 δευτερολέπτων / Γρήγορη προώθηση βίντεο με βάση τον τρέχοντα ρυθμό αναπαραγωγής βίντεο
-  Captions: Εναλλαγή των λεζάντων ON/OFF
-  New Window: Δημιουργία νέου παραθύρου
-  Navigate to History: Πλοηγηθείτε στη σελίδα Ιστορικό
-  Last Frame: Προηγούμενο καρέ (σε παύση)
-  Keyboard Shortcuts: Συντομεύσεις πληκτρολογίου
-  Navigate to Settings: Πλοηγηθείτε στη σελίδα Ρυθμίσεις
-  Small Rewind: Αναδίπλωση X δευτερολέπτων βάσει του διαστήματος αναδίπλωσης και του τρέχοντος ρυθμού αναπαραγωγής βίντεο
-  Refresh: Ανανέωση της τροφοδοσίας με το πιο πρόσφατο περιεχόμενο
-  Play: Εναλλαγή αναπαραγωγής/παύσης
-  Fullscreen: Εναλλαγή πλήρους οθόνης
-  Full Window: Εναλλαγή πλήρους παραθύρου
-  Theatre Mode: Εναλλαγή λειτουργίας θεάτρου
-  Show Keyboard Shortcuts: Εμφάνιση συντομεύσεων πληκτρολογίου
-  Focus Secondary Search: Επικεντρωθείτε στη δευτερεύουσα γραμμή αναζήτησης (αν υπάρχει)
-  Stats: Εμφάνιση στατιστικών βίντεο
-  Picture in Picture: Εναλλαγή της λειτουργίας Εικόνα-σε-Εικόνα
-  Increase Video Speed: Αύξηση της ταχύτητας βίντεο βάσει του διαστήματος ρυθμού αναπαραγωγής βίντεο
-  Zoom Out: Σμίκρυνση
-  Volume Up: Αύξηση έντασης
-  Last Chapter: Τελευταίο κεφάλαιο
-  Home: Μετάβαση στην αρχή του βίντεο
-  End: Μετάβαση στο τέλος του βίντεο
-  Skip to Next Video: Μετάβαση στο επόμενο βίντεο της λίστας αναπαραγωγής ή στο επόμενο προτεινόμενο βίντεο
-  Skip to Previous Video: Μετάβαση στο προηγούμενο βίντεο της λίστας αναπαραγωγής
 Yes, Open Link: Ναι, Άνοιγμα συνδέσμου
 Description:
   Expand Description: '...περισσότερα'
   Collapse Description: Εμφάνιση λιγότερων
-shortcutJoinOperator: +
-KeyboardShortcutTemplate: '{label} ({shortcut})'
 Age Restricted:
   This channel is age restricted: Αυτό το κανάλι είναι περιορισμένης ηλικίας
   This video is age restricted: Αυτό το βίντεο είναι περιορισμένης ηλικίας
 Cancel: Ακύρωση
 Yes, Delete: Ναι, Διαγράψτε
-Keys:
-  arrowleft: Αριστερό βέλος
-  plus: Plus
-  alt: Alt
-  arrowdown: Κάτω βέλος
-  ctrl: Ctrl
-  enter: Enter
-  arrowright: Δεξί βέλος
-  arrowup: Πάνω βέλος
-  shift: Shift
 Trimmed input must be at least N characters long: Η περικομμένη είσοδος πρέπει να έχει μήκος τουλάχιστον 1 χαρακτήρα | Η περικομμένη είσοδος πρέπει να έχει μήκος τουλάχιστον {length} χαρακτήρες
 Autoplay Interruption Timer: Η αυτόματη αναπαραγωγή ακυρώθηκε λόγω {autoplayInterruptionIntervalHours} ωρών αδράνειας
 Tag already exists: Η ετικέτα «{tagName}» υπάρχει ήδη
 Moments Ago: στιγμές πριν
 checkmark: ✓
 Display Label: '{label}: {value}'
-shortcutLabelSeparator: ｜
 Compact side navigation: Συμπαγής πλευρική πλοήγηση
 Expand side navigation: Επέκταση της πλευρικής πλοήγησης

@@ -205,10 +205,6 @@ Settings:
     Enable Search Suggestions: '啟用搜尋建議'
     Default Landing Page: '預設加載頁面'
     Locale Preference: '介面語言'
-    Video View Type:
-      Video View Type: '影片觀看類別'
-      Grid: '網格'
-      List: '清單'
     Thumbnail Preference:
       Thumbnail Preference: '影片縮圖偏好'
       Default: '預設'
@@ -691,26 +687,8 @@ Video:
   Player:
     TranslatedCaptionTemplate: '{language}（翻譯自「{originalLanguage}」）'
     Audio Tracks: 音訊軌
-    Theatre Mode: 劇院模式
-    Exit Theatre Mode: 離開劇院模式
-    Full Window: 全視窗
-    Exit Full Window: 離開全視窗
-    Show Stats: 顯示統計資料
-    Hide Stats: 隱藏統計資料
     Stats:
       Stats: 統計資料
-      Video ID: 影片 ID：{videoId}
-      Media Formats: 媒體格式：{formats}
-      Resolution: 解析度：{width}x{height}{'@'}{frameRate}
-      Player Dimensions: 播放器尺寸：{width}x{height}
-      Bitrate: 位元速率：{bitrate} kbps
-      Volume: 音量：{volumePercentage}%
-      Bandwidth: 頻寬：{bandwidth} kbps
-      Buffered: 已緩衝：{bufferedPercentage}%
-      Dropped Frames / Total Frames: 丟棄的畫面數：{droppedFrames} / 總畫面數：{totalFrames}
-      CodecAudio: 編解碼器：{audioCodec} ({audioItag})
-      CodecsVideoAudio: 編解碼器：{videoCodec} ({videoItag}) / {audioCodec} ({audioItag})
-      CodecsVideoAudioNoItags: 編解碼器：{videoCodec} / {audioCodec}
     You appear to be offline: 您似乎已離線。
     Playback will resume automatically when your connection comes back: 當您的連線恢復時，將會自動繼續播放。
     Skipped segment: 已跳過 {segmentCategory} 段
@@ -777,14 +755,9 @@ Change Format:
 Share:
   Share Video: '分享影片'
   Share Playlist: '分享播放清單'
-  Copy Link: '複製連結'
-  Open Link: '開啟連結'
-  Copy Embed: '複製內嵌'
-  Open Embed: '開啟內嵌'
   # On Click
   YouTube URL copied to clipboard: '複製 YouTube 連結到剪貼簿'
   YouTube Embed URL copied to clipboard: '複製YouTube內嵌URL到剪貼簿'
-  Include Timestamp: 包含時間戳
   YouTube Channel URL copied to clipboard: YouTube頻道URL已複製到剪貼簿
   Share Channel: 分享頻道
   Share Post: 分享貼文
@@ -946,74 +919,11 @@ Search Listing:
     360 Video: 360°
     New: 新
     3D: 3D
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
-Keys:
-  alt: Alt
-  ctrl: Ctrl
-  arrowdown: 向下方向鍵
-  arrowleft: 向左方向鍵
-  arrowright: 向右方向鍵
-  arrowup: 向上方向鍵
-  shift: Shift
-  enter: Enter
-  plus: 加號
 Right-click or hold to see history: 右鍵點選或按住不放可以檢視歷史紀錄
 Autoplay Interruption Timer: 自動播放因 {autoplayInterruptionIntervalHours} 小時未活動而取消
 Description:
   Collapse Description: 顯示較少
   Expand Description: ……更多
-KeyboardShortcutPrompt:
-  History Forward: 前進一頁
-  Navigate to History: 前往紀錄頁面
-  Refresh: 以最新內容重新整理 feed
-  Captions: 切換開啟/關閉字幕
-  Stats: 顯示影片統計資料
-  Large Rewind: 快退 10 秒 / 根據目前的影片播放速率快退影片
-  Keyboard Shortcuts: 鍵盤快捷鍵
-  Sections:
-    Video:
-      Playback: 影片：播放
-      General: 影片：一般
-    App:
-      Situational: 應用程式：情境
-      General: 應用程式：一般
-  Show Keyboard Shortcuts: 顯示鍵盤快捷鍵
-  History Backward: 回上一頁
-  Large Fast Forward: 快轉 10 秒 / 根據目前的影片播放速率快轉影片
-  Mute: 切換靜音
-  Decrease Video Speed: 根據影片播放速率間隔降低影片速度
-  Increase Video Speed: 根據影片播放速率間隔增加影片速度
-  Theatre Mode: 切換劇院模式
-  Focus Secondary Search: 焦點置於次要搜尋列（若有）
-  New Window: 建立新視窗
-  Navigate to Settings: 前往設定頁面
-  Focus Search: 將焦點置於搜尋列
-  Search in New Window: 在新視窗中搜尋
-  Last Frame: 前一個畫面（在暫停時）
-  Volume Down: 降低音量
-  Small Rewind: 根據快退間隔與目前的影片播放速率快退 X 秒
-  Small Fast Forward: 根據快轉間隔與目前的影片播放速率快轉 X 秒
-  Last Chapter: 上一章
-  Next Chapter: 下一章
-  Skip by Tenths: 按百分比跳過影片（3 次跳過 30% 的影片時間）
-  Toggle Developer Tools: 切換開發者工具
-  Reset Zoom: 重設縮放層級 / 使用者介面縮放比例
-  Zoom In: 放大
-  Zoom Out: 縮小
-  Next Frame: 下一個畫面（在暫停時）
-  Volume Up: 提高音量
-  Fullscreen: 切換全螢幕
-  Picture in Picture: 切換畫中畫模式
-  Play: 切換播放/暫停
-  Full Window: 切換全視窗
-  Minimize Window: 最小化視窗
-  Close Window: 關閉視窗
-  Home: 跳至影片開頭
-  End: 跳至影片結尾
-  Skip to Next Video: 跳到播放清單中的下一部影片或下一部推薦影片
-  Skip to Previous Video: 跳到播放清單中的上一部影片
-shortcutLabelSeparator: ｜
 Compact side navigation: 簡潔側邊導航
 Expand side navigation: 展開側邊導航
 SponsorBlock Disabled on Channel: SponsorBlock 已於 {channel} 停用

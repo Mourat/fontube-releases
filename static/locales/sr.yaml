@@ -206,10 +206,6 @@ Settings:
     Enable Search Suggestions: 'Омогући предлоге за претрагу'
     Default Landing Page: 'Подразумевана почетна страница'
     Locale Preference: 'Локална преференција'
-    Video View Type:
-      Video View Type: 'Врста приказа видео снимка'
-      Grid: 'Мрежа'
-      List: 'Листа'
     Thumbnail Preference:
       Thumbnail Preference: 'Преференција сличице'
       Default: 'Подразумевано'
@@ -684,27 +680,9 @@ Video:
   More Options: Више опција
   Player:
     TranslatedCaptionTemplate: '{language} (преведено са „{originalLanguage}“)'
-    Theatre Mode: Режим биоскопа
-    Exit Theatre Mode: Изађи из режима биоскопа
-    Exit Full Window: Изађи из целог прозора
-    Show Stats: Прикажи статистику
-    Hide Stats: Сакриј статистику
     Stats:
-      Video ID: 'ID видеа: {videoId}'
-      Media Formats: 'Формат медија: {formats}'
-      Resolution: 'Резолуција: {width}x{height}{''@''}{frameRate}'
-      Volume: 'Волумен: {volumePercentage}%'
       Stats: Статистика
-      Dropped Frames / Total Frames: 'Испуштени кадрови: {droppedFrames} / Укупан број кадрова: {totalFrames}'
-      CodecAudio: 'Кодек: {audioCodec} ({audioItag})'
-      Player Dimensions: 'Димензије плејера: {width}x{height}'
-      Bitrate: 'Брзина преноса: {bitrate} kbps'
-      Bandwidth: 'Пропусни опсег: {bandwidth} kbps'
-      Buffered: 'Баферовано: {bufferedPercentage}%'
-      CodecsVideoAudio: 'Кодеци: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'Кодеци: {videoCodec} / {audioCodec}'
     Audio Tracks: Аудио нумере
-    Full Window: Цео прозор
     You appear to be offline: Изгледа да сте офлајн.
     Playback will resume automatically when your connection comes back: Репродукција ће се аутоматски наставити када се ваша интернет веза врати.
     Skipped segment: Прескочен сегмент „{segmentCategory}“
@@ -788,14 +766,9 @@ Comments:
   Hide Replies: Сакриј одговор | Сакриј одговоре
 Share:
   Share Channel: Дели канал
-  Open Embed: Отвори уграђено
   YouTube URL copied to clipboard: YouTube URL је копиран у привремену меморију
   Share Playlist: Дели плејлисту
-  Copy Embed: Копирај уграђено
-  Copy Link: Копирај линк
-  Open Link: Отвори линк
   Share Video: Дели видео снимак
-  Include Timestamp: Укључи временску ознаку
   YouTube Channel URL copied to clipboard: YouTube URL канала је копиран у привремену меморију
   YouTube Embed URL copied to clipboard: YouTube уграђени URL је копиран у привремену меморију
 Unknown YouTube url type, cannot be opened in app: Непозната врста YouTube URL адресе, не може се отворити у апликацији
@@ -863,71 +836,8 @@ Search Listing:
     360 Video: 360°
     New: Ново
     3D: 3D
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-Keys:
-  alt: Alt
-  arrowdown: Стрелица доле
-  arrowleft: Стрелица лево
-  ctrl: Ctrl
-  arrowup: Стрелица горе
-  arrowright: Стрелица десно
-  shift: Shift
-  enter: Enter
-  plus: Plus
-shortcutJoinOperator: +
 Right-click or hold to see history: Кликните десним тастером миша или задржите да бисте видели историју
 Autoplay Interruption Timer: Аутоплеј је отказан због {autoplayInterruptionIntervalHours} сати неактивности
 Description:
   Expand Description: …више
   Collapse Description: Прикажи мање
-KeyboardShortcutPrompt:
-  History Backward: Одлазак једну страницу уназад
-  Sections:
-    App:
-      Situational: 'Апликација: Ситуационална'
-      General: 'Апликација: Опште'
-    Video:
-      General: 'Видео снимак: Опште'
-      Playback: 'Видео снимак: Репродукција'
-  Show Keyboard Shortcuts: Прикажи тастерске пречице
-  Navigate to Settings: Одлазак на страницу „Подешавања“
-  History Forward: Одлазак једну страницу унапред
-  New Window: Прављење новог прозора
-  Large Rewind: Премотавање 10 секунди уназад / Премотавање видео снимак уназад на основу тренутне брзине репродукције видео снимка
-  Play: Пуштање/пауза
-  Zoom In: Увеличавање
-  Reset Zoom: Ресетовање нивоа увеличавања / скале корисничког интерфејса
-  Toggle Developer Tools: Укључивање програмерских опција
-  Zoom Out: Умањивање
-  Next Chapter: Следеће поглавље
-  Skip by Tenths: Прескакање кроз видео снимак по процентима (3 прескакања до 30% трајања)
-  Last Chapter: Последње поглавље
-  Keyboard Shortcuts: Тастерске пречице
-  Captions: Укључивање/искључивање титлова
-  Picture in Picture: Укључивање режима слике у слици
-  Stats: Приказ статистике видео снимка
-  Refresh: Освежавање фида најновијим садржајем
-  Navigate to History: Одлазак на страницу „Почетна“
-  Mute: Утишавање
-  Decrease Video Speed: Смањивање брзине видео снимка на основу интервала брзине репродукције видео снимка
-  Increase Video Speed: Повећавање брзине видео снимка на основу интервала брзине репродукције видео снимка
-  Theatre Mode: Укључивање режима биоскопа
-  Minimize Window: Минимизирање прозора
-  Close Window: Затварање прозора
-  Focus Search: Фокусирање на траку за претрагу
-  Last Frame: Претходни кадар (приликом паузе)
-  Next Frame: Следећи кадар (приликом паузе)
-  Volume Up: Појачавање јачине звука
-  Small Rewind: Премотавање X секунди уназад на основу интервала премотавања уназад и тренутне брзине репродукције видео снимка
-  Full Window: Укључивање целог прозора
-  Focus Secondary Search: Фокусирање на секундарну траку за претрагу (ако постоји)
-  Large Fast Forward: Премотавање 10 секунди унапред / Брзо премотавање видео снимка унапред на основу тренутне брзине репродукције видео снимка
-  Search in New Window: Претрага у новом прозору
-  Fullscreen: Укључивање режима целог екрана
-  Volume Down: Смањивање јачине звука
-  Small Fast Forward: Брзо премотавање унапред X секунди засновано на интервалу брзог премотавања унапред и тренутној брзини репродукције видео снимка
-  Home: Премотавање на почетак видео снимка
-  End: Премотавање на крај видео снимка
-  Skip to Next Video: Прескакање на следећи видео снимак на плејлисти или следећи препоручени видео снимак
-  Skip to Previous Video: Прескакање на претходни видео снимак на плејлисти
-shortcutLabelSeparator: ｜

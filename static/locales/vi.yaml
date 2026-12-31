@@ -206,10 +206,6 @@ Settings:
     Enable Search Suggestions: 'Bật gợi ý tìm kiếm'
     Default Landing Page: 'Trang mặc định'
     Locale Preference: 'Ngôn ngữ'
-    Video View Type:
-      Video View Type: 'Kiểu xem video'
-      Grid: 'Lưới'
-      List: 'Danh sách'
     Thumbnail Preference:
       Thumbnail Preference: 'Tuỳ chọn ảnh xem trước'
       Default: 'Mặc định'
@@ -676,31 +672,13 @@ Video:
   Premieres: Công chiếu
   Unhide Channel: Hiển thị kênh này
   Player:
-    Show Stats: Hiện thông tin nâng cao
-    Hide Stats: Ẩn thông tin nâng cao
     Stats:
-      CodecsVideoAudio: 'Codec: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'Codec: {videoCodec} / {audioCodec}'
-      Bandwidth: 'Băng thông: {bandwidth} kbps'
-      Resolution: 'Độ phân giải: {width}x{height}{''@''}{frameRate}'
-      Player Dimensions: 'Kích thước trình xem: {width}x{height}'
-      CodecAudio: 'Codec: {audioCodec} ({audioItag})'
-      Bitrate: 'Tốc độ bit: {bitrate} kbps'
-      Volume: 'Âm lượng: {volumePercentage}%'
-      Buffered: 'Đã tải trước: {bufferedPercentage}%'
-      Video ID: 'ID video: {videoId}'
       Stats: Thông tin nâng cao
-      Media Formats: 'Định dạng: {formats}'
-      Dropped Frames / Total Frames: 'Khung bị bỏ: {droppedFrames} / tổng số khung: {totalFrames}'
     Skipped segment: Đã bỏ qua phân đoạn {segmentCategory}
     You appear to be offline: Bạn có vẻ đang offline.
     Playback will resume automatically when your connection comes back: Trình phát sẽ tự động tiếp tục khi bạn kết nối trở lại.
     TranslatedCaptionTemplate: '{language} (được dịch từ "{originalLanguage}")'
     Audio Tracks: Rãnh âm thanh
-    Theatre Mode: Chế độ rạp hát
-    Exit Theatre Mode: Thoát chế độ rạp hát
-    Full Window: Toàn cửa sổ
-    Exit Full Window: Thoát toàn cửa sổ
     Autoplay is off: Tự động phát đang tắt
     Autoplay is on: Tự động phát đang bật
   MembersOnly: Các video trả phí không thể được xem qua FreeTube vì chúng yêu cầu đăng nhập qua một tài khoản Google có đăng kí trả phí với kênh đã đăng các video đó.
@@ -757,14 +735,9 @@ Change Format:
 Share:
   Share Video: 'Chia sẻ video'
   Share Playlist: 'Chia sẻ danh sách phát'
-  Copy Link: 'Sao chép liên kết'
-  Open Link: 'Mở liên kết'
-  Copy Embed: 'Sao chép đã nhúng'
-  Open Embed: 'Mở đã nhúng'
   # On Click
   YouTube URL copied to clipboard: 'Youtube URL sao chép đến clipboard'
   YouTube Embed URL copied to clipboard: 'Youtube Embed URL sao chép đến clipboard'
-  Include Timestamp: Có kèm dấu thời gian
   YouTube Channel URL copied to clipboard: Đã sao chép liên kết kênh Youtube
   Share Channel: Chia sẻ kênh
   Share Post: Chia sẻ bài viết
@@ -922,73 +895,10 @@ Moments Ago: vừa xong
 Yes, Delete: Có, xóa đi
 Display Label: '{label}: {value}'
 checkmark: ✓
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
-Keys:
-  alt: Alt
-  ctrl: Ctrl
-  arrowdown: Mũi tên xuống
-  arrowleft: Mũi tên trái
-  arrowright: Mũi tên phải
-  arrowup: Mũi tên lên
-  plus: Cộng
-  shift: Shift
-  enter: Enter
 Right-click or hold to see history: Giữ hoặc nhấn chuột phải để xem lịch sử
 Autoplay Interruption Timer: Tự động phát bị hủy do không có hành động trong {autoplayInterruptionIntervalHours} giờ
 Description:
   Expand Description: '...thêm'
   Collapse Description: Ẩn bớt
-KeyboardShortcutPrompt:
-  Mute: Bật/Tắt tiếng
-  Next Chapter: Tua đến chương sau
-  Skip by Tenths: Tua đến 0~9 phần mười của video
-  Keyboard Shortcuts: Phím tắt bàn phím
-  Sections:
-    Video:
-      Playback: 'Video: Phát lại'
-      General: 'Video: Chung'
-    App:
-      Situational: 'Ứng dụng: Theo bối cảnh'
-      General: 'Ứng dụng: Chung'
-  History Backward: Lùi một trang
-  Refresh: Cập nhật luồng video
-  Focus Secondary Search: Đặt con trỏ bàn phím vào thanh tìm kiếm phụ (nếu có)
-  Stats: Hiện thống kê video
-  Fullscreen: Bật/tắt toàn màn hình
-  Captions: Bật/tắt phụ đề
-  Picture in Picture: Bặt/tắt hình trong hình
-  Full Window: Bật/tắt toàn cửa sổ
-  Reset Zoom: Đặt lại tỉ lệ phóng UI
-  Large Rewind: Tua lại video 2 nấc theo cài đặt nhân tốc độ phát lại
-  Zoom In: Phóng to
-  Next Frame: Khung ảnh sau (khi tạm dừng)
-  Volume Up: Tăng âm lượng
-  Small Rewind: Tua lại video 1 nấc theo cài đặt nhân tốc độ phát lại
-  Toggle Developer Tools: Hiện công cụ nhà phát triển
-  Small Fast Forward: Tua đi video 1 nấc theo cài đặt nhân tốc độ phát lại
-  Decrease Video Speed: Giảm tốc độ video 1 nấc theo cài đặt
-  Last Chapter: Tua về chương trước
-  Volume Down: Giảm âm lượng
-  Increase Video Speed: Tăng tốc độ video 1 nấc theo cài đặt
-  New Window: Tạo cửa sổ mới
-  Play: Phát/tạm dừng
-  Large Fast Forward: Tua đi video 2 nấc theo cài đặt nhân tốc độ phát lại
-  Zoom Out: Thu nhỏ
-  Focus Search: Đặt con trỏ bàn phím vào thanh tìm kiếm
-  Show Keyboard Shortcuts: Hiện phím tắt bàn phím
-  History Forward: Tiến một trang
-  Navigate to Settings: Đi đến trang Cài đặt
-  Navigate to History: Đi đến trang Lịch sử
-  Minimize Window: Thu nhỏ cửa sổ
-  Theatre Mode: Bật/tắt chế độ rạp hát
-  Close Window: Đóng cửa sổ
-  Search in New Window: Tìm kiếm trong cửa sổ mới
-  Last Frame: Khung ảnh trước (khi tạm dừng)
-  End: Di chuyển tới cuối video
-  Home: Di chuyển đến đầu video
-  Skip to Next Video: Chuyển sang video tiếp theo trong danh sách phát hoặc video được đề xuất tiếp theo
-  Skip to Previous Video: Chuyển về video trước trong danh sách phát
-shortcutLabelSeparator: ｜
 Compact side navigation: Điều hướng bên nhỏ gọn
 Expand side navigation: Mở rộng điều hướng bên

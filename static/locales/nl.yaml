@@ -202,10 +202,6 @@ Settings:
     Enable Search Suggestions: 'Zoeksuggesties inschakelen'
     Default Landing Page: 'Standaard startscherm'
     Locale Preference: 'Regiovoorkeur'
-    Video View Type:
-      Video View Type: 'Type videoweergave'
-      Grid: 'Raster'
-      List: 'Lijst'
     Thumbnail Preference:
       Thumbnail Preference: 'Miniatuurvoorkeur'
       Default: 'Standaard'
@@ -655,33 +651,15 @@ Video:
   More Options: Meer opties
 #& Playlists
   Player:
-    Show Stats: Statistieken Weergeven
     Stats:
-      Resolution: 'Resolutie: {width}x{height}{''@''}{frameRate}'
-      Player Dimensions: 'Speler Groote: {width}x{height}'
-      CodecsVideoAudioNoItags: 'Codecs: {videoCodec} / {audioCodec}'
-      Bitrate: 'Bitrate: {bitrate} kbps'
-      Volume: 'Volume: {volumePercentage}%'
-      CodecsVideoAudio: 'Codecs: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      Bandwidth: 'Bandbreedte: {bandwidth} kbps'
-      CodecAudio: 'Codec: {audioCodec} ({audioItag})'
-      Media Formats: 'Media Formaten: {formats}'
-      Buffered: 'Gebufferd: {bufferedPercentage}%'
-      Dropped Frames / Total Frames: 'Vervallen Aantal Frames: {droppedFrames} / Totaal Aantal Frames: {totalFrames}'
-      Video ID: 'Video ID: {videoId}'
       Stats: Statistieken
     Audio Tracks: Audiosporen
     TranslatedCaptionTemplate: '{language} (vertaald vanuit "{originalLanguage}")'
     Playback will resume automatically when your connection comes back: Het afspelen hervat automatisch wanneer u weer verbonden bent.
     Skipped segment: '{segmentCategory} segment overgeslagen'
-    Full Window: Volledig Venster
-    Exit Full Window: Volledig Venster Sluiten
     You appear to be offline: Het lijkt erop dat u offline bent.
     Autoplay is off: Automatisch afspelen staat uit
     Autoplay is on: Automatisch afspelen staat aan
-    Exit Theatre Mode: Theater Modus Verlaten
-    Theatre Mode: Theater modus
-    Hide Stats: Statistieken Verbergen
   IP block: Youtube heeft uw IP adres geblokkeerd. Hierdoor kan u geen videos meer kijken. Probeer om naar een andere VPN of proxy te wisselen.
   DRMProtected: Videos die beschermd worden door DRM (Digital Rights Management) kunnen niet worden afgespeeld in FreeTube omdat ze beschermde closed source onderdelen vereisen. Als u deze video wilt bekijken, probeer het dan via de officiële YouTube website met een web browser die DRM ondersteund.
   Unlisted: Verborgen
@@ -724,14 +702,9 @@ Change Format:
 Share:
   Share Video: 'Video delen'
   Share Playlist: 'Afspeellijst delen'
-  Copy Link: 'Koppeling kopiëren'
-  Open Link: 'Koppeling openen'
-  Copy Embed: 'Insluitlink kopiëren'
-  Open Embed: 'Insluitlink openen'
   # On Click
   YouTube URL copied to clipboard: 'YouTube-URL is naar het klembord gekopieerd'
   YouTube Embed URL copied to clipboard: 'YouTube Insluitlink is gekopieerd naar het klemboard'
-  Include Timestamp: Inclusief tijdstempel
   YouTube Channel URL copied to clipboard: YouTube URL is gekopieerd naar het klembord
   Share Channel: Kanaal delen
   Share Post: Post delen
@@ -891,69 +864,6 @@ Right-click or hold to see history: Rechtsklik of houd vast om kĳk­geschiedeni
 Description:
   Collapse Description: Minder Weergeven
   Expand Description: '...meer'
-KeyboardShortcutPrompt:
-  Play: Afspelen en pauzeren wisselen
-  Volume Up: Volume verhogen
-  Theatre Mode: Theater modus wisselen
-  History Forward: Een pagina vooruit gaan
-  Mute: Dempen wisselen
-  Toggle Developer Tools: Developer Tools wisselen
-  Search in New Window: Zoeken in een nieuw venster
-  Last Frame: Vorige frame (tijdens pauze)
-  Small Fast Forward: X seconden doorspoelen op basis van de Doorspoelinterval en de huidige Afspeelsnelheid
-  Last Chapter: Laatste hoofd­stuk
-  Skip by Tenths: Delen van video overslaan via percentage (3x overslaan voor 30% van de lengte)
-  Large Fast Forward: 10 seconden vooruitspoelen / Vooruitspoelen op basis van de huidige Afspeelsnelheid
-  New Window: Een nieuw venster openen
-  Navigate to History: Naar geschiedenis pagina navigeren
-  Navigate to Settings: Naar instellingen pagina navigeren
-  Focus Secondary Search: Focus naar de secundaire zoekbalk verplaatsen (als deze aanwezig is)
-  Captions: Schakel ondertiteling AAN/UIT
-  Stats: Video statistieken weergeven
-  Minimize Window: Venster minimaliseren
-  Focus Search: Focus naar de zoekbalk verplaatsen
-  Zoom In: Inzoomen
-  Volume Down: Volume verminderen
-  Next Chapter: Volgend hoofd­stuk
-  Sections:
-    App:
-      Situational: 'App: Afhankelijk van de Situatie'
-      General: App: Algemeen
-    Video:
-      General: Video: Algemeen
-      Playback: Video: Afspelen
-  Refresh: Feed vernieuwen met nieuwste inhoud
-  Picture in Picture: Picture-in-Picture modus wisselen
-  Next Frame: Volgende frame (tijdens pauze)
-  Small Rewind: X seconden terugspoelen op basis van de Terugspoelinterval en de huidige Afspeelsnelheid
-  Keyboard Shortcuts: Sneltoetsen
-  Show Keyboard Shortcuts: Sneltoetsen weergeven
-  History Backward: Een pagina terug gaan
-  Fullscreen: Fullscreen wisselen
-  Large Rewind: 10 seconden terugspoelen/ Video terugspoelen op basis van de huidige Afspeelsnelheid
-  Full Window: Volledig venster wisselen
-  Reset Zoom: Reset zoom niveau / UI groote
-  Close Window: Venster sluiten
-  Zoom Out: Uitzoomen
-  Decrease Video Speed: Videosnelheid verminderen op basis van Afspeelsnelheid
-  Increase Video Speed: Videosnelheid verhogen op basis van Afspeelsnelheid
-  Home: Terug­spoelen naar het begin van de video
-  End: Verder­spoelen naar het eind van de video
-  Skip to Next Video: Naar de volgende video in een afspeel­lĳst of de volgende aanbevolen video gaan
-  Skip to Previous Video: Naar de vorige video in een afspeel­lĳst gaan
-shortcutLabelSeparator: ｜
-Keys:
-  alt: Alt
-  arrowleft: Pijltjestoets Naar Links
-  arrowright: Pijltjestoets Naar Rechts
-  arrowup: Pijltjestoets Naar Boven
-  ctrl: Ctrl
-  arrowdown: Pijltjestoets Naar Beneden
-  shift: Shift
-  enter: Enter
-  plus: Plus
 Autoplay Interruption Timer: Automatisch afspelen geannuleerd door {autoplayInterruptionIntervalHours} uur aan inactiviteit
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
 Compact side navigation: Minimaliseer Zijbar
 Expand side navigation: Maximaliseer zijbar

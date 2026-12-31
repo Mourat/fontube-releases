@@ -102,10 +102,6 @@ Settings:
     Enable Search Suggestions: 'Habilitar els suggeriments de cerca'
     Default Landing Page: 'Pàgina d''aterratge per defecte'
     Locale Preference: 'Preferència de configuració regional'
-    Video View Type:
-      Video View Type: 'Tipus de vista de vídeo'
-      Grid: 'Quadrícula'
-      List: 'Llista'
     Thumbnail Preference:
       Thumbnail Preference: 'Preferència de miniatura'
       Default: 'Per defecte'
@@ -380,11 +376,6 @@ Change Format:
 Share:
   Share Video: 'Comparteix Vídeo'
   Share Playlist: 'Comparteix la llista de reproducció'
-  Include Timestamp: 'Afegeix Marca De Temps'
-  Copy Link: 'Copia l''Enllaç'
-  Open Link: 'Obri l''Enllaç'
-  Copy Embed: 'Copia Incrustat'
-  Open Embed: 'Obri Incrustat'
   # On Click
   YouTube URL copied to clipboard: 'URL de YouTube copiada al porta-retalls'
   YouTube Embed URL copied to clipboard: 'URL d''Incrustació de YouTube copiada al porta-retalls'
@@ -407,11 +398,6 @@ Search Listing:
     4K: 4K
     8K: 8K
     Subtitles: Subtítols
-KeyboardShortcutPrompt:
-  Toggle Developer Tools: Activa les eines per a desenvolupadors
-  Zoom In: Amplia
-  Zoom Out: Allunya
-  Fullscreen: Commuta la pantalla completa
 Compact side navigation: Navegació lateral compacta
 Expand side navigation: Expandir navegació lateral
 Right-click or hold to see history: Clic dret o manté pressionat per veure l'historial

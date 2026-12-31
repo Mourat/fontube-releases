@@ -205,10 +205,6 @@ Settings:
     Enable Search Suggestions: '検索候補の有効化'
     Default Landing Page: '既定の言語ページ'
     Locale Preference: '言語設定'
-    Video View Type:
-      Video View Type: '動画一覧の表示方法'
-      Grid: 'グリッド'
-      List: 'リスト'
     Thumbnail Preference:
       Thumbnail Preference: 'サムネイルの設定'
       Default: 'デフォルト'
@@ -687,30 +683,12 @@ Video:
   More Options: その他の設定
   Player:
     Stats:
-      Dropped Frames / Total Frames: 'コマ落ち： {droppedFrames} / 総コマ数： {totalFrames}'
-      CodecAudio: 'コーデック： {audioCodec} ({audioItag})'
-      CodecsVideoAudio: 'コーデック： {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'コーデック： {videoCodec} / {audioCodec}'
-      Video ID: '動画 ID： {videoId}'
-      Media Formats: 'メディア形式： {formats}'
-      Resolution: '解像度： {width}x{height}{''@''}{frameRate}'
-      Player Dimensions: 'プレーヤーの寸法： {width}x{height}'
-      Bitrate: 'ビットレート： {bitrate} kbps'
-      Volume: '音量： {volumePercentage}%'
-      Bandwidth: '帯域幅： {bandwidth} kbps'
-      Buffered: 'バッファ済み： {bufferedPercentage}%'
       Stats: 統計
     You appear to be offline: オフラインのようです。
     Playback will resume automatically when your connection comes back: ネットワーク接続が回復すると再生が自動的に再開されます。
     Skipped segment: '{segmentCategory} 区分をスキップしました'
     TranslatedCaptionTemplate: '{language}（「{originalLanguage}」から翻訳）'
     Audio Tracks: オーディオ トラック
-    Theatre Mode: シアターモード
-    Exit Theatre Mode: シアターモードを終了
-    Exit Full Window: フルウィンドウを終了
-    Full Window: フルウィンドウ
-    Hide Stats: 統計を非表示
-    Show Stats: 統計を表示
     Autoplay is off: 自動再生 オフ
     Autoplay is on: 自動再生 オン
   IP block: YouTube により、お使いの IP アドレスからの動画視聴がブロックされているか、またはこの動画には、ログインしていないユーザーへのアクセスを YouTube が制限している未成年者が登場するコンテンツが含まれている可能性があります。IP ブロックによるものである場合は、別の VPN やプロキシに切り替えてみてください。
@@ -774,14 +752,9 @@ Change Format:
 Share:
   Share Video: '動画の共有'
   Share Playlist: '再生リストの共有'
-  Copy Link: 'リンクのコピー'
-  Open Link: 'リンクの表示'
-  Copy Embed: '埋め込みのコピー'
-  Open Embed: '埋め込みの表示'
   # On Click
   YouTube URL copied to clipboard: 'YouTube URL をコピーしました'
   YouTube Embed URL copied to clipboard: 'YouTube の埋め込み URL をコピーしました'
-  Include Timestamp: 視聴中の位置から再生
   YouTube Channel URL copied to clipboard: クリップボードにコピーした YouTube チャンネルの URL
   Share Channel: チャンネルを共有
   Share Post: ポストの共有
@@ -943,74 +916,11 @@ Age Restricted:
   This channel is age restricted: このチャンネルには年齢制限があります
 Trimmed input must be at least N characters long: トリミングされた入力は少なくとも1文字以上でなければなりません | トリミングされた入力は少なくとも {length} 文字以上でなければなりません
 Display Label: '{label}：{value}'
-KeyboardShortcutTemplate: '{label} （{shortcut}）'
-shortcutJoinOperator: +
-Keys:
-  alt: Alt
-  ctrl: Ctrl
-  arrowdown: ↓
-  arrowleft: ←
-  arrowright: →
-  arrowup: ↑
-  shift: Shift
-  plus: +
-  enter: Enter
 Right-click or hold to see history: 右クリックまたは長押しで 履歴 を表示
 Autoplay Interruption Timer: '{autoplayInterruptionIntervalHours} 時間の無操作状態が続いたため、自動再生をキャンセルしました'
 Description:
   Expand Description: '...もっと見る'
   Collapse Description: 表示を減らす
-KeyboardShortcutPrompt:
-  Navigate to Settings: 設定ページに移動する
-  History Forward: １ページ進む
-  New Window: 新しいウィンドウを開く
-  Navigate to History: 履歴ページに移動する
-  Refresh: フィードを最新の状態に更新
-  Focus Secondary Search: 補助検索バーに移動（存在する場合）
-  Captions: 字幕 オン/オフ の切り替え
-  Stats: 動画の統計情報を表示
-  History Backward: １ページ戻る
-  Fullscreen: フルスクリーンの切り替え
-  Full Window: フルウィンドウの切り替え
-  Theatre Mode: シアターモードの切り替え
-  Minimize Window: ウィンドウの最小化
-  Play: 再生 / 一時停止 の切り替え
-  Large Fast Forward: 10秒進む / 現在の動画再生速度に基づいて動画を早送り
-  Mute: ミュートの切り替え
-  Decrease Video Speed: 再生速度間隔に基づいて動画の速度を下げる
-  Increase Video Speed: 再生速度間隔に基づいて動画の速度を上げる
-  Reset Zoom: ズームレベル / UI拡大率をリセット
-  Zoom In: 拡大
-  Zoom Out: 縮小
-  Toggle Developer Tools: 開発者ツールの切り替え
-  Focus Search: 検索バーにフォーカスする
-  Keyboard Shortcuts: キーボード ショートカット
-  Sections:
-    Video:
-      Playback: '動画: 再生'
-      General: '動画: 一般'
-    App:
-      Situational: 'アプリ: 状況対応'
-      General: 'アプリ: 一般'
-  Show Keyboard Shortcuts: キーボード ショートカットを表示する
-  Picture in Picture: 子画面モードの切り替え
-  Large Rewind: 10秒巻き戻し / 現在の動画再生速度に基づいて動画を巻き戻す
-  Close Window: ウィンドウを閉じる
-  Search in New Window: 新しいウィンドウで検索
-  Volume Down: 音量を下げる
-  Last Frame: 前のフレーム (一時停止中)
-  Next Frame: 次のフレーム (一時停止中)
-  Volume Up: 音量を上げる
-  Small Rewind: 巻き戻し間隔と現在の再生速度に基づいてX秒巻き戻す
-  Small Fast Forward: 早送り間隔と現在の再生速度に基づいてX秒早送り
-  Last Chapter: 前のチャプター
-  Next Chapter: 次のチャプター
-  Skip by Tenths: 動画をパーセンテージでスキップ (3回スキップで全体の30%に移動)
-  Home: 動画の冒頭を見る
-  End: 動画の最後を見る
-  Skip to Previous Video: 再生リスト内で前の動画にスキップする
-  Skip to Next Video: 再生リスト内の次の動画または次のおすすめ動画にスキップする
-shortcutLabelSeparator: ｜
 Compact side navigation: サイドナビゲーションを折りたたむ
 Expand side navigation: サイドナビゲーションを展開
 SponsorBlock Disabled on Channel: '{channel} で SponsorBlock が無効化されました'

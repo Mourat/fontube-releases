@@ -244,10 +244,6 @@ Settings:
     Default Landing Page: ''
     Locale Preference: ''
     System Default: ''
-    Video View Type:
-      Video View Type: ''
-      Grid: ''
-      List: ''
     Thumbnail Preference:
       Thumbnail Preference: ''
       Default: ''
@@ -648,26 +644,8 @@ Video:
   Player:
     TranslatedCaptionTemplate: ''
     Audio Tracks: ''
-    Theatre Mode: ''
-    Exit Theatre Mode: ''
-    Full Window: ''
-    Exit Full Window: ''
-    Show Stats: ''
-    Hide Stats: ''
     Stats:
       Stats: ''
-      Video ID: ''
-      Media Formats: ''
-      Resolution: ''
-      Player Dimensions: ''
-      Bitrate: ''
-      Volume: ''
-      Bandwidth: ''
-      Buffered: ''
-      Dropped Frames / Total Frames: ''
-      CodecAudio: ''
-      CodecsVideoAudio: ''
-      CodecsVideoAudioNoItags: ''
     You appear to be offline: ''
     Playback will resume automatically when your connection comes back: ''
     Skipped segment: ''
@@ -701,11 +679,6 @@ Share:
   Share Video: ''
   Share Channel: ''
   Share Playlist: ''
-  Include Timestamp: ''
-  Copy Link: ''
-  Open Link: ''
-  Copy Embed: ''
-  Open Embed: ''
   # On Click
   YouTube URL copied to clipboard: ''
   YouTube Embed URL copied to clipboard: ''
@@ -794,8 +767,3 @@ Cancel: ''
 checkmark: ''
 # French is the only language that should change this (they have a space before the colon)
 Display Label: ''
-KeyboardShortcutPrompt:
-  Toggle Developer Tools: Ontwikkeloars gerjidschap anzetn
-  Zoom Out: Verkljin
-  Zoom In: Vergrôtn
-  Fullscreen: Vul skerm anzetn

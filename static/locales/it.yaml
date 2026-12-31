@@ -208,10 +208,6 @@ Settings:
     Enable Search Suggestions: 'Abilita i suggerimenti di ricerca'
     Default Landing Page: 'Pagina iniziale predefinita'
     Locale Preference: 'Lingua predefinita'
-    Video View Type:
-      Video View Type: 'Modalità di visualizzazione video'
-      Grid: 'Griglia'
-      List: 'Elenco'
     Thumbnail Preference:
       Thumbnail Preference: 'Preferenze delle miniature'
       Default: 'Predefinito'
@@ -692,26 +688,8 @@ Video:
   Player:
     TranslatedCaptionTemplate: '{language} (tradotto da "{originalLanguage}")'
     Audio Tracks: Tracce audio
-    Theatre Mode: Modalità teatro
-    Exit Theatre Mode: Esci dalla Modalità teatro
-    Show Stats: Mostra statistiche
     Stats:
-      Media Formats: 'Formati multimediali: {formats}'
-      Resolution: 'Risoluzione: {width}×{height}{''@''}{frameRate}'
-      Player Dimensions: 'Dimensioni del lettore: {width}×{height}'
       Stats: Statistiche
-      Video ID: 'ID video: {videoId}'
-      Bitrate: 'Bitrate: {bitrate} kbps'
-      Volume: 'Volume: {volumePercentage}%'
-      Bandwidth: 'Larghezza di banda: {bandwidth} kbps'
-      Buffered: 'Bufferizzato: {bufferedPercentage}%'
-      Dropped Frames / Total Frames: 'Fotogrammi persi: {droppedFrames} / Fotogrammi totali: {totalFrames}'
-      CodecAudio: 'Codec: {audioCodec} ({audioItag})'
-      CodecsVideoAudio: 'Codec: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'Codec: {videoCodec} / {audioCodec}'
-    Hide Stats: Nascondi statistiche
-    Full Window: Finestra intera
-    Exit Full Window: Esci da Finestra intera
     You appear to be offline: Sembra che tu sia offline.
     Playback will resume automatically when your connection comes back: La riproduzione riprenderà automaticamente quando verrà ripristinata la connessione.
     Skipped segment: Segmento {segmentCategory} saltato
@@ -778,14 +756,9 @@ Change Format:
 Share:
   Share Video: 'Condividi video'
   Share Playlist: 'Condividi playlist'
-  Copy Link: 'Copia link'
-  Open Link: 'Apri link'
-  Copy Embed: 'Copia codice da incorporare'
-  Open Embed: 'Apri codice da incorporare'
   # On Click
   YouTube URL copied to clipboard: 'URL di YouTube copiato negli appunti'
   YouTube Embed URL copied to clipboard: 'URL di incorporamento di YouTube copiato negli appunti'
-  Include Timestamp: Includi indicazione temporale
   YouTube Channel URL copied to clipboard: URL del canale YouTube copiato negli appunti
   Share Channel: Condividi canale
   Share Post: Condividi post
@@ -946,74 +919,11 @@ Search Listing:
     360 Video: 360°
     New: Nuovo
     3D: 3D
-shortcutJoinOperator: +
-Keys:
-  ctrl: Ctrl
-  arrowdown: Freccia giù
-  arrowleft: Freccia sinistra
-  arrowright: Freccia destra
-  arrowup: Freccia su
-  alt: Alt
-  shift: Shift
-  enter: Enter
-  plus: Più
-KeyboardShortcutTemplate: '{label} ({shortcut})'
 Right-click or hold to see history: Fai clic con il tasto destro o tieni premuto per visualizzare la Cronologia
 Autoplay Interruption Timer: Riproduzione automatica annullata a causa di {autoplayInterruptionIntervalHours} ore di inattività
 Description:
   Expand Description: '...di più'
   Collapse Description: Mostra meno
-KeyboardShortcutPrompt:
-  Focus Secondary Search: Focus sulla barra di ricerca secondaria (se presente)
-  Navigate to History: Vai alla pagina Cronologia
-  Refresh: Aggiorna il feed con i contenuti più recenti
-  New Window: Crea una nuova finestra
-  Navigate to Settings: Vai alla pagina Impostazioni
-  Keyboard Shortcuts: Scorciatoie da tastiera
-  Sections:
-    Video:
-      Playback: 'Video: Riproduzione'
-      General: 'Video: Generale'
-    App:
-      Situational: 'App: Situazionali'
-      General: 'App: Generale'
-  Show Keyboard Shortcuts: Mostra le scorciatoie da tastiera
-  History Backward: Torna indietro di una pagina
-  History Forward: Vai avanti di una pagina
-  Stats: Mostra le statistiche video
-  Fullscreen: Attiva/disattiva schermo intero
-  Picture in Picture: Attiva/disattiva la modalità Picture-in-Picture
-  Play: Attiva/disattiva riproduzione/pausa
-  Large Fast Forward: Avanti di 10 secondi / Avanzamento rapido del video in base alla velocità di riproduzione video attuale
-  Decrease Video Speed: Riduci la velocità del video in base all'intervallo di velocità di riproduzione video
-  Increase Video Speed: Aumenta la velocità del video in base all'intervallo di velocità di riproduzione video
-  Full Window: Attiva/disattiva finestra intera
-  Toggle Developer Tools: Attiva/disattiva gli strumenti per sviluppatori
-  Reset Zoom: Ripristina livello zoom / scala interfaccia utente
-  Theatre Mode: Attiva/disattiva la modalità teatro
-  Zoom Out: Rimpicciolisci
-  Zoom In: Ingrandisci
-  Search in New Window: Ricerca in una nuova finestra
-  Small Rewind: Riavvolgi X secondi in base all'intervallo di riavvolgimento e alla velocità di riproduzione video attuale
-  Last Chapter: Ultimo capitolo
-  Skip by Tenths: Salta il video in percentuale (3 salti al 30% della durata)
-  Large Rewind: Riavvolgi 10 secondi / Riavvolgi il video in base alla velocità di riproduzione video attuale
-  Last Frame: Fotogramma precedente (mentre è in pausa)
-  Small Fast Forward: Avanzamento rapido di X secondi in base all'intervallo di avanzamento rapido e alla velocità di riproduzione video attuale
-  Focus Search: Focus sulla barra di ricerca
-  Captions: Attiva/disattiva le didascalie
-  Mute: Attiva/disattiva audio
-  Minimize Window: Riduci a icona la finestra
-  Close Window: Chiudi la finestra
-  Next Chapter: Prossimo capitolo
-  Next Frame: Fotogramma successivo (mentre è in pausa)
-  Volume Up: Aumenta il volume
-  Volume Down: Diminuisci il volume
-  End: Vai alla fine del video
-  Home: Vai all'inizio del video
-  Skip to Next Video: Salta al video successivo in una playlist o al video consigliato successivo
-  Skip to Previous Video: Salta al video precedente in una playlist
-shortcutLabelSeparator: ｜
 Expand side navigation: Espandi la navigazione laterale
 Compact side navigation: Compatta la navigazione laterale
 SponsorBlock Disabled on Channel: SponsorBlock disabilitato su {channel}

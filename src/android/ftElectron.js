@@ -1,4 +1,4 @@
-/** The same functions as src/preload/interface.js gives the pages on a computer. This file runs before the pages. */
+/** What the pages can ask of Android, of the account and of Yandex. This file runs before the pages. */
 
 import './decoders'
 import './media'
@@ -7,13 +7,11 @@ import { findRelease } from './update'
 import * as account from '../main/account'
 import * as yandex from '../main/yandex'
 
-const nothing = () => {}
-
 let startsPaused = false
 
 /** @type {{url: string, version: string} | null} */
 let update = null
-let openUrl = nothing
+let openUrl = () => {}
 /** The code of YouTube's token script, read once */
 let tokenScript = null
 
@@ -48,15 +46,12 @@ window.ftElectron = {
     return result
   },
   getSystemLocale: async () => navigator.language,
-  // There is only one window
-  openInNewWindow: (path, query) => { location.hash = `#${path}${query ? `?${new URLSearchParams(query)}` : ''}` },
 
   startPowerSaveBlocker: () => send('awake', { on: true }),
   stopPowerSaveBlocker: () => send('awake', { on: false }),
 
   share: text => send('share', { text }),
   requestPiP: () => send('pip'),
-  leftPictureInPicture: nothing,
   requestFullscreen: () => document.querySelector('video.player')?.ui.getControls().toggleFullScreen(),
 
   playerCacheGet: async (key) => (await (await caches.open('player')).match(cacheAddress(key)))?.arrayBuffer(),
@@ -105,20 +100,11 @@ window.ftElectron = {
   },
   installUpdate: () => ask('update', { url: update.url }),
 
-  relaunch: () => location.reload(),
-  getNavigationHistory: async () => [],
-
   handleOpenUrl: (handler) => {
     openUrl = handler
     send('ready')
   }
 }
-
-// What a phone has no use for: windows and the messages between windows
-for (const name of [
-  'handleChangeView', 'handleUpdateSearchInputText', 'handleSyncSettings', 'handleSyncHistory',
-  'handleSyncSearchHistory', 'handleSyncProfiles', 'handleSyncPlaylists', 'handleSyncSubscriptionCache'
-]) { window.ftElectron[name] = nothing }
 
 // Without the first message Android would stop the app in the background before Yandex is ready
 yandex.translationEvents.onWait = (orders) => send('translating', orders.length > 0 ? { title: orders[0].texts.waiting, text: orders.map(({ texts }) => texts.title).join(', ') } : {})

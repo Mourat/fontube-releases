@@ -120,10 +120,6 @@ Settings:
     Default Landing Page: ''
     Locale Preference: ''
     System Default: ''
-    Video View Type:
-      Video View Type: ''
-      Grid: ''
-      List: ''
     Thumbnail Preference:
       Thumbnail Preference: ''
       Default: ''
@@ -507,11 +503,6 @@ Share:
   Share Video: ''
   Share Channel: ''
   Share Playlist: ''
-  Include Timestamp: ''
-  Copy Link: ''
-  Open Link: ''
-  Copy Embed: ''
-  Open Embed: ''
   # On Click
   YouTube URL copied to clipboard: ''
   YouTube Embed URL copied to clipboard: ''

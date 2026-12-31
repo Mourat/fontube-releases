@@ -198,10 +198,6 @@ Settings:
       Tooltip: اضافی صفحات اور کمنٹس خود بخود لوڈ کریں۔
     Locale Preference: علاقائی ترجیح (Locale)
     System Default: سسٹم ڈیفالٹ
-    Video View Type:
-      Video View Type: ویڈیو دیکھنے کی قسم
-      Grid: گرڈ
-      List: فہرست
     Thumbnail Preference:
       Thumbnail Preference: تھمب نیل کی ترجیح
       Default: ڈیفالٹ
@@ -689,26 +685,8 @@ Video:
     Audio Tracks: آڈیو ٹریکس
     Autoplay is off: آٹو پلے آف ہے
     Autoplay is on: آٹو پلے آن ہے
-    Theatre Mode: تھیٹر موڈ
-    Exit Theatre Mode: تھیٹر موڈ سے باہر نکلیں
-    Full Window: مکمل ونڈو
-    Exit Full Window: مکمل ونڈو سے باہر نکلیں
-    Show Stats: اعداد و شمار دکھائیں
-    Hide Stats: اعداد و شمار چھپائیں
     Stats:
       Stats: اعداد و شمار
-      Video ID: 'ویڈیو آئی ڈی: {videoId}'
-      Media Formats: 'میڈیا فارمیٹس: {formats}'
-      Resolution: "ریزولوشن: {width}x{height}{'@'}{frameRate}"
-      Player Dimensions: 'پلیئر کے ابعاد: {width}x{height}'
-      Bitrate: 'بٹ ریٹ: {bitrate} kbps'
-      Volume: 'والیوم: {volumePercentage}%'
-      Bandwidth: 'بینڈوڈتھ: {bandwidth} kbps'
-      Buffered: 'بفر شدہ: {bufferedPercentage}%'
-      Dropped Frames / Total Frames: 'ضائع شدہ فریمز: {droppedFrames} / کل فریمز: {totalFrames}'
-      CodecAudio: 'کوڈیک: {audioCodec} ({audioItag})'
-      CodecsVideoAudio: 'کوڈیکس: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'کوڈیکس: {videoCodec} / {audioCodec}'
     You appear to be offline: ایسا لگتا ہے کہ آپ آف لائن ہیں۔
     Playback will resume automatically when your connection comes back: کنکشن بحال ہونے پر پلے بیک خود بخود شروع ہو جائے گا۔
     Skipped segment: '{segmentCategory} والا حصہ اسکیپ کر دیا گیا'
@@ -777,56 +755,6 @@ Search Listing:
     New: نیا
     3D: 3D
     Closed Captions: کلوزڈ کیپشنز
-KeyboardShortcutPrompt:
-  Toggle Developer Tools: ڈویلپر ٹولز کو ٹوگل کریں
-  Zoom Out: زوم آؤٹ
-  Zoom In: زوم ان
-  Fullscreen: پوری اسکرین کو ٹوگل کریں
-  Keyboard Shortcuts: کی بورڈ شارٹ کٹس
-  Sections:
-    Video:
-      Playback: ویڈیو: پلے بیک
-      General: ویڈیو: عمومی
-    App:
-      Situational: 'ایپ: حالات کے مطابق'
-      General: ایپ: عمومی
-  Show Keyboard Shortcuts: کی بورڈ شارٹ کٹس دکھائیں
-  History Backward: ایک صفحہ پیچھے جائیں
-  History Forward: ایک صفحہ آگے جائیں
-  New Window: نئی ونڈو بنائیں
-  Navigate to Settings: سیٹنگز پیج پر جائیں
-  Navigate to History: ہسٹری پیج پر جائیں
-  Refresh: تازہ ترین مواد کے ساتھ فیڈ ری فریش کریں
-  Focus Secondary Search: سیکنڈری سرچ بار پر توجہ دیں (اگر موجود ہو)
-  Captions: کیپشنز آن/آف کریں
-  Stats: ویڈیو کے اعداد و شمار دکھائیں
-  Picture in Picture: پکچر ان پکچر موڈ تبدیل کریں
-  Large Rewind: 10 سیکنڈ پیچھے کریں / پلے بیک کی رفتار کے مطابق ویڈیو پیچھے کریں
-  Play: پلے/پاز تبدیل کریں
-  Large Fast Forward: 10 سیکنڈ آگے کریں / پلے بیک کی رفتار کے مطابق ویڈیو آگے کریں
-  Mute: میوٹ تبدیل کریں
-  Decrease Video Speed: پلے بیک رفتار کے وقفے کے مطابق ویڈیو کی رفتار کم کریں
-  Increase Video Speed: پلے بیک رفتار کے وقفے کے مطابق ویڈیو کی رفتار زیادہ کریں
-  Full Window: فل ونڈو تبدیل کریں
-  Theatre Mode: تھیٹر موڈ تبدیل کریں
-  Minimize Window: ونڈو چھوٹی کریں
-  Close Window: ونڈو بند کریں
-  Reset Zoom: زوم لیول / UI اسکیل ری سیٹ کریں
-  Focus Search: سرچ بار پر توجہ دیں
-  Search in New Window: نئی ونڈو میں تلاش کریں
-  Last Frame: پچھلا فریم (رکی ہوئی حالت میں)
-  Next Frame: اگلا فریم (رکی ہوئی حالت میں)
-  Volume Up: والیوم زیادہ کریں
-  Volume Down: والیوم کم کریں
-  Small Rewind: ریوائنڈ کے وقفے اور پلے بیک کی رفتار کے مطابق X سیکنڈ پیچھے کریں
-  Small Fast Forward: فاسٹ فارورڈ کے وقفے اور پلے بیک کی رفتار کے مطابق X سیکنڈ آگے کریں
-  Last Chapter: آخری چیپٹر
-  Next Chapter: اگلا چیپٹر
-  Skip by Tenths: فیصد کے لحاظ سے ویڈیو اسکیپ کریں (مثلاً 3 دبانے سے 30% دورانیے پر جائیں)
-  Home: ویڈیو کے آغاز پر جائیں
-  End: ویڈیو کے آخر پر جائیں
-  Skip to Next Video: پلے لسٹ میں اگلی ویڈیو یا اگلی تجویز کردہ ویڈیو پر جائیں
-  Skip to Previous Video: پلے لسٹ میں پچھلی ویڈیو پر جائیں
 Compact side navigation: سائیڈ نیویگیشن چھوٹا کریں
 Expand side navigation: سائیڈ نیویگیشن پھیلائیں
 Right-click or hold to see history: ہسٹری دیکھنے کے لیے رائٹ کلک کریں یا دبائے رکھیں
@@ -864,11 +792,6 @@ Share:
   Share Post: پوسٹ شیئر کریں
   Share Channel: چینل شیئر کریں
   Share Playlist: پلے لسٹ شیئر کریں
-  Include Timestamp: ٹائم اسٹیمپ شامل کریں
-  Copy Link: لنک کاپی کریں
-  Open Link: لنک کھولیں
-  Copy Embed: ایمبیڈ کاپی کریں
-  Open Embed: ایمبیڈ کھولیں
   YouTube URL copied to clipboard: یو ٹیوب URL کلپ بورڈ پر کاپی کر لیا گیا ہے
   YouTube Embed URL copied to clipboard: یو ٹیوب Embed URL کلپ بورڈ پر کاپی کر لیا گیا ہے
   YouTube Channel URL copied to clipboard: یو ٹیوب Channel URL کلپ بورڈ پر کاپی کر لیا گیا ہے
@@ -923,16 +846,3 @@ Yes, Open Link: جی ہاں، لنک کھولیں
 Cancel: منسوخ کریں
 checkmark: ✓
 Display Label: '{label}: {value}'
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
-shortcutLabelSeparator: ｜
-Keys:
-  alt: Alt
-  ctrl: Ctrl
-  shift: Shift
-  enter: Enter
-  plus: Plus
-  arrowdown: نچلی تیر
-  arrowleft: بایاں تیر
-  arrowright: دایاں تیر
-  arrowup: اوپری تیر

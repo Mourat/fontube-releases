@@ -266,24 +266,9 @@ export async function openExternalLink(url) {
   window.open(url, '_blank', 'noreferrer')
 }
 
-/**
- * Opens an internal path in the same or a new window.
- * Optionally with query params and setting the contents of the search bar in the new window.
- * @param {object} params
- * @param {string} params.path the internal path to open
- * @param {boolean} params.doCreateNewWindow set to true to open a new window
- * @param {object} params.query the query params to use (optional)
- * @param {string} params.searchQueryText the text to show in the search bar in the new window (optional)
- */
-export function openInternalPath({ path, query = undefined, doCreateNewWindow, searchQueryText = null }) {
-  if (doCreateNewWindow) {
-    window.ftElectron.openInNewWindow(path, query, searchQueryText)
-  } else {
-    router.push({
-      path,
-      query
-    })
-  }
+/** @param {{ path: string, query?: object }} location */
+export function openInternalPath({ path, query }) {
+  router.push({ path, query })
 }
 
 /**
@@ -463,43 +448,6 @@ export function searchFiltersMatch(filtersA, filtersB) {
     filtersA?.type === filtersB?.type &&
     filtersA?.duration === filtersB?.duration &&
     filtersA?.features?.length === filtersB?.features?.length && filtersA?.features?.every((val, index) => val === filtersB?.features[index])
-}
-
-/**
- * @param {string} filenameOriginal
- * @returns {string}
- */
-export function replaceFilenameForbiddenChars(filenameOriginal) {
-  let filenameNew = filenameOriginal
-  let forbiddenChars = {}
-  switch (process.platform) {
-    case 'win32':
-      forbiddenChars = {
-        '<': '＜', // U+FF1C
-        '>': '＞', // U+FF1E
-        ':': '：', // U+FF1A
-        '"': '＂', // U+FF02
-        '/': '／', // U+FF0F
-        '\\': '＼', // U+FF3C
-        '|': '｜', // U+FF5C
-        '?': '？', // U+FF1F
-        '*': '＊' // U+FF0A
-      }
-      break
-    case 'darwin':
-      forbiddenChars = { '/': '／', ':': '：' }
-      break
-    case 'linux':
-      forbiddenChars = { '/': '／' }
-      break
-    default:
-      break
-  }
-
-  for (const forbiddenChar in forbiddenChars) {
-    filenameNew = filenameNew.replaceAll(forbiddenChar, forbiddenChars[forbiddenChar])
-  }
-  return filenameNew
 }
 
 /**
@@ -792,7 +740,7 @@ export function ctrlFHandler(event, inputElement) {
   switch (event.key) {
     case 'F':
     case 'f':
-      if (((process.platform !== 'darwin' && event.ctrlKey) || (process.platform === 'darwin' && event.metaKey))) {
+      if (event.ctrlKey) {
         nextTick(() => inputElement?.focus())
       }
   }
@@ -805,19 +753,6 @@ export function ctrlFHandler(event, inputElement) {
  */
 export function randomArrayItem(array) {
   return array[Math.floor(Math.random() * array.length)]
-}
-
-/**
- * @template T
- * @param {T[]} array
- * @param {T} entry
- */
-export function removeFromArrayIfExists(array, entry) {
-  const index = array.indexOf(entry)
-
-  if (index !== -1) {
-    array.splice(index, 1)
-  }
 }
 
 /**
@@ -861,102 +796,6 @@ export function getChannelPlaylistId(channelId, type, sortBy) {
     case 'all':
       return channelId.replace(/^UC/, 'UU')
   }
-}
-
-function getIndividualLocalizedShortcut(shortcut) {
-  switch (shortcut) {
-    case 'alt':
-      return i18n.global.t('Keys.alt')
-    case 'ctrl':
-      return i18n.global.t('Keys.ctrl')
-    case 'shift':
-      return i18n.global.t('Keys.shift')
-    case 'enter':
-      return i18n.global.t('Keys.enter')
-    case 'plus':
-      return i18n.global.t('Keys.plus')
-    case 'arrowleft':
-      return i18n.global.t('Keys.arrowleft')
-    case 'arrowright':
-      return i18n.global.t('Keys.arrowright')
-    case 'arrowup':
-      return i18n.global.t('Keys.arrowup')
-    case 'arrowdown':
-      return i18n.global.t('Keys.arrowdown')
-    default:
-      return shortcut
-  }
-}
-
-function getMacIconForShortcut(shortcut) {
-  switch (shortcut) {
-    case 'option':
-    case 'alt':
-      return '⌥'
-    case 'cmd':
-    case 'ctrl':
-      return '⌘'
-    case 'shift':
-      return '⇧'
-    case 'enter':
-      return '⌤'
-    case 'plus':
-      return '+'
-    case 'arrowleft':
-      return '←'
-    case 'arrowright':
-      return '→'
-    case 'arrowup':
-      return '↑'
-    case 'arrowdown':
-      return '↓'
-    default:
-      return shortcut
-  }
-}
-
-/**
- * @param {string} shortcut
- * @returns {string} the localized and recombined shortcut
- */
-export function getLocalizedShortcut(shortcut) {
-  const shortcuts = shortcut.split('+')
-
-  if (process.platform === 'darwin') {
-    const shortcutsAsIcons = shortcuts.map(shortcut => getMacIconForShortcut(shortcut))
-    return shortcutsAsIcons.join('')
-  } else {
-    const localizedShortcuts = shortcuts.map((shortcut) => getIndividualLocalizedShortcut(shortcut))
-    const shortcutJoinOperator = i18n.global.t('shortcutJoinOperator')
-    return localizedShortcuts.join(shortcutJoinOperator)
-  }
-}
-
-/**
- * @param {string} actionTitle
- * @param {string} shortcut
- * @returns {string} the localized action title with keyboard shortcut
- */
-export function addKeyboardShortcutToActionTitle(actionTitle, shortcut) {
-  return i18n.global.t('KeyboardShortcutTemplate', {
-    label: actionTitle,
-    shortcut
-  })
-}
-
-/**
- * @param {string} localizedActionTitle
- * @param {string|string[]} sometimesManyUnlocalizedShortcuts
- * @returns {string} the localized action title with keyboard shortcut
- */
-export function localizeAndAddKeyboardShortcutToActionTitle(localizedActionTitle, sometimesManyUnlocalizedShortcuts) {
-  let unlocalizedShortcuts = sometimesManyUnlocalizedShortcuts
-  if (!Array.isArray(sometimesManyUnlocalizedShortcuts)) {
-    unlocalizedShortcuts = [unlocalizedShortcuts]
-  }
-  const localizedShortcuts = unlocalizedShortcuts.map((s) => getLocalizedShortcut(s))
-  const shortcutLabelSeparator = i18n.global.t('shortcutLabelSeparator')
-  return addKeyboardShortcutToActionTitle(localizedActionTitle, localizedShortcuts.join(shortcutLabelSeparator))
 }
 
 /**
@@ -1005,5 +844,18 @@ export function throttle(func, wait) {
         isWaiting = false
       }, wait)
     }
+  }
+}
+
+/**
+ * @template T
+ * @param {T[]} array
+ * @param {T} entry
+ */
+export function removeFromArrayIfExists(array, entry) {
+  const index = array.indexOf(entry)
+
+  if (index !== -1) {
+    array.splice(index, 1)
   }
 }

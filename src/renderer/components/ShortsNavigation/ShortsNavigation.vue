@@ -43,9 +43,10 @@ import { connectToShort, getPreloadedShort, getShortPicture, isOpenedByUser, rep
 import { findShort } from '../../helpers/api/shorts-feed'
 import { showToast } from '../../helpers/utils'
 import store from '../../store/index'
+import { followDrag } from '../../../android/drag'
 
 /** Parts of the page with a list of their own: the wheel and the arrows belong to them */
-const OWN_SCROLL = '.shortsPanel, .iconDropdown, .videoDownload .menu, .voiceOver .menu, .sideNav, .navDrawer, [role=dialog]'
+const OWN_SCROLL = '.shortsPanel, .voiceOver .menu, .sideNav, .navDrawer, [role=dialog]'
 
 const props = defineProps({
   id: {
@@ -228,28 +229,24 @@ async function slideBack(from) {
   (await slide(0, from)).forEach(animation => animation.cancel())
 }
 
-if (process.env.IS_ANDROID) {
-  const { followDrag } = require('../../../android/drag')
+onMounted(() => followDrag(buttons.value.parentElement, {
+  canStart: (direction, target) => {
+    if (isMoving || target.closest(`${OWN_SCROLL}, .shaka-seek-bar-container, .shaka-overflow-menu, .shaka-settings-menu`)) { return false }
 
-  onMounted(() => followDrag(buttons.value.parentElement, {
-    canStart: (direction, target) => {
-      if (isMoving || target.closest(`${OWN_SCROLL}, .shaka-seek-bar-container, .shaka-overflow-menu, .shaka-settings-menu`)) { return false }
-
-      // The next one is known already, the previous only now
-      if (direction === 1) {
-        findShort(props.id, -1).then((id) => { if (!isMoving) { previous.value = id } }).catch(console.error)
-      }
-      return true
-    },
-    onMove: (distance) => {
-      buttons.value.parentElement.querySelectorAll(MOVING_PARTS).forEach((element) => { element.style.translate = `0 ${distance}px` })
-    },
-    onEnd: (distance, speed) => {
-      const isFar = Math.abs(distance) > getDistance() / 4 || (Math.abs(speed) > 0.3 && speed * distance > 0)
-      if (isFar) { move(distance < 0 ? 1 : -1, distance) } else { slideBack(distance) }
+    // The next one is known already, the previous only now
+    if (direction === 1) {
+      findShort(props.id, -1).then((id) => { if (!isMoving) { previous.value = id } }).catch(console.error)
     }
-  }))
-}
+    return true
+  },
+  onMove: (distance) => {
+    buttons.value.parentElement.querySelectorAll(MOVING_PARTS).forEach((element) => { element.style.translate = `0 ${distance}px` })
+  },
+  onEnd: (distance, speed) => {
+    const isFar = Math.abs(distance) > getDistance() / 4 || (Math.abs(speed) > 0.3 && speed * distance > 0)
+    if (isFar) { move(distance < 0 ? 1 : -1, distance) } else { slideBack(distance) }
+  }
+}))
 
 /** @param {WheelEvent} event */
 function handleWheel(event) {

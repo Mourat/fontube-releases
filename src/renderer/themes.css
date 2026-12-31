@@ -23,15 +23,6 @@ body {
   --link-visited-color: var(--accent-color-visited);
   --instance-menu-color: var(--search-bar-color);
   --red-500: #f44336;
-  --top-bar-push-down-adjustment-default: -35px;
-
-  /* Value of 0 without 'px' does not work inside calc() */
-  /* stylelint-disable length-zero-no-unit */
-  --top-bar-push-down-adjustment-no-description: 0px;
-  --top-bar-push-down-adjustment-edit-mode: 0px;
-  --top-bar-push-down-adjustment-one-or-fewer: 0px;
-  /* stylelint-enable length-zero-no-unit */
-
   --destructive-color: #f44336;
   --destructive-text-color: #000;
   --destructive-hover-color: #e53935;
@@ -155,14 +146,6 @@ it can be safely elided. This looks quite pleasant on this theme. */
 .everforestDarkLow,
 .valyrian {
   --primary-shadow-color: rgb(0 0 0 / 75%);
-
-  .youtubeLogo {
-    filter: brightness(0.868);
-  }
-}
-
-.black .youtubeLogo {
-  filter: brightness(0.933);
 }
 
 
@@ -177,11 +160,6 @@ it can be safely elided. This looks quite pleasant on this theme. */
 .solarizedLight,
 .catppuccinLatte {
   --primary-shadow-color: rgb(255 255 255 / 75%);
-}
-
-/* Light theme YouTube logo styling (in FtShareButton) */
-.youtubeLogo {
-  filter: invert(0.87);
 }
 
 /* stylelint-enable no-descending-specificity */

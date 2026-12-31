@@ -212,10 +212,6 @@ Settings:
     Enable Search Suggestions: 'Aktifkan Saran Pencarian'
     Default Landing Page: 'Halaman Awal Baku'
     Locale Preference: 'Bahasa'
-    Video View Type:
-      Video View Type: 'Tipe Tampilan Video'
-      Grid: 'Kotak²'
-      List: 'Daftar'
     Thumbnail Preference:
       Thumbnail Preference: 'Preferensi Thumbnail'
       Default: 'Default'
@@ -732,26 +728,8 @@ Video:
     Audio Tracks: Trek Audio
     Autoplay is off: Putar otomatis mati
     Autoplay is on: Putar otomatis hidup
-    Exit Full Window: Keluar dari Jendela Penuh
     Stats:
-      Video ID: 'ID Video: {videoId}'
-      Bitrate: 'Kecepatan bit: {bitrate} kbps'
-      Volume: 'Volume: {volumePercentage}%'
-      Buffered: 'Di-buffer: {bufferedPercentage}%'
-      CodecAudio: 'Kodek: {audioCodec} ({audioItag})'
-      Dropped Frames / Total Frames: 'Frame yang Dihilangkan: {droppedFrames} / Jumlah Frame: {totalFrames}'
-      Media Formats: 'Format Media: {formats}'
-      CodecsVideoAudio: 'Kodek: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      Resolution: 'Resolusi: {width}x{height}{''@''}{frameRate}'
-      Player Dimensions: 'Dimensi Pemain: {width}x{height}'
       Stats: Statistik
-      Bandwidth: 'bandwidth: {bandwidth} kbps'
-      CodecsVideoAudioNoItags: 'Kodek: {videoCodec} / {audioCodec}'
-    Show Stats: Tampilkan Statistik
-    Full Window: Jendela Penuh
-    Hide Stats: Sembunyikan Statistik
-    Theatre Mode: Mode Teater
-    Exit Theatre Mode: Keluar dari Mode Teater
     You appear to be offline: Anda tampaknya sedang offline.
     Playback will resume automatically when your connection comes back: Pemutaran ulang akan dilanjutkan secara otomatis ketika koneksi Anda kembali.
     Skipped segment: Melewati segmen {segmentCategory}
@@ -816,11 +794,6 @@ Change Format:
 Share:
   Share Video: 'Bagikan Video'
   Share Playlist: 'Bagikan Daftar Putar'
-  Include Timestamp: 'Sertakan Waktu-Terkini'
-  Copy Link: 'Salin Tautan'
-  Open Link: 'Buka Tautan'
-  Copy Embed: 'Salin Tersemat'
-  Open Embed: 'Buka Tersemat'
   # On Click
   YouTube URL copied to clipboard: 'URL YouTube tersalin ke papan clip'
   YouTube Embed URL copied to clipboard: 'URL Tersemat YouTube tersalin ke papan klip'
@@ -933,68 +906,8 @@ Search Listing:
     Closed Captions: Tutup Caption
 Search character limit: Kata pencarian melebihi batas {searchCharacterLimit} karakter
 Right-click or hold to see history: Klik kanan atau tahan untuk melihat riwayat
-KeyboardShortcutPrompt:
-  Sections:
-    App:
-      General: 'Aplikasi: Umum'
-      Situational: 'Aplikasi: Situasional'
-    Video:
-      General: 'Video: Umum'
-      Playback: 'Video: Pemutaran ulang'
-  Show Keyboard Shortcuts: Tampilkan pintasan keyboard
-  Captions: Aktifkan/Nonaktifkan teks
-  Stats: Tampilkan statistik video
-  Fullscreen: Beralih ke layar penuh
-  Picture in Picture: Beralih ke mode Gambar-dalam-Gambar
-  Decrease Video Speed: Kurangi kecepatan video berdasarkan Interval Kecepatan Pemutaran Video
-  Increase Video Speed: Meningkatkan kecepatan video berdasarkan Interval Kecepatan Pemutaran Video
-  Full Window: Alihkan jendela penuh
-  Theatre Mode: Beralih ke mode teater
-  Zoom Out: Perkecil
-  Focus Search: Fokus pada bilah pencarian
-  Next Frame: Bingkai berikutnya (saat dijeda)
-  Volume Up: Meningkatkan volume
-  Volume Down: Kurangi volume
-  Small Rewind: Putar ulang X detik berdasarkan Interval Putar Ulang dan Kecepatan Pemutaran Video saat ini
-  Small Fast Forward: Percepatan X detik berdasarkan Interval Percepatan dan Kecepatan Pemutaran Video saat ini
-  Next Chapter: Bab Berikutnya
-  Skip by Tenths: Lewati video berdasarkan persentase (3 kali lompatan untuk 30% durasi)
-  Keyboard Shortcuts: Pintasan keyboard
-  History Backward: Kembali satu halaman
-  History Forward: Maju satu halaman
-  New Window: Buat jendela baru
-  Navigate to Settings: Navigasi ke halaman Pengaturan
-  Navigate to History: Navigasi ke halaman Riwayat
-  Refresh: Segarkan umpan dengan konten terbaru
-  Focus Secondary Search: Fokus pada bilah pencarian sekunder (jika ada)
-  Minimize Window: Minimalkan jendela
-  Close Window: Tutup jendela
-  Search in New Window: Cari di jendela baru
-  Large Fast Forward: Maju 10 detik / Percepat video berdasarkan Kecepatan Pemutaran Video saat ini
-  Last Chapter: Bab Terakhir
-  Large Rewind: Putar ulang 10 detik / Putar ulang video berdasarkan Kecepatan Pemutaran Video saat ini
-  Play: Beralih putar/jeda
-  Mute: Alihkan bisu
-  Toggle Developer Tools: Beralih alat pengembang
-  Reset Zoom: Setel ulang tingkat zoom / skala UI
-  Zoom In: Perbesar
-  Last Frame: Bingkai sebelumnya (saat dijeda)
-  Home: Lihat ke awal video
-  End: Lihat ke akhir video
-  Skip to Next Video: Lewati ke video berikutnya dalam daftar putar atau video yang direkomendasikan berikutnya
-  Skip to Previous Video: Lewati ke video sebelumnya dalam daftar putar
 Tag already exists: Tag "{tagName}" sudah ada
 Channel Unhidden: '{channel} dihapus dari filter saluran'
-Keys:
-  ctrl: Ctrl
-  plus: Plus
-  shift: Shift
-  arrowup: Panah atas
-  arrowdown: Panah Bawah
-  alt: Alt
-  arrowright: Panah kanan
-  arrowleft: Panah Kiri
-  enter: Enter
 Autoplay Interruption Timer: Putar otomatis dibatalkan karena {autoplayInterruptionIntervalHours} jam tidak aktif
 Hashtag:
   This hashtag does not currently have any videos: Tagar ini saat ini tidak memiliki video apa pun
@@ -1005,12 +918,9 @@ Age Restricted:
   This video is age restricted: Video ini dibatasi usia
   This channel is age restricted: Saluran ini dibatasi usia
 Trimmed input must be at least N characters long: Input yang dipangkas harus memiliki panjang minimal 1 karakter | Input yang dipangkas harus memiliki panjang minimal {length} karakter
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
 Chapters:
   Key Moments: Momen-momen penting
   Chapters: Bab-bab
-shortcutLabelSeparator: ' '
 Description:
   Collapse Description: Tampilkan lebih sedikit
   Expand Description: '...lanjutan'

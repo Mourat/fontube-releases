@@ -208,10 +208,6 @@ Settings:
     Enable Search Suggestions: 'Включить поисковые предложения'
     Default Landing Page: 'Страница по умолчанию'
     Locale Preference: 'Язык приложения'
-    Video View Type:
-      Video View Type: 'Способ отображения видео'
-      Grid: 'Сеткой'
-      List: 'Списком'
     Thumbnail Preference:
       Thumbnail Preference: 'Выбор миниатюры'
       Default: 'По умолчанию'
@@ -690,29 +686,11 @@ Video:
   Player:
     TranslatedCaptionTemplate: '{language} (переведено с "{originalLanguage}")'
     Stats:
-      CodecsVideoAudioNoItags: 'Кодеки: {videoCodec} / {audioCodec}'
-      CodecAudio: 'Кодек: {audioCodec} ({audioItag})'
       Stats: Статистики
-      Video ID: 'ID Видео: {videoId}'
-      Media Formats: 'Медиа Форматы: {formats}'
-      Buffered: 'Буферизовано: {bufferedPercentage}%'
-      Dropped Frames / Total Frames: 'Пропущенные кадры: {droppedFrames} / Всего кадров: {totalFrames}'
-      CodecsVideoAudio: 'Кодеки: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      Resolution: 'Разрешение: {width}x{height}{''@''}{frameRate}'
-      Player Dimensions: 'Разрешение проигрывателя: {width}x{height}'
-      Bitrate: 'Битрейт: {bitrate} кбит/с'
-      Volume: 'Громкость: {volumePercentage}%'
-      Bandwidth: 'Пропускная способность: {bandwidth} кбит/с'
     You appear to be offline: Похоже, вы Оффлайн.
     Skipped segment: Пропущен {segmentCategory} сегмент
     Playback will resume automatically when your connection comes back: Воспроизведение будет возобновлено автоматически, когда соединение будет восстановлено.
     Audio Tracks: Аудиодорожки
-    Theatre Mode: Широкий экран
-    Exit Theatre Mode: Выйти из широкого экрана
-    Full Window: Полноэкранный Режим
-    Exit Full Window: Выйти из Полноэкранного Режима
-    Show Stats: Показать Статистику
-    Hide Stats: Скрыть Статистику
     Autoplay is on: Автопроигрывание включено
     Autoplay is off: Автопроигрывание выключено
   IP block: YouTube заблокировал ваш IP-адрес для просмотра видео. Пожалуйста, попробуйте переключиться на другой VPN или прокси.
@@ -777,14 +755,9 @@ Change Format:
 Share:
   Share Video: 'Поделиться видео'
   Share Playlist: 'Поделиться плейлистом'
-  Copy Link: 'Скопировать ссылку'
-  Open Link: 'Открыть ссылку'
-  Copy Embed: 'Скопировать встраиваемые'
-  Open Embed: 'Открыть встраиваемые'
   # On Click
   YouTube URL copied to clipboard: 'Адрес YouTube скопирован в буфер обмена'
   YouTube Embed URL copied to clipboard: 'Адрес YouTube Embed скопирован в буфер обмена'
-  Include Timestamp: Включить отметку времени
   YouTube Channel URL copied to clipboard: Адрес канала YouTube скопирован в буфер обмена
   Share Channel: Поделиться каналом
   Share Post: Поделиться записью
@@ -946,74 +919,11 @@ Search Listing:
     360 Video: 360°
     New: Новинка
     3D: 3D
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
-Keys:
-  alt: Alt
-  ctrl: Ctrl
-  arrowdown: Стрелка вниз
-  arrowleft: Стрелка влево
-  arrowright: Стрелка вправо
-  arrowup: Стрелка вверх
-  shift: Shift
-  enter: Enter
-  plus: Плюс
 Right-click or hold to see history: ПКМ или удерживать чтобы посмотреть историю
-KeyboardShortcutPrompt:
-  Captions: Включение/выключение титров
-  Focus Secondary Search: Сосредоточьтесь на вторичной строке поиска (если она есть)
-  Picture in Picture: Переключение режима картинка в картинке
-  Large Rewind: Перемотка на 10 секунд / Перемотка видео на основе текущей скорости воспроизведения видео
-  Play: Переключение воспроизведения/паузы
-  Large Fast Forward: Перемотка на 10 секунд вперед / ускоренная перемотка видео на основе текущей скорости воспроизведения видео
-  Mute: Отключить звук
-  Sections:
-    App:
-      Situational: 'Приложение: Ситуационный'
-      General: 'Приложение: Общее'
-    Video:
-      Playback: 'Видео: Воспроизведение'
-      General: 'Видео: Общее'
-  Show Keyboard Shortcuts: Показать сочетания клавиш
-  History Backward: Вернуться на одну страницу
-  Keyboard Shortcuts: Ярлыки клавиатуры
-  History Forward: Переместить одну страницу
-  New Window: Создать новое окно
-  Navigate to Settings: Перейдите на страницу Настройки
-  Navigate to History: Перейдите на страницу История
-  Refresh: Обновляйте ленту с последними материалами
-  Stats: Показать статистику видео
-  Fullscreen: Переключить полноэкранный режим
-  Close Window: Закрыть окно
-  Volume Down: Уменьшить громкость
-  Last Frame: Предыдущий кадр (при паузе)
-  Last Chapter: Последняя глава
-  Next Chapter: Следующая глава
-  Small Rewind: Перемотать назад на X секунд на основе интервала перемотки и текущей скорости воспроизведения видео
-  Small Fast Forward: Перемотать вперед на X секунд на основе интервала быстрой перемотки и текущей скорости воспроизведения видео
-  Decrease Video Speed: Уменьшить скорость воспроизведения видео на основе интервала скорости воспроизведения
-  Increase Video Speed: Увеличить скорость воспроизведения видео на основе интервала скорости воспроизведения
-  Full Window: Переключить на полноэкранный режим
-  Theatre Mode: Переключить широкий экран
-  Toggle Developer Tools: Включить/выключить инструменты разработчика
-  Reset Zoom: Сбросить уровень масштабирования
-  Zoom In: Увеличить масштаб
-  Zoom Out: Уменьшить масштаб
-  Focus Search: Перевести фокус на строку поиска
-  Next Frame: Следующий кадр (при паузе)
-  Volume Up: Увеличить громкость
-  Minimize Window: Свернуть окно
-  Search in New Window: Выполнить поиск в отдельном окне
-  Skip by Tenths: Пропустить видео на определённый процент (3 пропуска для 30%)
-  End: Перейти к концу видео
-  Home: Перейти к началу видео
-  Skip to Next Video: Перейти к следующему видео в плейлисте или в списке рекомендуемых видео
-  Skip to Previous Video: Перейти к следующему видео в плейлисте
 Description:
   Expand Description: '...больше'
   Collapse Description: Показать меньше
 Autoplay Interruption Timer: Автоигра отменена из-за {autoplayInterruptionIntervalHours} часов бездействия
-shortcutLabelSeparator: ｜
 Compact side navigation: Свернуть боковую панель
 Expand side navigation: Развернуть боковую панель
 SponsorBlock Disabled on Channel: SponsorBlock отключён для канала {channel}
@@ -1141,7 +1051,6 @@ App:
   Update check failed: "Не удалось проверить. Проверьте интернет и попробуйте ещё раз"
   Download: "Скачать"
   Downloading: "Скачивание"
-  Downloaded: "Сохранено в папку «Загрузки»"
   Download failed: "Не удалось скачать"
   Recognise song: "Узнать песню, которая играет рядом"
   Listening: "Слушаю…"
@@ -1153,7 +1062,6 @@ App:
   Open YouTube links here: "Открывать ссылки YouTube в FonTube"
   Open in player: "Открыть в стандартном плеере"
   Show in folder: "Показать в папке"
-  Sound only: "Только звук"
   Based on: "Использует проекты"
   Voice-over: "Озвучка"
   Cast: 'Трансляция на телевизор'

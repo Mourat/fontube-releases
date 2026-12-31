@@ -206,10 +206,6 @@ Settings:
     Enable Search Suggestions: 'Aktiviraj prijedloge pretrage'
     Default Landing Page: 'Standardna početna stranica'
     Locale Preference: 'Jezik'
-    Video View Type:
-      Video View Type: 'Način prikaza videa'
-      Grid: 'Popločeno'
-      List: 'Popis'
     Thumbnail Preference:
       Thumbnail Preference: 'Minijature'
       Default: 'Standardno'
@@ -713,29 +709,11 @@ Video:
   Player:
     Stats:
       Stats: Statistika
-      CodecsVideoAudio: 'Kodeci: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      Bitrate: 'Brzina: {bitrate} kbps'
-      Resolution: 'Rezolucija: {width}x{height}{''@''}{frameRate}'
-      CodecsVideoAudioNoItags: 'Kodeci: {videoCodec} / {audioCodec}'
-      Volume: 'Glasnoća: {volumePercentage}%'
-      Video ID: 'ID videa: {videoId}'
-      Media Formats: 'Formati medija: {formats}'
-      CodecAudio: 'Kodek: {audioCodec} ({audioItag})'
-      Dropped Frames / Total Frames: 'Ispušteni kadrovi: {droppedFrames} / Ukupni broj kadrova: {totalFrames}'
-      Bandwidth: 'Propusnost: {bandwidth} kbps'
-      Player Dimensions: 'Veličina playera: {width}x{height}'
-      Buffered: 'Učitano: {bufferedPercentage}%'
     You appear to be offline: Čini se da ne postoji veza s internetom.
     Skipped segment: Preskočen segment „{segmentCategory}”
-    Show Stats: Prikaži statistiku
-    Hide Stats: Sakrij statistiku
     Playback will resume automatically when your connection comes back: Reprodukcija će se automatski nastaviti nakon što se veza ponovo uspostavi.
     TranslatedCaptionTemplate: '{language} (izvorni jezik prijevoda: {originalLanguage})'
-    Exit Full Window: Zatvori cjeloekranski prikaz
-    Theatre Mode: Kinematografski modus
     Audio Tracks: Audio snimke
-    Exit Theatre Mode: Zatvori kinematografski modus
-    Full Window: Cjeloekranski prikaz
     Autoplay is off: Automatska reprodukcija je isključena
     Autoplay is on: Automatska reprodukcija je uključena
   MembersOnly: Videa koja su namijenjena samo za članove ne mogu se gledati putem FreeTubea jer zahtijevaju prijavu na Google i plaćeno članstvo na kanalu prenositelja.
@@ -786,14 +764,9 @@ Change Format:
 Share:
   Share Video: 'Dijeli video'
   Share Playlist: 'Dijeli zbirku'
-  Copy Link: 'Kopiraj poveznicu'
-  Open Link: 'Otvori poveznicu'
-  Copy Embed: 'Kopiraj ugrađenu verziju'
-  Open Embed: 'Otvori ugrađenu verziju'
   # On Click
   YouTube URL copied to clipboard: 'YouTube URL je kopiran u međuspremnik'
   YouTube Embed URL copied to clipboard: 'URL ugrađene YouTube verzije kopiran je u međuspremnik'
-  Include Timestamp: Uključi vremensku oznaku
   YouTube Channel URL copied to clipboard: 'URL YouTube kanala kopiran je u međuspremnik'
   Share Channel: Dijeli kanal
   Share Post: Dijeli objavu
@@ -918,69 +891,6 @@ Right-click or hold to see history: Pritisni desnu tipku miša ili zadrži za pr
 Description:
   Expand Description: … više
   Collapse Description: Prikaži manje
-KeyboardShortcutPrompt:
-  Keyboard Shortcuts: Tipkovni prečaci
-  Close Window: Zatvori prozor
-  Toggle Developer Tools: Uključi/Isključi alate za programere
-  Volume Up: Povećaj glasnoću
-  Volume Down: Smanji glasnoću
-  History Backward: Idi jednu stranicu natrag
-  New Window: Stvori novi prozor
-  Show Keyboard Shortcuts: Prikaži tipkovne prečace
-  Focus Secondary Search: Fokusiraj sekundarnu traku pretrage (ako postoji)
-  Captions: Uključi/Isključi titlove
-  Stats: Prikaži statistiku videa
-  Navigate to Settings: Idi na stranicu „Postavke”
-  Navigate to History: Idi na stranicu „Povijest”
-  Refresh: Osvježi feed s najnovijim sadržajem
-  Picture in Picture: Uključi/Isključi modus „Slika u slici”
-  Play: Uključi/Isključi reprodukciju/pauza
-  Full Window: Uključi/Isključi prikaz u cijelom prozoru
-  Theatre Mode: Uključi/Isključi kinematografski modus
-  Minimize Window: Sklopi prozor
-  Focus Search: Fokusiraj traku pretrage
-  Search in New Window: Traži u novom prozoru
-  History Forward: Idi jednu stranicu naprijed
-  Last Chapter: Zadnje poglavlje
-  Next Chapter: Sljedeće poglavlje
-  Fullscreen: Uključi/Isključi cjeloekranski prikaz
-  Mute: Uključi/Isključi zvuk
-  Sections:
-    Video:
-      General: 'Video: Općenito'
-      Playback: 'Video: Reprodukcija'
-    App:
-      Situational: 'Program: Situacijski'
-      General: 'Program: Opće'
-  Reset Zoom: Resetiraj razinu zumiranja / veličinu korisničkog sučelja
-  Zoom In: Uvećaj prikaz
-  Last Frame: Prethodni kadar (prilikom pauze)
-  Next Frame: Sljedeći kadar (prilikom pauze)
-  Zoom Out: Umanji prikaz
-  Skip by Tenths: Postotno preskakanje kroz video (3 preskakanja do 30 % trajanja)
-  Decrease Video Speed: Smanji brzinu videa na temelju intervala brzine reprodukcije videa
-  Small Fast Forward: Premotaj X sekundi naprijed na temelju intervala premotavanja naprijed i trenutačne brzine reprodukcije videa
-  Small Rewind: Premotaj X sekundi natrag na temelju intervala premotavanja natrag i trenutačne brzine reprodukcije videa
-  Large Rewind: Premotaj 10 sekundi natrag / Premotaj video natrag na temelju trenutačne brzine reprodukcije videa
-  Large Fast Forward: Premotaj 10 sekundi naprijed / Premotaj video naprijed na temelju trenutačne brzine reprodukcije videa
-  Increase Video Speed: Povećaj brzinu videa na temelju intervala brzine reprodukcije videa
-  Home: Premotaj na početak videa
-  End: Premotaj na kraj videa
-  Skip to Next Video: Skoči na sljedeći video u zbirci ili na sljedeći preporučeni video
-  Skip to Previous Video: Skoči na prethodni video u zbirci
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
-Keys:
-  alt: Alt
-  ctrl: Ctrl
-  arrowdown: Strelica dolje
-  arrowleft: Strelica lijevo
-  arrowright: Strelica desno
-  arrowup: Strelica gore
-  shift: Shift
-  enter: Enter
-  plus: Plus
 Autoplay Interruption Timer: Automatska reprodukcija je prekinuta zbog {autoplayInterruptionIntervalHours} sata neaktivnosti
-shortcutLabelSeparator: ｜
 Compact side navigation: Sažmi bočnu navigaciju
 Expand side navigation: Proširi bočnu navigaciju

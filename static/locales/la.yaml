@@ -108,10 +108,6 @@ Settings:
     Enable Search Suggestions: 'Permitte Quaerere Conmendatio'
     Default Landing Page: 'Usitatus Portum Pagina'
     Locale Preference: 'Locus Praedilectionis'
-    Video View Type:
-      Video View Type: 'Video Modus Visio'
-      Grid: 'Reticulum'
-      List: 'Album'
     Thumbnail Preference:
       Thumbnail Preference: 'Parva Imago Occasus'
       Default: 'Iusto'
@@ -157,11 +153,6 @@ Video: {}
 No: 'nullum'
 More: plus
 Open New Window: Aperi fenestram novam
-KeyboardShortcutPrompt:
-  Toggle Developer Tools: Mutatio Constitutor Instrumenta
-  Zoom Out: Visi repostus
-  Zoom In: Visum propius
-  Fullscreen: Totus mutatur ostentationem
 Profile:
   Select All: Omnia selige
 New Window: Nova Fenestra

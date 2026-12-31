@@ -138,25 +138,15 @@
           :sabr-data="sabrData"
         />
         <OfflineButton
-          v-if="isAndroid && !isShort && !isLive && !isUpcoming && !isCasting"
+          v-if="!isShort && !isLive && !isUpcoming && !isCasting"
           :video="{ id, title, author: channelName, authorId: channelId, authorPicture: channelThumbnail, picture: videoThumbnail, published }"
           :voice="voiceOver?.choice"
-        />
-        <VideoDownload
-          v-else-if="!isAndroid && sabrData"
-          class="download"
-          :data-label="t('App.Download')"
-          :video-id="id"
-          :title="title"
-          :sabr-data="sabrData"
         />
         <FtShareButton
           v-if="!hideSharingActions"
           :id="id"
           :data-label="t('App.Share')"
-          v-bind="dropdownPosition"
           :size="24"
-          :get-timestamp="getTimestamp"
           :playlist-id="playlistId"
         />
         <FtIconButton
@@ -171,7 +161,6 @@
           :padding="8"
           :use-shadow="false"
           :force-dropdown="signedIn"
-          v-bind="dropdownPosition"
           @click="togglePlaylistPrompt"
         >
           <SaveMenu
@@ -200,7 +189,6 @@
           :padding="8"
           :use-shadow="false"
           :dropdown-options="moreOptions"
-          v-bind="dropdownPosition"
           @click="handleMoreOption"
         />
       </div>
@@ -218,8 +206,8 @@ import FtIconButton from '../FtIconButton/FtIconButton.vue'
 import FtShareButton from '../FtShareButton/FtShareButton.vue'
 import FtSubscribeButton from '../FtSubscribeButton/FtSubscribeButton.vue'
 import SaveMenu from '../SaveMenu/SaveMenu.vue'
-import VideoDownload from '../VideoDownload/VideoDownload.vue'
 import VoiceOver from '../VoiceOver/VoiceOver.vue'
+import OfflineButton from '../../../android/offline/OfflineButton.vue'
 
 import store from '../../store'
 
@@ -271,10 +259,6 @@ const props = defineProps({
   dislikeCount: {
     type: Number,
     default: 0
-  },
-  getTimestamp: {
-    type: Function,
-    required: true
   },
   isLive: {
     type: Boolean,
@@ -394,14 +378,6 @@ const hideComments = computed(() => store.getters.getHideComments)
 
 const likeIcon = computed(() => (props.isShort ? 'yt-heart' : 'yt-thumb-up') + (likeStatus.value === 'LIKE' ? '-filled' : ''))
 
-/** The buttons of a short stand in a column at the right of the video */
-const dropdownPosition = computed(() => ({
-  dropdownPositionX: props.isShort ? 'right' : 'left',
-  dropdownPositionY: props.isShort ? 'top' : 'bottom'
-}))
-
-const isAndroid = process.env.IS_ANDROID
-const OfflineButton = isAndroid ? require('../../../android/offline/OfflineButton.vue').default : null
 const voiceOver = useTemplateRef('voiceOver')
 
 defineExpose({ openVoiceOver: () => voiceOver.value?.open() })

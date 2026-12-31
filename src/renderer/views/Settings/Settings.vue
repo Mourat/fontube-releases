@@ -469,7 +469,7 @@ function clearSearchHighlight() {
 }
 
 function handleSearchShortcut(event) {
-  if ((event.key === 'f' || event.key === 'F') && (process.platform === 'darwin' ? event.metaKey : event.ctrlKey) && !isSearching.value && searchStartScrollY === null) {
+  if ((event.key === 'f' || event.key === 'F') && event.ctrlKey && !isSearching.value && searchStartScrollY === null) {
     searchStartScrollY = window.scrollY
   }
   ctrlFHandler(event, isInDesktopView.value ? settingsSearchDesktopRef.value : settingsSearchMobileRef.value)
@@ -505,16 +505,15 @@ function navigateToSection(sectionType) {
 
 const menuRef = useTemplateRef('menuRef')
 
-if (process.env.IS_ANDROID) {
-  const { closeWithBack } = require('../../../android/navigation')
-  let forgetBack = null
+// Later: it needs the router, and the router needs the pages
+const { closeWithBack } = require('../../../android/navigation')
+let forgetBack = null
 
-  watch(settingsSectionTypeOpenInMobile, (section) => {
-    forgetBack?.()
-    forgetBack = section == null ? null : closeWithBack(returnToSettingsMenu)
-  })
-  onBeforeUnmount(() => forgetBack?.())
-}
+watch(settingsSectionTypeOpenInMobile, (section) => {
+  forgetBack?.()
+  forgetBack = section == null ? null : closeWithBack(returnToSettingsMenu)
+})
+onBeforeUnmount(() => forgetBack?.())
 
 function returnToSettingsMenu() {
   const openSection = settingsSectionTypeOpenInMobile.value

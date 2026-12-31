@@ -212,10 +212,6 @@ Settings:
     Enable Search Suggestions: 'Arama Önerilerini Etkinleştir'
     Default Landing Page: 'Öntanımlı Açılış Ekranı'
     Locale Preference: 'Tercih Edilen Yerel Ayar'
-    Video View Type:
-      Video View Type: 'Video Görüntüleme Düzeni'
-      Grid: 'Izgara'
-      List: 'Liste'
     Thumbnail Preference:
       Thumbnail Preference: 'Önizleme Görseli Tercihi'
       Default: 'Öntanımlı'
@@ -736,25 +732,7 @@ Video:
     TranslatedCaptionTemplate: '{language} ("{originalLanguage}" dilinden çevrildi)'
     Audio Tracks: Ses Parçaları
     Stats:
-      Media Formats: 'Medya Biçimleri: {formats}'
-      Bitrate: 'Bit Hızı: {bitrate} kbps'
-      CodecsVideoAudioNoItags: 'Kod Çözücüler: {videoCodec} / {audioCodec}'
       Stats: İstatistikler
-      Video ID: 'Video Kimliği: {videoId}'
-      Resolution: 'Çözünürlük: {width}x{height}{''@''}{frameRate}'
-      Player Dimensions: 'Oynatıcı Boyutları: {width}x{height}'
-      Volume: 'Ses Düzeyi: {volumePercentage}%'
-      Bandwidth: 'Bant Genişliği: {bandwidth} kbps'
-      Buffered: 'Ara Belleğe Alınan: {bufferedPercentage}%'
-      Dropped Frames / Total Frames: 'Kaybedilen Çerçeve: {droppedFrames} / Toplam Çerçeve: {totalFrames}'
-      CodecAudio: 'Kod Çözücü: {audioCodec} ({audioItag})'
-      CodecsVideoAudio: 'Kod Çözücüler: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-    Theatre Mode: Tiyatro Modu
-    Exit Theatre Mode: Tiyatro Modundan Çık
-    Full Window: Tam Pencere
-    Exit Full Window: Tam Pencereden Çık
-    Show Stats: İstatistikleri Göster
-    Hide Stats: İstatistikleri Gizle
     You appear to be offline: Çevrim dışı görünüyorsunuz.
     Playback will resume automatically when your connection comes back: Bağlantınız geri geldiğinde oynatma otomatik olarak devam edecektir.
     Skipped segment: '{segmentCategory} bölümü atlandı'
@@ -821,11 +799,6 @@ Change Format:
 Share:
   Share Video: 'Videoyu Paylaş'
   Share Playlist: 'Oynatma Listesini Paylaş'
-  Include Timestamp: 'Zaman Damgasını Dahil Et'
-  Copy Link: 'Bağlantıyı Kopyala'
-  Open Link: 'Bağlantıyı Aç'
-  Copy Embed: 'Bütünleşik Oynatıcı Kopyala'
-  Open Embed: 'Bütünleşik Oynatıcı Aç'
   # On Click
   YouTube URL copied to clipboard: 'YouTube bağlantısı panoya kopyalandı'
   YouTube Embed URL copied to clipboard: 'YouTube bütünleşik oynatıcı bağlantısı panoya kopyalandı'
@@ -950,74 +923,11 @@ Search Listing:
     New: Yeni
     3D: 3B
     8K: 8K
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-Keys:
-  arrowdown: Aşağı Ok
-  arrowleft: Sol Ok
-  arrowup: Yukarı Ok
-  ctrl: Ctrl
-  arrowright: Sağ Ok
-  alt: Alt
-  enter: Enter
-  shift: Shift
-  plus: Plus
-shortcutJoinOperator: +
 Right-click or hold to see history: Geçmişi görmek için sağ tıklayın ya da basılı tutun
 Description:
   Expand Description: '...devamı'
   Collapse Description: Daha az göster
 Autoplay Interruption Timer: Otomatik oynatma, {autoplayInterruptionIntervalHours} saattir aktif olmadığı için iptal edildi
-shortcutLabelSeparator: ｜
-KeyboardShortcutPrompt:
-  Full Window: Tam pencereyi değiştir
-  Theatre Mode: Sinema modunu değiştir
-  Close Window: Pencereyi kapat
-  Fullscreen: Tam Ekran
-  Increase Video Speed: Video Oynatma Hızı Aralığına göre video hızını artır
-  Large Rewind: 10 saniye geri sar / Mevcut Video Oynatma Hızına göre videoyu geri sar
-  Minimize Window: Pencereyi küçült
-  History Backward: Bir sayfa geriye git
-  Skip by Tenths: Videoyu yüzdeye göre atla (3 atlayışla sürenin %30'una ulaş)
-  Refresh: Beslemeyi en son içerikle yenileyin
-  Focus Secondary Search: İkincil arama çubuğuna odaklan (varsa)
-  New Window: Yeni bir pencere oluştur
-  Navigate to History: Geçmiş sayfasına git
-  Navigate to Settings: Ayarlar sayfasına git
-  Captions: Altyazıları AÇ/KAPAT
-  Stats: Video istatistiklerini göster
-  Play: Oynat/duraklat değiştir
-  Mute: Sesi kapat
-  Decrease Video Speed: Video Oynatma Hızı Aralığına göre video hızını azalt
-  Large Fast Forward: 10 saniye ileri / Mevcut Video Oynatma Hızına göre videoyu ileri sar
-  Keyboard Shortcuts: Klavye Kısayolları
-  History Forward: Bir sayfa ileri git
-  Picture in Picture: Resim içinde Resim modu değiştir
-  Volume Up: Ses seviyesini artır
-  Next Chapter: Sonraki Bölüm
-  Zoom Out: Uzaklaştır
-  Focus Search: Arama çubuğuna odaklan
-  Search in New Window: Yeni bir pencerede ara
-  Last Frame: Önceki kare (duraklatılmışken)
-  Reset Zoom: Yakınlaştırma seviyesini / UI ölçeğini sıfırla
-  Zoom In: Yakınlaştır
-  Next Frame: Sonraki kare (duraklatılmışken)
-  Small Fast Forward: Hızlı İleri Sarma Aralığı ve geçerli Video Oynatma Hızına göre X saniye ileri sar
-  Small Rewind: Geri Sarma Aralığı ve geçerli Video Oynatma Hızına göre X saniye geri sar
-  Toggle Developer Tools: Geliştirici araçlarını aç kapat
-  Volume Down: Ses seviyesini azalt
-  Sections:
-    App:
-      General: Uygulama: Genel
-      Situational: 'Uygulama: Durumsal'
-    Video:
-      General: Video: Genel
-      Playback: Video: Oynatım
-  Last Chapter: Son Bölüm
-  Show Keyboard Shortcuts: Klavye kısayollarını göster
-  End: Videonun sonuna git
-  Home: Videonun başına git
-  Skip to Next Video: Oynatma listesindeki sonraki videoya veya sonraki önerilen videoya atla
-  Skip to Previous Video: Oynatma listesindeki bir önceki videoya atla
 Compact side navigation: Yan gezinmeyi daralt
 Expand side navigation: Yan gezinmeyi genişlet
 SponsorBlock Disabled on Channel: '{channel} için SponsorBlock devre dışı bırakıldı'

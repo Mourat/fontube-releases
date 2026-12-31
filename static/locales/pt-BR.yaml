@@ -205,10 +205,6 @@ Settings:
     Enable Search Suggestions: 'Habilitar sugestões de busca'
     Default Landing Page: 'Página inicial preferida'
     Locale Preference: 'Idioma'
-    Video View Type:
-      Video View Type: 'Tipo de visualização de vídeo'
-      Grid: 'Em grade'
-      List: 'Em lista'
     Thumbnail Preference:
       Thumbnail Preference: 'Preferências de miniaturas'
       Default: 'Normal'
@@ -688,30 +684,12 @@ Video:
   More Options: Mais opções
   Player:
     Audio Tracks: Faixas de áudio
-    Theatre Mode: Modo Teatro
-    Exit Theatre Mode: Sair do modo Teatro
-    Hide Stats: Ocultar estatísticas
     Stats:
       Stats: Estatísticas
-      Video ID: 'ID do vídeo: {videoId}'
-      Media Formats: 'Formatos de mídia: {formats}'
-      Resolution: 'Resolução: {width}x{height}{''@''}{frameRate}'
-      Player Dimensions: 'Dimensões do player: {width}x{height}'
-      Bitrate: 'Taxa de bits: {bitrate} kbps'
-      Volume: 'Volume: {volumePercentage}%'
-      Dropped Frames / Total Frames: 'Quadros descartados: {droppedFrames} / Total de quadros: {totalFrames}'
-      CodecAudio: 'Codec: {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'Codecs: {videoCodec} / {audioCodec}'
-      Buffered: 'Transferência: {bufferedPercentage}%'
-      Bandwidth: 'Transmissão de dados: {bandwidth} kbps'
-      CodecsVideoAudio: 'Codecs: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
     You appear to be offline: Parece que você está offline.
     Playback will resume automatically when your connection comes back: A reprodução será retomada automaticamente quando a conexão for restabelecida.
     Skipped segment: Segmento {segmentCategory} ignorado
-    Full Window: Preencher janela
     TranslatedCaptionTemplate: '{language} (traduzido do "{originalLanguage}")'
-    Show Stats: Mostrar estatísticas
-    Exit Full Window: Sair do preenchimento de janela
     Autoplay is off: A reprodução automática está desativada
     Autoplay is on: A reprodução automática está ativada
   IP block: O YouTube bloqueou seu endereço IP, impedindo que você assista a vídeos, ou este vídeo pode conter conteúdo com menores de idade, cujo acesso é restrito pelo YouTube para usuários que não estiverem conectados. Se for um bloqueio de IP, tente usar uma VPN ou um proxy diferente.
@@ -775,15 +753,10 @@ Change Format:
 Share:
   Share Video: 'Compartilhar vídeo'
   Share Playlist: 'Compartilhar playlist'
-  Copy Link: 'Copiar link'
-  Open Link: 'Abrir link'
-  Copy Embed: 'Copiar link incorporado'
-  Open Embed: 'Abrir link incorporado'
   # On Click
   YouTube URL copied to clipboard: 'URL do YouTube copiado para a área de transferência'
   YouTube Embed URL copied to clipboard: 'URL incorporado do YouTube copiado para a área de transferência'
   YouTube Channel URL copied to clipboard: URL do canal do Youtube copiado para a área de transferência
-  Include Timestamp: Incluir momento atual
   Share Channel: Compartilhar canal
   Share Post: Compartilhar postagem
 Mini Player: 'Mini Player'
@@ -944,74 +917,11 @@ Search Listing:
     360 Video: 360°
     3D: 3D
     New: Novo
-Keys:
-  alt: Alt
-  arrowup: Seta para cima
-  arrowright: Seta para a direita
-  ctrl: Ctrl
-  arrowdown: Seta para baixo
-  arrowleft: Seta para a esquerda
-  shift: Shift
-  enter: Enter
-  plus: Plus
-shortcutJoinOperator: +
 Right-click or hold to see history: Clique com o botão direito ou mantenha pressionado para ver o histórico
 Autoplay Interruption Timer: Reprodução automática cancelada devido a {autoplayInterruptionIntervalHours} horas de inatividade
-KeyboardShortcutTemplate: '{label} ({shortcut})'
 Description:
   Expand Description: '...Ler mais'
   Collapse Description: Mostrar menos
-KeyboardShortcutPrompt:
-  Sections:
-    Video:
-      Playback: 'Vídeo: Reprodução'
-      General: 'Vídeo: Geral'
-    App:
-      Situational: 'Aplicativo: Situação'
-      General: 'Aplicativo: Geral'
-  Keyboard Shortcuts: Teclas de atalho
-  Navigate to Settings: Acessar a página de Configurações
-  Show Keyboard Shortcuts: Mostrar teclas de atalho
-  History Backward: Voltar uma página
-  History Forward: Avançar uma página
-  New Window: Criar uma nova janela
-  Fullscreen: Ativar ou desativar modo tela cheia
-  Picture in Picture: Ativar ou desativar modo Picture-in-Picture
-  Captions: Ativar ou desativar legendas
-  Stats: Mostrar estatísticas do vídeo
-  Increase Video Speed: Aumentar a velocidade do vídeo com base no intervalo da taxa de reprodução do vídeo
-  Decrease Video Speed: Diminuir a velocidade do vídeo com base no intervalo da taxa de reprodução do vídeo
-  Minimize Window: Minimizar janela
-  Zoom In: Ampliar
-  Close Window: Fechar janela
-  Focus Search: Focar na barra de busca
-  Search in New Window: Buscar em uma nova janela
-  Zoom Out: Diminuir
-  Refresh: Atualizar o feed com o conteúdo mais recente
-  Focus Secondary Search: Concentre-se na barra de busca secundária (se houver)
-  Play: Reproduzir ou pausar o vídeo
-  Large Fast Forward: Avançar 10 segundos / Avanço rápido do vídeo com base na taxa de reprodução do vídeo atual
-  Mute: Ativar ou desativar o áudio
-  Full Window: Ativar ou desativar modo preenchimento de janela
-  Theatre Mode: Ativar ou desativar modo Teatro
-  Toggle Developer Tools: Ativar ou desativar modo ferramentas de desenvolvedor
-  Last Frame: Quadro anterior (enquanto pausado)
-  Small Fast Forward: Avanço rápido de X segundos com base no intervalo de avanço rápido e na taxa de reprodução do vídeo atual
-  Last Chapter: Último capítulo
-  Volume Down: Diminuir volume
-  Large Rewind: Voltar 10 segundos / Retroceder vídeo com base na taxa de reprodução do vídeo atual
-  Navigate to History: Acessar a página de Histórico
-  Small Rewind: Voltar X segundos com base no intervalo de retrocesso e na taxa de reprodução do vídeo atual
-  Next Frame: Próximo quadro (enquanto pausado)
-  Volume Up: Aumentar volume
-  Reset Zoom: Redefinir o nível de zoom / Escala da Interface do Usuário
-  Next Chapter: Próximo capítulo
-  Skip by Tenths: Pular vídeo por porcentagem (3 pulos até 30% da duração)
-  Home: Ir para o início do vídeo
-  End: Ir para o final do vídeo
-  Skip to Next Video: Pular para o próximo vídeo em uma playlist ou para o próximo vídeo recomendado
-  Skip to Previous Video: Pular para o vídeo anterior em uma playlist
-shortcutLabelSeparator: ｜
 Compact side navigation: Navegação lateral compacta
 Expand side navigation: Expandir navegação lateral
 SponsorBlock Disabled on Channel: SponsorBlock desativado em {channel}

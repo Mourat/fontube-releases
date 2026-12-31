@@ -212,10 +212,6 @@ Settings:
     Enable Search Suggestions: 'Увімкнути рекомендації пошуку'
     Default Landing Page: 'Типова головна сторінка'
     Locale Preference: 'Локальні налаштування'
-    Video View Type:
-      Video View Type: 'Тип перегляду відео'
-      Grid: 'Сітка'
-      List: 'Список'
     Thumbnail Preference:
       Thumbnail Preference: 'Налаштування мініатюр'
       Default: 'Типово'
@@ -730,28 +726,10 @@ Video:
   Player:
     TranslatedCaptionTemplate: '{language} (перекладено з "{originalLanguage}")'
     Stats:
-      Bandwidth: 'Пропускна здатність: {bandwidth} кбіт/с'
-      CodecsVideoAudio: 'Кодеки: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      Bitrate: 'Бітрейт: {bitrate} кбіт/с'
-      Volume: 'Гучність: {volumePercentage}%'
-      Buffered: 'Буферизація: {bufferedPercentage}%'
-      Dropped Frames / Total Frames: 'Втрачені кадри: {droppedFrames} / Загальні кадри: {totalFrames}'
-      Player Dimensions: 'Розміри програвача: {width}x{height}'
-      CodecAudio: 'Кодек: {audioCodec} ({audioItag})'
       Stats: Статистика
-      Video ID: 'ID відео: {videoId}'
-      Media Formats: 'Медійні формати: {formats}'
-      Resolution: 'Роздільна здатність: {width}x{height}{''@''}{frameRate}'
-      CodecsVideoAudioNoItags: 'Кодеки: {videoCodec} / {audioCodec}'
-    Show Stats: Показати статистику
-    Full Window: Повний екран
     You appear to be offline: Виглядає, що ви не в мережі.
     Playback will resume automatically when your connection comes back: Відтворення відновиться автоматично, коли ваше підключення відновиться.
-    Exit Theatre Mode: Вийти з режиму кінотеатру
-    Exit Full Window: Вийти з повного екрану
     Audio Tracks: Аудіотреки
-    Theatre Mode: Режим кінотеатру
-    Hide Stats: Приховати статистику
     Skipped segment: Пропущено сегмент {segmentCategory}
     Autoplay is off: Автовідтворення вимкнено
     Autoplay is on: Автовідтворення увімкнено
@@ -817,11 +795,6 @@ Change Format:
 Share:
   Share Video: 'Поділитися відео'
   Share Playlist: 'Поділитися списком відтворення'
-  Include Timestamp: 'Включити позначку часу'
-  Copy Link: 'Копіювати посилання'
-  Open Link: 'Відкрити посилання'
-  Copy Embed: 'Копіювати вбудоване'
-  Open Embed: 'Відкрити вбудовуване'
   # On Click
   YouTube URL copied to clipboard: 'URL-адресу YouTube скопійовано до буфера обміну'
   YouTube Embed URL copied to clipboard: 'URL-адресу вбудовування YouTube скопійовано до буфера обміну'
@@ -940,19 +913,7 @@ Search Listing:
 Right-click or hold to see history: Клацніть правою кнопкою миші або утримуйте, щоб переглянути історію
 Display Label: '{label}: {value}'
 Tag already exists: Тег "{tagName}" вже існує
-shortcutJoinOperator: +
-Keys:
-  arrowright: Стрілка вправо
-  alt: Alt
-  ctrl: Ctrl
-  arrowdown: Стрілка вниз
-  arrowleft: Стрілка вліво
-  arrowup: Стрілка вгору
-  shift: Shift
-  enter: Enter
-  plus: Плюс
 checkmark: ✓
-KeyboardShortcutTemplate: '{label} ({shortcut})'
 Age Restricted:
   This channel is age restricted: Цей канал має вікові обмеження
   This video is age restricted: Це відео має вікові обмеження
@@ -965,57 +926,6 @@ Autoplay Interruption Timer: Автозапуск скасовано через 
 Description:
   Expand Description: '...докладніше'
   Collapse Description: Показати менше
-KeyboardShortcutPrompt:
-  Keyboard Shortcuts: Гарячі клавіші
-  Sections:
-    Video:
-      Playback: 'Відео: Відтворення'
-      General: 'Відео: Загальне'
-    App:
-      Situational: 'Програма: Ситуаційне'
-      General: 'Програма: Загальне'
-  Show Keyboard Shortcuts: Показати клавіатурні скорочення
-  History Backward: Повернутися на одну сторінку назад
-  History Forward: Перейти на одну сторінку вперед
-  Navigate to Settings: Перейти до сторінки налаштувань
-  Navigate to History: Перейти на сторінку Історії
-  Focus Secondary Search: Зосередитись на вторинній панелі пошуку (якщо вона є)
-  Captions: Перемикати субтитри УВІМК/ВИМК
-  Stats: Показати статистику відео
-  Fullscreen: Перемкнути на повний екран
-  Picture in Picture: Перемкнути режим "Картинка в картинці"
-  Large Rewind: Перемотати на 10 секунд / Перемотати відео в залежності від поточної швидкості відтворення
-  Play: Перемикання відтворення/паузи
-  Mute: Перемкнути беззвучний режим
-  Increase Video Speed: Збільшити швидкість відео відповідно до інтервалу швидкості відтворення відео
-  Full Window: Переключити на повний екран
-  Minimize Window: Згорнути вікно
-  Close Window: Закрити вікно
-  Refresh: Оновити стрічку з останнім вмістом
-  Large Fast Forward: Перемотати вперед на 10 секунд / Швидка перемотка відео відповідно до поточної швидкості відтворення
-  Decrease Video Speed: Зменшити швидкість відео відповідно до інтервалу швидкості відтворення відео
-  New Window: Створити нове вікно
-  Theatre Mode: Переключити на театральний режим
-  Toggle Developer Tools: Перемикнути інструменти розробника
-  Reset Zoom: Скинути рівень масштабування / шкалу інтерфейсу
-  Zoom In: Масштабувати вперед
-  Zoom Out: Масштабувати назад
-  Focus Search: Зосередитися на рядку пошуку
-  Search in New Window: Пошук у новому вікні
-  Last Frame: Попередній кадр (під час паузи)
-  Next Frame: Наступний кадр (під час паузи)
-  Volume Up: Збільшити гучність
-  Volume Down: Зменшити гучність
-  Small Rewind: Перемотати на X секунд згідно з інтервалом перемотування та поточним коефіцієнтом відтворення відео
-  Small Fast Forward: Перемотати вперед на X секунд згідно з інтервалом перемотування вперед та поточним коефіцієнтом відтворення відео
-  Last Chapter: Останній розділ
-  Skip by Tenths: Пропустити відео на певний відсоток (3 пропуски до 30% тривалості)
-  Next Chapter: Наступний розділ
-  End: Перемотати вкінець відео
-  Skip to Next Video: Перейти до наступного відео у списку відтворення або до наступного рекомендованого відео
-  Skip to Previous Video: Пеерейти до минулого відео у списку відтворенн
-  Home: Перейти на початок відео
-shortcutLabelSeparator: ｜
 Compact side navigation: Згорнути бічну панель
 Expand side navigation: Розгорнути бічну панель
 SponsorBlock Disabled on Channel: SponsorBlock вимкнено для {channel}

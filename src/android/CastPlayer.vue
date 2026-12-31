@@ -168,6 +168,6 @@ defineExpose({
   getCurrentTime: () => cast.position,
   setCurrentTime: seekOnTv,
   exitFullscreen: () => {},
-  destroyPlayer: async () => ({ startNextVideoInFullscreen: false, startNextVideoInFullwindow: false, startNextVideoInPip: false })
+  destroyPlayer: async () => ({ startNextVideoInFullscreen: false, startNextVideoInPip: false })
 })
 </script>

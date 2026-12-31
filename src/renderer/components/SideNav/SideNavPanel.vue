@@ -10,16 +10,16 @@
       class="section"
     >
       <RouterLink
-        v-for="{ to, label, icon, title } in section.entries"
+        v-for="{ to, label, icon } in section.entries"
         :key="to"
         class="entry"
         :to="to"
-        :title="title ?? label"
+        :title="label"
         :aria-label="label"
         :aria-current="isCurrent(to) ? 'page' : null"
       >
         <img
-          v-if="isAndroid && to === '/library' && photo"
+          v-if="to === '/library' && photo"
           class="icon accountPhoto"
           :src="photo"
           alt=""
@@ -82,9 +82,6 @@ import { useRoute } from 'vue-router'
 
 import store from '../../store/index'
 
-import { localizeAndAddKeyboardShortcutToActionTitle } from '../../helpers/utils'
-import { KeyboardShortcuts } from '../../../constants'
-
 const SHOWN_CHANNELS = 7
 const FILLED_ICONS = ['yt-home', 'yt-shorts', 'yt-subscriptions', 'yt-person-circle', 'yt-gear', 'yt-music-video', 'yt-gaming', 'yt-trophy', 'yt-bookmark', 'yt-thumb-up', 'yt-clock']
 
@@ -104,7 +101,7 @@ const sections = computed(() => [
     entries: [
       { to: '/home', label: t('App.Home'), icon: 'yt-home' },
       { to: '/shorts', label: 'Shorts', icon: 'yt-shorts' },
-      ...process.env.IS_ANDROID ? [{ to: '/music', label: t('App.Music'), icon: 'yt-music-video' }] : [],
+      { to: '/music', label: t('App.Music'), icon: 'yt-music-video' },
       { to: '/subscriptions', label: t('App.Subscriptions'), icon: 'yt-subscriptions' },
       { to: '/library', label: t('App.Library'), icon: 'yt-person-circle' }
     ]
@@ -112,17 +109,7 @@ const sections = computed(() => [
   ...channels.value.length > 0 ? [{ channels: true }] : [],
   {
     entries: [
-      {
-        to: '/history',
-        label: t('App.History'),
-        icon: 'yt-history',
-        title: localizeAndAddKeyboardShortcutToActionTitle(
-          t('App.History'),
-          process.platform === 'darwin'
-            ? KeyboardShortcuts.APP.GENERAL.NAVIGATE_TO_HISTORY_MAC
-            : KeyboardShortcuts.APP.GENERAL.NAVIGATE_TO_HISTORY
-        )
-      },
+      { to: '/history', label: t('App.History'), icon: 'yt-history' },
       { to: '/userplaylists', label: t('App.Playlists'), icon: 'yt-playlist' },
       ...signedIn.value
         ? [
@@ -142,27 +129,18 @@ const sections = computed(() => [
   },
   {
     entries: [
-      {
-        to: '/settings',
-        label: t('App.Settings'),
-        icon: 'yt-gear',
-        title: localizeAndAddKeyboardShortcutToActionTitle(
-          t('App.Settings'),
-          KeyboardShortcuts.APP.GENERAL.NAVIGATE_TO_SETTINGS
-        )
-      },
+      { to: '/settings', label: t('App.Settings'), icon: 'yt-gear' },
       { to: '/about', label: t('About.About'), icon: 'circle-info' }
     ]
   }
 ])
 
-const isAndroid = process.env.IS_ANDROID
 const photo = computed(() => store.getters.getAccount.photo)
 
 /** @param {string} path */
 function isCurrent(path) {
-  // On a phone the pages below an entry belong to it
-  return route.path === path || (isAndroid && route.path.startsWith(`${path}/`))
+  // The pages below an entry belong to it
+  return route.path === path || route.path.startsWith(`${path}/`)
 }
 
 const showAllChannels = ref(false)

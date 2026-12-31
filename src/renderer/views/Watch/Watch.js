@@ -13,7 +13,6 @@ import WatchVideoLiveChat from '../../components/WatchVideoLiveChat/WatchVideoLi
 import WatchVideoPlaylist from '../../components/WatchVideoPlaylist/WatchVideoPlaylist.vue'
 import WatchVideoRecommendations from '../../components/WatchVideoRecommendations/WatchVideoRecommendations.vue'
 import ShortsPanel from '../../components/ShortsPanel/ShortsPanel.vue'
-import { slidePanel } from '../../components/ShortsPanel/slide'
 import ShortsNavigation from '../../components/ShortsNavigation/ShortsNavigation.vue'
 import FtAgeRestricted from '../../components/FtAgeRestricted/FtAgeRestricted.vue'
 import { calculateColorLuminance } from '../../helpers/colors'
@@ -45,6 +44,10 @@ import { isConnectionLost, networkIsBack, noteFailure } from '../../helpers/play
 import { sortCaptions } from '../../helpers/player/utils'
 import { MANIFEST_TYPE_SABR } from '../../helpers/player/SabrManifestParser'
 import { useI18n } from 'vue-i18n'
+import { cast } from '../../../android/cast'
+import CastPlayer from '../../../android/CastPlayer.vue'
+import * as saved from '../../../android/offline/offline'
+import { offerVideo } from '../../../android/relay'
 
 /**
  * @typedef {{
@@ -69,13 +72,10 @@ const UNAVAILABLE_VIDEO_THUMBNAILS = {
   dark: 'https://www.youtube.com/img/desktop/unavailable/unavailable_video_dark_theme.png'
 }
 
-const tv = process.env.IS_ANDROID ? require('../../../android/cast') : null
-const saved = process.env.IS_ANDROID ? require('../../../android/offline/offline') : null
-
 export default defineComponent({
   name: 'Watch',
   components: {
-    ...process.env.IS_ANDROID ? { CastPlayer: require('../../../android/CastPlayer.vue').default } : {},
+    CastPlayer,
     'ft-loader': FtLoader,
     'ft-shaka-video-player': FtShakaVideoPlayer,
     'watch-video-info': WatchVideoInfo,
@@ -98,13 +98,12 @@ export default defineComponent({
 
     const liveChat = shallowRef(null)
 
-    // On Android the video keeps its route when it shrinks into the corner of another page
-    return { t, currentLocale: locale, liveChat, pageRoute: useRoute(), cast: tv?.cast }
+    // The video keeps its route when it shrinks into the corner of another page
+    return { t, currentLocale: locale, liveChat, pageRoute: useRoute(), cast }
   },
   data: function () {
     return {
       startNextVideoInFullscreen: false,
-      startNextVideoInFullwindow: false,
       startNextVideoInPip: false,
       /**
        * When this video was opened once more after a failure
@@ -116,7 +115,6 @@ export default defineComponent({
       resumeAt: null,
       isLoading: true,
       firstLoad: true,
-      useTheatreMode: false,
       videoPlayerLoaded: false,
       isFamilyFriendly: false,
       isLive: false,
@@ -302,11 +300,10 @@ export default defineComponent({
     canTranslate: function () {
       return !this.isLive && !this.isUpcoming && !this.videoGenreIsMusic
     },
-    isAndroid: () => process.env.IS_ANDROID,
     isShort: function () {
       return this.pageRoute.path.startsWith('/shorts/')
     },
-    theatrePossible: function () {
+    hasSidebar: function () {
       return !this.isShort && (!this.hideRecommendedVideos || (!this.hideLiveChat && this.isLive) || this.watchingPlaylist)
     },
     autoplayPossible: function () {
@@ -338,12 +335,6 @@ export default defineComponent({
       return this.recommendedVideos.find((video) =>
         !this.isHiddenVideo(this.forbiddenTitles, this.channelsHiddenIdSet, video)
       )
-    },
-    endScreenVideos: function () {
-      if (this.hideRecommendedVideos) { return [] }
-
-      return this.recommendedVideos.filter(video => video.videoId && !video.isUpcoming && !video.premiere &&
-        !this.isHiddenVideo(this.forbiddenTitles, this.channelsHiddenIdSet, video)).slice(0, 12)
     },
     startTimeSeconds: function () {
       if (this.isLoading || this.isLive) {
@@ -399,7 +390,7 @@ export default defineComponent({
   created: function () {
     this.videoId = this.pageRoute.params.id
     this.activeFormat = this.defaultVideoFormat
-    this.isCasting = process.env.IS_ANDROID && this.cast.tv !== null
+    this.isCasting = this.cast.tv !== null
     // So that the value for this session remains unchanged even if setting changed
     this.autoplayNextRecommendedVideo = this.autoplayNextRecommendedVideoByDefault
     this.autoplayNextPlaylistVideo = this.autoplayNextPlaylistVideoByDefault
@@ -542,8 +533,6 @@ export default defineComponent({
 
       this.checkIfPlaylist()
 
-      // this has to be below checkIfPlaylist() as theatrePossible needs to know if there is a playlist or not
-
       this.getVideoInformationLocal()
 
       document.removeEventListener('keydown', this.resetAutoplayInterruptionTimeout)
@@ -574,7 +563,7 @@ export default defineComponent({
 
     /** A video that is kept on the phone, see src/android/offline. @returns {boolean} false: this one is not */
     showSavedVideo() {
-      const video = saved?.getSaved('video', this.videoId)
+      const video = saved.getSaved('video', this.videoId)
       // A TV cannot reach the files of the phone
       if (!video || this.isCasting) { return false }
 
@@ -655,7 +644,7 @@ export default defineComponent({
 
         this.contentDisclosures = contentDisclosures || null
         this.commentCount = getLocalCommentCount(result)
-        if ((this.isShort || process.env.IS_ANDROID) && !this.commentCount) { this.loadCommentCount(videoInfo) }
+        if (!this.commentCount) { this.loadCommentCount(videoInfo) }
 
         this.adEndTimeUnixMs = adEndTimeUnixMs
 
@@ -1446,13 +1435,11 @@ export default defineComponent({
 
     /** @param {'comments' | 'description'} panel */
     toggleShortsPanel: function (panel) {
-      const change = () => { this.shortsPanel = this.shortsPanel === panel ? null : panel }
-      if (process.env.IS_ANDROID) { change() } else { slidePanel(this.$refs.layout, change) }
+      this.shortsPanel = this.shortsPanel === panel ? null : panel
     },
 
     /** @param {MouseEvent} event */
     openDescription: function (event) {
-      if (!process.env.IS_ANDROID) { return }
       event.stopPropagation()
       event.preventDefault()
       this.toggleShortsPanel('description')
@@ -1729,13 +1716,13 @@ export default defineComponent({
     createLocalSabrManifest: function (videoInfo, poToken, clientInfo, storyboards) {
       const startsAtZero = this.oneTimeTimestamp === null && this.timestamp === null &&
         !(this.watchedProgressSavingEnabled && this.historyEntry?.watchProgress > 0)
-      if (process.env.IS_ANDROID && this.activeFormat === 'dash' && startsAtZero && !this.isCasting) {
+      if (this.activeFormat === 'dash' && startsAtZero && !this.isCasting) {
         // The page and the player take a while to appear
         loadSabrStart({ info: videoInfo, poToken, clientInfo })
           .catch(error => console.warn('The start of the video did not load', error))
       }
       this.sabrData = getSabrData(videoInfo, poToken, clientInfo)
-      if (process.env.IS_ANDROID) { require('../../../android/relay').offerVideo(this.videoId, { info: videoInfo, poToken, clientInfo }) }
+      offerVideo(this.videoId, { info: videoInfo, poToken, clientInfo })
 
       /** @type {import('../../helpers/player/SabrManifestParser').SabrManifest} */
       const sabrManifest = {
@@ -1874,7 +1861,6 @@ export default defineComponent({
     destroyPlayer: async function() {
       const uiState = await this.$refs.player.destroyPlayer()
       this.startNextVideoInFullscreen = uiState.startNextVideoInFullscreen
-      this.startNextVideoInFullwindow = uiState.startNextVideoInFullwindow
       this.startNextVideoInPip = uiState.startNextVideoInPip
     },
 

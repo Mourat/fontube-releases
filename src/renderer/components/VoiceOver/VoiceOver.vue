@@ -48,6 +48,7 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { computed, onBeforeUnmount, ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import * as tv from '../../../android/cast'
 import store from '../../store/index'
 
 import VoiceOverSettings from '../VoiceOverSettings/VoiceOverSettings.vue'
@@ -96,7 +97,7 @@ const root = useTemplateRef('root')
 const isOpen = usePopup(root)
 
 const { state, start, stop } = useVoiceOver(() => props.getVideo(), () => props.title, () => props.sabrData,
-  () => process.env.IS_ANDROID && props.isCasting ? require('../../../android/cast') : null)
+  () => props.isCasting ? tv : null)
 
 /**
  * Only for this video: many videos are in Russian already, so the user turns it on for each one

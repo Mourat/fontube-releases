@@ -1,7 +1,6 @@
 <template>
   <div
     class="playlistInfo"
-    :class="{ [theme]: true }"
   >
     <div
       class="playlistThumbnail"
@@ -210,7 +209,6 @@
             v-if="sharePlaylistButtonVisible"
             :id="id"
             class="sharePlaylistIcon"
-            :dropdown-position-y="description ? 'top' : 'bottom'"
             share-target-type="Playlist"
           />
         </div>
@@ -306,10 +304,6 @@ const props = defineProps({
   playlistThumbnail: {
     type: String,
     required: true,
-  },
-  theme: {
-    type: String,
-    default: 'base'
   },
   title: {
     type: String,

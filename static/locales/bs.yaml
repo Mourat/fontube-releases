@@ -205,10 +205,6 @@ Settings:
     Enable Search Suggestions: 'Omogući prijedloge pretraživanja'
     Default Landing Page: 'Zadana odredišna stranica'
     Locale Preference: 'Preferencija lokacije'
-    Video View Type:
-      Video View Type: 'Vrsta pregleda videa'
-      Grid: 'Mreža'
-      List: 'Lista'
     Thumbnail Preference:
       Thumbnail Preference: 'Preferencija za sličice'
       Default: 'Zadano'
@@ -497,11 +493,6 @@ Search Listing:
     New: Novi
     3D: 3D
     Closed Captions: Zatvoreni Titlovi
-KeyboardShortcutPrompt:
-  Toggle Developer Tools: Uključi/isključi alate za razvojne programere
-  Zoom In: Uvećaj
-  Zoom Out: Umanji
-  Fullscreen: Uključi/isključi cijeli ekran
 Preferences: Postavke
 Profile:
   Select All: Odaberi sve

@@ -219,10 +219,6 @@ Settings:
     Default Landing Page: 'Хатняя старонка'
     Locale Preference: 'Рэгіянальныя налады'
     System Default: 'З налад сістэмы'
-    Video View Type:
-      Video View Type: 'Тып прагляду відэа'
-      Grid: 'Сетка'
-      List: 'Спіс'
     Thumbnail Preference:
       Thumbnail Preference: 'Налады эскізаў'
       Default: 'Па змаўчанні'
@@ -700,28 +696,10 @@ Video:
   IP block: YouTube заблакіраваў ваш IP-адрас для прагляду відэа. Паспрабуйце пераключыцца на іншы VPN або проксі.
   Player:
     Audio Tracks: Гукавыя дарожкі
-    Full Window: Поўнаэкранны рэжым
     Stats:
       Stats: Статыстыка
-      Video ID: 'Ідэнтыфікатар відэа: {videoId}'
-      Media Formats: 'Фарматы медыя: {formats}'
-      Player Dimensions: 'Памеры прайгравальніка: {width}x{height}'
-      Bitrate: 'Бітрэйт: {bitrate} кбіт/с'
-      Buffered: 'Буферызавана: {bufferedPercentage}%'
-      Resolution: 'Раздзяляльнасць: {width}x{height}{''@''}{frameRate}'
-      Dropped Frames / Total Frames: 'Прапушчаныя кадры: {droppedFrames} / Усяго кадраў: {totalFrames}'
-      CodecsVideoAudio: 'Кодэкі: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'Кодэкі: {videoCodec} / {audioCodec}'
-      Volume: 'Гучнасць: {volumePercentage}%'
-      Bandwidth: 'Паласа прапускання: {bandwidth} кбіт/с'
-      CodecAudio: 'Кодэк: {audioCodec} ({audioItag})'
     Skipped segment: Прапушчаны сегмент {segmentCategory}
     TranslatedCaptionTemplate: '{language} (пераклад з "{originalLanguage}")'
-    Theatre Mode: Рэжым тэатра
-    Exit Full Window: Выйсці з поўнаэкраннага рэжыму
-    Hide Stats: Схаваць статыстыку
-    Show Stats: Паказаць статыстыку
-    Exit Theatre Mode: Выйдзіце з рэжыму тэатра
     You appear to be offline: Здаецца, вы па-за сеткай.
     Playback will resume automatically when your connection comes back: Прайграванне ўзновіцца аўтаматычна, калі падключэнне адновіцца.
 #& Playlists
@@ -771,11 +749,6 @@ Share:
   Share Video: 'Падзяліцца відэа'
   Share Channel: 'Падзяліцца каналам'
   Share Playlist: 'Падзяліцца плэй-лістам'
-  Include Timestamp: 'Дадаць метку часу'
-  Copy Link: 'Скапіяваць спасылку'
-  Open Link: 'Адкрыць спасылку'
-  Copy Embed: 'Капіяваць для ўбудавання'
-  Open Embed: 'Адкрыць убудаванае'
   # On Click
   YouTube URL copied to clipboard: 'URL-адрас YouTube скапіяваны ў буфер абмену'
   YouTube Embed URL copied to clipboard: 'URL-адрас YouTube для ўбудавання скапіяваны ў буфер абмену'
@@ -879,67 +852,6 @@ Age Restricted:
   This channel is age restricted: Гэты канал мае ўзроставыя абмежаванні
   This video is age restricted: Гэты відэа мае ўзроставыя абмежаванні
 Channel Unhidden: '{channel} выдалены з фільтра каналаў'
-KeyboardShortcutPrompt:
-  Show Keyboard Shortcuts: Паказаць спалучэнні клавіш
-  Last Frame: Папярэдні кадр (падчас паўзы)
-  Keyboard Shortcuts: Спалучэнні клавіш
-  Sections:
-    Video:
-      Playback: Відэа: Прайграванне
-      General: Відэа: Агульныя
-    App:
-      General: Праграма: Агульныя
-      Situational: 'Праграма: Сітуацыйныя'
-  History Forward: Перайсці на адну старонку наперад
-  New Window: Стварыць новае акно
-  Navigate to Settings: Перайсці на старонку налад
-  Navigate to History: Перайсці на старонку гісторыі
-  Refresh: Абнавіць стужку з новым змесцівам
-  Captions: Уключыць/выключыць субцітры
-  Stats: Паказаць статыстыку відэа
-  Fullscreen: Уключыць/выключыць поўнаэкранны рэжым
-  Play: Уключыць прайграванне/паўзу
-  Toggle Developer Tools: Уключыць/выключыць інструменты распрацоўшчыка
-  Zoom In: Павялічыць
-  Next Frame: Наступны кадр (падчас паўзы)
-  Volume Down: Паменшыць гучнасць
-  Volume Up: Павялічыць гучнасць
-  Next Chapter: Наступны раздзел
-  History Backward: Вярнуцца на адну старонку назад
-  Mute: Уключыць/выключыць гук
-  Theatre Mode: Пераключыць рэжым тэатра
-  Minimize Window: Згарнуць акно
-  Close Window: Закрыць акно
-  Zoom Out: Паменшыць
-  Search in New Window: Пошук у новым акне
-  Picture in Picture: Уключыць/выключыць міні-прайгравальнік
-  Large Rewind: Пераматаць назад на 10 секунд / Пераматаць назад згодна з бягучай хуткасцю прайгравання
-  Large Fast Forward: Пераматаць уперад на 10 секунд / Пераматаць уперад згодна з бягучай хуткасцю прайгравання
-  Reset Zoom: Скінуць узровень павелічэння / UI шкалу
-  Focus Search: Перанесці фокус на панэль пошуку
-  Full Window: Пераключыць поўнае акно
-  Last Chapter: Апошні раздзел
-  Focus Secondary Search: Перанесці фокус на другасную панэль пошуку (калі яна ёсць)
-  Skip by Tenths: Прапускаць відэа ў працэнтах (3 пераходу да 30% працягласці)
-  Increase Video Speed: Павялічыць хуткасць відэа на аснове інтэрвалу хуткасці прайгравання відэа
-  Decrease Video Speed: Паменшыць хуткасць відэа на аснове інтэрвалу хуткасці прайгравання відэа
-  Small Fast Forward: Перамотка наперад X секунд на аснове інтэрвалу перамоткі наперад і бягучай хуткасці прайгравання відэа
-  Small Rewind: Перамотка на X секунд на аснове інтэрвалу перамоткі і бягучай хуткасці прайгравання відэа
-  Home: Пераматаць на пачатак відэа
-  End: Пераматаць на канец відэа
-Keys:
-  arrowup: Стрэлка ўверх
-  arrowright: Стрэлка ўправа
-  arrowdown: Стрэлка ўніз
-  arrowleft: Стрэлка ўлева
-  plus: Плюс
-  enter: Enter
-  shift: Shift
-  alt: Alt
-  ctrl: Ctrl
-shortcutLabelSeparator: ｜
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
 Description:
   Expand Description: '...больш'
   Collapse Description: Паказаць менш

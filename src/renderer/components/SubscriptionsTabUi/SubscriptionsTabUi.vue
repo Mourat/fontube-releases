@@ -47,7 +47,6 @@
         v-else
         :data="activeVideoList"
         :use-channels-hidden-preference="false"
-        :display="isCommunity ? 'list' : ''"
       />
       <FtAutoLoadNextPageWrapper
         v-if="videoList.length > dataLimit"

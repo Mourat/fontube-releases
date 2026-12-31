@@ -26,39 +26,6 @@ class Settings {
   static upsert(_id, value) {
     return db.settings.updateAsync({ _id }, { _id, value }, { upsert: true })
   }
-
-  // ******************** //
-  // Unique Electron main process handlers
-  static _findAppReadyRelatedSettings() {
-    return db.settings.findAsync({
-      _id: {
-        $in: [
-          'disableSmoothScrolling',
-          'useProxy',
-          'proxyProtocol',
-          'proxyHostname',
-          'proxyPort',
-          'hideToTrayOnMinimize'
-        ]
-      }
-    })
-  }
-
-  static _findOne(_id) {
-    return db.settings.findOneAsync({ _id })
-  }
-
-  static _findSidenavSettings() {
-    return {
-      hideTrendingVideos: db.settings.findOneAsync({ _id: 'hideTrendingVideos' }),
-      hidePlaylists: db.settings.findOneAsync({ _id: 'hidePlaylists' }),
-    }
-  }
-
-  static _updateBounds(value) {
-    return db.settings.updateAsync({ _id: 'bounds' }, { _id: 'bounds', value }, { upsert: true })
-  }
-  // ******************** //
 }
 
 class History {

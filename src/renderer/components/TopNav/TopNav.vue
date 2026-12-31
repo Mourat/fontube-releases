@@ -1,9 +1,9 @@
 <template>
   <nav
     class="topNav"
-    :class="{ topNavBarColor: barColor, searchOpen: isAndroid && showSearchContainer }"
+    :class="{ topNavBarColor: barColor, searchOpen: showSearchContainer }"
   >
-    <template v-if="isAndroid && (showSearchContainer || !isMainPage)">
+    <template v-if="showSearchContainer || !isMainPage">
       <button
         class="navButton back"
         type="button"
@@ -41,16 +41,15 @@
         />
       </button>
       <button
-        v-if="isAndroid"
         class="castButton navButton"
         type="button"
         :aria-label="t('App.Cast')"
         :title="t('App.Cast')"
-        @click="tv.isCastOpen.value = true"
+        @click="isCastOpen = true"
       >
         <FontAwesomeIcon
           class="navIcon"
-          :icon="['fas', tv.cast.tv === null ? 'yt-cast' : 'yt-cast-connected']"
+          :icon="['fas', cast.tv === null ? 'yt-cast' : 'yt-cast-connected']"
         />
       </button>
       <MenuButton />
@@ -59,12 +58,11 @@
       <div
         v-if="!hideSearchBar"
         v-show="showSearchContainer"
-        ref="searchContainer"
         class="searchContainer"
       >
         <FtInput
           ref="searchInput"
-          :placeholder="isAndroid && route.path.startsWith('/music') ? t('App.Search music') : t('App.Search')"
+          :placeholder="route.path.startsWith('/music') ? t('App.Search music') : t('App.Search')"
           class="searchInput"
           is-search
           :action-button-label="t('Search Bar.Search')"
@@ -78,7 +76,7 @@
           @remove="removeSearchHistoryEntryInDbAndCache"
         />
         <button
-          v-if="isAndroid && route.path.startsWith('/music')"
+          v-if="route.path.startsWith('/music')"
           class="listenOpen navButton"
           type="button"
           :aria-label="t('App.Recognise song')"
@@ -90,8 +88,7 @@
           />
         </button>
       </div>
-      <component
-        :is="ListenSheet"
+      <ListenSheet
         v-if="isListening"
         @close="isListening = false"
         @found="searchHeard"
@@ -103,7 +100,7 @@
 
 <script setup>
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, ref, shallowRef, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -113,15 +110,15 @@ import MenuButton from '../SideNav/MenuButton.vue'
 
 import store from '../../store/index'
 
-import { MOBILE_WIDTH_THRESHOLD, SEARCH_RESULTS_DISPLAY_LIMIT } from '../../../constants'
+import { SEARCH_RESULTS_DISPLAY_LIMIT } from '../../../constants'
 import { debounce, openInternalPath } from '../../helpers/utils'
 import { clearLocalSearchSuggestionsSession, getLocalClip, getLocalSearchSuggestions } from '../../helpers/api/local'
+import { cast, isCastOpen } from '../../../android/cast'
+import ListenSheet from '../../../android/music/ListenSheet.vue'
+import { closeWithBack } from '../../../android/navigation'
 
 const { t } = useI18n()
 
-const isAndroid = process.env.IS_ANDROID
-const tv = process.env.IS_ANDROID ? require('../../../android/cast') : null
-const ListenSheet = process.env.IS_ANDROID ? require('../../../android/music/ListenSheet.vue').default : null
 const route = useRoute()
 const router = useRouter()
 
@@ -137,7 +134,7 @@ function goBack() {
   if (!window.fontubeBack()) { router.replace('/home') }
 }
 
-const showSearchContainer = ref(true)
+const showSearchContainer = ref(false)
 /** @type {import('vue').ShallowRef<string[]>} */
 const searchSuggestionsDataList = shallowRef([])
 const lastSuggestionQuery = ref('')
@@ -202,7 +199,6 @@ const activeDataListProperties = computed(() => {
   return properties
 })
 
-const searchContainer = useTemplateRef('searchContainer')
 const searchInput = useTemplateRef('searchInput')
 
 /** @type {import('vue').ComputedRef<any>} */
@@ -219,28 +215,18 @@ function openListening() {
 /** @param {string} text the song that was recognised */
 function searchHeard(text) {
   isListening.value = false
-  goToSearch(text, {})
+  goToSearch(text)
 }
 
-/**
- * @param {string} queryText
- * @param {object} options
- * @param {MouseEvent} options.event
- */
-function goToSearch(queryText, { event }) {
-  const doCreateNewWindow = event && event.shiftKey
-
-  if (window.innerWidth <= MOBILE_WIDTH_THRESHOLD) {
-    searchContainer.value.blur()
-    showSearchContainer.value = false
-  } else {
-    searchInput.value.blur()
-  }
+/** @param {string} queryText */
+function goToSearch(queryText) {
+  searchInput.value.blur()
+  showSearchContainer.value = false
 
   clearLocalSearchSuggestionsSession()
 
-  if (process.env.IS_ANDROID && route.path.startsWith('/music') && queryText.trim()) {
-    openInternalPath({ path: `/music/search/${encodeURIComponent(queryText.trim())}`, searchQueryText: queryText.trim() })
+  if (route.path.startsWith('/music') && queryText.trim()) {
+    openInternalPath({ path: `/music/search/${encodeURIComponent(queryText.trim())}` })
     return
   }
 
@@ -270,9 +256,7 @@ function goToSearch(queryText, { event }) {
 
         openInternalPath({
           path: `/watch/${videoId}`,
-          query,
-          doCreateNewWindow,
-          searchQueryText: queryText,
+          query
         })
         break
       }
@@ -282,9 +266,7 @@ function goToSearch(queryText, { event }) {
 
         openInternalPath({
           path: `/playlist/${playlistId}`,
-          query,
-          doCreateNewWindow,
-          searchQueryText: queryText,
+          query
         })
         break
       }
@@ -294,9 +276,7 @@ function goToSearch(queryText, { event }) {
 
         openInternalPath({
           path: `/search/${encodeURIComponent(searchQuery)}`,
-          query,
-          doCreateNewWindow,
-          searchQueryText: searchQuery,
+          query
         })
         break
       }
@@ -304,9 +284,7 @@ function goToSearch(queryText, { event }) {
       case 'hashtag': {
         const { hashtag } = result
         openInternalPath({
-          path: `/hashtag/${encodeURIComponent(hashtag)}`,
-          doCreateNewWindow,
-          searchQueryText: `#${hashtag}`,
+          path: `/hashtag/${encodeURIComponent(hashtag)}`
         })
 
         break
@@ -317,9 +295,7 @@ function goToSearch(queryText, { event }) {
 
         openInternalPath({
           path: `/post/${postId}`,
-          query,
-          doCreateNewWindow,
-          searchQueryText: queryText,
+          query
         })
         break
       }
@@ -329,11 +305,9 @@ function goToSearch(queryText, { event }) {
 
         openInternalPath({
           path: `/channel/${channelId}/${subPath}`,
-          doCreateNewWindow,
           query: {
             url,
-          },
-          searchQueryText: queryText,
+          }
         })
         break
       }
@@ -342,9 +316,7 @@ function goToSearch(queryText, { event }) {
       case 'history':
       case 'userplaylists':
         openInternalPath({
-          path: `/${result.urlType}`,
-          doCreateNewWindow,
-          searchQueryText: queryText
+          path: `/${result.urlType}`
         })
         break
 
@@ -359,17 +331,9 @@ function goToSearch(queryText, { event }) {
             duration: searchSettings.value.duration,
             // Array proxy cannot be cloned during IPC call
             features: [...searchSettings.value.features],
-          },
-          doCreateNewWindow,
-          searchQueryText: queryText,
+          }
         })
       }
-    }
-
-    if (doCreateNewWindow) {
-      // Query text copied to new window = can be removed from current window
-      updateSearchInputText('')
-      clearLastSuggestionQuery()
     }
   })
 }
@@ -425,90 +389,22 @@ function toggleSearchContainer() {
   showSearchContainer.value = !showSearchContainer.value
 }
 
-if (process.env.IS_ANDROID) {
-  const { closeWithBack } = require('../../../android/navigation')
-  let forgetBack = null
+let forgetBack = null
 
-  watch(showSearchContainer, async (isOpen) => {
-    forgetBack?.()
-    forgetBack = isOpen ? closeWithBack(() => { showSearchContainer.value = false }) : null
-    if (isOpen) {
-      // The query of the page below, not the one of an earlier search
-      const query = route.params.query ?? ''
-      updateSearchInputText(query)
-      lastSuggestionQuery.value = query
-      await nextTick()
-      searchInput.value?.focus()
-    }
-  })
-  // `route` is the page below a video
-  watch(() => router.currentRoute.value.fullPath, () => { showSearchContainer.value = false })
-}
-
-/**
- * @param {KeyboardEvent} event
- */
-function handleKeyboardShortcuts(event) {
-  const ctrlOrCommandPressed = (process.platform !== 'darwin' && event.ctrlKey) ||
-    (process.platform === 'darwin' && event.metaKey)
-
-  if (
-    !hideSearchBar.value &&
-    (
-      (ctrlOrCommandPressed && (event.key === 'L' || event.key === 'l')) ||
-      (event.altKey && (event.key === 'D' || event.key === 'd' || (process.platform === 'darwin' && event.key === '∂')))
-    )
-  ) {
-    event.preventDefault()
-
-    // In order to prevent Klipper's "Synchronize contents of the clipboard
-    // and the selection" feature from being triggered when running
-    // Chromium on KDE Plasma, it seems both focus() focus and
-    // select() have to be called asynchronously (see issue #2019).
-    setTimeout(() => {
-      searchInput.value?.focus()
-      searchInput.value?.select()
-    }, 0)
+watch(showSearchContainer, async (isOpen) => {
+  forgetBack?.()
+  forgetBack = isOpen ? closeWithBack(() => { showSearchContainer.value = false }) : null
+  if (isOpen) {
+    // The query of the page below, not the one of an earlier search
+    const query = route.params.query ?? ''
+    updateSearchInputText(query)
+    lastSuggestionQuery.value = query
+    await nextTick()
+    searchInput.value?.focus()
   }
-}
-
-let previousWindowWidth
-
-function handleWindowResize() {
-  // Don't change the status of showSearchContainer if only the height of the window changes
-  // Opening the virtual keyboard can trigger this resize event, but it won't change the width
-  if (previousWindowWidth !== window.innerWidth) {
-    showSearchContainer.value = window.innerWidth > MOBILE_WIDTH_THRESHOLD
-    previousWindowWidth = window.innerWidth
-  }
-}
-
-onMounted(() => {
-  previousWindowWidth = window.innerWidth
-  if (process.env.IS_ANDROID || window.innerWidth <= MOBILE_WIDTH_THRESHOLD) {
-    showSearchContainer.value = false
-  }
-
-  // On a phone only its button opens the search
-  if (!process.env.IS_ANDROID) { window.addEventListener('resize', handleWindowResize) }
-
-  window.addEventListener('keydown', handleKeyboardShortcuts)
-
-  window.ftElectron.handleUpdateSearchInputText((searchQueryText) => {
-    if (searchQueryText) {
-      updateSearchInputText(searchQueryText)
-      getSearchSuggestionsDebounce(searchQueryText)
-    }
-  })
 })
-
-onBeforeUnmount(() => {
-  window.removeEventListener('resize', handleWindowResize)
-
-  window.removeEventListener('keydown', handleKeyboardShortcuts)
-
-  window.ftElectron.handleUpdateSearchInputText(null)
-})
+// `route` is the page below a video
+watch(() => router.currentRoute.value.fullPath, () => { showSearchContainer.value = false })
 </script>
 
 <style scoped lang="scss" src="./TopNav.scss" />

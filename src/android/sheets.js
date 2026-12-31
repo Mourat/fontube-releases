@@ -11,7 +11,7 @@ const LEAVING = 'leavingSheet'
 const PLAYER_MENUS = '.shaka-overflow-menu, .shaka-settings-menu'
 
 /** @param {Element} node */
-const isSheet = (node) => node.matches?.('.prompt, .voiceOver > .menu, .videoDownload > .menu') && !node.querySelector('.popup')
+const isSheet = (node) => node.matches?.('.prompt, .voiceOver > .menu') && !node.querySelector('.popup')
 
 /** @param {Element} node a question lies in its own dark background */
 const getCard = (node) => node.querySelector(':scope > .promptCard') ?? node

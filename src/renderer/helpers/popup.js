@@ -18,15 +18,14 @@ export function usePopup(root) {
   onMounted(() => events.forEach(event => document.addEventListener(event, closeFromOutside, true)))
   onBeforeUnmount(() => events.forEach(event => document.removeEventListener(event, closeFromOutside, true)))
 
-  if (process.env.IS_ANDROID) {
-    const { closeWithBack } = require('../../android/navigation')
-    let forgetBack
-    watch(isOpen, (open) => {
-      forgetBack?.()
-      forgetBack = open ? closeWithBack(() => { isOpen.value = false }) : null
-    })
-    onBeforeUnmount(() => forgetBack?.())
-  }
+  // Later: it needs the router, and the router needs the pages
+  const { closeWithBack } = require('../../android/navigation')
+  let forgetBack
+  watch(isOpen, (open) => {
+    forgetBack?.()
+    forgetBack = open ? closeWithBack(() => { isOpen.value = false }) : null
+  })
+  onBeforeUnmount(() => forgetBack?.())
 
   return isOpen
 }

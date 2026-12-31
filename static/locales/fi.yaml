@@ -203,10 +203,6 @@ Settings:
     Enable Search Suggestions: 'Salli hakuehdotukset'
     Default Landing Page: 'Oletusaloitussivu'
     Locale Preference: 'Maa-asetus'
-    Video View Type:
-      Video View Type: 'Videonäkymän asettelu'
-      Grid: 'Ruudukko'
-      List: 'Lista'
     Thumbnail Preference:
       Thumbnail Preference: 'Pikkukuvan valinta'
       Default: 'Oletus'
@@ -687,26 +683,8 @@ Video:
     TranslatedCaptionTemplate: '{language} (käännetty kielestä "{originalLanguage}")'
     Autoplay is off: Automaattinen toisto on pois päältä
     Autoplay is on: Automaattinen toisto on päällä
-    Theatre Mode: Teatteritila
-    Exit Theatre Mode: Poistu teatteritilasta
-    Full Window: Koko ikkuna
-    Exit Full Window: Poistu koko ikkunan tilasta
-    Show Stats: Näytä tilastot
-    Hide Stats: Piilota tilastot
     Stats:
       Stats: Tilastot
-      Video ID: 'Video ID: {videoId}'
-      Media Formats: 'Mediaformaatit: {formats}'
-      Resolution: "Resoluutio: {width}x{height}{'@'}{frameRate}"
-      Player Dimensions: 'Soittimen koko : {width}x{height}'
-      Bitrate: 'Bittinopeus: {bitrate} kbps'
-      Volume: 'Äänenvoimakkuus: {volumePercentage}%'
-      Bandwidth: 'Kaistanleveys: {bandwidth} kbps'
-      Buffered: 'Puskuroitu: {bufferedPercentage}%'
-      CodecAudio: 'Koodekki: {audioCodec} ({audioItag})'
-      CodecsVideoAudio: 'Koodekit: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'Koodekit: {videoCodec} / {audioCodec}'
-      Dropped Frames / Total Frames: 'Pudotetut kehykset: {droppedFrames} / Kehyksiä yhteensä: {totalFrames}'
     You appear to be offline: Näytät olevan offline-tilassa.
     Playback will resume automatically when your connection comes back: Toisto jatkuu automaattisesti, kun verkkoyhteytesi palautuu.
     Skipped segment: Ohitettu {segmentCategory} osio
@@ -759,14 +737,9 @@ Change Format:
 Share:
   Share Video: 'Jaa video'
   Share Playlist: 'Jaa soittolista'
-  Copy Link: 'Kopioi linkki'
-  Open Link: 'Avaa linkki'
-  Copy Embed: 'Kopioi upotus'
-  Open Embed: 'Avaa upotus'
   # On Click
   YouTube URL copied to clipboard: 'YouTube-osoite kopioitu leikepöydälle'
   YouTube Embed URL copied to clipboard: 'YouTube-upotteen osoite kopioitu leikepöydälle'
-  Include Timestamp: Sisällytä aikaleima
   YouTube Channel URL copied to clipboard: Kanavan Youtube URL kopioitu leikepöydälle
   Share Channel: Jaa kanava
   Share Post: Jaa julkaisu
@@ -924,56 +897,6 @@ Yes, Open Link: Kyllä, avaa linkki
 Right-click or hold to see history: Näytä historia napsauttamalla hiiren kakkospainiketta tai pitämällä painettuna
 Close Banner: Sulje Banneri
 Search character limit: Hakukysely ylittää {searchCharacterLimit} merkin rajan
-KeyboardShortcutPrompt:
-  Toggle Developer Tools: Kehittäjän työkalut päällä/pois
-  Zoom In: Lähennä
-  Zoom Out: Loitonna
-  Fullscreen: Vaihda koko näyttöön
-  Reset Zoom: Palauta skaalaus
-  Show Keyboard Shortcuts: Näytä pikanäppäimet
-  Keyboard Shortcuts: Pikanäppäimet
-  History Backward: Siirry taaksepäin
-  History Forward: Siirry eteenpäin
-  New Window: Luo uusi ikkuna
-  Navigate to Settings: Siirry Asetukset-sivulle
-  Navigate to History: Siirry Historia-sivulle
-  Refresh: Virkistä syöte viimeisimmällä sisällöllä
-  Captions: Tekstitykset päälle/pois
-  Stats: Näytä videon tilastot
-  Picture in Picture: Vaihda Kuva kuvassa -tilaan
-  Play: Toista/pysäytä
-  Large Fast Forward: Siirry 10 sekuntia eteenpäin / Kelaa videota eteenpäin
-  Large Rewind: Siirry 10 sekuntia taaksepäin / Kelaa videota taaksepäin
-  Mute: Vaimenna
-  Increase Video Speed: Lisää videon toistonopeutta
-  Decrease Video Speed: Vähennä videon toistonopeutta
-  Full Window: Koko näytön tila päälle/pois
-  Theatre Mode: Teatteritila päälle/pois
-  Minimize Window: Pienennä ikkuna
-  Close Window: Sulje ikkuna
-  Search in New Window: Hae uudessa ikkunassa
-  Last Frame: Aiempi kuvaruutu (kun pysäytetty)
-  Next Frame: Seuraava kuvaruutu (kun pysäytetty)
-  Volume Up: Lisää äänenvoimakkuutta
-  Volume Down: Pienennä äänenvoimakkuutta
-  Last Chapter: Edellinen osio
-  Next Chapter: Seuraava osio
-  Skip by Tenths: Siirry videon läpi prosentteina (3 kelausta vastaa 30% kestosta)
-  Skip to Previous Video: Siirry edelliseen videoon soittolistalla
-  Sections:
-    Video:
-      Playback: 'Video: Toisto'
-      General: 'Video: Yleinen'
-    App:
-      General: 'Sovellus: Yleinen'
-      Situational: 'Sovellus: Tilannekohtainen'
-  Home: Siirry videon alkuun
-  End: Siirry videon loppuun
-  Skip to Next Video: Siirry seuraavaan videoon soittolistalla tai seuraavaan suositeltuun videoon
-  Small Fast Forward: Pikakelaa X sekuntia perustuen pikakelausintervalliin ja nykyiseen videon toistonopeuteen
-  Small Rewind: Pikakelaa X sekuntia perustuen pikakelausintervalliin ja nykyisen videon toistonopeuteen
-  Focus Secondary Search: Keskity toissijaiseen hakupalkkiin (jos sellainen on)
-  Focus Search: Keskity hakupalkkiin
 Compact side navigation: Pienennä sivupalkki
 Expand side navigation: Näytä sivupalkki
 Description:
@@ -981,19 +904,6 @@ Description:
   Collapse Description: Näytä vähemmän
 Autoplay Interruption Timer: Automaattinen toisto keskeytetty johtuen {autoplayInterruptionIntervalHours} tunnin inaktiivisuudesta
 Tag already exists: '"{tagName}" tagi on jo olemassa'
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
-shortcutLabelSeparator: ｜
-Keys:
-  alt: Alt
-  ctrl: Ctrl
-  shift: Shift
-  enter: Enter
-  plus: Plus
-  arrowdown: Alanuoli
-  arrowleft: Vasen nuoli
-  arrowright: Oikea nuoli
-  arrowup: Ylänuoli
 Moments Ago: hetki sitten
 Trimmed input must be at least N characters long: Rajatun syötteen on oltava vähintään 1 merkin pituinen | Rajatun syötteen on oltava vähintään {length} merkkiä pitkä
 Display Label: '{label}: {value}'

@@ -205,10 +205,6 @@ Settings:
     Enable Search Suggestions: '允许搜索建议'
     Default Landing Page: '默认加载页面'
     Locale Preference: '地域偏好'
-    Video View Type:
-      Video View Type: '视频观看类型'
-      Grid: '网格'
-      List: '列表'
     Thumbnail Preference:
       Thumbnail Preference: '缩略图偏好'
       Default: '默认'
@@ -691,29 +687,11 @@ Video:
   More Options: 更多选项
   Player:
     Audio Tracks: 音轨
-    Theatre Mode: 影院模式
-    Full Window: 全窗口
-    Exit Full Window: 退出全窗口
-    Show Stats: 显示统计信息
-    Hide Stats: 隐藏统计信息
     Stats:
       Stats: 统计信息
-      Video ID: 视频 ID： {videoId}
-      Media Formats: 媒体格式：{formats}
-      Resolution: 分辨率：{width}x{height}{'@'}{frameRate}
-      Player Dimensions: 播放器尺寸： {width}x{height}
-      Bitrate: 比特率：{bitrate} kbps
-      Volume: 音量：{volumePercentage}%
-      Buffered: 已缓冲：{bufferedPercentage}%
-      Dropped Frames / Total Frames: 丢弃帧：{droppedFrames} / 总帧数： {totalFrames}
-      CodecAudio: 编解码器：{audioCodec} ({audioItag})
-      CodecsVideoAudioNoItags: 编解码器：{videoCodec} / {audioCodec}
-      Bandwidth: 带宽：{bandwidth} kbps
-      CodecsVideoAudio: 编解码器：{videoCodec} ({videoItag}) / {audioCodec} ({audioItag})
     You appear to be offline: 你似乎处于离线状态。
     Playback will resume automatically when your connection comes back: 网络连接恢复时，将自动继续播放。
     TranslatedCaptionTemplate: '{language} (翻译自 "{originalLanguage}")'
-    Exit Theatre Mode: 推出影院模式
     Skipped segment: 跳过了 {segmentCategory} 部分
     Autoplay is off: 自动播放关闭
     Autoplay is on: 自动播放开启
@@ -778,14 +756,9 @@ Change Format:
 Share:
   Share Video: '分享视频'
   Share Playlist: '分享播放列表'
-  Copy Link: '复制链接'
-  Open Link: '打开链接'
-  Copy Embed: '复制内嵌'
-  Open Embed: '打开内嵌'
   # On Click
   YouTube URL copied to clipboard: '复制YouTube URL到剪切板'
   YouTube Embed URL copied to clipboard: '复制YouTube内嵌URL到剪贴板'
-  Include Timestamp: 包含时间戳
   YouTube Channel URL copied to clipboard: YouTube频道URL已复制到剪贴板
   Share Channel: 分享频道
   Share Post: 分享帖子
@@ -947,74 +920,11 @@ Search Listing:
     8K: 8K
     VR180: VR180
     360 Video: 360°
-Keys:
-  alt: Alt
-  ctrl: Ctrl
-  arrowdown: 向下箭头 (↓)
-  arrowleft: 向左箭头(←)
-  arrowright: 向右箭头(→)
-  arrowup: 向上箭头 (↑)
-  enter: Enter
-  shift: Shift
-  plus: +
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
 Right-click or hold to see history: 右键单击或静止不动查看历史记录
 Autoplay Interruption Timer: 由于 {autoplayInterruptionIntervalHours} 小时不活跃，自动播放被取消
 Description:
   Expand Description: '...更多'
   Collapse Description: 显示较少
-KeyboardShortcutPrompt:
-  Keyboard Shortcuts: 键盘快捷键
-  Sections:
-    Video:
-      Playback: 视频： 播放
-      General: 视频： 常规
-    App:
-      General: 应用：常规
-      Situational: 应用：情景
-  Show Keyboard Shortcuts: 显示键盘快捷键
-  History Backward: 往前一页
-  History Forward: 往后一页
-  New Window: 创建新窗口
-  Refresh: 刷新订阅源最新内容
-  Focus Secondary Search: 聚焦第二搜索栏（如果有的话）
-  Captions: 开/关字幕
-  Picture in Picture: 切换画中画模式
-  Large Rewind: 后退 10 秒/根据当前视频播放速率后退
-  Play: 播放/暂停
-  Large Fast Forward: 前进 10 秒/根据当前视频播放速率快进
-  Mute: 切换静音
-  Decrease Video Speed: 根据视频播放速率间隔降低视频速度
-  Increase Video Speed: 根据视频播放速率间隔提高视频速度
-  Full Window: 切换整个窗口
-  Theatre Mode: 切换影院模式
-  Close Window: 关闭窗口
-  Toggle Developer Tools: 切换开发者工具
-  Reset Zoom: 重置缩放级别/用户界面缩放比例
-  Zoom In: 缩小
-  Focus Search: 聚焦搜索栏
-  Search in New Window: 在新窗口中搜索
-  Last Frame: 前一帧（暂停时）
-  Next Frame: 下一帧（暂停时）
-  Volume Down: 降低音量
-  Small Rewind: 根据后退间隔和当前视频播放速率后退 X 秒
-  Small Fast Forward: 根据快进间隔和当前视频播放速率快进 X 秒
-  Last Chapter: 上一章节
-  Skip by Tenths: 按比例跳过视频（3 表示跳到持续时间的 30%）
-  Navigate to History: 导航到历史页面
-  Volume Up: 提高音量
-  Navigate to Settings: 导航到设置页面
-  Stats: 显示视频统计数据
-  Fullscreen: 切换全屏
-  Minimize Window: 最小化窗口
-  Zoom Out: 放大
-  Next Chapter: 下一章节
-  End: 跳转到视频结尾
-  Home: 跳转到视频开头
-  Skip to Next Video: 跳到播放列表中下一个视频或下一个推荐的视频
-  Skip to Previous Video: 跳到播放列表中前一个视频
-shortcutLabelSeparator: ｜
 Compact side navigation: 紧凑侧边栏导航
 Expand side navigation: 扩展侧边栏导航
 SponsorBlock Disabled on Channel: '{channel} 禁用了 SponsorBlock'

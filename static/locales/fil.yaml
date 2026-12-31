@@ -128,11 +128,6 @@ Search character limit: Na sobrahan ng {searchCharacterLimit} na tilik ang Searc
 Go to page: Pumunta sa {page}
 Preferences: Preferences
 Version {versionNumber} is now available!  Click for more details: Version {versionNumber} ay magamit na! . . Pindutin para sa detalye
-KeyboardShortcutPrompt:
-  Toggle Developer Tools: I-toggle ang mga Developer Tools
-  Zoom In: Palakihin
-  Zoom Out: Paliitin
-  Fullscreen: I-fullscreen
 Search Listing:
   Label:
     8K: 8K
@@ -148,6 +143,3 @@ User Playlists:
     NameDescending: Z-A
     LatestCreatedFirst: Petsa ng Pagkakagawa (Bago Muna)
     EarliestCreatedFirst: Petsa ng Pagkakagawa (Luma Muna)
-Share:
-  Copy Link: Kopyahin ang Link
-  Open Link: Buksan ang Link

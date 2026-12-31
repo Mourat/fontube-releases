@@ -252,10 +252,6 @@ Settings:
     Default Landing Page: 'Versteklandingsblad'
     Locale Preference: 'Lokale voorkeur'
     System Default: 'Stelselverstek'
-    Video View Type:
-      Video View Type: 'Video-aansigtipe'
-      Grid: 'Rooster'
-      List: 'Lys'
     Thumbnail Preference:
       Thumbnail Preference: 'Duimnaelvoorkeur'
       Default: 'Verstek'
@@ -722,26 +718,8 @@ Video:
   Player:
     TranslatedCaptionTemplate: '{language} (vertaal vanaf “{originalLanguage}”)'
     Audio Tracks: 'Oudiosnitte'
-    Theatre Mode: 'Teatermodus'
-    Exit Theatre Mode: 'Verlaat teatermodus'
-    Full Window: 'Volle venster'
-    Exit Full Window: 'Verlaat volle venster'
-    Show Stats: 'Toon statistiek'
-    Hide Stats: 'Versteek statistiek'
     Stats:
       Stats: 'Statistieke'
-      Video ID: 'Video ID: {videoId}'
-      Media Formats: 'Mediaformate: {formats}'
-      Resolution: 'Resolusie: {width}x{height}{''@''}{frameRate}'
-      Player Dimensions: 'Spelerdimensies: {width}x{height}'
-      Bitrate: 'Bistempo: {bitrate} kbps'
-      Volume: 'Volume: {volumePercentage}%'
-      Bandwidth: 'Bandwydte: {bandwidth} kbps'
-      Buffered: 'Gebuffer: {bufferedPercentage}%'
-      Dropped Frames / Total Frames: 'Verlore rame: {droppedFrames} / Totale rame: {totalFrames}'
-      CodecAudio: 'Kodek: {audioCodec} ({audioItag})'
-      CodecsVideoAudio: 'Kodeks: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'Kodeks: {videoCodec} / {audioCodec}'
     You appear to be offline: 'U blyk vanlyn te wees.'
     Playback will resume automatically when your connection comes back: 'Afspeel sal outomaties hervat wanneer u verbinding terug kom.'
     Skipped segment: 'Segment {segmentCategory} oorgeslaan'
@@ -791,11 +769,6 @@ Share:
   Share Video: 'Deel video'
   Share Channel: 'Deel kanaal'
   Share Playlist: 'Deel afspeellys'
-  Include Timestamp: 'Sluit tydstempel in'
-  Copy Link: 'Kopieer skakel'
-  Open Link: 'Open skakel'
-  Copy Embed: 'Kopieer inbedskakel'
-  Open Embed: 'Open inbedskakel'
   # On Click
   YouTube URL copied to clipboard: 'YouTube-skakel is na knipbord gekopieer'
   YouTube Embed URL copied to clipboard: 'YouTube-inbedskakel is na knipbord gekopieer'
@@ -891,71 +864,8 @@ Cancel: 'Kanselleer'
 checkmark: '✓'
 # French is the only language that should change this (they have a space before the colon)
 Display Label: '{label}: {value}'
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
-Keys:
-  arrowright: Regspyltjie
-  arrowup: Oppyltjie
-  alt: Alt
-  arrowdown: Afpyltjie
-  ctrl: Ctrl
-  arrowleft: Linkspyltjie
-  shift: Wissel
-  enter: Doen
-  plus: Plus
 Description:
   Collapse Description: Toon minder
   Expand Description: …nog
 Autoplay Interruption Timer: Outo-afspeel is gekanselleer weens {autoplayInterruptionIntervalHours} uur van onaktiwiteit
-KeyboardShortcutPrompt:
-  Navigate to Settings: Navigeer na die instellingsblad
-  Play: Tokkel afspeel/wag
-  Navigate to History: Navigeer na die geskiedenisblad
-  Refresh: Verfris voer met nuutste inhoud
-  Last Frame: Vorige raam (terwyl wagtend)
-  Volume Up: Maak harder
-  Volume Down: Maak sagter
-  Small Rewind: Spoel X sekondes terug gebaseer op die Terugspoelinterval en huidige video-afspeeltempo
-  Small Fast Forward: Spoel X sekondes vorentoe gebaseer op die Vorentoespoelinterval en huidige video-afspeeltempo
-  Mute: Tokkel demper
-  Search in New Window: Soek in ’n nuwe venster
-  Large Rewind: Spel 10 sekondes terug / Spoel video terug gebaseer op huidige video-afspeeltempo
-  Decrease Video Speed: Vertraag videospoed gebaseer op video-afspeeltempo-interval
-  Reset Zoom: Herstel zoemvlak / Koppelvlakskaal
-  Next Frame: Volgende raam (terwyl wagtend)
-  Show Keyboard Shortcuts: Toon sneltoetse
-  History Backward: Gaan een blad terug
-  History Forward: Gaan een blad vorentoe
-  New Window: Skep ’n nuwe venster
-  Captions: Tokkel onderskrifte AAN/AF
-  Stats: Toon videostatistieke
-  Fullscreen: Tokkel volskerm
-  Picture in Picture: Tokkel beeld-in-beeldmodus
-  Increase Video Speed: Versnel videospoed gebaseer op huidige video-afspeeltempo-interval
-  Full Window: Tokkel volle venster
-  Theatre Mode: Tokkel teatermodus
-  Minimize Window: Verklein venster
-  Close Window: Sluit venster
-  Zoom In: Zoem in
-  Focus Search: Fokus op die soekbalk
-  Zoom Out: Zoem uit
-  Next Chapter: Volgende hoofstuk
-  Skip by Tenths: Slaan oor video op persentasie (3 oorslane vir 30% van videoduur)
-  Last Chapter: Laaste hoofstuk
-  Toggle Developer Tools: Tokkel ontwikkelaarsnutsmiddels
-  Focus Secondary Search: Fokus op die sekondêre soekbalk (indien een teenwoordig is)
-  Large Fast Forward: Spoel 10 sekondes vorentoe / Spoel video vorentoe gebaseer op huidige video-afspeeltempo
-  Sections:
-    Video:
-      General: 'Video: Algemeen'
-      Playback: 'Video: Afspeel'
-    App:
-      Situational: 'Toep: Omstandigheid'
-      General: 'Toep: Algemeen'
-  Keyboard Shortcuts: Sneltoetse
-  Home: Speol terug na die begin van die video
-  End: Spoel vorentoe na die einde van die video
-  Skip to Next Video: Gaan na die volgende video in ’n afspeellys of die volgende aanbevole video
-  Skip to Previous Video: Gaan na die volgende video in ’n afspeellys
-shortcutLabelSeparator: ｜
 Right-click or hold to see history: Regskliek of hou in om die geskiedenis te sien

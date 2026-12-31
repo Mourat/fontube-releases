@@ -47,7 +47,6 @@
         :padding="6"
         :size="inPanel ? 20 : 14"
         :dropdown-options="sortOptions"
-        :dropdown-position-x="inPanel ? 'left' : 'right'"
         @click="handleSortChange"
       >
         <template

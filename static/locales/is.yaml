@@ -213,10 +213,6 @@ Settings:
     Enable Search Suggestions: 'Virkja tillögur í leit'
     Default Landing Page: 'Sjálfgefin upphafssíða'
     Locale Preference: 'Umbeðin staðfærsla'
-    Video View Type:
-      Video View Type: 'Tegund myndskeiðsskoðunar'
-      Grid: 'Reitir'
-      List: 'Listi'
     Thumbnail Preference:
       Thumbnail Preference: 'Kjörstillingar smámynda'
       Default: 'Sjálfgefið'
@@ -727,30 +723,12 @@ Video:
   More Options: Fleiri valkostir
   Player:
     Stats:
-      Player Dimensions: 'Stærðir spilara: {width}x{height}'
-      Bitrate: 'Bitahraði: {bitrate} kbps'
-      Resolution: 'Upplausn: {width}x{height}{''@''}{frameRate}'
-      Volume: 'Hljóðstyrkur: {volumePercentage}%'
       Stats: Tölfræði
-      Bandwidth: 'Bandbreidd: {bandwidth} kbps'
-      Buffered: 'Biðminni: {bufferedPercentage}%'
-      CodecsVideoAudio: 'Kóðunarlyklar: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'Kóðunarlyklar: {videoCodec} / {audioCodec}'
-      Video ID: 'Auðkenni myndskeiðs: {videoId}'
-      Media Formats: 'Snið efnis: {formats}'
-      CodecAudio: 'Kóðunarlykill: {audioCodec} ({audioItag})'
-      Dropped Frames / Total Frames: 'Römmum sleppt: {droppedFrames} / Rammar alls: {totalFrames}'
     TranslatedCaptionTemplate: '{language} (þýtt úr "{originalLanguage}")'
-    Hide Stats: Fela tölfræði
-    Show Stats: Birta tölfræði
     Audio Tracks: Hljóðrásir
-    Full Window: Skjáfylli
     You appear to be offline: Þú virðist ekki vera með tengingu við netið.
     Skipped segment: Sleppti {segmentCategory} bút
-    Exit Full Window: Hætta í skjáfylli
     Playback will resume automatically when your connection comes back: Afspilun heldur sjálfkrafa áfram þegar tenging næst aftur.
-    Exit Theatre Mode: Fara út úr bíóham
-    Theatre Mode: Bíóhamur
     Autoplay is off: Slökkt er á sjálfvirkri afspilun
     Autoplay is on: Kveikt er á sjálfvirkri afspilun
   Unlisted: Óskráð
@@ -814,11 +792,6 @@ Change Format:
 Share:
   Share Video: 'Deila myndskeiði'
   Share Playlist: 'Deila spilunarlista'
-  Include Timestamp: 'Hafa með tímamerki'
-  Copy Link: 'Afrita tengil'
-  Open Link: 'Opna tengil'
-  Copy Embed: 'Afrita ívafið'
-  Open Embed: 'Opna ívafið'
   # On Click
   YouTube URL copied to clipboard: 'YouTube-slóð afrituð á klippispjaldið'
   YouTube Embed URL copied to clipboard: 'Ívafin YouTube-slóð afrituð á klippispjaldið'
@@ -945,74 +918,11 @@ Search Listing:
     360 Video: 360°
     New: Nýtt
     3D: 3D
-Keys:
-  arrowright: Hægri-ör
-  arrowleft: Vinstri-ör
-  alt: Alt
-  ctrl: Ctrl
-  arrowdown: Niður-ör
-  arrowup: Upp-ör
-  shift: Shift
-  enter: Enter
-  plus: Plús
 Right-click or hold to see history: Hægri-smelltu til að sjá feril
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
 Autoplay Interruption Timer: Hætt sjálfvirkri spilun vegna {autoplayInterruptionIntervalHours} klst án aðgerða
 Description:
   Expand Description: '...meira'
   Collapse Description: Birta minna
-KeyboardShortcutPrompt:
-  Sections:
-    Video:
-      Playback: Myndskeið: Afspilun
-      General: Myndskeið: Almennt
-    App:
-      Situational: 'Forrit: Aðstaða'
-      General: Forrit: Almennt
-  Show Keyboard Shortcuts: Birta flýtivísanir á lyklaborði
-  Captions: Víxla skýringartextum af/á
-  Full Window: Víxla fullum glugga af/á
-  Theatre Mode: Víxla bíóham af/á
-  Toggle Developer Tools: Víxla forritunarverkfærum af/á
-  Play: Víxla spilun / í bið
-  Next Frame: Næsti rammi (í bið)
-  Volume Up: Auka hljóðstyrk
-  Focus Search: Færa virkni í leitarreitinn
-  Search in New Window: Leita í nýjum glugga
-  Last Frame: Fyrri rammi (í bið)
-  Volume Down: Minnka hljóðstyrk
-  Last Chapter: Síðasti kafli
-  Next Chapter: Næsti kafli
-  Small Rewind: Spóla til baka um X sekúndur út frá hámarksbili milli afspilana og fyrirliggjandi afspilunarhraða
-  Small Fast Forward: Spóla áfram um X sekúndur út frá hámarksbili milli afspilana og fyrirliggjandi afspilunarhraða
-  History Backward: Fara til baka um eina síðu
-  History Forward: Fara áfram um eina síðu
-  New Window: Búa til nýjan glugga
-  Navigate to Settings: Fara á stillingasíðuna
-  Navigate to History: Fara á ferilssíðuna
-  Refresh: Endurlesa streymi með nýjasta efni
-  Large Rewind: Spóla til baka um 10 sekúndur / Spóla myndskeið til baka út frá fyrirliggjandi afspilunarhraða
-  Fullscreen: Víxla skjáfylli af/á
-  Stats: Birta tölfræði myndskeiðs
-  Picture in Picture: Víxla mynd-í-mynd-ham af/á
-  Decrease Video Speed: Minnka afspilunarhraða út frá hámarksbili milli afspilunar myndskeiða
-  Mute: Víxla hljóði af/á
-  Large Fast Forward: Spóla áfram um 10 sekúndur / Spóla myndskeið áfram út frá fyrirliggjandi afspilunarhraða
-  Increase Video Speed: Auka afspilunarhraða út frá hámarksbili milli afspilunar myndskeiða
-  Minimize Window: Lágmarka glugga
-  Close Window: Loka glugga
-  Reset Zoom: Endurstilla aðdráttarstig / kvarða viðmóts
-  Zoom In: Renna að
-  Zoom Out: Renna frá
-  Skip by Tenths: Hoppa í prósentum í gegnum myndskeið (3 sleppir yfir á 30% tímalengdar)
-  Keyboard Shortcuts: Flýtivísanir á lyklaborði
-  Focus Secondary Search: Færa virkni í hinn leitarreitinn (ef annar er til staðar)
-  Home: Hoppa í upphaf myndskeiðsins
-  End: Hoppa í enda myndskeiðsins
-  Skip to Next Video: Sleppa yfir á næsta myndskeið í spilunarlista eða næsta myndskeið sem mælt er með
-  Skip to Previous Video: Sleppa yfir á fyrra myndskeið í spilunarlista
-shortcutLabelSeparator: ｜
 Compact side navigation: Þjöppuð hliðarflakkstika
 Expand side navigation: Fella út hliðarflakkstiku
 SponsorBlock Disabled on Channel: SponsorBlock er óvirkt á {channel}

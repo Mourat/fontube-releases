@@ -4,6 +4,7 @@ import { getTvPage, PRIVATE_PLAYLISTS, TV_PAGES } from '../helpers/api/account'
 import i18n from '../i18n/index'
 import store from '../store/index'
 import TvFeed from '../components/TvFeed/TvFeed.vue'
+import ChannelRow from '../../android/ChannelRow.vue'
 import Home from '../views/Home/Home.vue'
 import Library from '../views/Library/Library.vue'
 import SignIn from '../views/SignIn/SignIn.vue'
@@ -38,9 +39,7 @@ function accountPage(browseId, title) {
 
 /* These pages show the account, or what is saved on this computer without one */
 const SubscriptionsPage = () => store.getters.getSignedIn
-  ? process.env.IS_ANDROID
-    ? h('div', [h(require('../../android/ChannelRow.vue').default), accountPage(TV_PAGES.SUBSCRIPTIONS, 'Subscriptions')])
-    : accountPage(TV_PAGES.SUBSCRIPTIONS, 'Subscriptions')
+  ? h('div', [h(ChannelRow), accountPage(TV_PAGES.SUBSCRIPTIONS, 'Subscriptions')])
   : h(Subscriptions)
 
 const HistoryPage = () => store.getters.getSignedIn ? accountPage(TV_PAGES.HISTORY, 'History') : h(History)
@@ -73,23 +72,17 @@ const router = createRouter({
       },
       component: Home
     },
-    ...process.env.IS_ANDROID
-      ? ['/music', '/music/page/:id', '/music/search/:query'].map(path => ({
-          path,
-          meta: {
-            title: 'Music'
-          },
-          // Later: the music itself needs the router
-          component: async () => require('../../android/music/MusicPage.vue').default,
-          props: ({ params: { id, query }, query: { params, kind } }) => ({ id, query, params, kind })
-        }))
-      : [],
-    ...process.env.IS_ANDROID
-      ? [
-          { path: '/downloads', meta: { title: 'Library' }, component: async () => require('../../android/offline/DownloadsPage.vue').default },
-          { path: '/music/playlist/:id', meta: { title: 'Music' }, props: true, component: async () => require('../../android/music/PlaylistPage.vue').default }
-        ]
-      : [],
+    // The pages of `src/android` come later: the music and the downloads need the router themselves
+    ...['/music', '/music/page/:id', '/music/search/:query'].map(path => ({
+      path,
+      meta: {
+        title: 'Music'
+      },
+      component: async () => require('../../android/music/MusicPage.vue').default,
+      props: ({ params: { id, query }, query: { params, kind } }) => ({ id, query, params, kind })
+    })),
+    { path: '/downloads', meta: { title: 'Library' }, component: async () => require('../../android/offline/DownloadsPage.vue').default },
+    { path: '/music/playlist/:id', meta: { title: 'Music' }, props: true, component: async () => require('../../android/music/PlaylistPage.vue').default },
     {
       path: '/library',
       meta: {
@@ -227,7 +220,7 @@ const router = createRouter({
   ],
   scrollBehavior(to, from, savedPosition) {
     // There the video lies above the page and does not move it
-    if (process.env.IS_ANDROID && to.path.startsWith('/watch/')) { return false }
+    if (to.path.startsWith('/watch/')) { return false }
 
     return new Promise((resolve, reject) => {
       setTimeout(() => {

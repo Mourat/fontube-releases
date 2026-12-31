@@ -1,11 +1,9 @@
 <template>
   <div
-    ref="layout"
     class="videoLayout"
     :class="{
       isLoading,
-      useTheatreMode: useTheatreMode && !isLoading,
-      noSidebar: !theatrePossible,
+      noSidebar: !hasSidebar,
       shorts: isShort,
       panelOpen: shortsPanel !== null
     }"
@@ -62,26 +60,20 @@
           :current-chapter-index="videoCurrentChapterIndex"
           :chapters-src="chaptersSrc"
           :title="videoTitle"
-          :theatre-possible="theatrePossible"
-          :use-theatre-mode="useTheatreMode"
           :autoplay-possible="autoplayPossible"
           :autoplay-enabled="autoplayEnabled"
-          :watching-playlist="watchingPlaylist"
           :vr-projection="vrProjection"
           :start-in-fullscreen="startNextVideoInFullscreen"
-          :start-in-fullwindow="startNextVideoInFullwindow"
           :start-in-pip="startNextVideoInPip"
           :is-short="isShort"
           :can-translate="canTranslate"
           :current-playback-rate="currentPlaybackRate"
           :delay-load-until-unix="adEndTimeUnixMs"
-          :next-videos="endScreenVideos"
           class="videoPlayer"
           @error="handlePlayerError"
           @loaded="handleVideoLoaded"
           @timeupdate="updateCurrentChapter"
           @ended="handlePlayerEnded"
-          @toggle-theatre-mode="useTheatreMode = !useTheatreMode"
           @toggle-autoplay="toggleAutoplay"
           @playback-rate-updated="updatePlaybackRate"
           @skip-to-next="handleSkipToNext"
@@ -177,7 +169,6 @@
         :like-count="videoLikeCount"
         :dislike-count="videoDislikeCount"
         :view-count="videoViewCount"
-        :get-timestamp="getTimestamp"
         :is-live-content="isLiveContent"
         :is-live="isLive"
         :is-upcoming="isUpcoming"
@@ -196,7 +187,6 @@
         :sabr-data="isLive ? null : sabrData"
         :get-video="() => $refs.player?.getVideo()"
         class="watchVideo"
-        :class="{ theatreWatchVideo: useTheatreMode }"
         @change-format="handleFormatChange"
         @save-watched-progress="handleWatchProgressManualSave"
         @reload-player="onManualReloadRequested"
@@ -204,7 +194,7 @@
         @next-short="$refs.shortsNavigation.showNext()"
       />
       <button
-        v-if="isAndroid && !isShort && !isLoading && !isLive && !hideComments"
+        v-if="!isShort && !isLoading && !isLive && !hideComments"
         class="commentsCard"
         type="button"
         :disabled="commentCount === 'off'"
@@ -214,9 +204,9 @@
         {{ commentCount === 'off' ? $t('Comments.Comments are turned off') : commentCountText }}
       </button>
       <ShortsPanel
-        v-if="(isShort || isAndroid) && shortsPanel"
+        v-if="shortsPanel"
         :key="shortsPanel"
-        :title="shortsPanel === 'comments' ? $t('Comments.Comments') : isAndroid ? $t('App.Description') : videoTitle"
+        :title="shortsPanel === 'comments' ? $t('Comments.Comments') : $t('App.Description')"
         :count="shortsPanel === 'comments' ? commentCountText : ''"
         @close="toggleShortsPanel(shortsPanel)"
       >
@@ -241,7 +231,6 @@
         />
         <template v-else>
           <h3
-            v-if="isAndroid"
             class="panelVideoTitle"
             dir="auto"
           >
@@ -283,7 +272,6 @@
         :current-chapter-index="videoCurrentChapterIndex"
         :kind="videoChaptersKind"
         class="watchVideo"
-        :class="{ theatreWatchVideo: useTheatreMode }"
         @timestamp-event="changeTimestamp"
       />
       <watch-video-description
@@ -294,22 +282,8 @@
         :license="license"
         :content-disclosures="contentDisclosures"
         class="watchVideo"
-        :class="{ theatreWatchVideo: useTheatreMode }"
         @timestamp-event="changeTimestamp"
         @click.capture="openDescription"
-      />
-      <CommentSection
-        v-if="!isAndroid && !isShort && !isLoading && !isLive && !hideComments"
-        :id="videoId"
-        class="watchVideo"
-        :class="{ theatreWatchVideo: useTheatreMode }"
-        :channel-thumbnail="channelThumbnail"
-        :channel-name="channelName"
-        :video-player-ready="videoPlayerLoaded"
-        :count="commentCountText"
-        @count-change="changeCommentCount"
-        @count-loaded="commentCount = $event"
-        @timestamp-event="changeTimestamp"
       />
     </div>
     <div
@@ -322,7 +296,6 @@
         :video-id="videoId"
         :channel-id="channelId"
         class="watchVideoSideBar watchVideoPlaylist"
-        :class="{ theatrePlaylist: useTheatreMode }"
       />
       <watch-video-playlist
         v-if="watchingPlaylist"
@@ -334,14 +307,12 @@
         :video-id="videoId"
         :playlist-item-id="playlistItemId"
         class="watchVideoSideBar watchVideoPlaylist"
-        :class="{ theatrePlaylist: useTheatreMode }"
       />
       <watch-video-recommendations
-        v-if="!isLoading && !thumbnailOnly && !hideRecommendedVideos && (!isAndroid || videoPlayerLoaded || isUpcoming || errorMessage)"
+        v-if="!isLoading && !thumbnailOnly && !hideRecommendedVideos && (videoPlayerLoaded || isUpcoming || errorMessage)"
         :data="recommendedVideos"
         class="watchVideoSideBar watchVideoRecommendations"
         :class="{
-          theatreRecommendations: useTheatreMode,
           watchVideoRecommendationsLowerCard: watchingPlaylist || isLive,
           watchVideoRecommendationsNoCard: !watchingPlaylist || !isLive
         }"

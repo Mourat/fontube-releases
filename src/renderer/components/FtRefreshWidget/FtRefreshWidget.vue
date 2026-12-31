@@ -12,7 +12,7 @@
       :disabled="disableRefresh"
       :icon="['fas', 'sync']"
       class="refreshButton"
-      :title="refreshFeedButtonTitle"
+      :title="t('Feed.Refresh Feed', { subscriptionName: title })"
       :size="12"
       theme="primary"
       @click="click"
@@ -21,15 +21,11 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import FtIconButton from '../FtIconButton/FtIconButton.vue'
 
-import { KeyboardShortcuts } from '../../../constants'
-import { addKeyboardShortcutToActionTitle } from '../../helpers/utils'
-
-const props = defineProps({
+defineProps({
   disableRefresh: {
     type: Boolean,
     default: false
@@ -45,13 +41,6 @@ const props = defineProps({
 })
 
 const { t } = useI18n()
-
-const refreshFeedButtonTitle = computed(() => {
-  return addKeyboardShortcutToActionTitle(
-    t('Feed.Refresh Feed', { subscriptionName: props.title }),
-    KeyboardShortcuts.APP.SITUATIONAL.REFRESH
-  )
-})
 
 const emit = defineEmits(['click'])
 

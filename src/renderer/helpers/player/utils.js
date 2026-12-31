@@ -2,7 +2,6 @@ import shaka from 'shaka-player'
 import i18n from '../../i18n/index'
 import { sponsorBlockSkipSegments } from '../sponsorblock'
 import { MIME_TYPE_CODECS_REGEX } from '../utils'
-import { KeyboardShortcuts } from '../../../constants.js'
 
 /** @typedef {import('../sponsorblock').SponsorBlockCategory} SponsorBlockCategory */
 
@@ -10,23 +9,6 @@ const RequestType = shaka.net.NetworkingEngine.RequestType
 
 /** @type {Map<string, string>} */
 export const PLAYER_LOCALE_MAPPINGS = new Map(process.env.SHAKA_LOCALE_MAPPINGS)
-
-/*
-  Mapping of Shaka localization keys for control labels to FreeTube shortcuts.
-  See: https://github.com/shaka-project/shaka-player/blob/main/ui/locales/en.json
-*/
-export const SHAKA_CONTROL_KEYS_TO_SHORTCUTS = {
-  MUTE: KeyboardShortcuts.VIDEO_PLAYER.GENERAL.MUTE,
-  UNMUTE: KeyboardShortcuts.VIDEO_PLAYER.GENERAL.MUTE,
-  PLAY: KeyboardShortcuts.VIDEO_PLAYER.PLAYBACK.PLAY,
-  PAUSE: KeyboardShortcuts.VIDEO_PLAYER.PLAYBACK.PLAY,
-  PICTURE_IN_PICTURE: KeyboardShortcuts.VIDEO_PLAYER.GENERAL.PICTURE_IN_PICTURE,
-  ENTER_PICTURE_IN_PICTURE: KeyboardShortcuts.VIDEO_PLAYER.GENERAL.PICTURE_IN_PICTURE,
-  EXIT_PICTURE_IN_PICTURE: KeyboardShortcuts.VIDEO_PLAYER.GENERAL.PICTURE_IN_PICTURE,
-  CAPTIONS: KeyboardShortcuts.VIDEO_PLAYER.GENERAL.CAPTIONS,
-  FULL_SCREEN: KeyboardShortcuts.VIDEO_PLAYER.GENERAL.FULLSCREEN,
-  EXIT_FULL_SCREEN: KeyboardShortcuts.VIDEO_PLAYER.GENERAL.FULLSCREEN
-}
 
 /**
  * @param {shaka.util.Error} error

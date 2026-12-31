@@ -1,12 +1,11 @@
 <template>
   <div
     :class="{
-      [listType]: true,
       playlistInEditMode,
       hasNoPlaylistDescription: !playlistDescription,
       oneOrFewer: shownVideoCount < 2
     }"
-    class="playlistPage"
+    class="playlistPage list"
   >
     <FtLoader
       v-if="isLoading"
@@ -43,7 +42,6 @@
           :more-video-data-available="moreVideoDataAvailable"
           :search-video-mode-allowed="isUserPlaylistRequested && shownVideoCount > 1"
           :search-query-text="searchQueryTextRequested"
-          :theme="listType === 'list' ? 'base' : 'top-bar'"
           class="playlistInfo"
           @dragstart.prevent
           @enter-edit-mode="playlistInEditMode = true"
@@ -91,38 +89,8 @@
           <AutoScrollWrapper
             v-if="visiblePlaylistItems.length > 0"
             :hot-zone-enabled="isSortOrderCustom && isVideoDragging"
-            :is-grid-mode="listType === 'grid'"
           >
-            <FtElementList
-              v-if="listType === 'grid'"
-              :data="visiblePlaylistItems"
-              display="grid"
-              :playlist-id="playlistId"
-              :playlist-type="infoSource"
-              :show-video-with-last-viewed-playlist="true"
-              :use-channels-hidden-preference="false"
-              :use-hide-upcoming-premieres-preference="false"
-              :hide-forbidden-titles="false"
-              :always-show-add-to-playlist-button="true"
-              :quick-bookmark-button-enabled="quickBookmarkButtonEnabled"
-              :can-move-video-up="canMoveVideos"
-              :can-move-video-down="canMoveVideos"
-              :playlist-items-length="shownPlaylistItems.length"
-              :can-remove-from-playlist="true"
-              :dragged-video="draggedVideo"
-              :is-video-dragging="isVideoDragging"
-              :video-dragging-possible="videoDraggingPossible"
-              @drag-video="setDraggedVideo"
-              @drag-video-end="onDragVideoEnd"
-              @move-dragged-video="moveDraggedVideoTemporarilyThrottled"
-              @move-video-up="moveVideoUp"
-              @move-video-down="moveVideoDown"
-              @move-video-to-the-top="moveVideoToTheTop"
-              @move-video-to-the-bottom="moveVideoToTheBottom"
-              @remove-from-playlist="removeVideoFromPlaylist"
-            />
             <TransitionGroup
-              v-else
               name="playlistItem"
               tag="span"
               class="playlistItems"
@@ -215,7 +183,6 @@ import PlaylistInfo from '../../components/PlaylistInfo/PlaylistInfo.vue'
 import FtListVideoNumbered from '../../components/FtListVideoNumbered/FtListVideoNumbered.vue'
 import FtFlexBox from '../../components/ft-flex-box/ft-flex-box.vue'
 import FtButton from '../../components/FtButton/FtButton.vue'
-import FtElementList from '../../components/FtElementList/FtElementList.vue'
 import FtSelect from '../../components/FtSelect/FtSelect.vue'
 import FtAutoLoadNextPageWrapper from '../../components/FtAutoLoadNextPageWrapper.vue'
 import AutoScrollWrapper from '../../components/AutoScrollWrapper/AutoScrollWrapper.vue'
@@ -238,7 +205,6 @@ import {
 } from '../../helpers/utils'
 import { getAccountPlaylist, getTvPage, PRIVATE_PLAYLISTS } from '../../helpers/api/account'
 import { getSortedPlaylistItems, videoDurationPresent, videoDurationWithFallback, SORT_BY_VALUES } from '../../helpers/playlists'
-import { MOBILE_WIDTH_THRESHOLD, PLAYLIST_HEIGHT_FORCE_LIST_THRESHOLD } from '../../../constants'
 
 const { locale, t } = useI18n()
 const route = useRoute()
@@ -272,7 +238,6 @@ const userPlaylistVisibleLimit = ref(100)
 const continuationData = shallowRef(null)
 const isLoadingMore = ref(false)
 const playlistInEditMode = ref(false)
-const forceListView = ref(false)
 let alreadyShownNotice = false
 const videoSearchQuery = ref('')
 const promptOpen = ref(false)
@@ -289,9 +254,6 @@ const userPlaylistSortOrder = computed(() => store.getters.getUserPlaylistSortOr
 const sortOrder = computed(() => isUserPlaylistRequested.value ? userPlaylistSortOrder.value : SORT_BY_VALUES.Custom)
 
 const playlistId = computed(() => route.params.id)
-
-/** @type {import('vue').ComputedRef<'grid' | 'list'>} */
-const listType = computed(() => isUserPlaylistRequested.value && !forceListView.value ? store.getters.getListType : 'list')
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const userPlaylistsReady = computed(() => store.getters.getPlaylistsReady)
@@ -765,10 +727,6 @@ const canMoveVideos = computed(() => {
   return isUserPlaylistRequested.value && !playlistInVideoSearchMode.value && isSortOrderCustom.value && noPlaylistItemsPendingDeletion.value
 })
 
-const videoDraggingPossible = computed(() => {
-  return isUserPlaylistRequested.value && isSortOrderCustom.value && shownPlaylistItems.value.length >= 2
-})
-
 /**
  * @param {string} videoId
  * @param {string} playlistItemId
@@ -1116,22 +1074,15 @@ if (isUserPlaylistRequested.value && searchQueryTextPresent.value) {
   handleVideoSearchQueryChange(searchQueryTextRequested.value)
 }
 
-function handleResize() {
-  forceListView.value = window.innerWidth <= MOBILE_WIDTH_THRESHOLD || window.innerHeight <= PLAYLIST_HEIGHT_FORCE_LIST_THRESHOLD
-}
-
 function handleCloseAlert() {
   showUnavailableVideosAlert.value = false
 }
 
 onMounted(() => {
   getPlaylistInfoDebounce()
-  handleResize()
-  window.addEventListener('resize', handleResize)
 })
 
 onBeforeUnmount(() => {
-  window.removeEventListener('resize', handleResize)
 })
 
 onBeforeRouteLeave((to) => {

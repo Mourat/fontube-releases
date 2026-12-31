@@ -203,10 +203,6 @@ Settings:
     General Settings: 'Ĝenerala'
     Check for Updates: 'Kontroli ĝisdatigojn'
     Enable Search Suggestions: 'Ŝalti serĉproponojn'
-    Video View Type:
-      Grid: 'Krado'
-      List: 'Listo'
-      Video View Type: Aranĝo de videaĵoj
     Thumbnail Preference:
       Thumbnail Preference: 'Bildeta agordo'
       Default: 'Defaŭlta'
@@ -688,26 +684,8 @@ Video:
     Audio Tracks: Aŭdiofluoj
     Autoplay is off: Aŭtomata ludado estas malŝaltita
     Autoplay is on: Aŭtomata ludado estas ŝaltita
-    Theatre Mode: Teatroreĝimo
-    Exit Theatre Mode: Eliri el teatroreĝimo
-    Full Window: Plenekrane
-    Exit Full Window: Eliri el plenekrana reĝimo
-    Show Stats: Montri statistikojn
-    Hide Stats: Kaŝi statistikojn
     Stats:
       Stats: Statistikoj
-      Video ID: 'Identigilo de videaĵo: {videoId}'
-      Media Formats: 'Medioformoj: {formats}'
-      Resolution: "Distingivo: {width}x{height}{'@'}{frameRate}"
-      Player Dimensions: 'Ludilaj dimensioj: {width}x{height}'
-      Bitrate: 'Bitrapido: {bitrate} kbps'
-      Volume: 'Laŭteco: {volumePercentage}%'
-      Bandwidth: 'Kapacito: {bandwidth} kbps'
-      Buffered: 'Bufrita: {bufferedPercentage}%'
-      Dropped Frames / Total Frames: 'Perditaj bildoj: {droppedFrames} / Tutaj bildoj: {totalFrames}'
-      CodecAudio: 'Kodeko: {audioCodec} ({audioItag})'
-      CodecsVideoAudio: 'Kodekoj: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'Kodekoj: {videoCodec} / {audioCodec}'
     You appear to be offline: Vi ŝajne ne havas retkonekton.
     Playback will resume automatically when your connection comes back: La ludado ados aŭtomate kiam via retkonekto revenos.
     Skipped segment: Saltis segmenton de {segmentCategory}
@@ -777,56 +755,6 @@ Profile:
   Are you sure you want to delete the selected channels?  This will not delete the channel from any other profile.: Ĉi vi certas, ke vi volas forigi la elektitajn kanalojn?  Tio ĉi ne forigas kanalon el iu ajn alia profilo.
   Close Profile Dropdown: Fermi profilan falmenuon
   Open Profile Dropdown: Malfermi profilan falmenuon
-KeyboardShortcutPrompt:
-  Zoom In: Zomi
-  Zoom Out: Malzomi
-  Fullscreen: Baskuli tutekranon
-  Keyboard Shortcuts: Fulmoklavoj
-  Sections:
-    Video:
-      Playback: 'Videaĵo: Ludado'
-      General: 'Videaĵo: Ĝenerala'
-    App:
-      Situational: 'Aplikaĵo: Situacia'
-      General: 'Aplikaĵo: Ĝenerala'
-  Show Keyboard Shortcuts: Montri fulmoklavojn
-  History Backward: Retropaŝi unu paĝon
-  History Forward: Avanci unu paĝon
-  New Window: Krei novan fenestron
-  Navigate to Settings: Iri al la paĝo de agordoj
-  Navigate to History: Iri al la paĝo de historio
-  Refresh: Aktualigi fluon kun plej nova enhavo
-  Focus Secondary Search: Enfokusigi duarangan serĉobreton (se estanta)
-  Captions: Ŝalti/malŝalti apudskribon
-  Stats: Montri videaĵajn statistikojn
-  Picture in Picture: Ŝalti/malŝalti bildenbildan reĝimon
-  Large Rewind: Revolvi 10 sekundojn / Revolvi videaĵon laŭ aktuala ludrapido
-  Play: Ludi/paŭzigi
-  Large Fast Forward: Salti 10 sekundojn / Salti laŭ aktuala ludrapidon
-  Mute: Silentigi/malsilentigi
-  Decrease Video Speed: Malpligrandigi ludrapidon laŭ ludrapida intervalo
-  Increase Video Speed: Pligrandigi ludrapidon laŭ ludrapida intervalo
-  Full Window: Aktivigi/malaktivigi maksimumigitan fenestron
-  Theatre Mode: Aktivigi/malaktivigi teatran reĝimon
-  Minimize Window: Minimumigi fenestron
-  Close Window: Fermi fenestron
-  Toggle Developer Tools: Akvigiti/malaktivigi ilojn por programistoj
-  Reset Zoom: Rekomencigi zomon / interfaco-skalon
-  Focus Search: Enfokusigi la serĉobreton
-  Search in New Window: Serĉi en nova fenestro
-  Last Frame: Malsekva bildo (dum paŭzo)
-  Next Frame: Sekva bildo (dum paŭzo)
-  Volume Up: Pligrandigi laŭtecon
-  Volume Down: Malpligrandigi laŭtecon
-  Small Rewind: Revolvi X sekundojn laŭ la revolva intervalo kaj aktuala ludrapido
-  Small Fast Forward: Salti X sekundojn laŭ la rapidpluiga intervalo kaj aktuala ludrapido
-  Last Chapter: Fina ĉapitro
-  Next Chapter: Sekva ĉapitro
-  Skip by Tenths: Salti tra videaĵon laŭ procento (3 saltas al 30% de la daŭro)
-  Home: Iri al la komenco de la videaĵo
-  End: Iri al la fino de la videaĵo
-  Skip to Next Video: Salti al la sekva videaĵo en ludlisto aŭ al la sekva rekomendita videaĵo
-  Skip to Previous Video: Reveni al la malsekva videaĵo en ludlisto
 Toggle Developer Tools: Baskuli ilojn por programistoj
 Compact side navigation: Kompakta flankonavigo
 Expand side navigation: Pligrandigi flankonavigon
@@ -883,11 +811,6 @@ Share:
   Share Post: Kunhavigi afiŝon
   Share Channel: Kunhavigi kanalon
   Share Playlist: Kunhavigi ludliston
-  Include Timestamp: Inkluzivi tempindikon
-  Copy Link: Kopii ligilon
-  Open Link: Malfermi ligilon
-  Copy Embed: Kopii enkorpan
-  Open Embed: Malfermi enkorpan
   YouTube URL copied to clipboard: URL de YouTube kopiita al la tondujo
   YouTube Embed URL copied to clipboard: Enkorpa URL de YouTube kopiita al la tondujo
   YouTube Channel URL copied to clipboard: URL de kanalo de YouTube kopiita al la tondujo
@@ -977,18 +900,5 @@ Yes, Open Link: Jes, malfermi ligilon
 Cancel: Nuligi
 checkmark: ✓
 Display Label: '{label}: {value}'
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
-shortcutLabelSeparator: ｜
-Keys:
-  alt: Alt
-  ctrl: Stir
-  shift: Maj
-  enter: Enigo
-  plus: Plus
-  arrowdown: Malsupra sago
-  arrowleft: Maldekstra sago
-  arrowright: Dekstra sago
-  arrowup: Supra sago
 SponsorBlock Disabled on Channel: Malŝaltis SponsorBlock en {channel}
 SponsorBlock Enabled on Channel: Ŝaltis SponsorBlock en {channel}

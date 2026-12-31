@@ -208,10 +208,6 @@ Settings:
     Enable Search Suggestions: 'Активиране на препоръките при търсене'
     Default Landing Page: 'Страница по подразбиране'
     Locale Preference: 'Език'
-    Video View Type:
-      Video View Type: 'Подредба на видеата'
-      Grid: 'Решетка'
-      List: 'Списък'
     Thumbnail Preference:
       Thumbnail Preference: 'Настройки на миниатюри'
       Default: 'По подразбиране'
@@ -709,30 +705,12 @@ Video:
   More Options: Още опции
   Player:
     Audio Tracks: Аудио пътеки
-    Exit Full Window: Изход от цял прозорец
-    Show Stats: Показване на статистика
-    Exit Theatre Mode: Изход от широкоекранния режим
     Stats:
       Stats: Статистика
-      Video ID: 'Видео ID: {videoId}'
-      Media Formats: 'Медиен формат: {formats}'
-      Volume: 'Сила на звука: {volumePercentage}%'
-      Bandwidth: 'Честотна лента: {bandwidth} kbps'
-      Buffered: 'Буферирани: {bufferedPercentage}%'
-      CodecAudio: 'Кодек: {audioCodec} ({audioItag})'
-      CodecsVideoAudio: 'Кодеци: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'Кодеци: {videoCodec} / {audioCodec}'
-      Resolution: 'Разделителна способност: {width}x{height}{''@''}{frameRate}'
-      Player Dimensions: 'Размери на плейъра: {width}x{height}'
-      Bitrate: 'Скорост на предаване: {bitrate} kbps'
-      Dropped Frames / Total Frames: 'Изпуснати кадри: {droppedFrames} / Общо кадри: {totalFrames}'
     You appear to be offline: Изглежда, че сте офлайн.
     Playback will resume automatically when your connection comes back: Възпроизвеждането ще се възобнови автоматично, когато връзката ви се възстанови.
     Skipped segment: Пропуснат сегмент {segmentCategory}
     TranslatedCaptionTemplate: '{language} (преведено от "{originalLanguage}")'
-    Theatre Mode: Широкоекранен режим
-    Full Window: Цял прозорец
-    Hide Stats: Скриване на статистиката
     Autoplay is off: Автоматичното пускане е спряно
     Autoplay is on: Автоматичното пускане е включено
   IP block: YouTube е блокирал вашия IP адрес за гледане на видеа. Опитайте да преминете към друга VPN услуга или прокси сървър.
@@ -783,11 +761,6 @@ Change Format:
 Share:
   Share Video: 'Споделяне на видео'
   Share Playlist: 'Споделяне на плейлиста'
-  Include Timestamp: 'Включване на текущото време'
-  Copy Link: 'Копиране на връзка'
-  Open Link: 'Отваряне на връзка'
-  Copy Embed: 'Копиране за вграждане'
-  Open Embed: 'Отваряне на връзка за вграждане'
   # On Click
   YouTube URL copied to clipboard: 'YouTube адресът е копиран'
   YouTube Embed URL copied to clipboard: 'YouTube адресът за вграждане е копиран'
@@ -910,70 +883,7 @@ Search Listing:
 Description:
   Collapse Description: По-малко
   Expand Description: '...още'
-Keys:
-  arrowleft: Стрелка наляво
-  arrowright: Стрелка надясно
-  arrowup: Стрелка нагоре
-  alt: Alt
-  arrowdown: Стрелка надолу
-  ctrl: Ctrl
-  shift: Shift
-  enter: Enter
-  plus: Плюс
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
 Right-click or hold to see history: Щракнете с десния бутон или задръжте, за да видите историята
 Autoplay Interruption Timer: Автоматичното възпроизвеждане е отменено поради {autoplayInterruptionIntervalHours} час(а) неактивност
-KeyboardShortcutPrompt:
-  Keyboard Shortcuts: Бързи клавиши
-  Sections:
-    Video:
-      Playback: 'Видео: Възпроизвеждане'
-      General: 'Видео: Общи'
-    App:
-      Situational: 'Приложение: Ситуационно'
-      General: 'Приложение: Общи'
-  Show Keyboard Shortcuts: Показване на бързи клавиши
-  New Window: Създаване на нов прозорец
-  History Forward: Отиване с една страница напред
-  Navigate to Settings: Отиване на страницата с настройки
-  Navigate to History: Отиване на страницата с история
-  Refresh: Обновяване на емисията с най-новото съдържание
-  Focus Secondary Search: Фокусиране върху допълнителната лента за търсене (ако има такава)
-  Captions: Вкл/Изкл на надписите
-  Stats: Показване на статистика за видеото
-  Fullscreen: Превключване на цял екран
-  Picture in Picture: Превключване на режим "Картина в картината"
-  Large Rewind: Превъртане с 10 секунди назад / Превъртане на видеото въз основа на текущата скорост на възпроизвеждане
-  Play: Възпроизвеждане/Пауза
-  Decrease Video Speed: Намаляване скоростта на видеото въз основа на интервала за скорост на възпроизвеждане
-  Mute: Вкл/Изкл на звука
-  Increase Video Speed: Увеличаване скоростта на видеото въз основа на интервала за скорост на възпроизвеждане
-  Full Window: Превключване на цял прозорец
-  Theatre Mode: Превключване на широкоекранен режим
-  Minimize Window: Минимизиране на прозореца
-  Close Window: Затваряне на прозореца
-  Toggle Developer Tools: Превключване на инструментите за разработчици
-  Reset Zoom: Нулиране на мащабирането
-  Zoom In: Увеличаване на мащаба
-  Zoom Out: Намаляване на мащаба
-  Focus Search: Фокусиране върху лентата за търсене
-  Last Frame: Предишен кадър (докато е на пауза)
-  Next Frame: Следващ кадър (докато е на пауза)
-  Volume Up: Увеличаване на звука
-  Volume Down: Намаляване на звука
-  Small Rewind: Превъртане назад с X секунди въз основа на интервала и текущата скорост на възпроизвеждане на видео
-  Last Chapter: Последна глава
-  Next Chapter: Следваща глава
-  Skip by Tenths: Прескачане на видео по проценти (3 прескачания до 30% от продължителността)
-  History Backward: Връщане с една страница назад
-  Large Fast Forward: Превъртане с 10 секунди напред / Бързо превъртане на видеото въз основа на текущата скорост на възпроизвеждане
-  Search in New Window: Търсене в нов прозорец
-  Small Fast Forward: Превъртане напред с X секунди въз основа на интервала и текущата скорост на възпроизвеждане на видео
-  Home: Преминаване към началото на видеото
-  End: Преминаване към края на видеото
-  Skip to Next Video: Преминаване към следващото видео в плейлиста или към следващото препоръчано
-  Skip to Previous Video: Преминаване към предходното видео в плейлиста
-shortcutLabelSeparator: '{''|''}'
 Compact side navigation: Компактно странично меню
 Expand side navigation: Разгърни страничното меню

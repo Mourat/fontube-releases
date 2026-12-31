@@ -2,7 +2,6 @@
   <div
     ref="ftIconButton"
     class="ftIconButton"
-    @focusout="handleDropdownFocusOut"
   >
     <button
       class="iconButton"
@@ -30,102 +29,51 @@
       />
       <slot name="label" />
     </button>
-    <template
+    <FtPrompt
       v-if="dropdownShown"
+      :autosize="true"
+      :label="title"
+      @click="dropdownShown = false"
     >
-      <FtPrompt
-        v-if="useModal"
-        :autosize="true"
-        :label="title"
-        @click="dropdownShown = false"
-      >
-        <slot>
-          <ul
-            v-if="dropdownOptions.length > 0"
-            class="list"
-            :class="{ popup: isPopup }"
-            role="listbox"
+      <slot>
+        <ul
+          v-if="dropdownOptions.length > 0"
+          class="list"
+          :class="{ popup: isPopup }"
+          role="listbox"
+        >
+          <li
+            v-for="(option, index) in dropdownOptions"
+            :id="id + '-' + index"
+            :key="index"
+            role="option"
+            :aria-selected="option.active"
+            tabindex="-1"
+            :class="{
+              listItemDivider: option.type === 'divider',
+              listItem: option.type !== 'divider',
+              active: option.active
+            }"
+            @click="handleDropdownClick(option.value)"
+            @keydown.enter="handleDropdownClick(option.value)"
+            @keydown.space="handleDropdownClick(option.value)"
           >
-            <li
-              v-for="(option, index) in dropdownOptions"
-              :id="id + '-' + index"
-              :key="index"
-              role="option"
-              :aria-selected="option.active"
-              tabindex="-1"
-              :class="{
-                listItemDivider: option.type === 'divider',
-                listItem: option.type !== 'divider',
-                active: option.active
-              }"
-              @click="handleDropdownClick(option.value)"
-              @keydown.enter="handleDropdownClick(option.value)"
-              @keydown.space="handleDropdownClick(option.value)"
-            >
-              <FontAwesomeIcon
-                v-if="option.icon"
-                class="optionIcon"
-                :icon="['fas', option.icon]"
-              />
-              {{ option.type === 'divider' ? '' : option.label }}
-            </li>
-          </ul>
-        </slot>
-      </FtPrompt>
-      <div
-        v-else
-        ref="dropdown"
-        tabindex="-1"
-        class="iconDropdown"
-        :class="{
-          left: dropdownPositionX === 'left',
-          right: dropdownPositionX === 'right',
-          center: dropdownPositionX === 'center',
-          bottom: dropdownPositionY === 'bottom',
-          top: dropdownPositionY === 'top'
-        }"
-        @keydown.esc.stop="handleDropdownEscape"
-      >
-        <slot>
-          <ul
-            v-if="dropdownOptions.length > 0"
-            class="list"
-            role="listbox"
-          >
-            <li
-              v-for="(option, index) in dropdownOptions"
-              :id="id + index"
-              :key="index"
-              :role="option.type === 'divider' ? 'separator' : 'option'"
-              :aria-selected="option.active"
-              :tabindex="option.type === 'divider' ? '-1' : '0'"
-              :class="{
-                listItemDivider: option.type === 'divider',
-                listItem: option.type !== 'divider',
-                active: option.active
-              }"
-              @click="handleDropdownClick(option.value)"
-              @keydown.enter="handleDropdownClick(option.value)"
-              @keydown.space="handleDropdownClick(option.value)"
-            >
-              <div class="checkmarkColumn">
-                <FontAwesomeIcon
-                  v-if="option.active"
-                  :icon="['fas', 'check']"
-                />
-              </div>
-              {{ option.type === 'divider' ? '' : option.label }}
-            </li>
-          </ul>
-        </slot>
-      </div>
-    </template>
+            <FontAwesomeIcon
+              v-if="option.icon"
+              class="optionIcon"
+              :icon="['fas', option.icon]"
+            />
+            {{ option.type === 'divider' ? '' : option.label }}
+          </li>
+        </ul>
+      </slot>
+    </FtPrompt>
   </div>
 </template>
 
 <script setup>
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, useTemplateRef } from 'vue'
+import { computed, ref, useId, useTemplateRef } from 'vue'
 
 import FtPrompt from '../FtPrompt/FtPrompt.vue'
 
@@ -162,27 +110,15 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
-  dropdownPositionX: {
-    type: String,
-    default: 'center'
-  },
-  dropdownPositionY: {
-    type: String,
-    default: 'bottom'
-  },
   dropdownOptions: {
     // Array of objects with these properties
     // - type: ('labelValue'|'divider', default to 'labelValue' for less typing)
     // - label: String (if type === 'labelValue')
     // - value: String (if type === 'labelValue')
     // - (OPTIONAL) active: Number (if type === 'labelValue')
-    // - (OPTIONAL) icon: String, on a phone such a menu opens beside its button
+    // - (OPTIONAL) icon: String, such a menu opens beside its button
     type: Array,
     default: () => []
-  },
-  dropdownModalOnMobile: {
-    type: Boolean,
-    default: false
   },
   openOnRightOrLongClick: {
     type: Boolean,
@@ -197,24 +133,9 @@ const LONG_CLICK_BOUNDARY_MS = 500
 const id = useId()
 
 const dropdownShown = ref(false)
-/** On a phone every menu comes from the bottom of the screen */
-const useModal = ref(process.env.IS_ANDROID)
 
 let blockLeftClick = false
 let longPressTimer = null
-
-if (props.dropdownModalOnMobile) {
-  onMounted(() => {
-    useModal.value = process.env.IS_ANDROID || window.innerWidth <= 900
-    window.addEventListener('resize', handleResize)
-  })
-
-  onBeforeUnmount(() => {
-    window.removeEventListener('resize', handleResize)
-  })
-}
-
-const dropdown = useTemplateRef('dropdown')
 
 /**
  * @param {PointerEvent | null} e
@@ -239,13 +160,6 @@ function handleIconClick(e, isRightOrLongClick = false) {
     (props.forceDropdown || props.dropdownOptions.length > 0)) {
     if (isPopup.value) { placePopup() }
     dropdownShown.value = !dropdownShown.value
-    if (dropdownShown.value && !useModal.value) {
-      // wait until the dropdown is visible
-      // then focus it so we can hide it automatically when it loses focus
-      nextTick(() => {
-        dropdown.value?.focus()
-      })
-    }
   } else {
     emit('click')
   }
@@ -284,7 +198,7 @@ function preventButtonClickAfterLongPress() {
 
 const ftIconButton = useTemplateRef('ftIconButton')
 
-const isPopup = computed(() => process.env.IS_ANDROID && props.dropdownOptions.some(({ icon }) => icon))
+const isPopup = computed(() => props.dropdownOptions.some(({ icon }) => icon))
 
 /** Below the button, or above it when there is no room */
 function placePopup() {
@@ -298,25 +212,10 @@ function placePopup() {
   document.documentElement.style.setProperty('--popup-top', `${Math.max(Math.min(start, lowest), lengthOf('--inset-top') + 8)}px`)
 }
 
-function handleDropdownFocusOut() {
-  if (!useModal.value && dropdownShown.value && !ftIconButton.value?.matches(':focus-within')) {
-    dropdownShown.value = false
-  }
-}
-
-function handleDropdownEscape() {
-  dropdownShown.value = false
-  ftIconButton.value?.firstElementChild?.focus()
-}
-
 function handleDropdownClick(value) {
   emit('click', value)
 
   dropdownShown.value = false
-}
-
-function handleResize() {
-  useModal.value = process.env.IS_ANDROID || window.innerWidth <= 900
 }
 
 defineExpose({

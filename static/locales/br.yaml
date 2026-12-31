@@ -275,10 +275,6 @@ Settings:
     Default Landing Page: 'Pajenn degemer dre ziouer'
     Locale Preference: 'Yezh'
     System Default: 'Reizhiad dre ziouer'
-    Video View Type:
-      Video View Type: 'Doare da ziskouez ar videoioù'
-      Grid: 'Kael'
-      List: 'Roll'
     Thumbnail Preference:
       Thumbnail Preference: 'Gwellvezioù ar skeudennoùigoù'
       Default: 'Dre ziouer'
@@ -794,26 +790,8 @@ Video:
   Player:
     TranslatedCaptionTemplate: '{language} (troet diwar ar "{originalLanguage}")'
     Audio Tracks: 'Tonioù aodio'
-    Theatre Mode: 'Mod c''hoariva'
-    Exit Theatre Mode: 'Kuitaat ar mod c''hoariva'
-    Full Window: 'Skramm a-bezh'
-    Exit Full Window: 'Kuitaat ar skramm a-bezh'
-    Show Stats: 'Diskouez Stadegoù'
-    Hide Stats: 'Kuzhat stadegoù'
     Stats:
       Stats: 'Stadegoù'
-      Video ID: 'ID ar Video : {videoId}'
-      Media Formats: 'Furmadoù ar media : {formats}'
-      Resolution: 'Spisder : {width}x{height}{''@''}{frameRate}'
-      Player Dimensions: 'Ment al lenner : {width}x{height}'
-      Bitrate: 'Fonnder bit : {bitrate} kbps'
-      Volume: 'Live-son : {volumePercentage}%'
-      Bandwidth: 'Bann drafet : {bandwidth} kbps'
-      Buffered: 'Karget e memor : {bufferedPercentage}%'
-      Dropped Frames / Total Frames: 'Frammadoù dilamet : {droppedFrames} / Frammadoù hollek : {totalFrames}'
-      CodecAudio: 'Enboneger-ezvoneger : {audioCodec} ({audioItag})'
-      CodecsVideoAudio: 'Enboneger-ezvoneger : {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'Enboneger-ezvoneger : {videoCodec} / {audioCodec}'
     You appear to be offline: 'Emaoc''h ezlinenn war a seblant.'
     Playback will resume automatically when your connection comes back: 'Kendalc''het e vo da lenn ent emgefreek pa viot kennasket endro.'
     Skipped segment: 'Lodenn {segmentCategory} tremenet'
@@ -885,11 +863,6 @@ Share:
   Share Video: 'Rannañ ar video'
   Share Channel: 'Rannañ ar chadenn'
   Share Playlist: 'Rannañ ar roll-videoioù'
-  Include Timestamp: 'Adalek ar mare resis'
-  Copy Link: 'Eilañ al liamm'
-  Open Link: 'Digeriñ an ere'
-  Copy Embed: 'Eilañ kod al lenner video enkorfet'
-  Open Embed: 'Digeriñ kod al lenner video enkorfet'
   # On Click
   YouTube URL copied to clipboard: 'Liamm YouTube eilet er golver'
   YouTube Embed URL copied to clipboard: 'Liamm lenner enkorfet YouTube eilet er golver'
@@ -990,74 +963,11 @@ Cancel: 'Nullañ'
 checkmark: '✓'
 # French is the only language that should change this (they have a space before the colon)
 Display Label: '{label} : {value}'
-KeyboardShortcutPrompt:
-  Toggle Developer Tools: Enaouiñ/Lazhañ Ostilhoù diorren
-  Zoom Out: Zoum bihanaat
-  Zoom In: Zoum brassat
-  Fullscreen: Tremen e skramm leun
-  Theatre Mode: Enaouiñ/Lazhañ ar mod c'hoariva
-  Keyboard Shortcuts: Berradennoù an douchennaoueg
-  Sections:
-    Video:
-      Playback: 'Video : Lenn'
-      General: 'Video : Hollek'
-    App:
-      Situational: 'Arload : Situational'
-      General: 'App : Hollek'
-  Show Keyboard Shortcuts: Diskouez Berradennoù an douchennaoueg
-  History Backward: Mont d’ar bajenn kent
-  History Forward: Mont d’ar bajenn war-lerc’h
-  New Window: Krouiñ ur prenestr nevez
-  Navigate to Settings: Mont da bajenn an arventennoù
-  Navigate to History: Mont da bajenn ar roll istor
-  Refresh: Freskaat ar wazh gant traoù embannet nevez 'zo
-  Captions: Enaouiñ/lazhañ an istitloù
-  Stats: Diskouez stadegoù ar video
-  Picture in Picture: Enaouiñ/lazhañ ar mod skeudenn-ouzh-skeudenn
-  Play: Enaouiñ/lazhañ lenn/ehan
-  Mute: Enaouiñ/lazhañ tennañ ar son
-  Full Window: Enaouiñ/lazhañ skramm a-bezh
-  Minimize Window: Bihanaat ar prenestr
-  Close Window: Serriñ ar prenestr
-  Search in New Window: Klask e-barzh ur prenestr nevez
-  Volume Up: Uhelaat al live-son
-  Volume Down: Izelaat al live-son
-  Last Chapter: Chabistr diwezhañ
-  Next Chapter: Chabistr da heul
-  Focus Secondary Search: Lakaat war-wel an eil varenn glask (ma ve deus outi)
-  Large Rewind: Lamm war-gil 10 eilenn / Lamm war-gil hervez feur lenn ar video
-  Large Fast Forward: Lamm war-raok 10 eilenn / Lamm war-raok hervez feur lenn ar video
-  Decrease Video Speed: Gorrekaat ar video hervez esaouenn feur lenn ar video
-  Increase Video Speed: Kreskiñ tizh ar video hervez esaouenn feur lenn ar video
-  Reset Zoom: Adderaouekaat live ar zoum / Skeul an UI
-  Focus Search: Lakaat war-wel ar varenn glask
-  Last Frame: Skeudenn gent (pa vez ehanet ar video)
-  Next Frame: Skeudenn da-heul (pa vez ehanet ar video)
-  Small Rewind: Lamm war-gil K eilenn hervez esaouenn war-gil feur lenn ar video
-  Small Fast Forward: Lamm war-raok K eilenn hervez esaouenn war-raok feur lenn ar video
-  Skip by Tenths: Lammat e-barzh ar video dre zregantad (3 lamm evit tizhout 30% ar badelezh)
-  Home: Mont e penn-kentañ ar video
-  End: Mont e fin ar video
-  Skip to Next Video: Mont d'ar video da heul e-barzh ur roll-videoioù pe d'ar video aliet da heul
-  Skip to Previous Video: Mont d'ar video a-raok e-barzh ur roll-videoioù
 Autoplay Interruption Timer: Nullet al lenn emgefreek goude {autoplayInterruptionIntervalHours} eurvezh dioberiant
 Right-click or hold to see history: Klik dehou pe dalc'hit pouezet evit gwelet ar roll istor
 Description:
   Expand Description: "...muioc'h"
   Collapse Description: Diskouez nebeutoc'h
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
-shortcutLabelSeparator: ｜
-Keys:
-  alt: Alt
-  ctrl: Ctrl
-  shift: Shift
-  enter: Enankañ
-  plus: Mui
-  arrowdown: Bir diskenn
-  arrowleft: Bir kleiz
-  arrowright: Bir dehou
-  arrowup: Bir sevel
 Expand side navigation: Astenn ar merdeiñ kostez
 Compact side navigation: Fetisaat ar merdeiñ kostez
 SponsorBlock Disabled on Channel: Diweredekaet eo SponsorBlock war chadenn {channel}

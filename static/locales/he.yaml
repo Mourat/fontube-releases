@@ -206,10 +206,6 @@ Settings:
     Enable Search Suggestions: 'לאפשר הצעות לחיפוש'
     Default Landing Page: 'דף נחיתה כברירת מחדל'
     Locale Preference: 'שפה מועדפת'
-    Video View Type:
-      Video View Type: 'סוג תצוגת הסרטונים'
-      Grid: 'טבלה'
-      List: 'רשימה'
     Thumbnail Preference:
       Thumbnail Preference: 'העדפת תמונות ממוזערות'
       Default: 'ברירת מחדל'
@@ -695,28 +691,10 @@ Video:
   Upcoming: בקרוב
   'Live Chat is unavailable for this stream. It may have been disabled by the uploader.': הצ׳אט לא זמין לשידור הזה. יכול להיות שהוא הושבת על ידי המעלה.
   Player:
-    Theatre Mode: מצב תיאטרון
     TranslatedCaptionTemplate: '{language} (תורגם מ"{originalLanguage}")'
     Audio Tracks: מסלולי שמע
-    Exit Theatre Mode: צא ממצב תיאטרון
-    Full Window: מסך מלא
-    Exit Full Window: צא ממסך מלא
-    Show Stats: הצג נתונים
     Stats:
-      Video ID: 'ID סרטון: {videoId}'
-      Resolution: 'רזולוציה: {height}‎‏x‏{width}{''@''}{frameRate}'
       Stats: נתונים
-      Media Formats: 'פורמטים מדיה: {formats}'
-      Player Dimensions: 'ממדי הנגן: {height}x‏{width}'
-      Bitrate: 'קצב סיביות: {bitrate} קסל״ש'
-      Buffered: 'מטופל: %{bufferedPercentage}‏‏‎‏‏‏‏‏'
-      Volume: 'עוצמת קול: %{volumePercentage}'
-      Bandwidth: 'רוחב פס: kbps ‏‏‏‏‎‎‎{bandwidth}‏‎'
-      Dropped Frames / Total Frames: 'פריימים שנפלו: {droppedFrames} / פריימים כולל: {totalFrames}'
-      CodecAudio: 'קודק: {audioCodec} ({audioItag})'
-      CodecsVideoAudio: 'קודקים: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'קודקים: {videoCodec} / {audioCodec}'
-    Hide Stats: הסתר נתונים
     You appear to be offline: נראה שהחיבור שלך נקטע.
     Playback will resume automatically when your connection comes back: הפלייבק יחודש אוטומטית כאשר החיבור שלך יחזור.
     Skipped segment: דילגתי על {segmentCategory}
@@ -772,11 +750,6 @@ Change Format:
 Share:
   Share Video: 'שיתוף הסרטון'
   Share Playlist: 'שיתוף רשימת נגינה'
-  Include Timestamp: 'לשמור נקודת זמן'
-  Copy Link: 'העתקת קישור'
-  Open Link: 'פתיחת קישור'
-  Copy Embed: 'העתקת הטמעה'
-  Open Embed: 'פתיחת הטמעה'
   # On Click
   YouTube URL copied to clipboard: 'קישור ל־YouTube הועתק'
   YouTube Embed URL copied to clipboard: 'קישור הטמעה של YouTube הועתק'
@@ -895,73 +868,10 @@ Display Label: '{label}:‏ {value}'
 Channel Unhidden: '{channel} הוסר ממסנן ערוצים'
 Channel Hidden: '{channel} נוסף למסנן ערוצים'
 Trimmed input must be at least N characters long: הקלט המקוצץ חייב להיות באורך של לפחות תו אחד | הקלט המקוצץ חייב להיות באורך של לפחות {length} תווים
-Keys:
-  arrowright: חץ ימינה
-  arrowup: חץ למעלה
-  arrowdown: חץ למטה
-  arrowleft: חץ שמאלה
-  ctrl: Ctrl
-  alt: Alt
-  enter: הכנס
-  plus: פלוס
-  shift: משמרת
 Right-click or hold to see history: לחיצה ימנית או החזקה כדי לראות היסטוריה
-shortcutJoinOperator: +
-KeyboardShortcutTemplate: '{label} ({shortcut})'
 Description:
   Collapse Description: להציג פחות
   Expand Description: …עוד
 Autoplay Interruption Timer: ניגון אוטומטי בוטל עקב {autoplayInterruptionIntervalHours} שעות של חוסר פעילות
-KeyboardShortcutPrompt:
-  Focus Search: התמקדות על סרגל החיפוש
-  Next Chapter: הפרק הבא
-  Search in New Window: חיפוש בחלון חדש
-  Zoom Out: התרחקות
-  Zoom In: התקרבות
-  Reset Zoom: איפוס המרחק / קנה מידת ממשק המשתמש
-  Close Window: סגירת החלון
-  Next Frame: התמונית הבאה (תוך כדי השהייה)
-  Last Frame: התמונית הקודמת (תוך כדי השהייה)
-  Last Chapter: הפרק האחרון
-  Skip by Tenths: דילוג בתוך הווידאו באחוזים (3 דילוגים ל־30% ממשך הנגינה)
-  Volume Up: הגברת עוצמת השמע
-  Volume Down: הנמכת עוצמת השמע
-  Full Window: מסך מלא/רגיל
-  Toggle Developer Tools: הצגת/הסתרת כלי פיתוח
-  Minimize Window: מזעור החלון
-  Theatre Mode: מעבר/חזרה ממצב תיאטרון
-  Fullscreen: כניסה / יציאה ממסך מלא
-  History Backward: חזור אחורה בעמוד אחד
-  Small Fast Forward: קדימה X שניות בהתבסס על מרווח ההקדמה וקצב ההפעלה הנוכחי של הווידאו
-  Sections:
-    Video:
-      Playback: 'וידאו: השמעה'
-      General: 'וידאו: כללי'
-    App:
-      General: 'אפליקציה: כללי'
-      Situational: 'אפליקציה: מצבית'
-  Navigate to Settings: נווטו לדף ההגדרות
-  Small Rewind: חזרה אחורה ב־X שניות בהתבסס על מרווח החזרה ואחוז הנגינה הנוכחי של הסרטון
-  Play: הפעל/השהה
-  Decrease Video Speed: הפחתת מהירות הווידאו בהתאם לטווח קצב ההפעלה של הווידאו
-  Navigate to History: נווטו לדף ההיסטוריה
-  Refresh: רענן את הפיד עם התוכן העדכני ביותר
-  Focus Secondary Search: מקד את תשומת הלב על שורת החיפוש המשנית (אם יש אחת כזו)
-  Show Keyboard Shortcuts: הצג קיצורי מקלדת
-  Captions: הפעל/כבה כתוביות
-  Keyboard Shortcuts: קיצורי מקשים
-  Large Fast Forward: קדימה 10 שניות / הקפצת וידאו בהתאם לקצב ההפעלה הנוכחי
-  Mute: כבה/הפעל שקט
-  Increase Video Speed: הגדל את מהירות הווידאו בהתבסס על טווח קצב ההפעלה של הווידאו
-  Stats: הצג סטטיסטיקות וידאו
-  Picture in Picture: הפעל/י את מצב Picture-in-Picture
-  History Forward: לך קדימה עמוד אחד
-  New Window: צור חלון חדש
-  Large Rewind: חזור אחורה ב-10 שניות / חזור אחורה בסרטון בהתאם לקצב ההפעלה הנוכחי
-  Home: חתירה לתחילת הסרטון
-  End: חתירה לסוף הסרטון
-  Skip to Next Video: דילוג לסרטון הבא ברשימת הנגינה או הסרטון המומלץ הבא
-  Skip to Previous Video: דילוג לסרטון הקודם ברשימת הנגינה
-shortcutLabelSeparator: ｜
 Compact side navigation: ניווט צד מצומצם
 Expand side navigation: הרחבת ניווט צד

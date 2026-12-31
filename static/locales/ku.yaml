@@ -200,10 +200,6 @@ Settings:
     External Link Handling:
       External Link Handling: چارەسەرکردنی لینکی دەرەکی
       Ask Before Opening Link: پرسیار بکە پێش کردنەوەی بەستەر
-    Video View Type:
-      Video View Type: جۆری پیشاندانی ڤیدیۆ
-      Grid: تۆڕ
-      List: لیست
     Thumbnail Preference:
       Thumbnail Preference: هەڵبژاردنی وێنەی بچووک
     Default Landing Page: لاپەڕەی نیشتنەوەی پێشوەختە
@@ -358,11 +354,6 @@ Close Banner: بەندەرەکە بند بکە
 Search Bar:
   Clear Input: وەرگێرانی پەیوەندیدار
   Remove: بەسەرچوون
-KeyboardShortcutPrompt:
-  Toggle Developer Tools: زامنی ئامرازەکانی گەشەپێدەر
-  Zoom In: زووم کردنە ناوەوە
-  Zoom Out: زووم کردنە دەرەوە
-  Fullscreen: شاشەکەت پرکەرەوە
 Feed:
   Feed Last Updated: '{feedName} فید دوایین نوێکردنەوە: {date}'
   Refresh Feed: نوێکردنەوە {subscriptionName}

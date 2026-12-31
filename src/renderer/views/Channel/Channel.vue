@@ -231,7 +231,6 @@
           :use-channels-hidden-preference="false"
           role="tabpanel"
           aria-labelledby="communityTab"
-          display="list"
         />
         <FtFlexBox
           v-if="!hideChannelCommunity && currentTab === 'community' && latestCommunityPosts.length === 0"

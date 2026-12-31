@@ -12,9 +12,7 @@ const state = {
   showProgressBar: false,
   showAddToPlaylistPrompt: false,
   showCreatePlaylistPrompt: false,
-  isKeyboardShortcutPromptShown: false,
   showSearchFilters: false,
-  searchFilterValueChanged: false,
   progressBarPercentage: 0,
   toBeAddedToPlaylistVideoList: [],
   newPlaylistDefaultProperties: {},
@@ -55,14 +53,6 @@ const getters = {
 
   getSearchSettings(state) {
     return state.searchSettings
-  },
-
-  getSearchFilterValueChanged(state) {
-    return state.searchFilterValueChanged
-  },
-
-  getIsKeyboardShortcutPromptShown(state) {
-    return state.isKeyboardShortcutPromptShown
   },
 
   getShowAddToPlaylistPrompt(state) {
@@ -194,14 +184,6 @@ const actions = {
   showCreatePlaylistPrompt ({ commit }, data) {
     commit('setShowCreatePlaylistPrompt', true)
     commit('setNewPlaylistVideoObject', data)
-  },
-
-  showKeyboardShortcutPrompt ({ commit }) {
-    commit('setIsKeyboardShortcutPromptShown', true)
-  },
-
-  hideKeyboardShortcutPrompt ({ commit }) {
-    commit('setIsKeyboardShortcutPromptShown', false)
   },
 
   showSearchFilters ({ commit }) {
@@ -523,10 +505,6 @@ const mutations = {
     state.sessionSearchHistory = history
   },
 
-  setDeArrowCache (state, cache) {
-    state.deArrowCache = cache
-  },
-
   addVideoToDeArrowCache (state, payload) {
     const sameVideo = state.deArrowCache[payload.videoId]
 
@@ -566,10 +544,6 @@ const mutations = {
     state.showCreatePlaylistPrompt = payload
   },
 
-  setIsKeyboardShortcutPromptShown (state, payload) {
-    state.isKeyboardShortcutPromptShown = payload
-  },
-
   setShowSearchFilters (state, payload) {
     state.showSearchFilters = payload
   },
@@ -591,10 +565,6 @@ const mutations = {
 
   setCachedPlaylist(state, value) {
     state.cachedPlaylist = value
-  },
-
-  setSearchFilterValueChanged (state, value) {
-    state.searchFilterValueChanged = value
   },
 
   setSearchPrioritize (state, value) {

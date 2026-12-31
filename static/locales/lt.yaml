@@ -110,10 +110,6 @@ Settings:
     Default Landing Page: 'Numatytasis pradinis puslapis'
     Locale Preference: 'Kalbos pasirinkimas'
     System Default: 'Sistemos numatytieji'
-    Video View Type:
-      Video View Type: 'Vaizdo įrašų atvaizdavimo tipas'
-      Grid: 'Tinklelis'
-      List: 'Sąrašas'
     Thumbnail Preference:
       Thumbnail Preference: 'Miniatiūrų pasirinkimas'
       Default: 'Numatytasis'
@@ -445,11 +441,6 @@ Change Format:
 Share:
   Share Video: 'Dalintis vaizdo įrašu'
   Share Playlist: 'Dalintis grojaraščiu'
-  Include Timestamp: 'Pridėti laiko žymą'
-  Copy Link: 'Kopijuoti nuorodą'
-  Open Link: 'Atidaryti nuorodą'
-  Copy Embed: 'Kopijuoti įterptąjį'
-  Open Embed: 'Atidaryti įterptąjį'
   # On Click
   YouTube URL copied to clipboard: 'YouTube URL nukopijuotas į iškarpinę'
   YouTube Embed URL copied to clipboard: 'YouTube įterpinio URL nukopijuotas į iškarpinę'
@@ -525,11 +516,6 @@ Search Listing:
   Label:
     4K: 4K
     8K: 8K
-KeyboardShortcutPrompt:
-  Toggle Developer Tools: Įjungti kūrėjo įrankius
-  Zoom In: Pritraukti
-  Zoom Out: Atitolinti
-  Fullscreen: Viso ekrano rėžimas
 Compact side navigation: Kompaktiška šoninė navigacija
 Expand side navigation: Išplėskite šoninę navigaciją
 Right-click or hold to see history: Dešiniuoju pelės mygtuku spustelėkite arba palaikykite, kad pamatytumėte istoriją

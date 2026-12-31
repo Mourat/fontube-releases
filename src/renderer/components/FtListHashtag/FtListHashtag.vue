@@ -1,9 +1,7 @@
 <template>
   <div
-    class="ft-list-hashtag ft-list-item"
+    class="ft-list-hashtag ft-list-item grid"
     :class="{
-      list: listType === 'list',
-      grid: listType === 'grid',
       [appearance]: true
     }"
   >
@@ -63,11 +61,6 @@ const props = defineProps({
     required: true
   },
   appearance: {
-    type: String,
-    required: true
-  },
-  /** 'grid' or 'list' */
-  listType: {
     type: String,
     required: true
   }

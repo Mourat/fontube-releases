@@ -184,10 +184,6 @@ Settings:
     Enable Search Suggestions: 'Activar sugerencias de búsqueda'
     Default Landing Page: 'Página de destino predeterminada'
     Locale Preference: 'Ajustes de ubicación'
-    Video View Type:
-      Video View Type: 'Tipo de vista de video'
-      Grid: 'Cuadrícula'
-      List: 'Lista'
     Thumbnail Preference:
       Thumbnail Preference: 'Preferencias de miniatura'
       Default: 'Predeterminado'
@@ -464,14 +460,9 @@ Change Format:
 Share:
   Share Video: 'Compartir Video'
   Share Playlist: 'Compartir lista de reproducción'
-  Copy Link: 'Copiar enlace'
-  Open Link: 'Abrir enlace'
-  Copy Embed: 'Copiar incrustado'
-  Open Embed: 'Abrir incrustado'
   # On Click
   YouTube URL copied to clipboard: 'La URL de Youtube ha sido copiado al portapapeles'
   YouTube Embed URL copied to clipboard: 'URL incrustada de YouTube copiada al portapapeles'
-  Include Timestamp: Incluir marca del tiempo
   YouTube Channel URL copied to clipboard: Link del canal en YouTube copiado al portapapeles
 Mini Player: 'Mini reproductor'
 Comments:
@@ -585,8 +576,3 @@ Feed:
   Feed Last Updated: 'El feed de {feedName} se actualizó por última vez: {date}'
   Refresh Feed: Actualizar {subscriptionName}
 Close Banner: Cerrar banner
-KeyboardShortcutPrompt:
-  Toggle Developer Tools: Herramientas para desarrolladores
-  Zoom Out: Reducir
-  Zoom In: Ampliar
-  Fullscreen: Pantalla completa

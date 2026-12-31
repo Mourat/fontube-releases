@@ -200,10 +200,6 @@ Settings:
     Enable Search Suggestions: 'Slå på søkeforslag'
     Default Landing Page: 'Standardlandingside'
     Locale Preference: 'Språkinnstilling'
-    Video View Type:
-      Video View Type: 'Videovisingstype'
-      Grid: 'Rutenett'
-      List: 'Liste'
     Thumbnail Preference:
       Thumbnail Preference: 'Miniatyrbiletepreferanse'
       Default: 'Standard'
@@ -536,11 +532,6 @@ Change Format:
 Share:
   Share Video: 'Del video'
   Share Playlist: 'Del speleliste'
-  Include Timestamp: 'Inkluder tidsstempel'
-  Copy Link: 'Kopier lenke'
-  Open Link: 'Opne lenke'
-  Copy Embed: 'Kopier innebyggingslenke'
-  Open Embed: 'Opne innebygde versjon'
   # On Click
   YouTube URL copied to clipboard: 'YouTube-nettadresse kopiert til utklippstavle'
   YouTube Embed URL copied to clipboard: 'Innebygd YouTube-nettadresse kopiert til utklippstavle'
@@ -631,11 +622,6 @@ Search Listing:
     Closed Captions: Undertekstar
     VR180: VR180
     360 Video: 360°
-KeyboardShortcutPrompt:
-  Toggle Developer Tools: Veksle utviklarverktøy
-  Zoom Out: Forminsk
-  Zoom In: Forstørr
-  Fullscreen: Veksle fullskjerm
 Close Banner: Lukk banner
 Search character limit: Søket overstig teikngrensa på {searchCharacterLimit}
 Feed:

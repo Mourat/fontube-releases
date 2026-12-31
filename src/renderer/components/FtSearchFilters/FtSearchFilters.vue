@@ -251,10 +251,6 @@ const searchFilterValueChanged = computed(() => {
     featuresValue.value.length > 0
 })
 
-watch(searchFilterValueChanged, (value) => {
-  store.commit('setSearchFilterValueChanged', value)
-})
-
 function hideSearchFilters() {
   store.dispatch('hideSearchFilters')
 }

@@ -1,8 +1,7 @@
 import shaka from 'shaka-player'
 
 import i18n from '../../../i18n/index'
-import { KeyboardShortcuts, PlayerIcons } from '../../../../constants'
-import { addKeyboardShortcutToActionTitle } from '../../../helpers/utils'
+import { PlayerIcons } from '../../../../constants'
 
 export class SkipButton extends shaka.ui.Element {
   /**
@@ -50,17 +49,6 @@ export class SkipButton extends shaka.ui.Element {
 
   /** @override */
   updateLocalizedStrings() {
-    const labelText =
-      this.type_ === 'next'
-        ? i18n.global.t('Video.Next')
-        : i18n.global.t('Video.Previous')
-
-    const shortcut =
-      this.type_ === 'next'
-        ? KeyboardShortcuts.VIDEO_PLAYER.PLAYBACK.SKIP_TO_NEXT
-        : KeyboardShortcuts.VIDEO_PLAYER.PLAYBACK.SKIP_TO_PREV
-
-    const label = addKeyboardShortcutToActionTitle(labelText, shortcut)
-    this.nameSpan_.textContent = this.button_.ariaLabel = label
+    this.nameSpan_.textContent = this.button_.ariaLabel = this.type_ === 'next' ? i18n.global.t('Video.Next') : i18n.global.t('Video.Previous')
   }
 }

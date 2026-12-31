@@ -572,8 +572,7 @@ function createWatchNextRequestBody(videoId) {
  * }>}
  */
 export async function getLocalVideoInfo(id) {
-  if (process.env.IS_ANDROID) { return await askWithSession(session => requestVideoInfo(id, session)) }
-  return await requestVideoInfo(id)
+  return await askWithSession(session => requestVideoInfo(id, session))
 }
 
 /**
@@ -641,7 +640,7 @@ async function requestVideoInfo(id, session) {
     }
   }
 
-  if (process.env.IS_ANDROID && !session) {
+  if (!session) {
     keepSession({ ytConfig: htmlExtracts.ytConfig, playerId: htmlExtracts.playerId })
   }
 

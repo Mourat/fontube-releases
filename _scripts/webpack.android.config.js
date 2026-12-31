@@ -1,41 +1,185 @@
 const path = require('path')
 const { readFileSync } = require('fs')
 const webpack = require('webpack')
-const config = require('./webpack.renderer.config')
+const HtmlWebpackPlugin = require('html-webpack-plugin')
+const { VueLoaderPlugin } = require('vue-loader')
+const MiniCssExtractPlugin = require('mini-css-extract-plugin')
+const MinimizerPlugin = require('minimizer-webpack-plugin')
+const ProcessLocalesPlugin = require('./ProcessLocalesPlugin')
+const {
+  SHAKA_LOCALE_MAPPINGS,
+  SHAKA_LOCALES_PREBUNDLED,
+  SHAKA_LOCALES_TO_BE_BUNDLED
+} = require('./getShakaLocales')
+const { sigFrameTemplateParameters } = require('./sigFrameConfig')
 
-const android = (name) => path.join(__dirname, '../src/android', name)
-const version = readFileSync(path.join(__dirname, '../android/gradle.properties'), 'utf8').match(/^fontube\.version=(.+)$/m)[1]
+const root = (name) => path.join(__dirname, '..', name)
+const android = (name) => root(`src/android/${name}`)
+const version = readFileSync(root('android/gradle.properties'), 'utf8').match(/^fontube\.version=(.+)$/m)[1]
 
-/** The pages for the Android app: those of the desktop app, with src/android in the place of Electron */
+const processLocalesPlugin = new ProcessLocalesPlugin({
+  inputDir: root('static/locales'),
+  outputDir: 'static/locales',
+})
 
-config.name = 'android'
-config.entry = { renderer: [android('ftElectron.js'), path.join(__dirname, '../src/renderer/main.js')] }
-config.output.path = path.join(__dirname, '../dist/android/fontube')
-// Else the old styles stay in the package
-config.output.clean = true
-config.output.copy = [
-  ...config.output.copy ?? [],
-  {
-    from: 'static',
-    to: 'static',
-    globOptions: { ignore: ['**/.*', 'static/{locales,tabs}'] }
-  },
-  { from: 'dist/botGuardScript.js', to: '.' }
+const styles = [
+  MiniCssExtractPlugin.loader,
+  { loader: 'css-loader', options: { esModule: false } }
 ]
 
-// The files are inside the app: nothing to save with a smaller transfer
-config.plugins.find(({ constructor }) => constructor.name === 'ProcessLocalesPlugin').compress = false
-Object.assign(config.plugins.find(plugin => plugin instanceof webpack.DefinePlugin).definitions, {
-  'process.platform': "'android'",
-  'process.env.IS_ANDROID': true,
-  'process.env.APP_VERSION': JSON.stringify(version)
-})
-config.plugins.push(new webpack.ProvidePlugin({ Buffer: ['buffer/', 'Buffer'], process: 'process/browser.js' }))
+/** @type {import('webpack').Configuration} */
+module.exports = {
+  name: 'android',
+  mode: process.env.NODE_ENV,
+  devtool: false,
+  entry: { renderer: [android('ftElectron.js'), root('src/renderer/main.js')] },
+  infrastructureLogging: { level: 'none' },
+  output: {
+    scriptType: 'text/javascript',
+    path: root('dist/android/fontube'),
+    filename: '[name].js',
+    // Else the old styles stay in the package
+    clean: true,
+    copy: [
+      {
+        context: path.dirname(require.resolve('shaka-player/ui/locales/en.json')),
+        from: `{${SHAKA_LOCALES_TO_BE_BUNDLED.join(',')}}.json`,
+        to: 'static/shaka-player-locales',
+        transform: (input) => JSON.stringify(JSON.parse(input.toString('utf-8')))
+      },
+      { from: 'dist/botGuardScript.js', to: '.' }
+    ]
+  },
+  module: {
+    parser: { javascript: { exportsPresence: 'error' } },
+    rules: [
+      {
+        test: /\.vue$/,
+        loader: 'vue-loader',
+        options: {
+          compilerOptions: {
+            isCustomElement: (tag) => tag === 'swiper-container' || tag === 'swiper-slide'
+          }
+        }
+      },
+      {
+        test: /\.scss$/,
+        use: [
+          ...styles,
+          { loader: 'sass-loader', options: { implementation: require('sass') } }
+        ],
+      },
+      {
+        test: /\.css$/,
+        oneOf: [
+          {
+            test: /[/\\]swiper[/\\]/,
+            type: 'asset/resource',
+            generator: {
+              filename: 'swiper-[name].[contenthash][ext]'
+            }
+          },
+          {
+            use: styles,
+            rules: [
+              {
+                resource: require.resolve('shaka-player/dist/controls.css'),
+                use: path.join(__dirname, 'patch-shaka-player-loader.js')
+              }
+            ],
+          },
+        ]
+      },
+      {
+        test: /\.(png|jpe?g|gif|tif?f|bmp|webp|svg)(\?.*)?$/,
+        type: 'asset/resource',
+        generator: {
+          filename: 'imgs/[name][ext]'
+        }
+      },
+      {
+        test: /\.(woff2?|eot|ttf|otf)(\?.*)?$/,
+        type: 'asset/resource',
+        generator: {
+          filename: 'fonts/[name][ext]'
+        }
+      },
+    ],
+    generator: {
+      json: {
+        JSONParse: false
+      }
+    }
+  },
+  optimization: {
+    minimizer: [
+      new MinimizerPlugin({
+        test: /\.(?:cs|j)s(\?.*)?$/i,
+        minify: [
+          {
+            implementation: MinimizerPlugin.cssnanoMinify
+          },
+          {
+            implementation: MinimizerPlugin.terserMinify,
+            options: {
+              compress: {
+                // webpack sets passes to 2 in its default minimizer config too
+                passes: 2
+              }
+            }
+          }
+        ]
+      })
+    ]
+  },
+  node: {
+    __dirname: false,
+    __filename: false
+  },
+  plugins: [
+    processLocalesPlugin,
+    new webpack.DefinePlugin({
+      // For the packages
+      'process.platform': "'android'",
+      'process.env.APP_VERSION': JSON.stringify(version),
+      __VUE_OPTIONS_API__: 'true',
+      __VUE_PROD_DEVTOOLS__: 'false',
+      __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false',
+      __VUE_I18N_LEGACY_API__: 'false',
+      __VUE_I18N_FULL_INSTALL__: 'false',
+      __INTLIFY_PROD_DEVTOOLS__: 'false',
+      'process.env.LOCALE_NAMES': JSON.stringify(processLocalesPlugin.localeNames),
+      'process.env.SHAKA_LOCALE_MAPPINGS': JSON.stringify(SHAKA_LOCALE_MAPPINGS),
+      'process.env.SHAKA_LOCALES_PREBUNDLED': JSON.stringify(SHAKA_LOCALES_PREBUNDLED)
+    }),
+    new webpack.ProvidePlugin({ Buffer: ['buffer/', 'Buffer'], process: 'process/browser.js' }),
+    new HtmlWebpackPlugin({
+      filename: 'index.html',
+      template: root('src/index.ejs'),
+      templateParameters: sigFrameTemplateParameters
+    }),
+    new VueLoaderPlugin(),
+    new MiniCssExtractPlugin({
+      filename: '[name].[contenthash].css',
+      chunkFilename: '[id].[contenthash].css',
+    }),
+  ],
+  resolve: {
+    alias: {
+      // The few parts of Electron and Node that src/main uses
+      electron$: android('electron.js'),
+      fs$: android('fs.js'),
+      path$: android('path.js'),
 
-Object.assign(config.resolve.alias, {
-  electron$: android('electron.js'),
-  fs$: android('fs.js'),
-  path$: android('path.js')
-})
+      'youtubei.js$': 'youtubei.js/web',
 
-module.exports = config
+      // change to "shaka-player.ui-es2021.debug.js" to get debug logs (update jsconfig to get updated types)
+      'shaka-player$': 'shaka-player/dist/shaka-player.ui-es2021.js',
+
+      // Make @fortawesome/vue-fontawesome use the trimmed down API instead of the original @fortawesome/fontawesome-svg-core
+      '@fortawesome/fontawesome-svg-core$': root('src/renderer/fontawesome-minimal.js')
+    },
+    extensions: ['.js', '.vue']
+  },
+  target: 'web',
+}

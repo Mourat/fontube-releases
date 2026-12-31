@@ -15,7 +15,6 @@
       :playlist-shuffle="playlistShuffle"
       :playlist-loop="playlistLoop"
       :playlist-item-id="playlistItemId"
-      :force-list-type="forceListType"
       :appearance="appearance"
       :always-show-add-to-playlist-button="alwaysShowAddToPlaylistButton"
       :quick-bookmark-button-enabled="quickBookmarkButtonEnabled"
@@ -71,10 +70,6 @@ const props = defineProps({
   playlistItemId: {
     type: String,
     default: null,
-  },
-  forceListType: {
-    type: String,
-    default: null
   },
   appearance: {
     type: String,

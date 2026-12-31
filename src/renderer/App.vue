@@ -35,12 +35,9 @@
         </Transition>
       </RouterView>
     </FtFlexBox>
-    <WatchLayer
-      v-if="isAndroid"
-      :inert="isAnyPromptOpen"
-    />
-    <MusicPlayer v-if="isAndroid" />
-    <CastSheet v-if="isAndroid" />
+    <WatchLayer :inert="isAnyPromptOpen" />
+    <MusicPlayer />
+    <CastSheet />
     <FtPrompt
       v-if="showExternalLinkOpeningPrompt"
       :label="t('Are you sure you want to open this link?')"
@@ -51,9 +48,6 @@
     />
     <FtSearchFilters
       v-if="showSearchFilters"
-    />
-    <FtKeyboardShortcutPrompt
-      v-if="isKeyboardShortcutPromptShown"
     />
     <FtPlaylistAddVideoPrompt
       v-if="showAddToPlaylistPrompt"
@@ -69,7 +63,7 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, provide, ref, shallowRef, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { routeLocationKey, useRoute, useRouter } from 'vue-router'
 
@@ -82,7 +76,6 @@ import PageLoadingBar from './components/FtLoader/PageLoadingBar.vue'
 import FtProgressBar from './components/FtProgressBar/FtProgressBar.vue'
 import FtPlaylistAddVideoPrompt from './components/FtPlaylistAddVideoPrompt/FtPlaylistAddVideoPrompt.vue'
 import FtCreatePlaylistPrompt from './components/FtCreatePlaylistPrompt/FtCreatePlaylistPrompt.vue'
-import FtKeyboardShortcutPrompt from './components/FtKeyboardShortcutPrompt/FtKeyboardShortcutPrompt.vue'
 import FtSearchFilters from './components/FtSearchFilters/FtSearchFilters.vue'
 
 import store from './store/index'
@@ -92,25 +85,12 @@ import { openExternalLink, openInternalPath, showToast } from './helpers/utils'
 import { translateWindowTitle } from './helpers/strings'
 import { loadLocale } from './i18n/index'
 import { getLocalClip } from './helpers/api/local.js'
+import { CastSheet, MusicPlayer, pageLocation, pageRoute, prepareShorts, startSaving, WatchLayer } from '../android/phone'
 
 const route = useRoute()
 const router = useRouter()
 
-const isAndroid = process.env.IS_ANDROID
-/** Undefined: the page of the address */
-const pageLocation = shallowRef()
-let WatchLayer = null
-let CastSheet = null
-let MusicPlayer = null
-
-if (process.env.IS_ANDROID) {
-  const phone = require('../android/phone')
-  WatchLayer = phone.WatchLayer
-  CastSheet = phone.CastSheet
-  MusicPlayer = phone.MusicPlayer
-  provide(routeLocationKey, phone.pageRoute)
-  watch(phone.pageLocation, (value) => { pageLocation.value = value }, { immediate: true, flush: 'sync' })
-}
+provide(routeLocationKey, pageRoute)
 const { locale, t } = useI18n()
 
 /** @type {import('vue').ComputedRef<boolean>} */
@@ -118,9 +98,6 @@ const isAnyPromptOpen = computed(() => store.getters.isAnyPromptOpen)
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const showSearchFilters = computed(() => store.getters.getShowSearchFilters)
-
-/** @type {import('vue').ComputedRef<boolean>} */
-const isKeyboardShortcutPromptShown = computed(() => store.getters.getIsKeyboardShortcutPromptShown)
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const showAddToPlaylistPrompt = computed(() => store.getters.getShowAddToPlaylistPrompt)
@@ -147,16 +124,13 @@ onMounted(async () => {
     store.dispatch('grabAllSubscriptions')
     store.dispatch('grabSearchHistoryEntries')
 
-    store.dispatch('setupListenersToSyncWindows')
     document.addEventListener('click', handleClick)
     document.addEventListener('auxclick', handleAuxClick)
     enableOpenUrl()
 
     dataReady.value = true
-    if (process.env.IS_ANDROID) {
-      require('../android/phone').prepareShorts()
-      require('../android/phone').startSaving()
-    }
+    prepareShorts()
+    startSaving()
   })
 
   if (route.path === '/') {
@@ -207,11 +181,6 @@ const outlinesHidden = computed(() => store.getters.getOutlinesHidden)
  * @param {KeyboardEvent} event
  */
 function handleKeyboardShortcuts(event) {
-  // ignore user typing
-  if (event.shiftKey && event.key === '?' && !['INPUT', 'TEXTAREA'].includes(event.target.tagName)) {
-    store.commit('setIsKeyboardShortcutPromptShown', !isKeyboardShortcutPromptShown.value)
-  }
-
   if (event.key === 'Tab') {
     store.dispatch('showOutlines')
   }
@@ -288,11 +257,7 @@ function handleLinkClick(event) {
   const isYoutubeLink = youtubeUrlPattern.test(href)
 
   if (isYoutubeLink) {
-    // `auxclick` is the event type for non-left click
-    // https://developer.mozilla.org/en-US/docs/Web/API/Element/auxclick_event
-    handleYoutubeLink(href, {
-      doCreateNewWindow: event.type === 'auxclick'
-    })
+    handleYoutubeLink(href)
   } else if (externalLinkHandling.value === 'doNothing') {
     // Let user know opening external link is disabled via setting
     showToast(t('External link opening has been disabled in the general settings'))
@@ -307,7 +272,7 @@ function handleLinkClick(event) {
   }
 }
 
-async function handleYoutubeLink(href, { doCreateNewWindow = false } = {}) {
+async function handleYoutubeLink(href) {
   const result = await store.dispatch('getYoutubeUrlInfo', href)
 
   switch (result.urlType) {
@@ -335,8 +300,7 @@ async function handleYoutubeLink(href, { doCreateNewWindow = false } = {}) {
 
       openInternalPath({
         path: `/watch/${videoId}`,
-        query,
-        doCreateNewWindow
+        query
       })
       break
     }
@@ -346,8 +310,7 @@ async function handleYoutubeLink(href, { doCreateNewWindow = false } = {}) {
 
       openInternalPath({
         path: `/playlist/${playlistId}`,
-        query,
-        doCreateNewWindow
+        query
       })
       break
     }
@@ -357,9 +320,7 @@ async function handleYoutubeLink(href, { doCreateNewWindow = false } = {}) {
 
       openInternalPath({
         path: `/search/${encodeURIComponent(searchQuery)}`,
-        query,
-        doCreateNewWindow,
-        searchQueryText: searchQuery
+        query
       })
       break
     }
@@ -367,8 +328,7 @@ async function handleYoutubeLink(href, { doCreateNewWindow = false } = {}) {
     case 'hashtag': {
       const { hashtag } = result
       openInternalPath({
-        path: `/hashtag/${encodeURIComponent(hashtag)}`,
-        doCreateNewWindow
+        path: `/hashtag/${encodeURIComponent(hashtag)}`
       })
       break
     }
@@ -378,8 +338,7 @@ async function handleYoutubeLink(href, { doCreateNewWindow = false } = {}) {
 
       openInternalPath({
         path: `/post/${postId}`,
-        query,
-        doCreateNewWindow
+        query
       })
       break
     }
@@ -389,7 +348,6 @@ async function handleYoutubeLink(href, { doCreateNewWindow = false } = {}) {
 
       openInternalPath({
         path: `/channel/${channelId}/${subPath}`,
-        doCreateNewWindow,
         query: {
           url
         }
@@ -401,8 +359,7 @@ async function handleYoutubeLink(href, { doCreateNewWindow = false } = {}) {
     case 'history':
     case 'userplaylists':
       openInternalPath({
-        path: `/${result.urlType}`,
-        doCreateNewWindow
+        path: `/${result.urlType}`
       })
       break
 

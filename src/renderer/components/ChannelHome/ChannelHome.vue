@@ -26,7 +26,6 @@
         :class="{ shelfRow: !shelf.isCommunity }"
         :data="shelf.content"
         :use-channels-hidden-preference="false"
-        :display="shelf.isCommunity ? 'list' : 'grid'"
         :render-all-items-lazily="index > 2"
       />
     </div>

@@ -264,10 +264,6 @@ Settings:
     Default Landing Page: 'இயல்புநிலை இறங்கும் பக்கம்'
     Locale Preference: 'இருப்பிட விருப்பம்'
     System Default: 'கணினி இயல்புநிலை'
-    Video View Type:
-      Video View Type: 'வீடியோ பார்வை வகை'
-      Grid: 'வலைவாய்'
-      List: 'பட்டியல்'
     Thumbnail Preference:
       Thumbnail Preference: 'சிறு விருப்பம்'
       Default: 'இயல்புநிலை'
@@ -791,26 +787,8 @@ Video:
   Player:
     TranslatedCaptionTemplate: '{language} ("{originalLanguage}" இலிருந்து மொழிபெயர்க்கப்பட்டுள்ளது)'
     Audio Tracks: 'ஆடியோ தடங்கள்'
-    Theatre Mode: 'தியேட்டர் பயன்முறை'
-    Exit Theatre Mode: 'தியேட்டர் பயன்முறையில் இருந்து வெளியேறவும்'
-    Full Window: 'முழு சாளரம்'
-    Exit Full Window: 'முழு சாளரத்திலிருந்து வெளியேறவும்'
-    Show Stats: 'புள்ளிவிவரங்களைக் காட்டு'
-    Hide Stats: 'புள்ளிவிவரங்களை மறைக்கவும்'
     Stats:
       Stats: 'புள்ளிவிவரங்கள்'
-      Video ID: 'வீடியோ ஐடி: {videoId}'
-      Media Formats: 'ஊடக வடிவங்கள்: {formats}'
-      Resolution: 'தீர்மானம்: {width} ஃச் {height}{''@''}{frameRate}'
-      Player Dimensions: 'பிளேயர் பரிமாணங்கள்: {width} ஃச் {height}'
-      Bitrate: 'பிட்ரேட்: {bitrate} kbps'
-      Volume: 'தொகுதி: {volumePercentage}%'
-      Bandwidth: 'அலைவரிசை: {bandwidth} kbps'
-      Buffered: 'இடையக: {bufferedPercentage}%'
-      Dropped Frames / Total Frames: 'கைவிடப்பட்ட பிரேம்கள்: {droppedFrames} / மொத்த பிரேம்கள்: {totalFrames}'
-      CodecAudio: 'கோடெக்: {audioCodec} ({audioItag})'
-      CodecsVideoAudio: 'கோடெக்குகள்: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'கோடெக்குகள்: {videoCodec} / {audioCodec}'
     You appear to be offline: 'நீங்கள் ஆஃப்லைனில் இருப்பதாகத் தெரிகிறது.'
     Playback will resume automatically when your connection comes back: 'உங்கள் இணைப்பு மீண்டும் வரும்போது பிளேபேக் தானாகவே மீண்டும் தொடங்கும்.'
     Skipped segment: '{segmentCategory} பிரிவு தவிர்க்கப்பட்டது'
@@ -860,11 +838,6 @@ Share:
   Share Video: 'வீடியோவைப் பகிரவும்'
   Share Channel: 'சேனலைப் பகிரவும்'
   Share Playlist: 'பிளேலிச்ட்டைப் பகிரவும்'
-  Include Timestamp: 'நேர முத்திரை சேர்க்கவும்'
-  Copy Link: 'இணைப்பை நகலெடுக்கவும்'
-  Open Link: 'இணைப்பை திற'
-  Copy Embed: 'நகல் உட்பொதிக்க'
-  Open Embed: 'திறந்த உட்பொதி'
   # On Click
   YouTube URL copied to clipboard: 'YouTube முகவரி இடைநிலைப்பலகைக்கு நகலெடுக்கப்பட்டது'
   YouTube Embed URL copied to clipboard: 'YouTube உட்பொதிக்கப்பட்ட முகவரி இடைநிலைப்பலகைக்கு நகலெடுக்கப்பட்டது'
@@ -965,69 +938,6 @@ Description:
   Expand Description: '... மேலும்'
   Collapse Description: குறைவாகக் காட்டு
 Autoplay Interruption Timer: '{autoplayInterruptionIntervalHours} மணிநேர செயலற்ற தன்மை காரணமாக ஆட்டோபிளே ரத்து செய்யப்பட்டது'
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-Keys:
-  arrowup: அம்பு
-  alt: மாற்று
-  arrowdown: கீழ் அம்பு
-  arrowleft: இடது அம்பு
-  ctrl: கட்டுப்பாடு
-  arrowright: வலது அம்பு
-  shift: உயர்த்து
-  enter: உள்ளிடவும்
-  plus: பிளச்
-shortcutJoinOperator: +
 Right-click or hold to see history: வரலாற்றைக் காண வலது சொடுக்கு செய்யவும் அல்லது வைத்திருங்கள்
-KeyboardShortcutPrompt:
-  Toggle Developer Tools: டெவலப்பர் கருவிகளை நிலைமாற்று
-  Zoom In: பெரிதாக்கு
-  Zoom Out: சிறிதாக்கு
-  Fullscreen: மாற்று முழுத்திரை
-  Keyboard Shortcuts: விசைப்பலகை குறுக்குவழிகள்
-  Sections:
-    Video:
-      Playback: 'வீடியோ: பின்னணி'
-      General: 'வீடியோ: பொது'
-    App:
-      Situational: 'பயன்பாடு: சூழ்நிலை'
-      General: 'பயன்பாடு: பொது'
-  Show Keyboard Shortcuts: விசைப்பலகை குறுக்குவழிகளைக் காட்டு
-  History Backward: ஒரு பக்கத்திற்கு திரும்பிச் செல்லுங்கள்
-  History Forward: ஒரு பக்கத்தை முன்னோக்கி செல்லுங்கள்
-  New Window: புதிய சாளரத்தை உருவாக்கவும்
-  Navigate to Settings: அமைப்புகள் பக்கத்திற்கு செல்லவும்
-  Navigate to History: வரலாற்று பக்கத்திற்கு செல்லவும்
-  Refresh: அண்மைக் கால உள்ளடக்கத்துடன் ஊட்டத்தைப் புதுப்பிக்கவும்
-  Focus Secondary Search: இரண்டாம் நிலை தேடல் பட்டியில் கவனம் செலுத்துங்கள் (ஒன்று இருந்தால்)
-  Captions: தலைப்புகளை/முடக்கவும்
-  Stats: வீடியோ புள்ளிவிவரங்களைக் காட்டு
-  Picture in Picture: படம்-இன்-பட பயன்முறையை மாற்றவும்
-  Large Rewind: தற்போதைய வீடியோ பிளேபேக் வீதத்தின் அடிப்படையில் 10 வினாடிகள் / ரிவைண்ட் வீடியோ
-  Play: விளையாட்டு/இடைநிறுத்தத்தை மாற்றவும்
-  Large Fast Forward: தற்போதைய வீடியோ பிளேபேக் வீதத்தின் அடிப்படையில் 10 வினாடிகள் / வேகமாக முன்னோக்கி வீடியோ
-  Mute: ஊமியை மாற்றவும்
-  Decrease Video Speed: வீடியோ பிளேபேக் வீத இடைவெளியின் அடிப்படையில் வீடியோ வேகத்தைக் குறைக்கவும்
-  Increase Video Speed: வீடியோ பிளேபேக் வீத இடைவெளியின் அடிப்படையில் வீடியோ வேகத்தை அதிகரிக்கவும்
-  Full Window: முழு சாளரத்தையும் மாற்றவும்
-  Theatre Mode: தியேட்டர் பயன்முறையை மாற்றவும்
-  Minimize Window: சாளரத்தைக் குறைக்கவும்
-  Close Window: சாளரத்தை மூடு
-  Reset Zoom: சூம் நிலை / இடைமுகம் அளவை மீட்டமைக்கவும்
-  Focus Search: தேடல் பட்டியில் கவனம் செலுத்துங்கள்
-  Search in New Window: புதிய சாளரத்தில் தேடுங்கள்
-  Last Frame: முந்தைய சட்டகம் (இடைநிறுத்தப்படும்போது)
-  Next Frame: அடுத்த சட்டகம் (இடைநிறுத்தப்படும்போது)
-  Volume Up: அளவை அதிகரிக்கவும்
-  Volume Down: அளவைக் குறைக்கவும்
-  Small Rewind: ரிவைண்ட் இடைவெளி மற்றும் தற்போதைய வீடியோ பிளேபேக் வீதத்தின் அடிப்படையில் ஃச் விநாடிகளை முன்னெடு
-  Small Fast Forward: வேகமான முன்னோக்கி ஃச் வினாடிகள் வேகமான முன்னோக்கி இடைவெளி மற்றும் தற்போதைய வீடியோ பிளேபேக் வீதத்தின் அடிப்படையில்
-  Last Chapter: கடைசி அத்தியாயம்
-  Next Chapter: அடுத்த அத்தியாயம்
-  Skip by Tenths: விழுக்காடு மூலம் வீடியோ மூலம் தவிர்க்கவும் (3 காலத்தின் 30% வரை)
-  Home: வீடியோவின் தொடக்கத்தைத் தேடுங்கள்
-  End: வீடியோவின் முடிவைத் தேடுங்கள்
-  Skip to Next Video: பிளேலிச்ட் அல்லது அடுத்த பரிந்துரைக்கப்பட்ட வீடியோவில் அடுத்த வீடியோவைத் தவிர்க்கவும்
-  Skip to Previous Video: பிளேலிச்ட்டில் உள்ள முந்தைய வீடியோவிற்கு செல்க
-shortcutLabelSeparator: ｜
 Compact side navigation: சிறிய பக்க வழிசெலுத்தல்
 Expand side navigation: பக்க வழிசெலுத்தலை விரிவாக்கு

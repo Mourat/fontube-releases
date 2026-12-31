@@ -4,14 +4,7 @@
     v-observe-visibility="visible ? false : {
       callback: onVisibilityChanged
     }"
-    :class="{
-      grid: layout === 'grid',
-      list: layout === 'list',
-      draggable: isDraggable,
-      draggedVideo: isVideoDragging && draggedVideo.videoId === data.videoId && draggedVideo.playlistItemId === data.playlistItemId,
-    }"
-    :draggable="isDraggable"
-    v-on="isDraggable ? draggableEventHandlers : {}"
+    class="grid"
   >
     <template
       v-if="visible"
@@ -26,30 +19,16 @@
         :show-video-with-last-viewed-playlist="showVideoWithLastViewedPlaylist"
         :always-show-add-to-playlist-button="alwaysShowAddToPlaylistButton"
         :quick-bookmark-button-enabled="quickBookmarkButtonEnabled"
-        :can-move-video-up="canMoveVideoUp"
-        :can-move-video-down="canMoveVideoDown"
-        :can-remove-from-playlist="canRemoveFromPlaylist"
-        :layout="layout"
-        :force-list-type="layout"
-        :show-grab-bar="showGrabBar && layout === 'grid'"
-        :grab-bar-enabled="isDraggable && layout === 'grid'"
-        @move-video-up="moveVideoUp"
-        @move-video-down="moveVideoDown"
-        @move-video-to-the-top="moveVideoToTheTop"
-        @move-video-to-the-bottom="moveVideoToTheBottom"
-        @remove-from-playlist="removeFromPlaylist"
       />
       <FtListChannel
         v-else-if="finalDataType === 'channel'"
         :appearance="appearance"
         :data="data"
-        :list-type="layout"
       />
       <FtListPlaylist
         v-else-if="finalDataType === 'playlist'"
         :appearance="appearance"
         :data="data"
-        :list-type="layout"
         :search-query-text="searchQueryText"
       />
       <FtCommunityPost
@@ -62,7 +41,6 @@
         v-else-if="data.type === 'hashtag'"
         :appearance="appearance"
         :data="data"
-        :list-type="layout"
       />
     </template>
   </div>
@@ -71,8 +49,6 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { ObserveVisibility as vObserveVisibility } from 'vue-observe-visibility'
-
-import { handleDragAndDrop } from '../../helpers/dragAndDrop'
 
 import FtListVideo from '../FtListVideo/FtListVideo.vue'
 import FtListChannel from '../FtListChannel/FtListChannel.vue'
@@ -98,10 +74,6 @@ const props = defineProps({
   firstScreen: {
     type: Boolean,
     required: true
-  },
-  layout: {
-    type: String,
-    default: 'grid'
   },
   showVideoWithLastViewedPlaylist: {
     type: Boolean,
@@ -144,58 +116,7 @@ const props = defineProps({
     type: Boolean,
     default: true,
   },
-  canMoveVideoUp: {
-    type: Boolean,
-    default: false,
-  },
-  canMoveVideoDown: {
-    type: Boolean,
-    default: false,
-  },
-  canRemoveFromPlaylist: {
-    type: Boolean,
-    default: false,
-  },
-  draggedVideo: {
-    type: Object,
-    default: () => ({ videoId: null, playlistItemId: null }),
-  },
-  isVideoDragging: {
-    type: Boolean,
-    default: false,
-  },
-  videoDraggingPossible: {
-    type: Boolean,
-    default: false,
-  },
 })
-
-const emit = defineEmits([
-  'move-dragged-video',
-  'move-video-down',
-  'move-video-up',
-  'move-video-to-the-top',
-  'move-video-to-the-bottom',
-  'remove-from-playlist',
-  'drag-video',
-  'drag-video-end'
-])
-
-const inUserPlaylist = props.playlistType === 'user'
-const showGrabBar = computed(() => inUserPlaylist && props.videoDraggingPossible)
-const isDraggable = computed(() => showGrabBar.value && (props.canMoveVideoUp || props.canMoveVideoDown))
-const { dragVideo, moveDraggedVideo, afterDrag } = handleDragAndDrop(emit)
-const draggableEventHandlers = {
-  dragstart: onDragVideo,
-  dragover: event => event.preventDefault(),
-  dragenter: () => {
-    if (props.isVideoDragging) {
-      moveDraggedVideo(videoData, props.draggedVideo)
-    }
-  },
-  dragend: afterDrag,
-  drop: event => event.preventDefault(),
-}
 
 /** @type {import('vue').ComputedRef<'video' | 'shortVideo' | 'channel' | 'playlist' | 'community'>} */
 const finalDataType = computed(() => {
@@ -324,62 +245,6 @@ function onVisibilityChanged(isVisible) {
     visible.value = isVisible
   }
 }
-
-/**
- * @param {string} videoId
- * @param {string} playlistItemId
- */
-function moveVideoUp(videoId, playlistItemId) {
-  emit('move-video-up', videoId, playlistItemId)
-}
-
-/**
- * @param {string} videoId
- * @param {string} playlistItemId
- */
-function moveVideoDown(videoId, playlistItemId) {
-  emit('move-video-down', videoId, playlistItemId)
-}
-
-/**
- * @param {string} videoId
- * @param {string} playlistItemId
- */
-function moveVideoToTheTop(videoId, playlistItemId) {
-  emit('move-video-to-the-top', videoId, playlistItemId)
-}
-
-/**
- * @param {string} videoId
- * @param {string} playlistItemId
- */
-function moveVideoToTheBottom(videoId, playlistItemId) {
-  emit('move-video-to-the-bottom', videoId, playlistItemId)
-}
-
-/**
- * @param {string} videoId
- * @param {string} playlistItemId
- */
-function removeFromPlaylist(videoId, playlistItemId) {
-  emit('remove-from-playlist', videoId, playlistItemId)
-}
-
-function onDragVideo(event) {
-  // Only allow dragging via the drag bar
-  if (!event.target.classList.contains('draggable')) { return }
-
-  dragVideo(event, videoData)
-}
-
-/** @import { VideoData } from '../../helpers/dragAndDrop' */
-
-/** @type {VideoData} */
-const videoData = {
-  videoId: props.data.videoId,
-  playlistItemId: props.playlistItemId,
-}
-
 </script>
 
 <style scoped src="./FtListLazyWrapper.css" />

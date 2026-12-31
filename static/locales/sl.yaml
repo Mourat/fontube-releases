@@ -109,10 +109,6 @@ Settings:
     Enable Search Suggestions: 'Vklopi iskalne predloge'
     Default Landing Page: 'Prevzeta vstopna stran'
     Locale Preference: 'Izbira lokacije'
-    Video View Type:
-      Video View Type: 'Tip razvrščanja videoposnetkov'
-      Grid: 'Mreža'
-      List: 'Seznam'
     Thumbnail Preference:
       Thumbnail Preference: 'Izbira sličic'
       Default: 'Prevzeto'
@@ -400,11 +396,6 @@ Change Format:
 Share:
   Share Video: 'Deli videoposnetek'
   Share Playlist: 'Deli seznam predvajanja'
-  Include Timestamp: 'Vključi časovno oznako'
-  Copy Link: 'Kopiraj povezavo'
-  Open Link: 'Odpri povezavo'
-  Copy Embed: 'Kopiraj vložek'
-  Open Embed: 'Odpri vložek'
   # On Click
   YouTube URL copied to clipboard: 'YouTube URL kopiran'
   YouTube Embed URL copied to clipboard: 'YouTube vložek URL kopiran'
@@ -464,8 +455,3 @@ Search Listing:
   Label:
     8K: 8K
     4K: 4K
-KeyboardShortcutPrompt:
-  Toggle Developer Tools: Preklopi razvijalska orodja
-  Zoom In: Povečaj
-  Zoom Out: Zmanjšaj
-  Fullscreen: Preklopi celoten zaslon

@@ -134,8 +134,7 @@ class SabrManifestParser {
 
     /** @type {SabrManifest} */
     const manifestData = JSON.parse(decodeURIComponent(uri.slice(uriPrefixLength)))
-    // On Linux HDR stays black on NVIDIA, so it is left out on any screen
-    const canShowHdr = process.platform !== 'linux' && window.matchMedia('(dynamic-range: high)').matches
+    const canShowHdr = window.matchMedia('(dynamic-range: high)').matches
     manifestData.formats = chooseHdr(manifestData.formats, canShowHdr)
 
     const presentationTimeline = new shaka.media.PresentationTimeline(0, 0, true)

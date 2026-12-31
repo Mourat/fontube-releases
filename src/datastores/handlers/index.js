@@ -5,4 +5,4 @@ export {
   playlists as DBPlaylistHandlers,
   searchHistory as DBSearchHistoryHandlers,
   subscriptionCache as DBSubscriptionCacheHandlers,
-} from './web'
+} from './base'

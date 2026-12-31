@@ -206,10 +206,6 @@ Settings:
     Enable Search Suggestions: Ativar sugestões de pesquisa
     Default Landing Page: Página inicial
     Locale Preference: Idioma
-    Video View Type:
-      Video View Type: Exibição dos vídeos
-      Grid: Grelha
-      List: Lista
     Thumbnail Preference:
       Thumbnail Preference: Preferências de miniaturas
       Default: Padrão
@@ -700,31 +696,13 @@ Video:
   Player:
     Playback will resume automatically when your connection comes back: A reprodução será retomada automaticamente quando a conexão for restabelecida.
     Stats:
-      Player Dimensions: 'Dimensões do reprodutor: {width}x{height}'
-      Bitrate: Taxa de dados :{bitrate} kbps
-      Video ID: 'ID do vídeo: {videoId}'
-      Media Formats: 'Formatos multimédia: {formats}'
-      CodecsVideoAudioNoItags: 'Codificadores: {videoCodec} / {audioCodec}'
       Stats: Estatísticas
-      Dropped Frames / Total Frames: 'Fotogramas eliminados: {droppedFrames} / Total de fotogramas: {totalFrames}'
-      CodecAudio: 'Codificador: {audioCodec} ({audioItag})'
-      Resolution: 'Resolução: {width}x{height}{''@''}{frameRate}'
-      Volume: 'Volume: {volumePercentage}%'
-      Bandwidth: 'Largura de banda: {bandwidth} kbps'
-      Buffered: 'Armazenado em buffer: {bufferedPercentage}%'
-      CodecsVideoAudio: 'Codificadores: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-    Hide Stats: Ocultar estatísticas
     TranslatedCaptionTemplate: '{language} (traduzido de "{originalLanguage}")'
-    Full Window: Ecrã completo
-    Exit Full Window: Sair de ecrã completo
     Skipped segment: Segmento {segmentCategory} ignorado
     You appear to be offline: Parece que não tem conexão à Internet.
-    Theatre Mode: Modo teatro
-    Exit Theatre Mode: Sair do modo teatro
     Audio Tracks: Faixas de áudio
     Autoplay is off: A reprodução automática está desativada
     Autoplay is on: A reprodução automática está ativada
-    Show Stats: Mostrar estatísticas
   MembersOnly: Os vídeos só para membros não podem ser visualizados com o FreeTube, uma vez que requerem um início de sessão do Google e uma inscrição paga no canal do autor do vídeo.
   AgeRestricted: Os vídeos com restrições de idade não podem ser vistos com o FreeTube, uma vez que requerem o início de sessão no Google e a utilização de uma conta YouTube com idade verificada.
   Unlisted: Não listado
@@ -770,11 +748,6 @@ Change Format:
 Share:
   Share Video: Partilhar vídeo
   Share Playlist: Partilhar lista
-  Include Timestamp: Incluir posição temporal
-  Copy Link: Copiar hiperligação
-  Open Link: Abrir hiperligação
-  Copy Embed: Copiar incorporado
-  Open Embed: Abrir incorporado
   # On Click
   YouTube URL copied to clipboard: URL do YouTube copiado a para a área de transferência
   YouTube Embed URL copied to clipboard: URL do YouTube incorporado copiado para a área de transferência
@@ -896,71 +869,8 @@ Moments Ago: há momentos
 Yes, Delete: Sim, eliminar
 Display Label: '{label}: {value}'
 Tag already exists: '"{tagName}" já existe'
-KeyboardShortcutPrompt:
-  Volume Down: Diminuir volume
-  Play: Alternar entre reprodução / pausa
-  Sections:
-    Video:
-      General: Vídeo: geral
-      Playback: Vídeo: reprodução
-    App:
-      Situational: 'Aplicação: situacional'
-      General: Aplicação: geral
-  Picture in Picture: Alternar o modo de imagem na imagem
-  Keyboard Shortcuts: Atalhos de teclado
-  Stats: Mostrar estatísticas do vídeo
-  Fullscreen: Alternar ecrã completo
-  Large Rewind: Retroceder 10 segundos / retroceder vídeo com base na velocidade de reprodução do vídeo atual
-  Large Fast Forward: Avançar 10 segundos / avanço rápido do vídeo com base na velocidade de reprodução do vídeo atual
-  Minimize Window: Minimizar janela
-  Close Window: Fechar janela
-  Toggle Developer Tools: Alternar ferramentas de programador
-  Reset Zoom: Repor o nível de ampliação / escala da interface
-  Zoom In: Ampliar
-  Zoom Out: Diminuir
-  Small Fast Forward: Avanço rápido de X segundos com base no intervalo de avanço rápido e na velocidade de reprodução de vídeo atual
-  Mute: Ativar ou desativar som
-  Decrease Video Speed: Diminuir a velocidade do vídeo com base no intervalo da velocidade de reprodução de vídeo
-  Increase Video Speed: Aumentar a velocidade do vídeo com base no intervalo da velocidade de reprodução de vídeo
-  Full Window: Alternar modo janela inteira
-  Next Frame: Fotograma seguinte (durante a pausa)
-  Small Rewind: Retroceder X segundos com base no intervalo de retrocesso e na velocidade de reprodução de vídeo atual
-  Last Chapter: Último capítulo
-  Next Chapter: Próximo capítulo
-  Show Keyboard Shortcuts: Mostrar atalhos de teclado
-  History Backward: Retroceder uma página
-  History Forward: Avançar uma página
-  New Window: Criar uma nova janela
-  Navigate to Settings: Navegar para a página Definições
-  Navigate to History: Navegar para a página Histórico
-  Refresh: Atualizar o feed com o conteúdo mais recente
-  Focus Secondary Search: Concentrar na barra de pesquisa secundária (se existir)
-  Captions: Ativar ou desativar legendas
-  Theatre Mode: Alternar modo teatro
-  Focus Search: Concentrar na barra de pesquisa
-  Search in New Window: Pesquisar numa nova janela
-  Last Frame: Fotograma anterior (durante a pausa)
-  Volume Up: Aumentar volume
-  Skip by Tenths: Avançar ou recuar o vídeo por percentagem (3 saltos para 30% da duração)
-  Home: Voltar ao início do vídeo
-  End: Avançar para o final do vídeo
-  Skip to Next Video: Avançar para o próximo vídeo da lista de reprodução atual ou para o próximo vídeo recomendado
-  Skip to Previous Video: Voltar para o vídeo anterior da lista de reprodução atual
-shortcutLabelSeparator: ｜
-Keys:
-  arrowdown: Seta para baixo
-  arrowright: Seta para a direita
-  alt: Alt
-  ctrl: Ctrl
-  shift: Shift
-  enter: Enter
-  plus: Mais
-  arrowleft: Seta para a esquerda
-  arrowup: Seta para cima
 Autoplay Interruption Timer: Reprodução automática cancelada devido a {autoplayInterruptionIntervalHours} horas de inatividade
 Trimmed input must be at least N characters long: A entrada cortada deve ter pelo menos 1 carácter | A entrada cortada deve ter pelo menos {length} caracteres
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
 Right-click or hold to see history: Clique com o botão direito do rato ou mantenha-o premido para ver o histórico
 Description:
   Expand Description: '...mais'

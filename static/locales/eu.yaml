@@ -213,10 +213,6 @@ Settings:
     Enable Search Suggestions: 'Gaitu bilaketa-iradokizunak'
     Default Landing Page: 'Lehenetsitako hasierako orria'
     Locale Preference: 'Tokiko hobespena'
-    Video View Type:
-      Video View Type: 'Bideo-ikuspegi mota'
-      Grid: 'Sareta'
-      List: 'Zerrenda'
     Thumbnail Preference:
       Thumbnail Preference: 'Miniatura-hobespena'
       Default: 'Lehenetsia'
@@ -731,30 +727,12 @@ Video:
   Scroll to Bottom: Joan beheraino
   Player:
     Stats:
-      Media Formats: 'Multimedia-formatuak: {formats}'
       Stats: Estatistikak
-      Video ID: 'Bideoaren IDa: {videoId}'
-      Bandwidth: 'Banda-zabalera: {bandwidth} kbps'
-      Buffered: 'Bufferrean: {bufferedPercentage}%'
-      CodecAudio: 'Kodeka: {audioCodec} ({audioItag})'
-      Dropped Frames / Total Frames: 'Jaregindako fotogramak: {droppedFrames} / Total Frames: {totalFrames}'
-      Volume: 'Bolumena: {volumePercentage}%'
-      CodecsVideoAudio: 'Kodekak: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      Resolution: 'Bereizmena: {width}x{height}{''@''}{frameRate}'
-      Player Dimensions: 'Erreproduzitzailearen neurriak: {width}x{height}'
-      Bitrate: 'Bit-emaria: {bitrate} kbps'
-      CodecsVideoAudioNoItags: 'Kodekak: {videoCodec} / {audioCodec}'
-    Show Stats: Erakutsi estatistikak
-    Hide Stats: Ezkutatu estatistikak
     TranslatedCaptionTemplate: '{language} ("{originalLanguage}"-tik itzulia)'
     Audio Tracks: Audio-pistak
-    Theatre Mode: Antzoki modua
-    Exit Theatre Mode: Irten antzoki modutik
-    Exit Full Window: Irten pantaila osotik
     Skipped segment: '{segmentCategory} segmentua saltatu da'
     You appear to be offline: Lineaz kanpo zaudela dirudi.
     Playback will resume automatically when your connection comes back: Erreprodukzioa automatikoki berrekingo da konexioa itzultzen denean.
-    Full Window: Leiho osoa
     Autoplay is off: Autoerreprodukzioa desaktibatuta dago
     Autoplay is on: Autoerreprodukzioa aktibatuta dago
   MembersOnly: Kideentzat baino ez diren bideoak ezin dira FreeTuberekin ikusi, Googleren saioa hastea eta eduki sortzailearen kanalari ordaindutako bazkidetza eskatzen baitute.
@@ -818,11 +796,6 @@ Change Format:
 Share:
   Share Video: 'Partekatu bideoa'
   Share Playlist: 'Partekatu erreprodukzio-zerrenda'
-  Include Timestamp: 'Erantsi denbora-zigilua'
-  Copy Link: 'Kopiatu esteka'
-  Open Link: 'Ireki esteka'
-  Copy Embed: 'Kopiatu integratuta'
-  Open Embed: 'Ireki integratuta'
   # On Click
   YouTube URL copied to clipboard: 'Youtuberen URLa arbelean kopiatu da'
   YouTube Embed URL copied to clipboard: 'Youtuberen URL integratua arbelean kopiatu da'
@@ -949,74 +922,11 @@ Search Listing:
     360 Video: 360º
     New: Berria
     3D: 3D
-Keys:
-  arrowleft: Gezia ezkerrera
-  arrowright: Gezia eskuinera
-  arrowup: Gezia gora
-  arrowdown: Gezia behera
-  alt: Alt
-  ctrl: Ctrl
-  shift: Shift
-  enter: Enter
-  plus: Plus
-shortcutJoinOperator: +
-KeyboardShortcutTemplate: '{label} ({shortcut})'
 Right-click or hold to see history: Egin klik eskuineko botoiarekin edo mantendu sakatuta historia ikusteko
 Autoplay Interruption Timer: Erreprodukzio automatikoa bertan behera utzi da {autoplayInterruptionIntervalHours} orduz geldirik egon delako
 Description:
   Collapse Description: Erakutsi gutxiago
   Expand Description: '...gehiago'
-KeyboardShortcutPrompt:
-  Skip by Tenths: Saltatu bideoa ehunekoaren arabera (3 jauzi iraupenaren %30era iristeko)
-  New Window: Sortu leiho berri bat
-  Navigate to Settings: Nabigatu ezarpenen orrira
-  Navigate to History: Nabigatu historiaren orrira
-  Refresh: Freskatu jarioa azken edukiarekin
-  Volume Down: Jaitsi bolumena
-  Small Rewind: Birbobinatu X segundo atzerako tartearen eta uneko bideo-erreprodukzioaren tasaren arabera
-  Small Fast Forward: Aurrera egin X segundo atzerako tartearen eta uneko bideo-erreprodukzioaren tasaren arabera
-  Last Chapter: Azken atala
-  Next Chapter: Hurrengo atala
-  Captions: Aktibatu/Desaktibatu epigrafeak
-  Stats: Erakutsi bideoaren estatistikak
-  Fullscreen: Aldatu pantaila osora
-  History Forward: Egin orrialde bat aurrera
-  Focus Secondary Search: Fokuratu bigarren mailako bilaketa-barran (bat badago)
-  Play: Txandakatu erreproduzitu/gelditu
-  Large Fast Forward: Egin aurrera 10 segundo / Egin aurrera bideoa egungo bideoaren erreprodukzio tasan oinarrituta
-  Large Rewind: Birbobinatu 10 segundo / Birbobinatu bideoa uneko bideo-erreprodukzio tasan oinarrituta
-  Full Window: Aldatu leiho osora
-  Theatre Mode: Aldatu antzerki modura
-  Decrease Video Speed: Murriztu bideoaren abiadura bideoaren erreprodukzio-tasaren tartearen arabera
-  Increase Video Speed: Handitu bideoaren abiadura bideoaren erreprodukzio-tasaren tartearen arabera
-  Search in New Window: Bilatu leiho berrian
-  Last Frame: Aurreko fotograma (geldituta dagoen bitartean)
-  Next Frame: Hurrengo fotograma (geldituta dagoen bitartean)
-  Volume Up: Igo bolumena
-  Toggle Developer Tools: Txandakatu garatzailearen tresnak
-  Reset Zoom: Berrezarri zoom maila / Erabiltzaile Interfazearen eskala
-  Zoom In: Handiagotu
-  Zoom Out: Txikiagotu
-  Focus Search: Fokuratu bilaketa-barran
-  Keyboard Shortcuts: Teklatuko laster-bideak
-  Sections:
-    Video:
-      Playback: 'Bideoa: Erreprodukzioa'
-      General: 'Bideoa: Orokorra'
-    App:
-      Situational: 'App: Egoera mailakoa'
-      General: 'App: Orokorra'
-  Picture in Picture: Aldatu irudiz irudiko modura
-  Mute: Aldatu mututasuna
-  Minimize Window: Minimizatu leihoa
-  Close Window: Itxi leihoa
-  Show Keyboard Shortcuts: Erakutsi teklatuko laster-bideak
-  History Backward: Egin orrialde bat atzera
-  Home: Joan bideoaren hasierara
-  End: Bilatu bideoaren amaierarantz
-  Skip to Next Video: Joan erreprodukzio-zerrendaren hurrengo bideora edo gomendatutako hurrengo bideora
-  Skip to Previous Video: Joan erreprodukzio-zerrendaren aurreko bideora
-shortcutLabelSeparator: ｜
 Compact side navigation: Trinkotu alboko nabigazioa
 Expand side navigation: Zabaldu alboko nabigazioa
 SponsorBlock Disabled on Channel: SponsorBlock desgaituta dago {channel} kanalean

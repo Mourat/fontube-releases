@@ -231,10 +231,6 @@ Settings:
     Default Landing Page: 'Tudalen Glanio Ragosodedig'
     Locale Preference: 'Dewis Iaith'
     System Default: 'Rhagosodiad y System'
-    Video View Type:
-      Video View Type: 'Math Fideo i''w Wylio'
-      Grid: 'Grid'
-      List: 'Rhestr'
     Thumbnail Preference:
       Thumbnail Preference: 'Dewisiadau Llun Bach'
       Default: 'Rhagosodedig'
@@ -735,30 +731,12 @@ Video:
 #& Videos
   Player:
     Stats:
-      Resolution: 'Cydraniad: {width}x{height}{''@''}{frameRate}'
-      Bitrate: 'Cyfradd didau: {bitrate} kbps'
-      Bandwidth: 'Lled band: {bandwidth} kbps'
-      Buffered: 'Byffrwyd: {bufferedPercentage}%'
-      CodecsVideoAudioNoItags: 'Codecau: {videoCodec} / {audioCodec}'
-      Dropped Frames / Total Frames: 'Fframiau a ollyngwyd: {droppedFrames} / Cyfanswm Fframiau: {totalFrames}'
-      CodecAudio: 'Codec: {audioCodec} ({audioItag})'
-      Volume: 'Sain: {volumePercentage}%'
       Stats: Ystadegau
-      Video ID: 'ID fideo: {videoId}'
-      Media Formats: 'Fformatau Cyfryngau: {formats}'
-      CodecsVideoAudio: 'Codecau: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      Player Dimensions: 'Dimensiynau Chwaraewr: {width}x{height}'
     You appear to be offline: Mae'n ymddangos eich bod all-lein.
     Playback will resume automatically when your connection comes back: Bydd chwarae'n ailddechrau'n awtomatig pan ddaw'ch cysylltiad yn ôl.
     Skipped segment: Hepgorwyd {segmentCategory} segment
-    Full Window: Ffenestr Lawn
-    Show Stats: Dangos Ystadegau
-    Theatre Mode: Modd Theatr
     TranslatedCaptionTemplate: "{language} (cyfieithwyd o'r \"{originalLanguage}\")"
     Audio Tracks: Traciau Sain
-    Exit Theatre Mode: Gadael y Modd Theatr
-    Exit Full Window: Gadael Ffenest Lawn
-    Hide Stats: Cuddio Ystadegau
     Autoplay is on: Awtochwarae ymlaen
     Autoplay is off: Awtochwarae i ffwrdd
   More Options: Rhagor o Ddewisiadau
@@ -811,11 +789,6 @@ Share:
   Share Video: 'Rhannu Fideo'
   Share Channel: 'Rhannu Sianel'
   Share Playlist: 'Rhannu Rhestr Chwarae'
-  Include Timestamp: 'Cynnwys Amser'
-  Copy Link: 'Copïo Dolen'
-  Open Link: 'Agor Dolen'
-  Copy Embed: 'Copi Mewnblaniad'
-  Open Embed: 'Agor Mewnblaniad'
   # On Click
   YouTube URL copied to clipboard: 'URL YouTube wedi''i gopïo i''r clipfwrdd'
   YouTube Embed URL copied to clipboard: 'URL Mewnblaniad YouTube wedi''i gopïo i''r clipfwrdd'
@@ -924,73 +897,10 @@ checkmark: ✓
 Display Label: '{label}: {value}'
 Trimmed input must be at least N characters long: Rhaid i fewnbwn wedi'i docio fod o leiaf 1 nod o hyd | Rhaid i fewnbwn wedi'i docio fod o leiaf {length} nod
 Tag already exists: Mae'r tag "{tagName}" eisoes yn bodoli
-KeyboardShortcutPrompt:
-  Search in New Window: Chwilio mewn ffenestr newydd
-  Last Frame: Ffrâm flaenorol (tra wedi oedi)
-  Next Frame: Ffrâm nesaf (tra wedi oedi)
-  Volume Up: Cynyddu lefel y sain
-  Volume Down: Gostwng lefel y sain
-  Show Keyboard Shortcuts: Dangos llwybrau byr bysellfwrdd
-  Focus Secondary Search: Canolbwyntiwch ar yr ail far chwilio (os oes un yn bresennol)
-  Captions: Toglo capsiynau YMLAEN/DIFFODD
-  Stats: Dangos ystadegau fideo
-  Fullscreen: Toglo sgrin lawn
-  Small Fast Forward: Eiliadau Ymlaen Cyflym X yn seiliedig ar yr Ysbaid Cyflym Ymlaen a'r Gyfradd Chwarae Fideo gyfredol
-  Keyboard Shortcuts: Llwybrau Byr Bysellfwrdd
-  Sections:
-    Video:
-      Playback: Fideo: Chwarae
-      General: Fideo: Cyffredinol
-    App:
-      Situational: 'Ap: Sefyllfaol'
-      General: Ap: Cyffredinol
-  History Forward: Ymlaen un dudalen
-  New Window: Creu ffenestr newydd
-  Large Rewind: Nôl 10 eiliad / Dychwelyd fideo yn seiliedig ar y Gyfradd Chwarae Fideo gyfredol
-  Play: Toglo chwarae / oedi
-  Mute: Toglo tewi
-  Decrease Video Speed: Lleihau cyflymder fideo yn seiliedig ar Ysbaid Cyfradd Chwarae Fideo
-  Full Window: Toglo ffenestr lawn
-  Skip by Tenths: Symud trwy fideo yn ôl canran (3 symudiad i 30% o'i hyd )
-  History Backward: Nôl un dudalen
-  Navigate to Settings: Llywio i'r dudalen Gosodiadau
-  Navigate to History: Llywio i'r dudalen Hanes
-  Refresh: Adnewyddu ffrwd gyda'r cynnwys diweddaraf
-  Picture in Picture: Toglo modd Llun-mewn-Llun
-  Large Fast Forward: Ymlaen 10 eiliad / Ymlaen Cyflym Fideo yn seiliedig ar y Gyfradd Chwarae Fideo gyfredol
-  Increase Video Speed: Cynyddu cyflymder fideo yn seiliedig ar Ysbaid Cyfradd Chwarae Fideo
-  Theatre Mode: Toglo modd theatr
-  Minimize Window: Lleihau ffenestr
-  Close Window: Cau ffenestr
-  Toggle Developer Tools: Toglo offer datblygwr
-  Reset Zoom: Ailosod lefel chwyddo / graddfa UI
-  Zoom In: Chwyddo mewn
-  Zoom Out: Chwyddo allan
-  Focus Search: Canolbwyntio ar y bar chwilio
-  Small Rewind: Dychwelyd X eiliadau yn seiliedig ar yr Ysbaid Dychwelyd a'r Gyfradd Chwarae Fideo gyfredol
-  Last Chapter: Pennod Olaf
-  Next Chapter: Pennod Nesaf
-  Home: Chwilio i ddechrau'r fideo
-  End: Chwilio i ddiwedd y fideo
-  Skip to Next Video: Ymlaen i'r fideo nesaf yn y rhestr chwarae neu fideo sy'n cael ei argymell
-  Skip to Previous Video: Nôl i'r fideo blaenorol mewn rhestr chwarae
 Description:
   Expand Description: '...rhagor'
   Collapse Description: Dangos llai
-shortcutJoinOperator: +
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-Keys:
-  arrowup: Saeth i Fyny
-  ctrl: Ctrl
-  arrowdown: Saeth i Lawr
-  arrowright: Saeth Dde
-  arrowleft: Saeth Chwith
-  shift: Shift
-  plus: Plws
-  alt: Alt
-  enter: Enter
 Right-click or hold to see history: De-gliciwch neu ddal i weld yr hanes
 Autoplay Interruption Timer: Diddymwyd awtochwarae oherwydd {autoplayInterruptionIntervalHours} awr o heb ei ddefnyddio
-shortcutLabelSeparator: ｜
 Compact side navigation: Ochr llywio cryno
 Expand side navigation: Ehangu llywio ochr

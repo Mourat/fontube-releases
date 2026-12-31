@@ -13,7 +13,6 @@
       <FtElementList
         v-if="playlists.length > 0"
         :data="playlists"
-        display="grid"
       />
       <div class="rows">
         <template
@@ -26,12 +25,11 @@
             :class="{ single: items.length === 1 }"
             :shorts="items"
             :has-heading="false"
-            :columns="items.length === 1 ? 1 : shortColumns(width, items.length)"
+            :columns="items.length === 1 ? 1 : 2"
           />
           <FtElementList
             v-else
             :data="items"
-            display="grid"
             :use-channels-hidden-preference="false"
           />
         </template>
@@ -77,7 +75,7 @@ import FtLoader from '../FtLoader/FtLoader.vue'
 import ShortsShelf from '../ShortsShelf/ShortsShelf.vue'
 
 import { arrangeFeed, FIRST_SHORTS } from '../../helpers/feed-order'
-import { feedWidth, shortColumns, videoColumns } from '../../helpers/grid-rows'
+import { feedWidth, videoColumns } from '../../helpers/grid-rows'
 
 /** The feed starts with shorts. When the first page has too few of them, it asks for this many more */
 const MAX_EXTRA_PAGES = 2

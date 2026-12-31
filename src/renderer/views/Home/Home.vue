@@ -23,7 +23,6 @@
       @loaded="isLoaded => showFeed(feed, isLoaded)"
     />
     <PullRefresh
-      v-if="PullRefresh"
       :is-loading="feeds.length > 1"
       @refresh="feeds.push(++lastFeed)"
     />
@@ -42,8 +41,7 @@ import store from '../../store/index'
 import { getTvPage, TV_PAGES } from '../../helpers/api/account'
 import { getSignedOutHome } from '../../helpers/api/signed-out-home'
 import { showToast } from '../../helpers/utils'
-
-const PullRefresh = process.env.IS_ANDROID ? require('../../../android/PullRefresh.vue').default : null
+import PullRefresh from '../../../android/PullRefresh.vue'
 
 const TOPICS = {
   music: TV_PAGES.MUSIC,

@@ -7,7 +7,6 @@
       :key="video.videoId"
       :data="video"
       appearance="recommendation"
-      force-list-type="list"
       :use-channels-hidden-preference="true"
     />
   </FtCard>

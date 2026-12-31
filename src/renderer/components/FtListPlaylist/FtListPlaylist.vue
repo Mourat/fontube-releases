@@ -105,7 +105,7 @@ const props = defineProps({
   /** 'grid' or 'list' */
   listType: {
     type: String,
-    required: true
+    default: 'grid'
   },
   searchQueryText: {
     type: String,

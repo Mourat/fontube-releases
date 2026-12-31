@@ -1,9 +1,7 @@
 <template>
   <div
-    class="ft-list-channel ft-list-item"
+    class="ft-list-channel ft-list-item grid"
     :class="{
-      list: listType === 'list',
-      grid: listType === 'grid',
       [appearance]: true
     }"
   >
@@ -61,12 +59,6 @@
             {{ $t('Global.Counts.Video Count', {count: formattedVideoCount}, videoCount) }}
           </span>
         </div>
-        <p
-          v-if="listType !== 'grid'"
-          v-safer-html="description"
-          class="description"
-          dir="auto"
-        />
       </div>
       <FtSubscribeButton
         v-if="!hideUnsubscribeButton"
@@ -83,7 +75,6 @@
 import { computed } from 'vue'
 
 import FtSubscribeButton from '../FtSubscribeButton/FtSubscribeButton.vue'
-import { vSaferHtml } from '../../directives/vSaferHtml'
 
 import store from '../../store/index'
 
@@ -95,11 +86,6 @@ const props = defineProps({
     required: true
   },
   appearance: {
-    type: String,
-    required: true
-  },
-  /** 'grid' or 'list' */
-  listType: {
     type: String,
     required: true
   }
@@ -126,7 +112,6 @@ let subscriberCount = null
 let videoCount = null
 /** @type {string?} */
 let handle = null
-let description = ''
 let isGame = null
 
 parseLocalData()
@@ -164,7 +149,6 @@ function parseLocalData() {
     handle = props.data.handle
   }
 
-  description = props.data.descriptionShort
   isGame = props.data.isGame
 }
 </script>

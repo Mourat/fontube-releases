@@ -19,7 +19,6 @@
       </RouterLink>
     </header>
     <RouterLink
-      v-if="isAndroid"
       class="menuRow"
       to="/downloads"
     >
@@ -50,7 +49,6 @@
           appearance="result"
           :data="item"
           :data-type="item.videoId ? 'video' : 'playlist'"
-          layout="grid"
           first-screen
           :use-channels-hidden-preference="false"
           :hide-forbidden-titles="false"
@@ -64,7 +62,6 @@
       </p>
     </section>
     <nav
-      v-if="isAndroid"
       class="rows"
     >
       <RouterLink
@@ -101,7 +98,6 @@ import store from '../../store/index'
 import { getTvPage, TV_PAGES } from '../../helpers/api/account'
 
 const LIMIT = 12
-const isAndroid = process.env.IS_ANDROID
 
 const { t } = useI18n()
 
@@ -110,7 +106,6 @@ const account = computed(() => store.getters.getAccount)
 /** The first page of each list, only for an account */
 const pages = shallowReactive({})
 
-/** What a computer has in its side menu */
 const rows = computed(() => [
   { path: '/settings', title: t('App.Settings'), icon: 'yt-gear' },
   { path: '/about', title: t('About.About'), icon: 'circle-info' }

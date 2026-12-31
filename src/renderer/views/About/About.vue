@@ -41,11 +41,9 @@ import { useI18n } from 'vue-i18n'
 import FtCard from '../../components/ft-card/ft-card.vue'
 import FtLogoFull from '../../components/FtLogoFull/FtLogoFull.vue'
 
-import packageDetails from '../../../../package.json'
-
 const { t } = useI18n()
 
-const versionNumber = `v${process.env.IS_ANDROID ? process.env.APP_VERSION : packageDetails.version}`
+const versionNumber = `v${process.env.APP_VERSION}`
 
 const isBusy = ref(false)
 const newVersion = ref(null)

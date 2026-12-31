@@ -593,7 +593,7 @@ body {
 
 /* The sizes, the handle and the movement are those of the sheets of Android (Material 3) */
 #app .prompt .promptCard,
-#app :is(.voiceOver, .videoDownload) .menu,
+#app .voiceOver .menu,
 #app :is(.shaka-overflow-menu, .shaka-settings-menu) {
   animation: sheet-up 0.3s cubic-bezier(0.05, 0.7, 0.1, 1);
   background-color: var(--menu-color);
@@ -612,7 +612,7 @@ body {
   padding-inline: 0;
 }
 
-#app :is(.voiceOver, .videoDownload) .menu,
+#app .voiceOver .menu,
 #app :is(.shaka-overflow-menu, .shaka-settings-menu) {
   animation-name: sheet-up, sheet-shade;
   box-shadow: 0 0 0 100vmax rgb(0 0 0 / 32%);
@@ -627,13 +627,13 @@ body {
   position: static;
 }
 
-#app :is(.voiceOver, .videoDownload) .menu {
+#app .voiceOver .menu {
   padding-inline: 24px;
 }
 
 /* The handle */
 #app .prompt .promptCard::before,
-#app :is(.voiceOver, .videoDownload) .menu::before,
+#app .voiceOver .menu::before,
 #app :is(.shaka-overflow-menu, .shaka-settings-menu)::before {
   background-color: var(--secondary-text-color);
   block-size: 4px;
@@ -648,7 +648,7 @@ body {
 }
 
 /* Its shade lies above the video too */
-#app .watchLayer .infoArea:has(:is(.voiceOver, .videoDownload) .menu) {
+#app .watchLayer .infoArea:has(.voiceOver .menu) {
   position: relative;
   z-index: 6;
 }

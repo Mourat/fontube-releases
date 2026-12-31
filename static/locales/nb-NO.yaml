@@ -208,10 +208,6 @@ Settings:
     Enable Search Suggestions: 'Slå på søkeforslag'
     Default Landing Page: 'Standard landingsside'
     Locale Preference: 'Språkinnstillinger'
-    Video View Type:
-      Video View Type: 'Videovisningstype'
-      Grid: 'Rutenett'
-      List: 'Liste'
     Thumbnail Preference:
       Thumbnail Preference: 'Innstillinger for miniatyrbilder'
       Default: 'Standard'
@@ -688,30 +684,12 @@ Video:
 #& Playlists
   Player:
     Stats:
-      Video ID: 'Video-ID: {videoId}'
-      Media Formats: 'Medieformater: {formats}'
-      Buffered: 'Bufret: {bufferedPercentage}%'
-      Volume: 'Lydstyrke: {volumePercentage}%'
-      Resolution: 'Oppløsning: {width}x{height}{''@''}{frameRate}'
       Stats: Statistikk
-      CodecAudio: 'Kodek: {audioCodec} ({audioItag})'
-      CodecsVideoAudio: 'Kodeker: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      Player Dimensions: 'Avspillerdimensjoner: {width}x{height}'
-      CodecsVideoAudioNoItags: 'Kodeker: {videoCodec} / {audioCodec}'
-      Bandwidth: 'Båndbredde: {bandwidth} kbps'
-      Dropped Frames / Total Frames: 'Tapte bilder: {droppedFrames} / Totale antall bilder: {totalFrames}'
-      Bitrate: 'Bitrate: {bitrate} kbps'
     Audio Tracks: Lydspor
-    Show Stats: Vis statistikk
-    Theatre Mode: Teatermodus
-    Hide Stats: Skjul statistikk
-    Full Window: Fullt vindu
     TranslatedCaptionTemplate: '{language} (Oversatt fra "{originalLanguage}")'
     Skipped segment: Hoppet over {segmentCategory}-segment
     Autoplay is on: Automatisk avspilling er slått på
-    Exit Full Window: Avslutt fullskjerm
     Autoplay is off: Automatisk avspilling er slått av
-    Exit Theatre Mode: Avslutt teatermodus
     Playback will resume automatically when your connection comes back: Avspilling vil fortsette automatisk når din tilkobling kommer tilbake.
     You appear to be offline: Du ser ut til å være frakoblet.
   Unlisted: Ikke oppført
@@ -777,15 +755,10 @@ Change Format:
 Share:
   Share Video: 'Del video'
   Share Playlist: 'Del spilleliste'
-  Copy Link: 'Kopier lenke'
-  Open Link: 'Åpne lenke'
-  Copy Embed: 'Kopier innebyggingslenke'
-  Open Embed: 'Åpne innebyggingslenke'
   # On Click
   YouTube URL copied to clipboard: 'YouTube-nettadresse kopiert til utklippstavle'
   YouTube Embed URL copied to clipboard: 'Innebygd YouTube-nettadresse kopiert til utklippstavle'
   YouTube Channel URL copied to clipboard: YouTube-kanalnettadresse kopiert til utklippstavle
-  Include Timestamp: Inkluder tidsstempel
   Share Channel: Del kanal
   Share Post: Del innlegg
 Mini Player: 'Miniavspiller'
@@ -932,76 +905,13 @@ Feed:
   Refresh Feed: Oppdater {subscriptionName}
   Feed Last Updated: '{feedName} sist oppdatert: {date}'
 Yes, Delete: Ja, slett
-Keys:
-  alt: Alt
-  arrowup: Piltast opp
-  arrowleft: Venstre piltast
-  arrowright: Høyre piltast
-  ctrl: Ctrl
-  arrowdown: Piltast ned
-  enter: Enter
-  plus: Pluss
-  shift: Skift
 Right-click or hold to see history: Høyreklikk eller hold musepekeren over for å se historikk
 Close Banner: Lukk banner
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
 Yes, Open Link: Ja, åpne lenke
 Display Label: '{label}: {value}'
 Go to page: Gå til {page}
 Search character limit: Søket ditt har for mange tegn. Grensen er på {searchCharacterLimit} tegn
-KeyboardShortcutPrompt:
-  Last Chapter: Forrige kapittel
-  Next Chapter: Neste kapittel
-  Navigate to History: Naviger til historikk
-  Fullscreen: Fullskjermsvisning
-  Sections:
-    Video:
-      General: Video: Generelt
-      Playback: Video: Avspilling
-    App:
-      Situational: 'App: Situasjonsmessig'
-      General: App: Generelt
-  Show Keyboard Shortcuts: Vis tastatursnarveier
-  Large Rewind: Spol tilbake 10 sekunder / Spol tilbake video basert på gjeldende videoavspillingshastighet
-  Play: Spill av/pause
-  Refresh: Oppdater feed med siste innhold
-  Focus Secondary Search: Fokuser på det sekundære søkefeltet (hvis synlig)
-  Captions: Slå bildetekst PÅ/AV
-  Stats: Vis videostatistikk
-  Picture in Picture: Veksle Bilde-i-bilde modus
-  Large Fast Forward: Spol fremover 10 sekunder / spol video basert på gjeldende videoavspillingshastighet
-  Increase Video Speed: Øk videohastighet basert på gjeldende avspillingshastighetsintervallet
-  Full Window: Fullt vindu av/på
-  Close Window: Lukk vinduet
-  Volume Down: Senk volumet
-  Zoom In: Zoom inn
-  Zoom Out: Zoom ut
-  Next Frame: Neste bilde (pauset)
-  Volume Up: Øk volumet
-  Focus Search: Fokuser på søkefeltet
-  Search in New Window: Søk i et nytt vindu
-  Last Frame: Forrige bilde (pauset)
-  Reset Zoom: Tilbakestill zoom nivå / UI-skala
-  Skip by Tenths: Hopp gjennom videoen basert på prosent (3 hopp for 30% av varigheten)
-  Small Rewind: Spol tilbake X sekunder basert på spoleintervallet og gjeldende avspillingshastighet
-  Small Fast Forward: Spol fremover X sekunder basert på spoleintervallet og gjeldende avspillingshastighet
-  Decrease Video Speed: Senk videohastighet basert på gjeldende avspillingshastighetsintervallet
-  Mute: Slå lyd av/på
-  History Backward: Gå tilbake en side
-  New Window: Opprett nytt vindu
-  Navigate to Settings: Naviger til innstillinger
-  Keyboard Shortcuts: Tastatursnarveier
-  History Forward: Gå fremover en side
-  Toggle Developer Tools: Utviklerverktøy
-  Minimize Window: Minimer vinduet
-  Theatre Mode: Skru teatermodus av/på
-  End: Gå til slutten av videoen
-  Home: Gå til starten av videoen
-  Skip to Next Video: Hopp til neste video i en spilleliste eller neste anbefalte video
-  Skip to Previous Video: Hopp til forrige video i en spilleliste
 Moments Ago: for et øyeblikk siden
-shortcutLabelSeparator: ｜
 Description:
   Expand Description: '...mer'
   Collapse Description: Vis mindre

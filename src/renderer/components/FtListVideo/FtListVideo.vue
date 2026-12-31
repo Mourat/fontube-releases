@@ -1,39 +1,19 @@
 <template>
   <div
-    class="ft-list-video ft-list-item"
+    class="ft-list-video ft-list-item grid"
     :class="{
-      list: effectiveListTypeIsList,
-      grid: !effectiveListTypeIsList,
       [appearance]: true,
       watched: addWatchedStyle,
       notInterested: isNotInterested
     }"
-    @pointerdown="startHold"
-    @pointermove="moveHold"
-    @pointerup="stopHold"
-    @pointercancel="stopHold"
-    @pointerleave="stopHold"
-    @dragstart="stopHold"
-    @contextmenu="onContextMenu"
+    @pointerdown="wasHeld = false"
+    @contextmenu.prevent="onContextMenu"
   >
-    <div
-      v-if="showGrabBar"
-      class="grabBar"
-      :class="{
-        grabBarDisabled: !grabBarEnabled,
-      }"
-    >
-      <FontAwesomeIcon
-        :icon="['fas', 'fa-bars']"
-      />
-    </div>
     <div
       ref="picture"
       class="videoThumbnail"
       draggable="true"
-      @dragstart="onDragStart"
-      @pointerenter="waitForPreview"
-      @pointerleave="isAndroid || closePreview()"
+      @dragstart.prevent.stop
     >
       <RouterLink
         class="thumbnailLink"
@@ -97,7 +77,7 @@
       <span
         class="playlistIcons"
         draggable="true"
-        @dragstart="onDragStart"
+        @dragstart.prevent.stop
       >
         <FtIconButton
           v-if="showPlaylists"
@@ -126,7 +106,7 @@
         <FtIconButton
           v-if="inUserPlaylist && canMoveVideoUp"
           :title="t('User Playlists.Move Video Up')"
-          :icon="effectiveListTypeIsList ? ['fas', 'arrow-up'] : ['fas', 'arrow-left']"
+          :icon="['fas', 'arrow-left']"
           class="upArrowIcon"
           :padding="playlistIconPadding"
           :size="playlistIconSize"
@@ -135,7 +115,7 @@
         <FtIconButton
           v-if="inUserPlaylist && canMoveVideoDown"
           :title="t('User Playlists.Move Video Down')"
-          :icon="effectiveListTypeIsList ? ['fas', 'arrow-down'] : ['fas', 'arrow-right']"
+          :icon="['fas', 'arrow-right']"
           class="downArrowIcon"
           :padding="playlistIconPadding"
           :size="playlistIconSize"
@@ -166,7 +146,7 @@
     <div
       class="info"
       draggable="true"
-      @dragstart="onDragStart"
+      @dragstart.prevent.stop
     >
       <RouterLink
         v-if="appearance === 'result' && channelId !== null && !disableChannelLinks"
@@ -292,7 +272,6 @@
           theme="base-no-default"
           :size="16"
           :use-shadow="false"
-          dropdown-position-x="left"
           :dropdown-options="phoneOptions"
           @click="handleOptionsClick"
         />
@@ -308,18 +287,6 @@
             :icon="['far', 'dot-circle']"
           />
         </button>
-      </div>
-      <p
-        v-if="description && effectiveListTypeIsList && appearance === 'result'"
-        v-safer-html="description"
-        class="description"
-        dir="auto"
-      />
-      <div
-        v-if="effectiveListTypeIsList"
-        class="restArea"
-      >
-        &nbsp;
       </div>
     </div>
     <FtPrompt
@@ -347,7 +314,6 @@ import FtIconButton from '../FtIconButton/FtIconButton.vue'
 import FtPrompt from '../FtPrompt/FtPrompt.vue'
 import SaveMenu from '../SaveMenu/SaveMenu.vue'
 import VideoPreview from '../VideoPreview/VideoPreview.vue'
-import { vSaferHtml } from '../../directives/vSaferHtml.js'
 
 import store from '../../store/index'
 
@@ -402,10 +368,6 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
-  forceListType: {
-    type: String,
-    default: null
-  },
   appearance: {
     type: String,
     required: true
@@ -431,18 +393,6 @@ const props = defineProps({
     default: false,
   },
   canRemoveFromPlaylist: {
-    type: Boolean,
-    default: false,
-  },
-  layout: {
-    type: String,
-    default: 'list',
-  },
-  showGrabBar: {
-    type: Boolean,
-    default: false,
-  },
-  grabBarEnabled: {
     type: Boolean,
     default: false,
   },
@@ -499,15 +449,6 @@ const watchProgress = computed(() => {
   }
 
   return historyEntry.value.watchProgress
-})
-
-/** @type {import('vue').ComputedRef<'grid' | 'list'>} */
-const listType = computed(() => store.getters.getListType)
-
-const effectiveListTypeIsList = computed(() => {
-  // A phone has cards everywhere
-  return !process.env.IS_ANDROID && (listType.value === 'list' || props.forceListType === 'list') &&
-    props.forceListType !== 'grid'
 })
 
 /** @type {import('vue').ComputedRef<'' | 'start' | 'middle' | 'end' | 'hidden' | 'blur'>} */
@@ -847,75 +788,38 @@ const displayTitle = computed(() => {
   }
 })
 
-const isAndroid = process.env.IS_ANDROID
 const isPreviewOpen = ref(false)
-let previewTimer
 
 const canPreview = computed(() => {
   return store.getters.getVideoPreviews && !blurThumbnails.value && !isLive.value && !isUpcoming.value && !isStation.value
 })
 
-/**
- * The mouse only passes over most of the pictures, and each preview is a request to YouTube
- * @param {PointerEvent} event
- */
-function waitForPreview({ pointerType }) {
-  if (isAndroid || pointerType !== 'mouse' || !canPreview.value) { return }
-  previewTimer = setTimeout(() => { isPreviewOpen.value = true }, 700)
-}
-
-function closePreview() {
-  clearTimeout(previewTimer)
-  isPreviewOpen.value = false
-}
-
-onBeforeUnmount(closePreview)
-// A page that is kept for the way back leaves the screen without `pointerleave`
-onDeactivated(closePreview)
-
 const picture = useTemplateRef('picture')
 
-if (process.env.IS_ANDROID) {
-  const { registerPreview } = require('../../../android/previews')
-  let forget
-  onMounted(() => {
-    forget = registerPreview(picture.value, {
-      canOpen: () => canPreview.value,
-      setOpen: (isOpen) => { isPreviewOpen.value = isOpen }
-    })
+// Later: it needs the router, and the router needs the pages
+const { registerPreview } = require('../../../android/previews')
+let forgetPreview
+onMounted(() => {
+  forgetPreview = registerPreview(picture.value, {
+    canOpen: () => canPreview.value,
+    setOpen: (isOpen) => { isPreviewOpen.value = isOpen }
   })
-  onBeforeUnmount(() => forget())
-}
+})
+onBeforeUnmount(() => {
+  forgetPreview()
+  isPreviewOpen.value = false
+})
+// A page that is kept for the way back
+onDeactivated(() => { isPreviewOpen.value = false })
 
 const prepared = computed(() => preparedVideos.get(id.value))
 
-/** @type {{ timer: number, x: number, y: number } | null} */
-let hold = null
 let wasHeld = false
 
 /** @param {Element} target */
 function canPrepare(target) {
   return !isLive.value && !isUpcoming.value && !isStation.value && !target.closest('button, [role="button"], input')
 }
-
-/** A long press prepares the video in the background */
-function startHold({ button, target, clientX: x, clientY: y }) {
-  wasHeld = false
-  if (process.env.IS_ANDROID || button !== 0 || !canPrepare(target)) { return }
-  stopHold()
-  hold = { timer: setTimeout(prepare, 500), x, y }
-}
-
-function moveHold({ clientX, clientY }) {
-  if (hold && Math.hypot(clientX - hold.x, clientY - hold.y) > 10) { stopHold() }
-}
-
-function stopHold() {
-  clearTimeout(hold?.timer)
-  hold = null
-}
-
-onBeforeUnmount(stopHold)
 
 async function prepare() {
   wasHeld = true
@@ -927,11 +831,9 @@ async function prepare() {
   }
 }
 
-function onContextMenu(event) {
-  // The long press of Android, which vibrates in the same moment
-  if (!process.env.IS_ANDROID) { return }
-  event.preventDefault()
-  if (canPrepare(event.target)) { prepare() }
+/** A long press prepares the video in the background */
+function onContextMenu({ target }) {
+  if (canPrepare(target)) { prepare() }
 }
 
 const displayDuration = computed(() => {
@@ -1390,17 +1292,6 @@ function moveVideoDown() {
 
 function removeFromPlaylist() {
   emit('remove-from-playlist', id.value, props.playlistItemId)
-}
-
-/**
- * @param {DragEvent} event
- */
-function onDragStart(event) {
-  // Prevent drag event except links
-  if (process.env.IS_ANDROID || event.target.tagName !== 'A') {
-    event.preventDefault()
-    event.stopPropagation()
-  }
 }
 
 parseVideoData()

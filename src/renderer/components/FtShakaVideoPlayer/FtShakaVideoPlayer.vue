@@ -3,9 +3,8 @@
     ref="container"
     class="ftVideoPlayer shaka-video-container"
     :class="{
-      fullWindow: fullWindowEnabled,
       short: isShort,
-      sixteenByNine: forceAspectRatio && !fullWindowEnabled,
+      sixteenByNine: forceAspectRatio,
       otherQuality: shownQuality
     }"
     :style="shownQuality ? {
@@ -47,50 +46,9 @@
     />
     <EndScreen
       v-if="hasEnded && !isShort"
-      :videos="nextVideos"
       :thumbnail="thumbnail"
       @replay="video.play()"
     />
-    <div
-      v-if="showStats"
-      class="stats"
-    >
-      <span>{{ t('Video.Player.Stats.Video ID', { videoId }) }}</span>
-      <br>
-      <span>{{ t('Video.Player.Stats.Media Formats', { formats: format }) }}</span>
-      <br>
-      <span>{{ t('Video.Player.Stats.Bitrate', { bitrate: stats.bitrate }) }}</span>
-      <br>
-      <span>{{ t('Video.Player.Stats.Volume', { volumePercentage: stats.volume }) }}</span>
-      <br>
-      <template
-        v-if="format !== 'legacy'"
-      >
-        <span>{{ t('Video.Player.Stats.Bandwidth', { bandwidth: stats.bandwidth }) }}</span>
-        <br>
-      </template>
-      <span>{{ t('Video.Player.Stats.Buffered', { bufferedPercentage: stats.buffered }) }}</span>
-      <br>
-      <span
-        v-if="format === 'audio'"
-      >{{ t('Video.Player.Stats.CodecAudio', stats.codecs) }}</span>
-      <span
-        v-else-if="stats.codecs.audioItag && stats.codecs.videoItag"
-      >{{ t('Video.Player.Stats.CodecsVideoAudio', stats.codecs) }}</span>
-      <span
-        v-else
-      >{{ t('Video.Player.Stats.CodecsVideoAudioNoItags', stats.codecs) }}</span>
-      <br>
-      <span>{{ t('Video.Player.Stats.Player Dimensions', playerDimensions) }}</span>
-      <br>
-      <template
-        v-if="format !== 'audio'"
-      >
-        <span>{{ t('Video.Player.Stats.Resolution', stats.resolution) }}</span>
-        <br>
-        <span>{{ t('Video.Player.Stats.Dropped Frames / Total Frames', stats.frames) }}</span>
-      </template>
-    </div>
     <Transition name="fade">
       <div
         v-if="showValueChangePopup"
@@ -162,7 +120,7 @@
 <script setup>
 import { FontAwesomeIcon, FontAwesomeLayers } from '@fortawesome/vue-fontawesome'
 import shaka from 'shaka-player'
-import { computed, nextTick, onBeforeUnmount, onMounted, onUnmounted, reactive, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, onUnmounted, ref, shallowRef, useTemplateRef, watch } from 'vue'
 import { icon } from '@fortawesome/fontawesome-svg-core'
 import { useI18n } from 'vue-i18n'
 
@@ -171,11 +129,8 @@ import EndScreen from '../EndScreen/EndScreen.vue'
 import store from '../../store/index.js'
 
 import { AudioTrackSelection } from './player-components/AudioTrackSelection.js'
-import { FullWindowButton } from './player-components/FullWindowButton.js'
 import { LegacyQualitySelection } from './player-components/LegacyQualitySelection.js'
-import { StatsButton } from './player-components/StatsButton.js'
 import { VoiceOverButton } from './player-components/VoiceOverButton.js'
-import { TheatreModeButton } from './player-components/TheatreModeButton.js'
 import { AutoplayToggle } from './player-components/AutoplayToggle.js'
 import { SkipButton } from './player-components/SkipButton.js'
 
@@ -192,20 +147,18 @@ import {
   patchLiveHlsMainManifest,
   PLAYER_LOCALE_MAPPINGS,
   requestFilter,
-  SHAKA_CONTROL_KEYS_TO_SHORTCUTS,
   stopPowerSaveBlocker,
   translateSponsorBlockCategory
 } from '../../helpers/player/utils.js'
 import {
-  addKeyboardShortcutToActionTitle,
   showToast,
   throttle,
-  removeFromArrayIfExists,
 } from '../../helpers/utils.js'
 import { MANIFEST_TYPE_SABR } from '../../helpers/player/SabrManifestParser.js'
 import { rememberFormats } from '../../helpers/player/sabr-start'
 import { setupSabrScheme } from '../../helpers/player/SabrSchemePlugin.js'
 import { differentQuality, qualityOf } from '../../helpers/player/shown-quality.js'
+import { isCastOpen } from '../../../android/cast'
 import { followBarSwipe } from '../../../android/bar-swipe'
 import { followDoubleTap } from '../../../android/double-tap'
 
@@ -279,14 +232,6 @@ const props = defineProps({
     type: String,
     default: ''
   },
-  theatrePossible: {
-    type: Boolean,
-    default: false
-  },
-  useTheatreMode: {
-    type: Boolean,
-    default: false
-  },
   autoplayPossible: {
     type: Boolean,
     default: false
@@ -295,19 +240,11 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
-  watchingPlaylist: {
-    type: Boolean,
-    default: false
-  },
   vrProjection: {
     type: String,
     default: null
   },
   startInFullscreen: {
-    type: Boolean,
-    default: false
-  },
-  startInFullwindow: {
     type: Boolean,
     default: false
   },
@@ -333,11 +270,6 @@ const props = defineProps({
     type: Number,
     default: 0
   },
-  /** Shown when the video is over */
-  nextVideos: {
-    type: Array,
-    default: () => ([])
-  },
 })
 
 const emit = defineEmits([
@@ -346,7 +278,6 @@ const emit = defineEmits([
   'ended',
   'timeupdate',
   'toggle-autoplay',
-  'toggle-theatre-mode',
   'playback-rate-updated',
   'skip-to-next',
   'skip-to-prev',
@@ -358,8 +289,6 @@ const emit = defineEmits([
 
 // The UTF-8 characters "h", "t", "t", and "p".
 const HTTP_IN_HEX = 0x68747470
-
-const USE_OVERFLOW_MENU_WIDTH_THRESHOLD = 634
 
 const RequestType = shaka.net.NetworkingEngine.RequestType
 const AdvancedRequestType = shaka.net.NetworkingEngine.AdvancedRequestType
@@ -385,13 +314,10 @@ const hasLoaded = ref(false)
 const hasMultipleAudioTracks = ref(false)
 const isLive = ref(false)
 
-const onlyUseOverFlowMenu = ref(false)
 const forceAspectRatio = ref(false)
 
 const activeLegacyFormat = shallowRef(null)
 
-const fullWindowEnabled = ref(false)
-const startInFullwindow = props.startInFullwindow
 let startInFullscreen = props.startInFullscreen
 let startInPip = props.startInPip
 
@@ -401,34 +327,6 @@ let restoreCaptionIndex = null
 if (store.getters.getEnableSubtitlesByDefault && props.captions.length > 0) {
   restoreCaptionIndex = 0
 }
-
-const showStats = ref(false)
-const stats = reactive({
-  resolution: {
-    width: 0,
-    height: 0,
-    frameRate: 0
-  },
-  bitrate: '0',
-  volume: '100',
-  bandwidth: '0',
-  buffered: '0',
-  frames: {
-    totalFrames: 0,
-    droppedFrames: 0
-  },
-  codecs: {
-    audioItag: '',
-    audioCodec: '',
-    videoItag: '',
-    videoCodec: ''
-  }
-})
-
-const playerDimensions = computed(() => ({
-  width: playerWidth.value,
-  height: playerHeight.value
-}))
 
 // #region settings
 
@@ -814,19 +712,29 @@ const useVrMode = computed(() => {
 })
 
 const uiConfig = computed(() => {
-  const controlPanelElements = [
-    'ft_skip_previous',
-    'play_pause',
-    'ft_skip_next',
-    'mute_volume',
-    'time_and_duration',
-    'spacer'
-  ]
+  const { isShort } = props
 
   /** @type {shaka.extern.UIConfiguration} */
   const uiConfig = {
-    controlPanelElements: controlPanelElements,
-    overflowMenuButtons: [],
+    controlPanelElements: isShort ? [] : ['time_and_duration', 'spacer', 'fullscreen'],
+    topControlPanelElements: [
+      ...isShort ? [] : ['ft_shrink'],
+      'spacer',
+      ...props.autoplayPossible && !isShort ? ['ft_autoplay_toggle'] : [],
+      'ft_cast',
+      'overflow_menu'
+    ],
+    bigButtons: isShort ? [] : ['ft_skip_previous', 'play_pause_buffering', 'ft_skip_next'],
+    overflowMenuButtons: [
+      props.format === 'legacy' ? 'ft_legacy_quality' : 'quality',
+      'playback_rate',
+      'captions-settings',
+      'ft_audio_tracks',
+      ...props.canTranslate && isShort ? ['ft_voice_over'] : [],
+      ...props.chapters.length > 0 && !isShort ? ['chapter'] : [],
+      ...isLive.value || isShort ? [] : ['loop'],
+      ...props.format === 'audio' ? [] : ['picture_in_picture']
+    ],
 
     // only set this to label when we actually have labels, so that the warning doesn't show up
     // about it being set to labels, but that the audio tracks don't have labels
@@ -835,124 +743,6 @@ const uiConfig = computed(() => {
     // some live streams come with subtitles in the DASH manifest, but without labels
     textTrackLabelFormat: props.captions.length > 0 ? TrackLabelFormat.LABEL : TrackLabelFormat.LANGUAGE,
     displayInVrMode: useVrMode.value
-  }
-
-  if (process.env.IS_ANDROID) {
-    const quality = props.format === 'legacy' ? 'ft_legacy_quality' : 'quality'
-    uiConfig.controlPanelElements = props.isShort ? [] : ['time_and_duration', 'spacer', 'fullscreen']
-    uiConfig.topControlPanelElements = [
-      ...props.isShort ? [] : ['ft_shrink'],
-      'spacer',
-      ...props.autoplayPossible && !props.isShort ? ['ft_autoplay_toggle'] : [],
-      'ft_cast',
-      'overflow_menu'
-    ]
-    uiConfig.bigButtons = props.isShort ? [] : ['ft_skip_previous', 'play_pause_buffering', 'ft_skip_next']
-    uiConfig.overflowMenuButtons = [
-      quality,
-      'playback_rate',
-      'captions-settings',
-      'ft_audio_tracks',
-      ...props.canTranslate && props.isShort ? ['ft_voice_over'] : [],
-      ...props.chapters.length > 0 && !props.isShort ? ['chapter'] : [],
-      ...isLive.value || props.isShort ? [] : ['loop'],
-      ...props.format === 'audio' ? [] : ['picture_in_picture']
-    ]
-
-    return uiConfig
-  }
-
-  if (props.isShort) {
-    uiConfig.controlPanelElements = ['play_pause', 'mute_volume', 'spacer', 'overflow_menu']
-    uiConfig.overflowMenuButtons = [
-      'captions-settings',
-      props.format === 'legacy' ? 'ft_legacy_quality' : 'quality',
-      'playback_rate',
-      'ft_audio_tracks',
-      ...props.canTranslate ? ['ft_voice_over'] : [],
-      ...props.format === 'audio' ? [] : ['picture_in_picture']
-    ]
-
-    return uiConfig
-  }
-
-  /** @type {string[]} */
-  let elementList
-
-  if (onlyUseOverFlowMenu.value) {
-    uiConfig.overflowMenuButtons = [
-      'ft_autoplay_toggle',
-      props.format === 'legacy' ? 'ft_legacy_quality' : 'quality',
-      'playback_rate',
-      'captions-settings',
-      'ft_audio_tracks',
-      'chapter',
-      'loop',
-      'picture_in_picture',
-      'ft_full_window',
-      'recenter_vr',
-      'toggle_stereoscopic',
-    ]
-
-    elementList = uiConfig.overflowMenuButtons
-
-    uiConfig.controlPanelElements.push('overflow_menu', 'fullscreen')
-  } else {
-    uiConfig.controlPanelElements.push(
-      'ft_autoplay_toggle',
-      'overflow_menu',
-      'picture_in_picture',
-      'ft_theatre_mode',
-      'ft_full_window',
-      'fullscreen'
-    )
-
-    uiConfig.overflowMenuButtons.push(
-      'ft_audio_tracks',
-      'captions-settings',
-      'playback_rate',
-      props.format === 'legacy' ? 'ft_legacy_quality' : 'quality',
-      'chapter',
-      'loop',
-      'recenter_vr',
-      'toggle_stereoscopic',
-    )
-
-    elementList = uiConfig.controlPanelElements
-  }
-
-  if (!props.theatrePossible) {
-    removeFromArrayIfExists(uiConfig.controlPanelElements, 'ft_theatre_mode')
-  }
-
-  if (!props.autoplayPossible) {
-    removeFromArrayIfExists(elementList, 'ft_autoplay_toggle')
-  }
-
-  if (props.format === 'audio') {
-    removeFromArrayIfExists(elementList, 'picture_in_picture')
-  }
-
-  if (isLive.value) {
-    removeFromArrayIfExists(uiConfig.overflowMenuButtons, 'loop')
-  }
-
-  if (!useVrMode.value) {
-    removeFromArrayIfExists(uiConfig.overflowMenuButtons, 'recenter_vr')
-    removeFromArrayIfExists(uiConfig.overflowMenuButtons, 'toggle_stereoscopic')
-  }
-
-  if (!props.watchingPlaylist) {
-    removeFromArrayIfExists(uiConfig.controlPanelElements, 'ft_skip_previous')
-    removeFromArrayIfExists(uiConfig.controlPanelElements, 'ft_skip_next')
-  }
-
-  if (props.chapters.length === 0) {
-    removeFromArrayIfExists(uiConfig.overflowMenuButtons, 'chapter')
-  }
-
-  if (!seekingIsPossible.value) {
-    removeFromArrayIfExists(uiConfig.overflowMenuButtons, 'playback_rate')
   }
 
   return uiConfig
@@ -971,9 +761,14 @@ function configureUI(firstTime = false) {
     /** @type {shaka.extern.UIConfiguration} */
     const firstTimeConfig = {
       addSeekBar: seekingIsPossible.value,
-      customContextMenu: true,
-      contextMenuElements: ['ft_stats'],
-      enableTooltips: true,
+      customContextMenu: false,
+      doubleClickForFullscreen: false,
+      enableTooltips: false,
+      seekOnTaps: !props.isShort,
+      // The first tap shows the buttons, but a short has none
+      singleClickForPlayAndPause: props.isShort,
+      // Else the first tap would only show them
+      showUIAlways: props.isShort,
       seekBarColors: {
         // shaka-player's chapter markers only show up part of the time for the DASH and audio formats
         // the issue is clearly on the FreeTube side as shaka-player's demo page works fine and they show up all the time for the legacy formats.
@@ -983,9 +778,6 @@ function configureUI(firstTime = false) {
       },
       showAudioCodec: false,
       showVideoCodec: false,
-      volumeBarColors: {
-        level: props.isShort ? '#fff' : 'var(--primary-color)'
-      },
       mediaSession: {
         // The WatchVideoInfo component handles that
         handleMetadata: false,
@@ -1012,8 +804,6 @@ function configureUI(firstTime = false) {
       // we have our own ones (shaka-player's ones are quite limited)
       enableKeyboardPlaybackControls: false,
 
-      // TODO: enable this when electron gets document PiP support
-      // https://github.com/electron/electron/issues/39633
       documentPictureInPicture: {
         enabled: false
       }
@@ -1026,18 +816,6 @@ function configureUI(firstTime = false) {
     // Combine the config objects so we only need to do one configure call
     // as shaka-player recreates the UI when you call configure
     Object.assign(firstTimeConfig, uiConfig.value)
-    if (process.env.IS_ANDROID) {
-      Object.assign(firstTimeConfig, {
-        customContextMenu: false,
-        doubleClickForFullscreen: false,
-        enableTooltips: false,
-        seekOnTaps: !props.isShort,
-        // The first tap shows the buttons, but a short has none
-        singleClickForPlayAndPause: props.isShort,
-        // Else the first tap would only show them
-        showUIAlways: props.isShort
-      })
-    }
 
     ui.configure(firstTimeConfig)
   } else {
@@ -1045,21 +823,9 @@ function configureUI(firstTime = false) {
   }
 }
 
-/**
- * The wheel changes the volume on the volume bar, so also on the button beside it
- * @param {WheelEvent} event
- */
-function passWheelToVolumeBar(event) {
-  const bar = event.target.closest('.shaka-mute-volume-container .shaka-mute-button')
-    ?.parentElement.querySelector('.shaka-volume-bar-container')
-  if (bar && !bar.dispatchEvent(new WheelEvent('wheel', event))) { event.preventDefault() }
-}
-
 function addUICustomizations() {
   /** @type {HTMLDivElement} */
   const controlsContainer = ui.getControls().getControlsContainer()
-
-  controlsContainer.addEventListener('wheel', passWheelToVolumeBar)
 
   // title overlay when the video is fullscreened
   // placing this inside the controls container so that we can fade it in and out at the same time as the controls
@@ -1101,14 +867,6 @@ watch(() => props.autoplayEnabled, (newValue, oldValue) => {
   }
 })
 
-/** @type {ResizeObserver|null} */
-let containerResizeObserver = null
-
-/** @type {ResizeObserverCallback} */
-function resized(entries) {
-  onlyUseOverFlowMenu.value = entries[0].contentBoxSize[0].inlineSize <= USE_OVERFLOW_MENU_WIDTH_THRESHOLD
-}
-
 // #endregion UI config
 
 // #region player locales
@@ -1140,27 +898,6 @@ async function setLocale(locale) {
   }
 
   localization.changeLocale([shakaLocale])
-
-  // Add the keyboard shortcut to the label for the default Shaka controls
-
-  const shakaControlKeysToShortcutLocalizations = new Map()
-  Object.entries(SHAKA_CONTROL_KEYS_TO_SHORTCUTS).forEach(([shakaControlKey, shortcut]) => {
-    const originalLocalization = localization.resolve(shakaControlKey)
-    if (originalLocalization === '') {
-      // e.g., A Shaka localization key in shakaControlKeysToShortcuts has fallen out of date and need to be updated
-      console.error('Mising Shaka localization key "%s"', shakaControlKey)
-      return
-    }
-
-    const localizationWithShortcut = addKeyboardShortcutToActionTitle(
-      originalLocalization,
-      shortcut
-    )
-
-    shakaControlKeysToShortcutLocalizations.set(shakaControlKey, localizationWithShortcut)
-  })
-
-  localization.insert(shakaLocale, shakaControlKeysToShortcutLocalizations)
 }
 
 watch(locale, setLocale)
@@ -1182,10 +919,7 @@ function handlePlay() {
   }
 }
 
-let pausedAt = -Infinity
-
 function handlePause() {
-  pausedAt = performance.now()
   stopPowerSaveBlocker()
 
   if ('mediaSession' in navigator) {
@@ -1217,10 +951,6 @@ function updateVolume() {
   // Carried over to the next video
   sessionStorage.setItem('volume', video_.volume.toString())
   sessionStorage.setItem('muted', String(video_.muted))
-
-  if (showStats.value) {
-    stats.volume = (video_.volume * 100).toFixed(1)
-  }
 }
 
 /** @type {shaka.ui.SeekBar | null} */
@@ -1236,10 +966,6 @@ function handleTimeupdate() {
     if (props.isShort && seekBar && !ui.getControls().isOpaque()) {
       seekBar.setValue(currentTime)
       seekBar.update()
-    }
-
-    if (showStats.value && hasLoaded.value) {
-      updateStats()
     }
 
     if (useSponsorBlock.value && sponsorBlockSegments.length > 0 && canSeek()) {
@@ -1282,16 +1008,6 @@ function handleLeavePictureInPicture() {
   pipWindow = null
   pipWindowWidth.value = null
   pipWindowHeight.value = null
-
-  setTimeout(showWindowAgain, 200)
-}
-
-/** The button of the picture that leads back keeps the video as it is, the cross pauses it */
-function showWindowAgain() {
-  const video_ = video.value
-  if (!video_ || (video_.paused && performance.now() - pausedAt < 700)) { return }
-
-  window.ftElectron.leftPictureInPicture(!video_.paused)
 }
 
 function handlePictureInPictureResize() {
@@ -1587,156 +1303,9 @@ const followTimer = setInterval(followConnection, 1000)
 
 // #endregion set quality
 
-// #region stats
-
-function gatherInitialStatsValues() {
-  /** @type {HTMLVideoElement} */
-  const video_ = video.value
-
-  stats.volume = (video_.volume * 100).toFixed(1)
-
-  if (props.format === 'legacy') {
-    updateLegacyQualityStats(activeLegacyFormat.value)
-  }
-
-  if (!hasLoaded.value) {
-    player.addEventListener('loaded', () => {
-      if (showStats.value) {
-        if (props.format !== 'legacy') {
-          updateQualityStats({
-            newTrack: player.getVariantTracks().find(track => track.active)
-          })
-        }
-
-        updateStats()
-      }
-    }, {
-      once: true
-    })
-
-    return
-  }
-
-  if (props.format !== 'legacy') {
-    updateQualityStats({
-      newTrack: player.getVariantTracks().find(track => track.active)
-    })
-  }
-
-  updateStats()
-}
-
-/**
- * @param {{
- *   type: ('adaptation'|'variantchanged'),
- *   newTrack: shaka.extern.Track,
- *   oldTrack: shaka.extern.Track
- * }} track
- */
-function updateQualityStats({ newTrack }) {
-  if (!showStats.value || props.format === 'legacy') {
-    return
-  }
-
-  stats.bitrate = (newTrack.bandwidth / 1000).toFixed(2)
-
-  const isHls = newTrack.audioMimeType === 'video/mp2t'
-
-  stats.codecs.audioCodec = newTrack.audioCodec
-
-  stats.codecs.audioItag = isHls
-    ? ''
-    : newTrack.originalAudioId.split('-', 1)[0]
-
-  if (props.format === 'dash') {
-    stats.codecs.videoCodec = newTrack.videoCodec
-
-    stats.resolution.frameRate = newTrack.frameRate
-    stats.resolution.width = newTrack.width
-    stats.resolution.height = newTrack.height
-
-    stats.codecs.videoItag = isHls
-      ? ''
-      : newTrack.originalVideoId.split('-', 1)[0]
-  }
-}
-
-function updateLegacyQualityStats(newFormat) {
-  if (!showStats.value || props.format !== 'legacy') {
-    return
-  }
-
-  const { fps, bitrate, mimeType, itag, width, height } = newFormat
-
-  const codecsMatch = mimeType.match(/codecs="(?<videoCodec>.+), ?(?<audioCodec>.+)"/)
-
-  stats.codecs.audioItag = itag
-  stats.codecs.audioCodec = codecsMatch.groups.audioCodec
-
-  stats.codecs.videoItag = itag
-  stats.codecs.videoCodec = codecsMatch.groups.videoCodec
-
-  stats.resolution.frameRate = fps
-
-  stats.bitrate = (bitrate / 1000).toFixed(2)
-
-  stats.resolution.width = width
-  stats.resolution.height = height
-}
-
-function updateStats() {
-  const playerStats = player.getStats()
-
-  if (props.format !== 'audio') {
-    stats.frames = {
-      droppedFrames: playerStats.droppedFrames,
-      totalFrames: playerStats.decodedFrames
-    }
-  }
-
-  if (props.format !== 'legacy') {
-    // estimated bandwidth is NaN for legacy, as none of the requests go through shaka,
-    // so it has no way to estimate the bandwidth
-    stats.bandwidth = (playerStats.estimatedBandwidth / 1000).toFixed(2)
-  }
-
-  let bufferedSeconds = 0
-
-  const buffered = player.getBufferedInfo().total
-
-  for (const { start, end } of buffered) {
-    bufferedSeconds += end - start
-  }
-
-  const seekRange = player.seekRange()
-  const duration = seekRange.end - seekRange.start
-
-  stats.buffered = ((bufferedSeconds / duration) * 100).toFixed(2)
-}
-
-watch(showStats, (newValue) => {
-  if (newValue) {
-    // for abr changes/auto quality
-    player.addEventListener('adaptation', updateQualityStats)
-
-    // for manual changes e.g. in quality selector
-    player.addEventListener('variantchanged', updateQualityStats)
-  } else {
-    // for abr changes/auto quality
-    player.removeEventListener('adaptation', updateQualityStats)
-
-    // for manual changes e.g. in quality selector
-    player.removeEventListener('variantchanged', updateQualityStats)
-  }
-})
-
-watch(activeLegacyFormat, updateLegacyQualityStats)
-
-// #endregion stats
-
 // #region custom player controls
 
-const { ContextMenu: shakaContextMenu, Controls: shakaControls, OverflowMenu: shakaOverflowMenu } = shaka.ui
+const { Controls: shakaControls, OverflowMenu: shakaOverflowMenu } = shaka.ui
 
 function registerAudioTrackSelection() {
   /** @implements {shaka.extern.IUIElement.Factory} */
@@ -1770,62 +1339,6 @@ function registerAutoplayToggle() {
 
   shakaControls.registerElement('ft_autoplay_toggle', autoplayToggleFactory)
   shakaOverflowMenu.registerElement('ft_autoplay_toggle', autoplayToggleFactory)
-}
-
-function registerTheatreModeButton() {
-  events.addEventListener('toggleTheatreMode', () => {
-    emit('toggle-theatre-mode')
-  })
-
-  /**
-   * @implements {shaka.extern.IUIElement.Factory}
-   */
-  class TheatreModeButtonFactory {
-    create(rootElement, controls) {
-      return new TheatreModeButton(props.useTheatreMode, events, rootElement, controls)
-    }
-  }
-
-  const theatreModeButtonFactory = new TheatreModeButtonFactory()
-
-  shakaControls.registerElement('ft_theatre_mode', theatreModeButtonFactory)
-  shakaOverflowMenu.registerElement('ft_theatre_mode', theatreModeButtonFactory)
-}
-
-function registerFullWindowButton() {
-  events.addEventListener('setFullWindow', (/** @type {CustomEvent} */ event) => {
-    if (event.detail) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-    }
-
-    fullWindowEnabled.value = event.detail
-
-    if (fullWindowEnabled.value) {
-      document.body.classList.add('playerFullWindow')
-    } else {
-      document.body.classList.remove('playerFullWindow')
-    }
-  })
-
-  if (startInFullwindow) {
-    events.dispatchEvent(new CustomEvent('setFullWindow', {
-      detail: true
-    }))
-  }
-
-  /**
-   * @implements {shaka.extern.IUIElement.Factory}
-   */
-  class FullWindowButtonFactory {
-    create(rootElement, controls) {
-      return new FullWindowButton(fullWindowEnabled.value, events, rootElement, controls)
-    }
-  }
-
-  const fullWindowButtonFactory = new FullWindowButtonFactory()
-
-  shakaControls.registerElement('ft_full_window', fullWindowButtonFactory)
-  shakaOverflowMenu.registerElement('ft_full_window', fullWindowButtonFactory)
 }
 
 function registerLegacyQualitySelection() {
@@ -1865,27 +1378,6 @@ function registerLegacyQualitySelection() {
   shakaOverflowMenu.registerElement('ft_legacy_quality', legacyQualitySelectionFactory)
 }
 
-function registerStatsButton() {
-  events.addEventListener('setStatsVisibility', (/** @type {CustomEvent} */ event) => {
-    showStats.value = event.detail
-
-    if (showStats.value) {
-      gatherInitialStatsValues()
-    }
-  })
-
-  /**
-   * @implements {shaka.extern.IUIElement.Factory}
-   */
-  class StatsButtonFactory {
-    create(rootElement, controls) {
-      return new StatsButton(showStats.value, events, rootElement, controls)
-    }
-  }
-
-  shakaContextMenu.registerElement('ft_stats', new StatsButtonFactory())
-}
-
 function registerShortControls() {
   shakaControls.registerSeekBar({
     create(rootElement, controls) {
@@ -1901,7 +1393,7 @@ function registerShortControls() {
   })
 }
 
-/** Only for a phone: the video goes into the corner */
+/** The video goes into the corner */
 function registerShrinkButton() {
   shakaControls.registerElement('ft_shrink', {
     create(rootElement, controls) {
@@ -1922,7 +1414,7 @@ function registerShrinkButton() {
       button.className = 'castButton'
       button.ariaLabel = t('App.Cast')
       button.append(icon({ prefix: 'fas', iconName: 'yt-cast' }).node[0])
-      button.addEventListener('click', () => { require('../../../android/cast').isCastOpen.value = true })
+      button.addEventListener('click', () => { isCastOpen.value = true })
       rootElement.append(button)
       return element
     }
@@ -1972,7 +1464,7 @@ function registerSkipButtons() {
 /**
  * As shaka-player doesn't let you unregister custom control factories,
  * overwrite them with `null` instead so the referenced objects
- * (e.g. {@linkcode events}, {@linkcode fullWindowEnabled}) can get garbage collected
+ * (e.g. {@linkcode events}) can get garbage collected
  */
 function cleanUpCustomPlayerControls() {
   shakaControls.registerElement('ft_audio_tracks', null)
@@ -1981,16 +1473,8 @@ function cleanUpCustomPlayerControls() {
   shakaControls.registerElement('ft_autoplay_toggle', null)
   shakaOverflowMenu.registerElement('ft_autoplay_toggle', null)
 
-  shakaControls.registerElement('ft_theatre_mode', null)
-  shakaOverflowMenu.registerElement('ft_theatre_mode', null)
-
-  shakaControls.registerElement('ft_full_window', null)
-  shakaOverflowMenu.registerElement('ft_full_window', null)
-
   shakaControls.registerElement('ft_legacy_quality', null)
   shakaOverflowMenu.registerElement('ft_legacy_quality', null)
-
-  shakaContextMenu.registerElement('ft_stats', null)
 
   if (seekBar) {
     shakaControls.registerSeekBar(new shaka.ui.SeekBar.Factory())
@@ -2008,36 +1492,6 @@ function cleanUpCustomPlayerControls() {
 // #endregion custom player controls
 
 // #region mouse and keyboard helpers
-
-/**
- * @param {number} step
- */
-function changeVolume(step) {
-  const volumeBar = container.value.querySelector('.shaka-volume-bar')
-
-  const oldValue = parseFloat(volumeBar.value)
-  const newValue = oldValue + (step * 100)
-
-  if (newValue < 0) {
-    volumeBar.value = 0
-  } else if (newValue > 100) {
-    volumeBar.value = 100
-  } else {
-    volumeBar.value = newValue
-  }
-
-  volumeBar.dispatchEvent(new Event('input', { bubbles: true, cancelable: true }))
-
-  let messageIcon
-  if (newValue <= 0) {
-    messageIcon = 'volume-mute'
-  } else if (newValue > 0 && newValue < oldValue) {
-    messageIcon = 'volume-low'
-  } else if (newValue > 0 && newValue > oldValue) {
-    messageIcon = 'volume-high'
-  }
-  showValueChange(`${Math.round(video.value.volume * 100)}%`, messageIcon)
-}
 
 /**
  * @param {number} delta
@@ -2144,7 +1598,7 @@ function seekBySeconds(seconds, canSeekResult = false, showPopUp = false) {
  * determines whether the jump to the previous or next chapter
  * with the the keyboard shortcuts, should be done
  * first it checks whether there are any chapters (the array is also empty if chapters are hidden)
- * it also checks that the approprate combination was used ALT/OPTION on macOS and CTRL everywhere else
+ * it also checks that CTRL was pressed
  * @param {KeyboardEvent} event the keyboard event
  * @param {string} direction the direction of the jump either previous or next
  */
@@ -2152,8 +1606,7 @@ function canChapterJump(event, direction) {
   const currentChapter = props.currentChapterIndex
   return props.chapters.length > 0 &&
     (direction === 'previous' ? currentChapter > 0 : props.chapters.length - 1 !== currentChapter) &&
-    ((process.platform !== 'darwin' && event.ctrlKey) ||
-      (process.platform === 'darwin' && event.metaKey))
+    event.ctrlKey
 }
 
 /**
@@ -2179,22 +1632,6 @@ function frameByFrame(step) {
   seekBySeconds(dist, true)
 }
 
-// Blur player buttons to remove :focus-visible state, preventing tooltips from staying visible
-const buttonWithTooltipClasses = [
-  'shaka-play-button',
-  'shaka-fullscreen-button',
-  'shaka-mute-button',
-  'shaka-pip-button',
-  'full-window-button',
-  'theatre-button',
-]
-function blurTooltipButtons() {
-  const element = document.activeElement
-  if (buttonWithTooltipClasses.some(className => element.classList.contains(className))) {
-    element.blur()
-  }
-}
-
 /**
  * @param {KeyboardEvent} event
  */
@@ -2207,35 +1644,13 @@ function keyboardShortcutHandler(event) {
     return
   }
 
-  // exit fullscreen and/or fullwindow if keyboard shortcut modal is opened
-  if (event.shiftKey && event.key === '?') {
-    event.preventDefault()
-
-    if (ui.getControls().isFullScreenEnabled()) {
-      ui.getControls().toggleFullScreen()
-    }
-
-    if (fullWindowEnabled.value) {
-      events.dispatchEvent(new CustomEvent('setFullWindow', {
-        detail: !fullWindowEnabled.value
-      }))
-    }
-
-    return
-  }
-
   // allow chapter jump keyboard shortcuts
-  if (event.ctrlKey && (process.platform === 'darwin' || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight'))) {
+  if (event.ctrlKey && event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
     return
   }
 
   // allow copying text
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'c') {
-    return
-  }
-
-  // allow focusing on search bar without affecting the playback
-  if ((process.platform === 'darwin' && event.metaKey) && event.key.toLowerCase() === 'l') {
     return
   }
 
@@ -2258,36 +1673,6 @@ function keyboardShortcutHandler(event) {
       // Toggle full screen
       event.preventDefault()
       ui.getControls().toggleFullScreen()
-      blurTooltipButtons()
-      break
-    case 'escape':
-      // Exit full window
-      if (fullWindowEnabled.value) {
-        event.preventDefault()
-
-        events.dispatchEvent(new CustomEvent('setFullWindow', {
-          detail: false
-        }))
-      }
-      break
-    case KeyboardShortcuts.VIDEO_PLAYER.GENERAL.FULLWINDOW:
-      // Toggle full window mode
-      event.preventDefault()
-      events.dispatchEvent(new CustomEvent('setFullWindow', {
-        detail: !fullWindowEnabled.value
-      }))
-      blurTooltipButtons()
-      break
-    case KeyboardShortcuts.VIDEO_PLAYER.GENERAL.THEATRE_MODE:
-      // Toggle theatre mode
-      if (props.theatrePossible) {
-        event.preventDefault()
-
-        events.dispatchEvent(new CustomEvent('toggleTheatreMode', {
-          detail: !props.useTheatreMode
-        }))
-      }
-      blurTooltipButtons()
       break
     case KeyboardShortcuts.VIDEO_PLAYER.GENERAL.MUTE:
       // Toggle mute only if metakey is not pressed
@@ -2300,7 +1685,6 @@ function keyboardShortcutHandler(event) {
         const message = isMuted ? '0%' : `${Math.round(video_.volume * 100)}%`
         showValueChange(message, messageIcon)
       }
-      blurTooltipButtons()
       break
   }
 
@@ -2315,7 +1699,6 @@ function keyboardShortcutHandler(event) {
       // Toggle Play/Pause
       event.preventDefault()
       video_.paused ? video_.play() : video_.pause()
-      blurTooltipButtons()
       showOverlayControls()
       break
     case KeyboardShortcuts.VIDEO_PLAYER.PLAYBACK.LARGE_REWIND:
@@ -2357,16 +1740,6 @@ function keyboardShortcutHandler(event) {
       }
       break
     }
-    case KeyboardShortcuts.VIDEO_PLAYER.GENERAL.VOLUME_UP:
-      // Increase volume
-      event.preventDefault()
-      changeVolume(0.05)
-      break
-    case KeyboardShortcuts.VIDEO_PLAYER.GENERAL.VOLUME_DOWN:
-      // Decrease Volume
-      event.preventDefault()
-      changeVolume(-0.05)
-      break
     case KeyboardShortcuts.VIDEO_PLAYER.PLAYBACK.SMALL_REWIND:
       if (event.shiftKey) {
         break
@@ -2403,7 +1776,6 @@ function keyboardShortcutHandler(event) {
           controls.togglePiP()
         }
       }
-      blurTooltipButtons()
       break
     case '0':
     case '1':
@@ -2431,7 +1803,6 @@ function keyboardShortcutHandler(event) {
       break
     }
     case KeyboardShortcuts.VIDEO_PLAYER.PLAYBACK.LAST_FRAME:
-      // `⌘+,` is for settings in MacOS
       if (!event.metaKey && video_.paused) {
         event.preventDefault()
         // Return to previous frame
@@ -2444,14 +1815,6 @@ function keyboardShortcutHandler(event) {
         // Advance to next frame
         frameByFrame(1)
       }
-      break
-    case KeyboardShortcuts.VIDEO_PLAYER.GENERAL.STATS:
-      // Toggle stats display
-      event.preventDefault()
-
-      events.dispatchEvent(new CustomEvent('setStatsVisibility', {
-        detail: !showStats.value
-      }))
       break
     case KeyboardShortcuts.VIDEO_PLAYER.PLAYBACK.HOME:
       // Jump to beginning of video
@@ -2699,7 +2062,7 @@ onMounted(async () => {
   // Until configureUI() shaka shows its own set of buttons
   container.value.classList.add('unready')
 
-  if (process.env.IS_ANDROID && !props.isShort) {
+  if (!props.isShort) {
     followDoubleTap(container.value, handleTaps)
     followBarSwipe(container.value)
   }
@@ -2744,23 +2107,10 @@ onMounted(async () => {
 
   registerAudioTrackSelection()
   registerAutoplayToggle()
-
-  registerTheatreModeButton()
-  registerFullWindowButton()
   registerLegacyQualitySelection()
-  registerStatsButton()
   registerSkipButtons()
-  if (process.env.IS_ANDROID) { registerShrinkButton() }
+  registerShrinkButton()
   if (props.isShort) { registerShortControls() }
-
-  if (ui.isMobile()) {
-    onlyUseOverFlowMenu.value = true
-  } else {
-    onlyUseOverFlowMenu.value = container.value.getBoundingClientRect().width <= USE_OVERFLOW_MENU_WIDTH_THRESHOLD
-
-    containerResizeObserver = new ResizeObserver(resized)
-    containerResizeObserver.observe(container.value)
-  }
 
   controls.addEventListener('uiupdated', addUICustomizations)
   configureUI(true)
@@ -2900,7 +2250,7 @@ async function handleLoaded() {
 
   if (props.format !== 'legacy' && props.manifestMimeType === MANIFEST_TYPE_SABR) {
     sabrManifest = player.getManifest()
-    if (process.env.IS_ANDROID && props.format === 'dash') { rememberFormats(player.getVariantTracks().find(track => track.active)) }
+    if (props.format === 'dash') { rememberFormats(player.getVariantTracks().find(track => track.active)) }
   }
 
   // For SABR we include the thumbnails, chapters and subtitles in the manifest
@@ -3183,15 +2533,9 @@ onBeforeUnmount(() => {
   hasLoaded.value = false
   clearInterval(followTimer)
   releaseSound(video.value)
-  document.body.classList.remove('playerFullWindow')
 
   document.removeEventListener('keydown', keyboardShortcutHandler)
   document.removeEventListener('fullscreenchange', fullscreenChangeHandler)
-
-  if (containerResizeObserver) {
-    containerResizeObserver.disconnect()
-    containerResizeObserver = null
-  }
 
   if (videoResizeObserver) {
     videoResizeObserver.disconnect()
@@ -3221,12 +2565,12 @@ onBeforeUnmount(() => {
  * it won't be finished in time, as the player destruction is asynchronous.
  * To workaround that we destroy the player first and wait for it to finish before we unmount this component.
  *
- * @returns {Promise<{ startNextVideoInFullscreen: boolean, startNextVideoInFullwindow: boolean, startNextVideoInPip: boolean }>}
+ * @returns {Promise<{ startNextVideoInFullscreen: boolean, startNextVideoInPip: boolean }>}
  */
 async function destroyPlayer() {
   ignoreErrors = true
 
-  let uiState = { startNextVideoInFullscreen: false, startNextVideoInFullwindow: false, startNextVideoInPip: false }
+  let uiState = { startNextVideoInFullscreen: false, startNextVideoInPip: false }
 
   if (ui) {
     if (ui.getControls()) {
@@ -3234,7 +2578,6 @@ async function destroyPlayer() {
       const controls = ui.getControls()
       uiState = {
         startNextVideoInFullscreen: controls.isFullScreenEnabled(),
-        startNextVideoInFullwindow: fullWindowEnabled.value,
         startNextVideoInPip: controls.isPiPEnabled()
       }
     }

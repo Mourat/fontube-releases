@@ -1,8 +1,5 @@
 const GAP = 16
 const VIDEO_WIDTH = 325
-const SHORT_WIDTH = 220
-/** Wider ones look like a mistake */
-const MAX_SHORT_WIDTH = 400
 /** The site counts the open menu from this width of the window */
 const WIDE_WINDOW = 1312
 const MENU_WIDTH = 240
@@ -25,25 +22,4 @@ export function feedWidth(windowWidth) {
 /** @param {number} width */
 export function videoColumns(width) {
   return Math.max(Math.floor((width + GAP) / (VIDEO_WIDTH + GAP)), 1)
-}
-
-/**
- * On a very wide screen a few shorts become wider, so that they still fill the row
- * @param {number} width
- * @param {number} count
- */
-export function shortColumns(width, count) {
-  if (process.env.IS_ANDROID) { return 2 }
-
-  const columns = Math.max(Math.floor((width + GAP) / (SHORT_WIDTH + GAP)), 1)
-  return count > 0 && count < columns && width / count <= MAX_SHORT_WIDTH ? count : columns
-}
-
-/**
- * How many of the items make full rows. A single row that is not full stays, as it is all there is
- * @param {number} count
- * @param {number} columns
- */
-export function countInFullRows(count, columns) {
-  return count < columns ? count : count - count % columns
 }

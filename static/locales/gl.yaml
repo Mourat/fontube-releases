@@ -206,10 +206,6 @@ Settings:
     Enable Search Suggestions: 'Activar suxestións de busca'
     Default Landing Page: 'Páxina inicial'
     Locale Preference: 'Preferencia de localización'
-    Video View Type:
-      Video View Type: 'Disposición dos vídeos'
-      Grid: 'Grella'
-      List: 'Listaxe'
     Thumbnail Preference:
       Thumbnail Preference: 'Preferencia de miniaturas'
       Default: 'Por defecto'
@@ -710,26 +706,8 @@ Video:
     Audio Tracks: Pistas de son
     Autoplay is off: A reprodución automática está desactivada
     Autoplay is on: A reprodución automática está activada
-    Theatre Mode: Modo teatro
-    Exit Theatre Mode: Saír do modo teatro
-    Full Window: Xanela completa
-    Exit Full Window: Saír da xanela completa
-    Show Stats: Amosar estatísticas
-    Hide Stats: Agochar estatísticas
     Stats:
       Stats: Estatísticas
-      Video ID: 'ID do vídeo: {videoId}'
-      Media Formats: 'Formatos multimedia: {formats}'
-      Resolution: "Resolución: {width}x{height}{'@'}{frameRate}"
-      Player Dimensions: 'Dimensións do reprodutor: {width}x{height}'
-      Bitrate: 'Taxa de bits: {bitrate} kbps'
-      Volume: 'Volume: {volumePercentage}%'
-      Bandwidth: 'Ancho de banda: {bandwidth} kbps'
-      Buffered: 'En búfer: {bufferedPercentage}%'
-      Dropped Frames / Total Frames: 'Fotogramas perdidos: {droppedFrames} / Fotogramas totais: {totalFrames}'
-      CodecAudio: 'Códec: {audioCodec} ({audioItag})'
-      CodecsVideoAudio: 'Códecs: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'Códecs: {videoCodec} / {audioCodec}'
     You appear to be offline: Parece que estás sen conexión.
     Playback will resume automatically when your connection comes back: A reprodución continuará automaticamente cando volva a conexión.
     Skipped segment: Segmento {segmentCategory} omitido
@@ -768,11 +746,6 @@ Change Format:
 Share:
   Share Video: 'Compartir vídeo'
   Share Playlist: 'Compartir listaxe de reprodución'
-  Include Timestamp: 'Incluír marcación de tempo'
-  Copy Link: 'Copiar ligazón'
-  Open Link: 'Abrir ligazón'
-  Copy Embed: 'Copiar código integrado'
-  Open Embed: 'Abrir código integrado'
   # On Click
   YouTube URL copied to clipboard: 'Ligazón de YouTube copiada á área de transferencia'
   YouTube Embed URL copied to clipboard: 'Ligazón integrada de YouTube copiada á área de transferencia'
@@ -863,56 +836,6 @@ Chapters:
   Key Moments: Momentos clave
 Ok: De acordo
 Go to page: Ir a {page}
-KeyboardShortcutPrompt:
-  Toggle Developer Tools: Activar Ferramentas de Desenvolvedor
-  Zoom Out: Reducir
-  Zoom In: Agrandar
-  Fullscreen: Activar pantalla completa
-  Keyboard Shortcuts: Atallos de teclado
-  Sections:
-    Video:
-      Playback: 'Vídeo: reprodución'
-      General: 'Vídeo: xeral'
-    App:
-      Situational: 'Aplicación: situacional'
-      General: 'Aplicación: xeral'
-  Show Keyboard Shortcuts: Amosar atallos de teclado
-  History Backward: Voltar á páxina anterior
-  History Forward: Avanzar unha páxina
-  New Window: Crear unha nova xanela
-  Navigate to Settings: Ir á páxina de configuración
-  Navigate to History: Ir á páxina de historial
-  Refresh: Actualizar o feed con contido máis recente
-  Focus Secondary Search: Enfocar a barra de busca secundaria (se existe)
-  Captions: Activar/desactivar subtítulos
-  Stats: Amosar estatísticas do vídeo
-  Picture in Picture: Activar/desactivar modo imaxe en imaxe
-  Large Rewind: Rebobinar 10 segundos / rebobinar segundo a velocidade actual de reprodución
-  Play: Activar/pausar reprodución
-  Large Fast Forward: Avanzar 10 segundos / avanzar segundo a velocidade actual de reprodución
-  Mute: Activar/desactivar silencio
-  Decrease Video Speed: Reducir a velocidade do vídeo segundo o intervalo de velocidade de reprodución
-  Increase Video Speed: Aumentar a velocidade do vídeo segundo o intervalo de velocidade de reprodución
-  Full Window: Activar/desactivar xanela completa
-  Theatre Mode: Activar/desactivar modo teatro
-  Minimize Window: Minimizar xanela
-  Close Window: Pechar xanela
-  Reset Zoom: Restablecer nivel de zoom / escala da interface
-  Focus Search: Enfocar a barra de busca
-  Search in New Window: Buscar nunha nova xanela
-  Last Frame: Fotograma anterior (cando está en pausa)
-  Next Frame: Fotograma seguinte (cando está en pausa)
-  Volume Up: Aumentar volume
-  Volume Down: Reducir volume
-  Small Rewind: Rebobinar X segundos segundo o intervalo de rebobinado e a velocidade de reprodución actual
-  Small Fast Forward: Avanzar X segundos segundo o intervalo de avance e a velocidade de reprodución actual
-  Last Chapter: Derradeiro capítulo
-  Next Chapter: Seguinte capítulo
-  Skip by Tenths: Saltar no vídeo por porcentaxe (3 saltos ata o 30% da duración)
-  Home: Ir ao comezo do vídeo
-  End: Ir ao final do vídeo
-  Skip to Next Video: Saltar ao seguinte vídeo nunha lista de reprodución ou ao seguinte recomendado
-  Skip to Previous Video: Saltar ao vídeo anterior nunha lista de reprodución
 Search Listing:
   Label:
     8K: 8K
@@ -937,19 +860,6 @@ Description:
 Cancel: Cancelar
 checkmark: ✓
 Display Label: '{label}: {value}'
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
-shortcutLabelSeparator: ｜
-Keys:
-  alt: Alt
-  ctrl: Ctrl
-  shift: Maiús
-  enter: Intro
-  arrowdown: Frecha abaixo
-  arrowleft: Frecha esquerda
-  arrowright: Frecha dereita
-  arrowup: Frecha arriba
-  plus: Mais
 Autoplay Interruption Timer: Reprodución automática cancelada debido a {autoplayInterruptionIntervalHours} horas de inactividade
 Age Restricted:
   This channel is age restricted: Esta canle está restrinxida por idade

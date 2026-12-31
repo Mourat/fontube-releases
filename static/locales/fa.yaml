@@ -184,10 +184,6 @@ Settings:
     Default Landing Page: 'صفحه اول پیشفرض'
     Locale Preference: 'تغیر زبان سیستم'
     System Default: 'پیشفرض سیستم'
-    Video View Type:
-      Video View Type: 'طرز نمایش ویدیو'
-      Grid: 'شبکه'
-      List: 'فهرست'
     Thumbnail Preference:
       Thumbnail Preference: 'اولویت کاور ویدیو'
       Default: 'پیشفرض'
@@ -595,30 +591,12 @@ Video:
   Video has been removed from your history: ویدیو از سابقه شما حذف شده است
   Player:
     You appear to be offline: به نظر می رسد آفلاین هستید.
-    Exit Theatre Mode: خروج از حالت تئاتر
     Stats:
-      Video ID: 'شناسه ویدئو: {videoId}'
-      Media Formats: 'فرمت ویدئو: {formats}'
       Stats: اطلاعات
-      Resolution: 'وضوح: {width}x{height}{''@''}{frameRate}'
-      Bandwidth: 'پهنای باند: {bandwidth} کیلوبیت‌بر‌ثانیه'
-      Player Dimensions: 'ابعاد پخش کننده: {width}x{height}'
-      Bitrate: 'نرخ بیت: {bitrate} کیلوبیت‌بر‌ثانیه'
-      Buffered: 'بافر: {bufferedPercentage}%'
-      Volume: 'صدا: {volumePercentage}%'
-      CodecAudio: 'کدک: {audioCodec} ({audioItag})'
-      Dropped Frames / Total Frames: 'فریم‌های رد شده: {droppedFrames} / مجموع فریم‌ها: {totalFrames}'
-      CodecsVideoAudio: 'کدک‌ها: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'کدک‌ها: {videoCodec} / {audioCodec}'
-    Show Stats: نمایش اطلاعات
     Skipped segment: بخش {segmentCategory} رد شد
     TranslatedCaptionTemplate: '{language} (ترجمه شده از "{originalLanguage}")'
-    Hide Stats: مخفی کردن اطلاعات
-    Full Window: تمام‌صفحه
-    Exit Full Window: خروج از تمام‌صفحه
     Playback will resume automatically when your connection comes back: با بازگشت اتصال شما، پخش به طور خودکار از سر گرفته می شود.
     Audio Tracks: تراک صوتی
-    Theatre Mode: حالت تئاتر
     Autoplay is off: پخش خودکار خاموش است
     Autoplay is on: پخش خودکار روشن است
   Hide Channel: مخفی‌کردن کانال
@@ -704,15 +682,10 @@ Global:
 Share:
   Share Playlist: لیست پخش را به اشتراک بگذارید
   Share Channel: اشتراک گذاری کانال
-  Copy Embed: کپی کردن لینک کوتاه
   YouTube URL copied to clipboard: لینک یوتیوب در کلیپ بورد کپی شد
-  Copy Link: لینک را کپی کنید
   Share Video: اشتراک گذاری ویدیو
-  Include Timestamp: شامل مهر زمانی
   YouTube Embed URL copied to clipboard: لینک کوتاه یوتیوب در کلیپ بورد کپی شد
   YouTube Channel URL copied to clipboard: لینک کانال یوتیوب در کلیپ بورد کپی شد
-  Open Link: بازکردن لینک
-  Open Embed: بازکردن لینک کوتاه
 Change Format:
   Change Media Formats: تغییر فرمت های رسانه
   Dash formats are not available for this video: فرما های دش برای این ویدیو در دسترس نیستند
@@ -846,73 +819,10 @@ checkmark: ✓
 Channel Unhidden: '{channel} از فیلتر کانال حذف شد'
 Channel Hidden: '{channel} به فیلتر کانال اضافه شد'
 Yes, Open Link: بله بازکردن پیوند
-KeyboardShortcutTemplate: '{label} ({shortcut})'
 Right-click or hold to see history: برای دیدن تاریخچه کلیک راست کرده یا نگه دارید
 Moments Ago: لحظاتی پیش
 Display Label: '{label}: {value}'
 Autoplay Interruption Timer: پخش خودکار به دلیل {autoplayInterruptionIntervalHours} ساعت عدم فعالیت لغو شد
-shortcutJoinOperator: +
-Keys:
-  alt: Alt
-  ctrl: Ctrl
-  arrowdown: فلش پایین
-  arrowleft: فلش چپ
-  arrowright: ‌فلش راست
-  arrowup: فلش بالا
-  shift: شیفت
-  enter: Enter
-  plus: بعلاوه
 Description:
   Expand Description: '...بیشتر'
   Collapse Description: نمایش کمتر
-KeyboardShortcutPrompt:
-  Show Keyboard Shortcuts: نمایش کلیدهای میانبر
-  Fullscreen: تغییر تمام صفحه
-  Large Rewind: 10 ثانیه به عقب برگردانید / بر اساس نرخ پخش ویدیوی فعلی، آن را به عقب برگردانید
-  Large Fast Forward: 10 ثانیه به جلو / ویدیو به جلو بر اساس نرخ پخش فعلی ویدیو
-  Mute: تغییر به بی‌صدا
-  Decrease Video Speed: بر اساس فاصله زمانی سرعت پخش ویدیو، سرعت ویدیو را کاهش دهید
-  Increase Video Speed: بر اساس فاصله زمانی سرعت پخش ویدیو، سرعت ویدیو را افزایش دهید
-  Minimize Window: کوچک‌کردن پنجره
-  Close Window: بستن پنجره
-  Toggle Developer Tools: حالت ابزارهای توسعه دهنده
-  Next Frame: فریم بعدی (حین مکث)
-  Volume Up: افزایش صدا
-  Volume Down: کاهش صدا
-  Theatre Mode: تغییر حالت تئاتر
-  Full Window: تغییر تمام پنجره
-  Keyboard Shortcuts: کلیدهای میانبر
-  Sections:
-    Video:
-      Playback: ویدئو: بازپخش
-      General: ویدئو: عمومی
-    App:
-      Situational: 'برنامه: وضعیتی'
-      General: برنامه: عمومی
-  New Window: ایجاد پنجره جدید
-  Navigate to Settings: به صفحه تنظیمات بروید
-  Navigate to History: به صفحه تاریخچه بروید
-  Refresh: فید را با جدیدترین محتوا به‌روز کنید
-  Reset Zoom: بازنشانی سطح بزرگنمایی / مقیاس رابط‌کاربری
-  Zoom In: بزرگنمایی
-  Zoom Out: کوچک‌نمایی
-  Focus Search: تمرکز روی نوار جستجو
-  Search in New Window: جستجو در پنجره جدید
-  Last Frame: فریم قبلی (حین مکث)
-  Small Rewind: بر اساس فاصله زمانی معکوس و سرعت پخش فعلی ویدیو، X ثانیه به عقب برگردانید
-  Small Fast Forward: بر اساس فاصله زمانی معکوس و سرعت پخش فعلی ویدیو، X ثانیه به جلو بروید
-  Last Chapter: آخرین بخش
-  Next Chapter: بخش بعدی
-  Focus Secondary Search: روی نوار جستجوی ثانویه تمرکز کنید (در صورت وجود)
-  Captions: زیرنویس‌ها را روشن/خاموش کنید
-  Stats: نمایش آمار ویدئویی
-  History Backward: یک صفحه به عقب برگرد
-  History Forward: یک صفحه جلو بروید
-  Picture in Picture: تغییر حالت تصویر در تصویر
-  Play: تغییر به پخش/مکث
-  Skip by Tenths: رد شدن از ویدیو بر اساس درصد (3 پرش به 30٪ از کل زمان)
-  Home: رفتن به ابتدای ویدیو
-  End: رفتن به انتهای ویدیو
-  Skip to Next Video: رفتن به ویدیوی بعدی در لیست پخش یا ویدیوی پیشنهادی بعدی
-  Skip to Previous Video: رفتن به ویدیوی قبلی در لیست پخش
-shortcutLabelSeparator: ｜

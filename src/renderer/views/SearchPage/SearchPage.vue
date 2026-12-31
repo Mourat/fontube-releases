@@ -30,7 +30,6 @@
       </div>
       <FtElementList
         :data="shownResults"
-        display="list"
       />
       <FtFlexBox
         v-if="shownResults.length === 0"

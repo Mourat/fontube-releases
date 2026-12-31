@@ -37,14 +37,6 @@
         @change="updateLandingPage"
       />
       <FtSelect
-        :placeholder="t('Settings.General Settings.Video View Type.Video View Type')"
-        :value="listType"
-        :select-names="viewTypeNames"
-        :select-values="VIEW_TYPE_VALUES"
-        :icon="listType === 'grid' ? ['fas', 'grip'] : ['fas', 'list']"
-        @change="updateListType"
-      />
-      <FtSelect
         :placeholder="t('Settings.General Settings.Thumbnail Preference.Thumbnail Preference')"
         :value="thumbnailPreference"
         :select-names="thumbnailTypeNames"
@@ -156,23 +148,6 @@ const landingPage = computed(() => store.getters.getLandingPage)
  */
 function updateLandingPage(value) {
   store.dispatch('updateLandingPage', value)
-}
-
-const VIEW_TYPE_VALUES = ['grid', 'list']
-
-const viewTypeNames = computed(() => [
-  t('Settings.General Settings.Video View Type.Grid'),
-  t('Settings.General Settings.Video View Type.List')
-])
-
-/** @type {import('vue').ComputedRef<'grid' | 'list'>} */
-const listType = computed(() => store.getters.getListType)
-
-/**
- * @param {'grid' | 'list'} value
- */
-function updateListType(value) {
-  store.dispatch('updateListType', value)
 }
 
 const THUMBNAIL_TYPE_VALUES = ['', 'start', 'middle', 'end', 'hidden', 'blur']

@@ -116,10 +116,6 @@ Settings:
     Default Landing Page: 'შესვლის სტანდარტული გვერდი'
     Locale Preference: 'აპლიკაციის ენა'
     System Default: 'სისტემის შესაბამისი'
-    Video View Type:
-      Video View Type: 'ვიდეოს ჩვენების ტიპი'
-      Grid: 'ბადე'
-      List: 'სია'
     Thumbnail Preference:
       Thumbnail Preference: 'მინიატურების პარამეტრი'
       Default: 'სტანდარტული'
@@ -186,11 +182,6 @@ Search Listing:
   Label:
     4K: 4K
     8K: 8K
-KeyboardShortcutPrompt:
-  Toggle Developer Tools: დამმუშავებლის ინსტრუმენტების გადართვა
-  Zoom In: მასშტაბის გაზრდა
-  Zoom Out: მასშტაბის შემცირება
-  Fullscreen: სრულ ეკრანზე გადართვა
 Preferences: პრეფერენციები
 Profile:
   Select All: ყველას მონიშვნა

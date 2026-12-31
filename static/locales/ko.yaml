@@ -126,10 +126,6 @@ Settings:
     Enable Search Suggestions: '검색추천 허용'
     Default Landing Page: '기본 페이지'
     Locale Preference: '로케일 설정'
-    Video View Type:
-      Video View Type: '동영상 목록'
-      Grid: '그리드'
-      List: '리스트'
     Thumbnail Preference:
       Thumbnail Preference: '썸네일 설정'
       Default: '기본'
@@ -464,11 +460,6 @@ Change Format:
 Share:
   Share Video: '동영상 공유'
   Share Playlist: '재생 목록 공유'
-  Include Timestamp: '타임스탬프 포함'
-  Copy Link: '링크 복사'
-  Open Link: '링크 열기'
-  Copy Embed: '임베드 복사'
-  Open Embed: '임베드 열기'
   # On Click
   YouTube URL copied to clipboard: 'YouTube URL이 클립보드에 복사되었습니다'
   YouTube Embed URL copied to clipboard: 'YouTube 임베드 URL이 클립보드에 복사되었습니다'
@@ -556,20 +547,6 @@ Search Listing:
     3D: 3D
     Closed Captions: 자막 해설
 Search character limit: 검색 쿼리가 {searchCharacterLimit}자 제한을 초과했습니다
-KeyboardShortcutPrompt:
-  Focus Search: 검색창에 포커스
-  Last Frame: 이전 프레임 (일시정지 중)
-  Small Fast Forward: 현재 비디오 재생 속도와 빨리 감기 간격을 기준으로 X초 빨리 감기
-  Next Frame: 다음 프레임 (일시정지 중)
-  Volume Up: 볼륨 높이기
-  Toggle Developer Tools: 개발자 도구 전환
-  Reset Zoom: 확대/축소 수준 / UI 크기 초기화
-  Zoom In: 확대
-  Zoom Out: 축소
-  Volume Down: 볼륨 낮추기
-  Small Rewind: 현재 비디오 재생 속도와 되감기 간격을 기준으로 X초 되감기
-  Search in New Window: 새 창에서 검색
-  Fullscreen: 전체화면
 Right-click or hold to see history: 우클릭하거나 길게 눌러 기록을 확인하세요
 Go to page: '{page}로 이동'
 Feed:

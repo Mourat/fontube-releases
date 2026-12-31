@@ -203,10 +203,6 @@ Settings:
     Default Landing Page: ''
     Locale Preference: ''
     System Default: 'بنەڕەتی سیستەم'
-    Video View Type:
-      Video View Type: ''
-      Grid: 'خانەخانە'
-      List: 'لیستە'
     Thumbnail Preference:
       Thumbnail Preference: ''
       Default: 'بنەڕەت'
@@ -620,11 +616,6 @@ Share:
   Share Video: 'هاوبەشکردنی ڤیدیۆ'
   Share Channel: 'هاوبەشکردنی کەناڵ'
   Share Playlist: 'هاوبەشکردنی پێڕستی لێدان'
-  Include Timestamp: ''
-  Copy Link: 'لەبەرگرتنەوەی بەستەر'
-  Open Link: 'کردنەوەی بەستەر'
-  Copy Embed: ''
-  Open Embed: ''
   # On Click
   YouTube URL copied to clipboard: ''
   YouTube Embed URL copied to clipboard: ''
@@ -706,14 +697,4 @@ Search Listing:
 Right-click or hold to see history: کرتەی ڕاست بکە یان ڕایگرە بۆ بینینی مێژوو
 Feed:
   Refresh Feed: تازەکردنەوەی {subscriptionName}
-shortcutLabelSeparator: ｜
-KeyboardShortcutPrompt:
-  Sections:
-    App:
-      General: 'کاربەرنامە: گشتیی'
-      Situational: 'کاربەرنامە: بارودۆخی'
-  Last Chapter: دوا بڕگە
-  Next Chapter: بڕگەی دواتر
-  Toggle Developer Tools: زامنی ئامرازەکانی گەشەپێدەر
 checkmark: ✓
-shortcutJoinOperator: +

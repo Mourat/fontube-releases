@@ -249,8 +249,3 @@
   background-color: var(--tonal-hover-color);
 }
 
-/* Above the button and to the right, so that neither the button nor the video is covered */
-.short [data-label] > :deep(:is(.iconDropdown, .menu)) {
-  inset-block-end: calc(100% + 4px);
-  inset-inline: 0 auto;
-}

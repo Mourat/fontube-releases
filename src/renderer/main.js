@@ -275,8 +275,6 @@ registerSwiper()
 
 const app = createApp(App)
 
-app.config.performance = process.env.NODE_ENV === 'development'
-
 app
   .component('FontAwesomeIcon', FontAwesomeIcon)
   .component('FontAwesomeLayers', FontAwesomeLayers)
@@ -287,8 +285,4 @@ app
 
 router.isReady().then(() => {
   app.mount('#app')
-})
-
-window.ftElectron.handleChangeView((route) => {
-  router.push(route)
 })

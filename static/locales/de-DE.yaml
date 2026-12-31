@@ -206,10 +206,6 @@ Settings:
     Default Landing Page: Standard-Startseite
 
     Locale Preference: Sprache
-    Video View Type:
-      Video View Type: Videoübersicht
-      Grid: Raster
-      List: Liste
     Thumbnail Preference:
       Thumbnail Preference: Vorschaubilder
       Default: Standard
@@ -690,30 +686,12 @@ Video:
   More Options: Weitere Optionen
   Player:
     Audio Tracks: Audiospuren
-    Theatre Mode: Kinomodus
-    Exit Theatre Mode: Kinomodus beenden
-    Full Window: Vollständiges Fenster
-    Show Stats: Statistiken anzeigen
     Stats:
       Stats: Statistiken
-      Video ID: 'Videokennung (ID): {videoId}'
-      Media Formats: 'Medienformate: {formats}'
-      Resolution: 'Auflösung: {width}×{height}{''@''}{frameRate}'
-      Player Dimensions: 'Player-Größe: {width}×{height}'
-      Bitrate: 'Bitrate: {bitrate} kb/s'
-      Volume: 'Lautstärke: {volumePercentage} %'
-      Bandwidth: 'Bandbreite: {bandwidth} kb/s'
-      Buffered: 'Gepuffert: {bufferedPercentage} %'
-      CodecAudio: 'Codec: {audioCodec} ({audioItag})'
-      CodecsVideoAudio: 'Codecs: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      Dropped Frames / Total Frames: 'Ausgelassene Einzelbilder: {droppedFrames} / Einzelbilder insgesamt: {totalFrames}'
-      CodecsVideoAudioNoItags: 'Codecs: {videoCodec} / {audioCodec}'
     You appear to be offline: Du scheinst offline zu sein.
     Playback will resume automatically when your connection comes back: Die Wiedergabe wird automatisch fortgesetzt, wenn deine Verbindung wiederhergestellt ist.
     Skipped segment: 'Segment {segmentCategory} übersprungen'
     TranslatedCaptionTemplate: '{language} (übersetzt von {originalLanguage})'
-    Exit Full Window: Vollständiges Fenster beenden
-    Hide Stats: Statistiken ausblenden
     Autoplay is off: Automatische Wiedergabe ist ausgeschaltet
     Autoplay is on: Automatische Wiedergabe ist eingeschaltet
   IP block: YouTube hat Ihre IP-Adresse für das Ansehen von Videos gesperrt, oder dieses Video enthält möglicherweise Inhalte mit Minderjährigen, auf die YouTube für nicht angemeldete Nutzer den Zugriff einschränkt. Sollte es sich um eine IP-Sperre handeln, versuchen Sie es mit einem anderen VPN oder Proxy.
@@ -777,14 +755,9 @@ Change Format:
 Share:
   Share Video: Video teilen
   Share Playlist: Playlist teilen
-  Copy Link: Link kopieren
-  Open Link: Link öffnen
-  Copy Embed: Eingebettete Version kopieren
-  Open Embed: Eingebettete Version öffnen
   # On Click
   YouTube URL copied to clipboard: YouTube-URL in die Zwischenablage kopiert
   YouTube Embed URL copied to clipboard: YouTubes eingebettete URL in die Zwischenablage kopiert
-  Include Timestamp: Zeitstempel miteinbeziehen
   YouTube Channel URL copied to clipboard: YouTube-Kanal-URL in die Zwischenablage kopiert
   Share Channel: Kanal teilen
   Share Post: Post teilen
@@ -946,74 +919,11 @@ Search Listing:
     360 Video: 360°
     New: Neu
     3D: 3D
-Keys:
-  arrowdown: Pfeil nach unten
-  arrowleft: Pfeil nach links
-  arrowup: Pfeil nach oben
-  ctrl: Strg
-  alt: Alt
-  arrowright: Pfeil nach rechts
-  plus: Plus
-  enter: Enter
-  shift: Shift
-KeyboardShortcutTemplate: '{label} ({shortcut})'
-shortcutJoinOperator: +
 Right-click or hold to see history: Mit der rechten Maustaste klicken oder halten, um den Verlauf zu sehen
 Autoplay Interruption Timer: Automatische Wiedergabe wurde aufgrund von {autoplayInterruptionIntervalHours} Stunden Inaktivität abgebrochen
 Description:
   Collapse Description: Weniger anzeigen
   Expand Description: '...mehr'
-KeyboardShortcutPrompt:
-  Keyboard Shortcuts: Tastenkombinationen
-  Sections:
-    Video:
-      Playback: 'Video: Wiedergabe'
-      General: 'Video: Allgemein'
-    App:
-      Situational: 'App: situationsbezogen'
-      General: 'App: allgemein'
-  History Backward: Eine Seite zurückgehen
-  New Window: Ein neues Fenster öffnen
-  Navigate to Settings: Zur Einstellungsseite navigieren
-  Navigate to History: Zur Verlaufsseite navigieren
-  Stats: Video-Statistiken anzeigen
-  Fullscreen: Vollbildmodus umschalten
-  Decrease Video Speed: Verringern der Videogeschwindigkeit basierend auf dem Intervall der Videowiedergaberate
-  Minimize Window: Fenster minimieren
-  Close Window: Fenster schließen
-  Reset Zoom: Zoomstufe / UI-Skalierung zurücksetzen
-  Zoom In: Vergrößern
-  Zoom Out: Verkleinern
-  Focus Search: Suchleiste fokussieren
-  Search in New Window: In einem neuen Fenster suchen
-  Refresh: Feed mit aktuellen Inhalten aktualisieren
-  Large Fast Forward: 10 Sekunden vorspulen / Vorspulen basierend auf der aktuellen Wiedergabegeschwindigkeit
-  Mute: Stummschaltung
-  Volume Up: Lautstärke erhöhen
-  Volume Down: Lautstärke verringern
-  Next Chapter: Nächstes Kapitel
-  Last Chapter: Letztes Kapitel
-  Show Keyboard Shortcuts: Tastaturkürzel anzeigen
-  History Forward: Eine Seite nach vorne gehen
-  Increase Video Speed: Erhöhen der Videogeschwindigkeit basierend auf dem Intervall der Videowiedergaberate
-  Large Rewind: 10 Sekunden zurückspulen / Zurückspulen basierend auf der aktuellen Wiedergabegeschwindigkeit
-  Full Window: Ganzes Fenster umschalten
-  Theatre Mode: Kinomodus umschalten
-  Toggle Developer Tools: Entwicklungswerkzeuge umschalten
-  Play: Wiedergabe/Pause umschalten
-  Focus Secondary Search: Fokus auf die sekundäre Suchleiste (falls eine vorhanden ist)
-  Captions: Untertitel ein-/ausschalten
-  Picture in Picture: Bild-in-Bild-Modus umschalten
-  Last Frame: Vorheriges Bild (bei pausierter Wiedergabe)
-  Small Fast Forward: X Sekunden vorspulen, basierend auf dem Vorspulintervall und der aktuellen Wiedergabegeschwindigkeit
-  Skip by Tenths: Prozentuales Überspringen des Videos (3 Sprünge bis 30% der Dauer)
-  Next Frame: Nächstes Bild (bei pausierter Wiedergabe)
-  Small Rewind: X Sekunden zurückspulen, basierend auf dem Rückspulintervall und der aktuellen Wiedergabegeschwindigkeit
-  End: Zum Ende des Videos springen
-  Home: Zum Anfang des Videos springen
-  Skip to Next Video: Zum nächsten Video in der Playlist bzw. nächsten empfohlenen Video springen
-  Skip to Previous Video: Zum vorherigen Video in der Playlist springen
-shortcutLabelSeparator: ｜
 Compact side navigation: Seitenleiste minimieren
 Expand side navigation: Seitenleiste erweitern
 SponsorBlock Disabled on Channel: SponsorBlock auf {channel} deaktiviert

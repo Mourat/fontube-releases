@@ -212,10 +212,6 @@ Settings:
     Enable Search Suggestions: 'Habilitar sugestões de busca'
     Default Landing Page: 'Página inicial preferida'
     Locale Preference: 'Idioma'
-    Video View Type:
-      Video View Type: 'Tipo de visualização de vídeo'
-      Grid: 'Em grade'
-      List: 'Em lista'
     Thumbnail Preference:
       Thumbnail Preference: 'Preferências de miniaturas'
       Default: 'Normal'
@@ -736,28 +732,10 @@ Video:
   Hide Channel: Ocultar canal
   More Options: Mais opções
   Player:
-    Theatre Mode: Modo Teatro
     Stats:
-      Media Formats: 'Formatos de mídia: {formats}'
-      Bitrate: 'Taxa de bits: {bitrate} kbps'
-      Volume: 'Volume: {volumePercentage}%'
-      Bandwidth: 'Transmissão de dados: {bandwidth} kbps'
-      Resolution: 'Resolução: {width}x{height}{''@''}{frameRate}'
-      Player Dimensions: 'Dimensões do player: {width}x{height}'
       Stats: Estatísticas
-      Video ID: 'ID do vídeo: {videoId}'
-      CodecAudio: 'Codec: {audioCodec} ({audioItag})'
-      Buffered: 'Transferência: {bufferedPercentage}%'
-      CodecsVideoAudio: 'Codecs: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'Codecs: {videoCodec} / {audioCodec}'
-      Dropped Frames / Total Frames: 'Quadros descartados: {droppedFrames} / Total de quadros: {totalFrames}'
     TranslatedCaptionTemplate: '{language} (traduzido do "{originalLanguage}")'
     Audio Tracks: Faixas de áudio
-    Exit Theatre Mode: Sair do modo Teatro
-    Full Window: Preencher janela
-    Exit Full Window: Sair do preenchimento de janela
-    Show Stats: Mostrar estatísticas
-    Hide Stats: Ocultar estatísticas
     You appear to be offline: Parece que você está offline.
     Playback will resume automatically when your connection comes back: A reprodução será retomada automaticamente quando a conexão for restabelecida.
     Skipped segment: Segmento {segmentCategory} ignorado
@@ -824,11 +802,6 @@ Change Format:
 Share:
   Share Video: 'Compartilhar vídeo'
   Share Playlist: 'Compartilhar playlist'
-  Include Timestamp: 'Incluir momento atual'
-  Copy Link: 'Copiar link'
-  Open Link: 'Abrir link'
-  Copy Embed: 'Copiar link incorporado'
-  Open Embed: 'Abrir link incorporado'
   # On Click
   YouTube URL copied to clipboard: 'URL do YouTube copiado para a área de transferência'
   YouTube Embed URL copied to clipboard: 'URL incorporado do YouTube copiado para a área de transferência'
@@ -951,75 +924,12 @@ Search Listing:
     360 Video: 360°
     New: Novo
     3D: 3D
-KeyboardShortcutPrompt:
-  Close Window: Fechar janela
-  Reset Zoom: Redefinir o nível de zoom / Escala da Interface do Usuário
-  Captions: Ativar ou desativar legendas
-  Large Rewind: Voltar 10 segundos / Retroceder vídeo com base na taxa de reprodução do vídeo atual
-  Play: Reproduzir ou pausar o vídeo
-  Large Fast Forward: Avançar 10 segundos / Avanço rápido do vídeo com base na taxa de reprodução do vídeo atual
-  Sections:
-    App:
-      Situational: 'Aplicativo: Situação'
-      General: 'Aplicativo: Geral'
-    Video:
-      Playback: 'Vídeo: Reprodução'
-      General: 'Vídeo: Geral'
-  History Backward: Voltar uma página
-  Minimize Window: Minimizar janela
-  Zoom In: Ampliar
-  Skip by Tenths: Pular vídeo por porcentagem (3 pulos até 30% da duração)
-  Keyboard Shortcuts: Teclas de atalho
-  Zoom Out: Diminuir
-  Toggle Developer Tools: Ativar ou desativar modo ferramentas de desenvolvedor
-  Full Window: Ativar ou desativar modo preenchimento de janela
-  Next Frame: Próximo quadro (enquanto pausado)
-  Show Keyboard Shortcuts: Mostrar teclas de atalho
-  Volume Up: Aumentar volume
-  Next Chapter: Próximo capítulo
-  Volume Down: Diminuir volume
-  Focus Search: Focar na barra de busca
-  Search in New Window: Buscar em uma nova janela
-  Last Chapter: Último capítulo
-  Increase Video Speed: Aumentar a velocidade do vídeo com base no intervalo da taxa de reprodução do vídeo
-  Navigate to History: Acessar a página de Histórico
-  Stats: Mostrar estatísticas do vídeo
-  Fullscreen: Ativar ou desativar modo tela cheia
-  Picture in Picture: Ativar ou desativar modo Picture-in-Picture
-  Mute: Ativar ou desativar o áudio
-  Theatre Mode: Ativar ou desativar modo Teatro
-  Last Frame: Quadro anterior (enquanto pausado)
-  Focus Secondary Search: Concentre-se na barra de busca secundária (se houver)
-  History Forward: Avançar uma página
-  New Window: Criar uma nova janela
-  Navigate to Settings: Acessar a página de Configurações
-  Refresh: Atualizar o feed com o conteúdo mais recente
-  Decrease Video Speed: Diminuir a velocidade do vídeo com base no intervalo da taxa de reprodução do vídeo
-  Small Rewind: Voltar X segundos com base no intervalo de retrocesso e na taxa de reprodução do vídeo atual
-  Small Fast Forward: Avanço rápido de X segundos com base no intervalo de avanço rápido e na taxa de reprodução do vídeo atual
-  Home: Ir para o início do vídeo
-  End: Ir para o final do vídeo
-  Skip to Next Video: Pular para o próximo vídeo em uma playlist ou para o próximo vídeo recomendado
-  Skip to Previous Video: Pular para o vídeo anterior em uma playlist
-shortcutLabelSeparator: ｜
-Keys:
-  arrowleft: Seta para a esquerda
-  arrowright: Seta para a direita
-  arrowup: Seta para cima
-  alt: Alt
-  ctrl: Ctrl
-  arrowdown: Seta para baixo
-  plus: Plus
-  shift: Shift
-  enter: Enter
 Description:
   Expand Description: '...Ler mais'
   Collapse Description: Mostrar menos
-KeyboardShortcutTemplate: '{label} ({shortcut})'
 Right-click or hold to see history: Clique com o botão direito ou mantenha pressionado para ver o histórico
 Trimmed input must be at least N characters long: A entrada aparada deve ter pelo menos 1 caractere | A entrada aparada deve ter pelo menos {length} caracteres
 Autoplay Interruption Timer: Reprodução automática cancelada devido a {autoplayInterruptionIntervalHours} horas de inatividade
-shortcutJoinOperator: +
 Compact side navigation: Navegação lateral compacta
 Expand side navigation: Expandir navegação lateral
 SponsorBlock Disabled on Channel: SponsorBlock desativado em {channel}

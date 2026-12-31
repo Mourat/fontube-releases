@@ -213,10 +213,6 @@ Settings:
     Default Landing Page: 'Noklusējuma sākumlapa'
     Locale Preference: 'Vietas iestatījums'
     System Default: 'Sistēmas noklusējums'
-    Video View Type:
-      Video View Type: 'Video skata veids'
-      Grid: 'Režģis'
-      List: 'Saraksts'
     Thumbnail Preference:
       Thumbnail Preference: 'Sīktēlu iestatījums'
       Default: 'Noklusējums'
@@ -608,20 +604,9 @@ Video:
   Player:
     Stats:
       Stats: Statistika
-      Video ID: 'Video identifikators (ID): {videoId}'
-      Resolution: "Izšķirtspēja: {width}x{height}{'@'}{frameRate}"
-      Player Dimensions: 'Atskaņotāja izmēri: {width}x{height}'
-      Bitrate: 'Bitu pārraides ātrums: {bitrate} kbit/s'
-      Volume: 'Skaļums: {volumePercentage}%'
-      Dropped Frames / Total Frames: 'Izlaisti kadri: {droppedFrames} / Kopējais kadru skaits: {totalFrames}'
-      CodecAudio: 'Kodeks: {audioCodec} ({audioItag})'
-      CodecsVideoAudio: 'Kodeki: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
-      CodecsVideoAudioNoItags: 'Kodeki: {videoCodec} / {audioCodec}'
     Audio Tracks: Audio celiņi
     Autoplay is off: Automātiskā atskaņošana izslēgta
     Autoplay is on: Automātiskā atskaņošana ieslēgta
-    Show Stats: Rādīt statistiku
-    Hide Stats: Paslēpt statistiku
   Unlisted: Nav iekļauts sarakstos
 Playlist:
   #& About
@@ -648,11 +633,6 @@ Share:
   Share Video: 'Kopīgot video'
   Share Channel: 'Kopīgot kanālu'
   Share Playlist: 'Kopīgot atskaņošanas sarakstu'
-  Include Timestamp: ''
-  Copy Link: 'Kopēt saiti'
-  Open Link: 'Atvērt saiti'
-  Copy Embed: ''
-  Open Embed: ''
   # On Click
   YouTube URL copied to clipboard: ''
   YouTube Embed URL copied to clipboard: ''
@@ -741,43 +721,8 @@ Search Listing:
     Subtitles: Paraksti
     Closed Captions: Slēgtie paraksti
     4K: 4K
-KeyboardShortcutPrompt:
-  Toggle Developer Tools: Ieslēgt/izslēgt izstrādātāja rīkus
-  Zoom In: Tuvināt
-  Zoom Out: Tālināt
-  Fullscreen: Pilnekrāns
-  Volume Up: Palielināt skaļumu
-  Volume Down: Samazināt skaļumu
-  Keyboard Shortcuts: Īsinājumtaustiņi
-  Sections:
-    Video:
-      Playback: Video: Atskaņošana
-  Show Keyboard Shortcuts: Rādīt īsinājumtaustiņus
-  History Backward: Atgriezties vienu lapu atpakaļ
-  History Forward: Doties vienu lapu uz priekšu
-  New Window: Izveidot jaunu logu
-  Navigate to Settings: Doties uz iestatījumu lapu
-  Navigate to History: Doties uz vēstures lapu
-  Captions: Ieslēgt/izslēgt subtitrus
-  Stats: Rādīt video statistiku
-  Minimize Window: Minimizēt logu
-  Close Window: Aizvērt logu
-  Home: Pozicionēt uz video sākumu
-  End: Pozicionēt uz video beigām
-  Skip to Next Video: Pāriet uz nākamo video atskaņošanas sarakstā vai nākamo ieteikto video
-  Skip to Previous Video: Pāriet uz iepriekšējo video atskaņošanas sarakstā
 checkmark: ✓
 Cancel: Atcelt
-shortcutJoinOperator: +
-Keys:
-  alt: Alt
-  ctrl: Ctrl
-  shift: Shift
-  arrowdown: Uz leju
-  arrowleft: Pa kreisi
-  arrowright: Pa labi
-  arrowup: Uz augšu
-shortcutLabelSeparator: ｜
 Display Label: '{label}: {value}'
 Description:
   Expand Description: …rādīt visu

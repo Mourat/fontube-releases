@@ -6,10 +6,6 @@ $player-inline-size: calc((100vb - 216px) * 1.7778);
   justify-content: center;
 }
 
-@mixin theatre-mode-template {
-  grid-template: 'video video' auto 'info sidebar' auto / minmax(0, 1fr) clamp(320px, 27vi, 432px);
-}
-
 @mixin single-column-template {
   grid-template: 'video' auto 'info' auto 'sidebar' auto / minmax(0, 1fr);
 }
@@ -199,15 +195,10 @@ $player-inline-size: calc((100vb - 216px) * 1.7778);
   }
 
   .watchVideoPlaylist,
-  .watchVideoSidebar,
-  .theatrePlaylist {
+  .watchVideoSidebar {
+    block-size: 500px;
     margin-block: 0 16px;
     margin-inline: 0;
-  }
-
-  .watchVideoSidebar,
-  .watchVideoPlaylist {
-    block-size: 500px;
   }
 
   .watchVideoPlaylist {
@@ -225,15 +216,8 @@ $player-inline-size: calc((100vb - 216px) * 1.7778);
     }
   }
 
-  .watchVideoRecommendations,
-  .theatreRecommendations {
+  .watchVideoRecommendations {
     margin: 0;
-  }
-
-  @media only screen and (width >= 1051px) {
-    &.useTheatreMode {
-      @include theatre-mode-template;
-    }
   }
 
   @media only screen and (width <= 1050px) {

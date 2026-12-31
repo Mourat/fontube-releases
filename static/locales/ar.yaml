@@ -202,10 +202,6 @@ Settings:
     Enable Search Suggestions: 'تفعيل الإقتراحات عند البحث'
     Default Landing Page: 'الصفحة ‪المقصودة الافتراضية'
     Locale Preference: 'اللغات المفضلة'
-    Video View Type:
-      Video View Type: 'شكل عرض الفيديو'
-      Grid: 'شبكة'
-      List: 'قائمة'
     Thumbnail Preference:
       Thumbnail Preference: 'تفضيل الصورة المصغّرة'
       Default: 'الافتراضي'
@@ -696,29 +692,11 @@ Video:
   Player:
     TranslatedCaptionTemplate: '{language} (مترجمة من "{originalLanguage}")'
     Stats:
-      Volume: 'الحجم: {volumePercentage}%'
-      CodecAudio: 'برنامج الترميز: {audioCodec} ({audioItag})'
-      Media Formats: 'تنسيقات الوسائط: {formats}'
-      Player Dimensions: 'أبعاد المشغل: {width}×{height}'
-      Bitrate: 'معدل البت: {bitrate} كيلوبت في الثانية'
-      CodecsVideoAudioNoItags: 'برامج الترميز: {videoCodec} / {audioCodec}'
-      Buffered: 'المخزن المؤقت: {bufferedPercentage}%'
-      Dropped Frames / Total Frames: 'الإطارات المسقطة: {droppedFrames} / إجمالي الإطارات: {totalFrames}'
-      CodecsVideoAudio: 'برامج الترميز: {videoCodec} ({videoItag}) / {audioCodec} ({audioItag})'
       Stats: الاحصائيات
-      Video ID: 'معرف الفيديو: {videoId}'
-      Resolution: 'الدقة: {width}x{height}{''@''}{frameRate}'
-      Bandwidth: 'عرض النطاق الترددي: {bandwidth} كيلوبت في الثانية'
     Skipped segment: تم تخطي شريحة {segmentCategory}
-    Theatre Mode: وضع المسرح
-    Exit Theatre Mode: الخروج من وضع المسرح
-    Show Stats: عرض الاحصائيات
     You appear to be offline: يبدو أنك غير متصل بالإنترنت.
     Playback will resume automatically when your connection comes back: سيتم استئناف التشغيل تلقائيًا عندما يعود اتصالك.
     Audio Tracks: المسارات الصوتية
-    Full Window: الشاشة كاملة
-    Exit Full Window: الخروج من وضع الشاشة الكاملة
-    Hide Stats: اخفاء الاحصائيات
     Autoplay is off: التشغيل التلقائي متوقف
     Autoplay is on: التشغيل التلقائي مفعل
   IP block: حظر YouTube عنوان IP الخاص بك من مشاهدة مقاطع الفيديو. يرجى محاولة التبديل إلى VPN أو وكيل مختلف.
@@ -768,14 +746,9 @@ Change Format:
 Share:
   Share Video: 'شارك الفيديو'
   Share Playlist: 'مشاركة قائمة التشغيل'
-  Copy Link: 'انسخ الرابط'
-  Open Link: 'افتح الرابط'
-  Copy Embed: 'انسخ المُضمّن'
-  Open Embed: 'افتح التضمين'
   # On Click
   YouTube URL copied to clipboard: 'تم نسخ رابط اليوتيوب إلى الحافظة'
   YouTube Embed URL copied to clipboard: 'تم نسخ رابط يوتيوب المُضمّن إلى الحافظة'
-  Include Timestamp: تضمين الختم الزمني
   YouTube Channel URL copied to clipboard: تم نسخ رابط قناة اليوتيوب
   Share Channel: مشاركة القناة
   Share Post: مشاركة المنشور
@@ -894,72 +867,9 @@ Search Listing:
     New: جديد
     3D: ثلاثي الابعاد
 Right-click or hold to see history: انقر زر الفارة الأيمن أو اضغط مطولا لعرض السجل
-KeyboardShortcutPrompt:
-  Toggle Developer Tools: تبديل أدوات المطور
-  Zoom In: تقريب
-  Zoom Out: تبعيد
-  Last Frame: الإطار السابق (أثناء التوقف مؤقتا)
-  Next Frame: الإطار التالي (أثناء التوقف مؤقتا)
-  Minimize Window: تصغير النافذة
-  Close Window: أغلاق النافذة
-  Reset Zoom: إعادة تعيين مستوى التكبير/مقياس واجهة المستخدم
-  Skip by Tenths: تخطي الفيديو حسب النسبة المئوية (3 تخطيات إلى 30٪ من المدة)
-  Small Fast Forward: للأمام السريع X ثواني استنادا إلى الفاصل الزمني للأمام السريع ومعدل تشغيل الفيديو الحالي
-  Keyboard Shortcuts: اختصارات لوحة المفاتيح
-  Sections:
-    Video:
-      Playback: 'فيديو: تشغيل'
-      General: 'فيديو: عام'
-    App:
-      Situational: 'التطبيق: ظرفي'
-      General: 'التطبيق: عام'
-  Show Keyboard Shortcuts: إظهار اختصارات لوحة المفاتيح
-  History Backward: انتقل إلى الخلف صفحة واحدة
-  Navigate to History: انتقل إلى صفحة السجل التاريخي
-  Refresh: تحديث الخلاصة بأحدث محتوى
-  Focus Secondary Search: التركيز على شريط البحث الثانوي (إذا كان موجودا)
-  Mute: تبديل كتم الصوت
-  Focus Search: التركيز على شريط البحث
-  Search in New Window: البحث في نافذة جديدة
-  Volume Up: زيادة الحجم
-  Volume Down: تقليل الحجم
-  Small Rewind: الترجيع X ثانية استنادا إلى فاصل الترجيع ومعدل تشغيل الفيديو الحالي
-  Last Chapter: الفصل الأخير
-  Next Chapter: الفصل التالي
-  Decrease Video Speed: تقليل سرعة الفيديو بناء على الفاصل الزمني لمعدل تشغيل الفيديو
-  Increase Video Speed: زيادة سرعة الفيديو استنادا إلى الفاصل الزمني لمعدل تشغيل الفيديو
-  Full Window: تبديل النافذة الكاملة
-  Theatre Mode: تبديل وضع المسرح
-  History Forward: انتقل إلى الأمام صفحة واحدة
-  New Window: إنشاء نافذة جديدة
-  Navigate to Settings: انتقل إلى صفحة الإعدادات
-  Captions: تبديل التسميات التوضيحية مفعل/معطل
-  Large Fast Forward: إلى الأمام 10 ثوان / فيديو سريع إلى الأمام استنادا إلى معدل تشغيل الفيديو الحالي
-  Fullscreen: تبديل ملء الشاشة
-  Stats: إظهار إحصائيات الفيديو
-  Picture in Picture: تبديل وضع الصورة داخل الصورة
-  Large Rewind: الترجيع 10 ثوان / الترجيع الفيديو استنادا إلى معدل تشغيل الفيديو الحالي
-  Play: تبديل التشغيل/الإيقاف المؤقت
-  Home: انتقل إلى بداية الفيديو
-  End: انتقل إلى نهاية الفيديو
-  Skip to Next Video: تخطي إلى الفيديو التالي في قائمة التشغيل أو الفيديو الموصى التالي
-  Skip to Previous Video: تخطي إلى الفيديو السابق في قائمة التشغيل
-Keys:
-  arrowright: ‫ السهم الأيمن
-  enter: Enter
-  plus: Plus
-  arrowup: السهم لأعلى
-  ctrl: Ctrl
-  alt: Alt
-  shift: Shift
-  arrowdown: السهم لأسفل
-  arrowleft: السهم الأيسر
 Description:
   Collapse Description: إظهار أقل
   Expand Description: '...المزيد'
 Autoplay Interruption Timer: تم إلغاء التشغيل التلقائي بسبب {autoplayInterruptionIntervalHours} ساعات من عدم النشاط
-shortcutJoinOperator: +
-shortcutLabelSeparator: '{''|''}'
-KeyboardShortcutTemplate: '{label} ({shortcut})'
 Compact side navigation: قائمة جانبية مُختصرة
 Expand side navigation: عرض تفاصيل القائمة
