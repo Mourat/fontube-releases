@@ -306,6 +306,16 @@ body {
   padding-inline: 12px;
 }
 
+/* A short page can be pulled everywhere */
+#app :has(> .pullRing) {
+  min-block-size: calc(100vb - var(--inset-top) - var(--bar-size) - var(--inset-bottom) - var(--nav-size) - 8px);
+}
+
+/* The ring shows it */
+#app:has(.pullRing.isLoading) .pageLoadingBar {
+  visibility: hidden;
+}
+
 #app .tvFeed,
 #app .chips + .tvFeed {
   padding-block: 0 16px;

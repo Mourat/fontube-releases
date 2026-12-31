@@ -16,8 +16,16 @@
       </RouterLink>
     </nav>
     <TvFeed
-      :key="`${topicPath}-${signedIn}-${visit}`"
+      v-for="(feed, index) in feeds"
+      v-show="index === 0"
+      :key="feed"
       :load="load"
+      @loaded="isLoaded => showFeed(feed, isLoaded)"
+    />
+    <PullRefresh
+      v-if="PullRefresh"
+      :is-loading="feeds.length > 1"
+      @refresh="feeds.push(++lastFeed)"
     />
   </div>
 </template>
@@ -33,6 +41,9 @@ import store from '../../store/index'
 
 import { getTvPage, TV_PAGES } from '../../helpers/api/account'
 import { getSignedOutHome } from '../../helpers/api/signed-out-home'
+import { showToast } from '../../helpers/utils'
+
+const PullRefresh = process.env.IS_ANDROID ? require('../../../android/PullRefresh.vue').default : null
 
 const TOPICS = {
   music: TV_PAGES.MUSIC,
@@ -54,11 +65,37 @@ watch(route, () => {
 
 const topicPath = computed(() => topic.value in TOPICS ? `/home/${topic.value}` : '/home')
 
+/** While the page is refreshed there is a second one, out of sight until its videos are there */
+const feeds = ref([0])
+let lastFeed = 0
+
+function startAgain() {
+  feeds.value = [++lastFeed]
+}
+
+watch([topicPath, signedIn], startAgain)
+
+/**
+ * @param {number} feed
+ * @param {boolean} isLoaded
+ */
+function showFeed(feed, isLoaded) {
+  if (feed === feeds.value[0]) { return }
+
+  if (isLoaded) {
+    feeds.value = [feed]
+    // The page can be left before the videos come
+    if (route.path.startsWith('/home')) { window.scrollTo(0, 0) }
+  } else {
+    feeds.value.pop()
+    showToast(t('App.Load error'))
+  }
+}
+
 /** The way back shows the same videos in the same place, a click on Home asks for new ones */
-const visit = ref(0)
 let isFirstVisit = true
 onActivated(() => {
-  if (!isFirstVisit && !window.history.state?.forward) { visit.value++ }
+  if (!isFirstVisit && !window.history.state?.forward) { startAgain() }
   isFirstVisit = false
 })
 

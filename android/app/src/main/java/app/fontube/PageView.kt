@@ -30,6 +30,8 @@ open class PageView(context: Context, asComputer: Boolean = true) : WebView(cont
         settings.allowFileAccess = false
         settings.allowContentAccess = false
         settings.textZoom = 100
+        // Android would stretch the header and the bottom bar with the list
+        overScrollMode = OVER_SCROLL_NEVER
 
         if (asComputer) nameComputer()
     }

@@ -94,6 +94,9 @@ const props = defineProps({
   }
 })
 
+/** With false when the page did not come */
+const emit = defineEmits(['loaded'])
+
 const blocks = shallowRef([])
 const playlists = shallowRef([])
 const continuation = ref(null)
@@ -135,6 +138,7 @@ async function loadMore() {
   step = next.step
   blocks.value = [...blocks.value, ...next.blocks]
   isLoading.value = false
+  emit('loaded', !failed.value)
 }
 
 async function loadPage() {
