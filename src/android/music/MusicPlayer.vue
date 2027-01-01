@@ -105,18 +105,22 @@
           draggable="false"
         >
         <div
-          v-if="hasClip && !clip.isShown"
+          v-if="hasClip"
           class="clipPlace"
           :class="{ wide: song.picture.includes('i.ytimg.com') }"
         >
           <button
             class="clipButton"
-            :class="{ waiting: clip.isWanted }"
+            :class="{ waiting: clip.isWanted && !clip.isShown }"
             type="button"
-            :aria-label="$t('App.Show clip')"
-            @click="wantClip"
+            :aria-label="clip.isWanted ? $t('App.Show cover') : $t('App.Show clip')"
+            @click="clip.isWanted ? stopClip() : wantClip()"
           >
-            <ClipMark />
+            <FontAwesomeIcon
+              v-if="clip.isShown"
+              :icon="['fas', 'images']"
+            />
+            <ClipMark v-else />
           </button>
         </div>
       </div>
@@ -312,7 +316,7 @@ import { send } from '../bridge'
 import { closeWithBack } from '../navigation'
 import { pullDownToClose } from '../sheets'
 import { pageAddress, songOfMenu } from './addresses'
-import { clip, hasClip, wantClip } from './clip'
+import { clip, hasClip, stopClip, wantClip } from './clip'
 import { colorOfCover } from './cover'
 import { resizePicture } from './parse'
 import { nextIndex, swipeStep } from './queue'

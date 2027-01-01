@@ -1082,6 +1082,7 @@ App:
   Repeat all: "Repeat: all songs"
   Repeat one: "Repeat: this song"
   Show clip: "Show the music video"
+  Show cover: "Show the cover"
   Has clip: "Has a music video"
   Clip does not load: "The music video did not load"
   Clip autoplay: "Start the music video by itself"

@@ -1011,6 +1011,7 @@ App:
   Repeat all: "Повтор: все песни"
   Repeat one: "Повтор: эта песня"
   Show clip: "Показать клип"
+  Show cover: "Показать обложку"
   Has clip: "Есть клип"
   Clip does not load: "Клип не загрузился"
   Clip autoplay: "Включать клип песни автоматически"

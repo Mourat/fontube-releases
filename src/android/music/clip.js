@@ -54,10 +54,17 @@ watch(() => music.isOpen && isClipGoing.value && !music.isLoading ? song.value.v
 
 /** Each try is several requests to YouTube, so after a failure only a press starts a clip */
 let hasFailed = false
+/** By the user, for this song: a pause must not bring it back */
+let isStopped = false
 
 export function wantClip() {
   hasFailed = false
   clip.isWanted = true
+}
+
+export function stopClip() {
+  isStopped = true
+  clip.isWanted = false
 }
 
 export function failClip() {
@@ -66,11 +73,11 @@ export function failClip() {
 }
 
 // The player opens with the cover each time (owner's wish)
-watch([() => song.value?.videoId, () => music.isOpen], () => { clip.isWanted = false })
+watch([() => song.value?.videoId, () => music.isOpen], () => { clip.isWanted = isStopped = false })
 
 watch(() => store.getters.getClipAutoplay && music.isOpen && isClipGoing.value && !music.isLoading && hasClip.value ? song.value.videoId : '', (id, _, onCleanup) => {
-  if (!id || hasFailed) { return }
-  const timer = setTimeout(() => { clip.isWanted = true }, COVER_TIME)
+  if (!id || hasFailed || isStopped) { return }
+  const timer = setTimeout(() => { if (!isStopped) { clip.isWanted = true } }, COVER_TIME)
   onCleanup(() => clearTimeout(timer))
 })
 
