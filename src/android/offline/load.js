@@ -1,12 +1,12 @@
 /** Loads the files of one video or song: the tracks as YouTube has them, and the pictures */
 
-import { buildSabrFormat, EnabledTrackTypes } from 'googlevideo/utils'
+import { EnabledTrackTypes } from 'googlevideo/utils'
 
 import i18n from '../../renderer/i18n/index'
 import { isRefused } from '../../renderer/helpers/api/kept-session'
 import { getLocalVideoInfo } from '../../renderer/helpers/api/local'
 import { createStream, getAudioFormat, getVideoFormats } from '../../renderer/helpers/downloads'
-import { getSabrData, hasAddresses, hasSabr } from '../../renderer/helpers/player/sabr-start'
+import { getFiles, getSabrData, hasAddresses, hasSabr } from '../../renderer/helpers/player/sabr-start'
 import { ask, toBase64 } from '../bridge'
 import { chooseCaptions, readCues } from './captions'
 import { chooseFormat, fileOf, voiceLanguageOf } from './rules'
@@ -35,19 +35,7 @@ export async function getSource(id) {
 
 /** @param {string} id @param {{ info: object, poToken?: string, clientInfo?: object }} source @param {object[]} chosen the formats, the sound last */
 function openStreams(id, { info, poToken, clientInfo }, chosen) {
-  if (!hasSabr(info)) {
-    const loading = new AbortController()
-    return {
-      abort: () => loading.abort(),
-      streams: chosen.map(async ({ url }) => {
-        const response = await fetch(url, { signal: loading.signal })
-        if (!response.ok) { throw new Error(`Answer ${response.status}`) }
-        return response.body
-      })
-    }
-  }
-
-  const sabrData = getSabrData(info, poToken, clientInfo)
+  const sabrData = hasSabr(info) ? getSabrData(info, poToken, clientInfo) : getFiles(info)
   const stream = createStream(id, sabrData)
   const [picture, sound] = chosen.length > 1 ? chosen : [null, chosen[0]]
   const { videoStream, audioStream } = stream.start({
@@ -92,7 +80,7 @@ export async function loadItem(item, opened, { onProgress, onStart }) {
   const { info } = source
   const { basic_info: basic, streaming_data: { adaptive_formats: known } } = info
   // Its formats are in the same order
-  const formats = hasSabr(info) ? getSabrData(info, source.poToken, source.clientInfo).formats : known.map((format) => ({ ...buildSabrFormat(format), url: format.url }))
+  const { formats } = hasSabr(info) ? getSabrData(info, source.poToken, source.clientInfo) : getFiles(info)
 
   const isVideo = item.kind === 'video'
   const picture = isVideo ? chooseFormat(getVideoFormats(formats), item.height) : null

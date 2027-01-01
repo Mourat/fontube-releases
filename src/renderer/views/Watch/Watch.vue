@@ -192,7 +192,7 @@
         :is-short="isShort"
         :comment-count-text="commentCountText"
         :comments-off="commentCount === 'off'"
-        :sabr-data="isLive ? null : sabrData"
+        :sabr-data="isLive ? null : sabrData ?? files"
         :get-video="() => $refs.player?.getVideo()"
         class="watchVideo"
         @change-format="handleFormatChange"

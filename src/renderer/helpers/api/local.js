@@ -3,8 +3,8 @@ import Autolinker from 'autolinker'
 import { parseLooseJSON } from 'bgutils-js/utils'
 
 import store from '../../store/index'
-import { isAccountFirst, loadWithAccount, unlockAddresses } from './account-video'
-import { askWithSession, isRefused, keepSession } from './kept-session'
+import { isAccountAllowed, loadWithAccount, unlockAddresses } from './account-video'
+import { askWithSession, keepSession } from './kept-session'
 import { watchAnswer } from '../../../android/hard-network'
 import { SEARCH_CHAR_LIMIT } from '../../../constants'
 import { PlayerCache } from './PlayerCache'
@@ -582,16 +582,15 @@ function createWatchNextRequestBody(videoId) {
  * }>}
  */
 export async function getLocalVideoInfo(id) {
-  return await askWithSession((session, withAccount) => requestVideoInfo(id, session, withAccount))
+  return await askWithSession((session) => requestVideoInfo(id, session))
 }
 
 /**
  * @param {string} id
  * @param {object | null} [session] from `kept-session.js`
- * @param {boolean} [withAccount]
  * @returns {ReturnType<typeof getLocalVideoInfo>}
  */
-async function requestVideoInfo(id, session, withAccount) {
+async function requestVideoInfo(id, session) {
   let responseTime
   let totalAdTimeMilliseconds = 0
 
@@ -630,21 +629,30 @@ async function requestVideoInfo(id, session, withAccount) {
     htmlExtracts.playerId
   )
 
-  // based on the videoId
+  // Who is signed in gets the video with the account: YouTube often takes the others for robots
+  const answer = store.getters.getPlayWithAccount && isAccountAllowed()
+    ? await loadWithAccount(id, player.signature_timestamp, noAdsParams)
+    : null
+  const isFromAccount = !!answer
+
+  // based on the videoId, and only for the session without the account
   let contentPoToken
 
-  if (session) {
-    player.po_token = contentPoToken = await window.ftElectron.mintPoToken(id)
-  } else {
+  // A session that only the account has used so far has no proof of the browser yet
+  const attestation = session ? session.attestation : htmlExtracts.initialAttestationData
+  if (!isFromAccount) {
     try {
-      contentPoToken = await window.ftElectron.generatePoToken(
-        id,
-        JSON.stringify(htmlExtracts.session.context),
-        JSON.stringify(htmlExtracts.initialAttestationData),
-        JSON.stringify(htmlExtracts.ytConfig)
-      )
-
-      player.po_token = contentPoToken
+      if (attestation) {
+        contentPoToken = player.po_token = await window.ftElectron.generatePoToken(
+          id,
+          JSON.stringify(htmlExtracts.session.context),
+          JSON.stringify(attestation),
+          JSON.stringify(session?.ytConfig ?? htmlExtracts.ytConfig)
+        )
+        if (session) { session.attestation = undefined }
+      } else {
+        contentPoToken = player.po_token = await window.ftElectron.mintPoToken(id)
+      }
     } catch (error) {
       console.error('Local API, poToken generation failed', error)
       throw error
@@ -652,14 +660,21 @@ async function requestVideoInfo(id, session, withAccount) {
   }
 
   if (!session) {
-    keepSession({ ytConfig: htmlExtracts.ytConfig, playerId: htmlExtracts.playerId })
+    keepSession({ ytConfig: htmlExtracts.ytConfig, playerId: htmlExtracts.playerId, attestation: isFromAccount ? attestation : undefined })
   }
 
   let playerResponse
   let nextResponse
   const context = htmlExtracts.session.context
 
-  if (!htmlExtracts.playerResponse && !htmlExtracts.nextResponse) {
+  if (isFromAccount) {
+    playerResponse = { data: answer }
+    responseTime = Date.now()
+    totalAdTimeMilliseconds = extractTotalAdTimeMilliseconds(answer)
+    nextResponse = htmlExtracts.nextResponse
+      ? { data: htmlExtracts.nextResponse }
+      : await htmlExtracts.session.actions.execute('/next', createWatchNextRequestBody(id))
+  } else if (!htmlExtracts.playerResponse && !htmlExtracts.nextResponse) {
     const combinedResponse = await htmlExtracts.session.actions.execute('/get_watch', {
       playerRequest: createPlayerRequestBody(id, player.signature_timestamp, contentPoToken),
       watchNextRequest: createWatchNextRequestBody(id)
@@ -696,7 +711,7 @@ async function requestVideoInfo(id, session, withAccount) {
     }
   }
 
-  if (noAdsParams && ['UNPLAYABLE', 'ERROR'].includes(playerResponse.data.playabilityStatus?.status)) {
+  if (!isFromAccount && noAdsParams && ['UNPLAYABLE', 'ERROR'].includes(playerResponse.data.playabilityStatus?.status)) {
     const params = noAdsParams
     noAdsParams = undefined
     const usual = await htmlExtracts.session.actions.execute('/player', createPlayerRequestBody(id, player.signature_timestamp, contentPoToken))
@@ -704,6 +719,7 @@ async function requestVideoInfo(id, session, withAccount) {
   }
 
   if (
+    !isFromAccount &&
     playerResponse?.data &&
     (playerResponse.data.videoDetails?.isLive ||
     playerResponse.data.videoDetails?.isPostLiveDvr) &&
@@ -716,19 +732,6 @@ async function requestVideoInfo(id, session, withAccount) {
     const mwebPlayerResponse = await htmlExtracts.session.actions.execute(`/player?$fields=${fields}`, mwebRequestBody)
 
     Object.assign(playerResponse.data, mwebPlayerResponse.data)
-  }
-
-  let isFromAccount = false
-  if (store.getters.getPlayWithAccount && (isAccountFirst() || (withAccount && isRefused(playerResponse.data.playabilityStatus ?? {})))) {
-    const answer = await loadWithAccount(id, player.signature_timestamp)
-    if (answer) {
-      isFromAccount = true
-      playerResponse = { data: answer }
-      responseTime = Date.now()
-      totalAdTimeMilliseconds = extractTotalAdTimeMilliseconds(answer)
-      // It belongs to the session without the account
-      contentPoToken = player.po_token = undefined
-    }
   }
 
   const cpn = Utils.generateRandomString(16)

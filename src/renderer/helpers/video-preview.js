@@ -17,11 +17,10 @@ let refusedUntil = 0
  */
 export async function loadPreview(id) {
   if (Date.now() < refusedUntil) { return null }
-  const { info, isFromAccount, adEndTimeUnixMs = 0 } = await askForVideo(id, getLocalVideoInfo)
+  const { info, adEndTimeUnixMs = 0 } = await askForVideo(id, getLocalVideoInfo)
 
   const { status } = info.playability_status
-  // The same when the account had to ask: it is not for every card that is looked at
-  if (isFromAccount || isRefused(info.playability_status)) { refusedUntil = Date.now() + 60 * 60 * 1000 }
+  if (isRefused(info.playability_status)) { refusedUntil = Date.now() + 60 * 60 * 1000 }
   if (status !== 'OK' || info.basic_info.is_live) { return null }
 
   // The only format with picture and sound in one file, 360p

@@ -1,4 +1,4 @@
-import { defineComponent, shallowRef } from 'vue'
+import { defineComponent, markRaw, shallowRef } from 'vue'
 import { isNavigationFailure, NavigationFailureType, useRoute } from 'vue-router'
 import { mapActions, mapMutations } from 'vuex'
 import shaka from 'shaka-player'
@@ -41,7 +41,7 @@ import { subscribersOf } from '../../helpers/api/owner'
 import { takeAskedVideo } from '../../helpers/api/asked-videos'
 import { getTvRecommendations } from '../../helpers/api/account'
 import { getKnownVideo } from '../../helpers/known-videos'
-import { getSabrData, getSabrFormats, hasSabr, loadSabrStart } from '../../helpers/player/sabr-start'
+import { getFiles, getSabrData, getSabrFormats, hasSabr, loadSabrStart } from '../../helpers/player/sabr-start'
 import { isConnectionLost, isForbidden, networkIsBack, noteFailure } from '../../helpers/player/connection-loss'
 import { sortCaptions } from '../../helpers/player/utils'
 import { MANIFEST_TYPE_SABR } from '../../helpers/player/SabrManifestParser'
@@ -162,6 +162,8 @@ export default defineComponent({
       manifestMimeType: MANIFEST_TYPE_DASH,
       /** @type {SabrData | null} */
       sabrData: null,
+      /** In its place when each format has an address of its own @type {ReturnType<typeof getFiles> | null} */
+      files: null,
       loudness: undefined,
       legacyFormats: [],
       captions: [],
@@ -523,6 +525,7 @@ export default defineComponent({
       this.manifestSrc = null
       this.manifestMimeType = MANIFEST_TYPE_DASH
       this.sabrData = null
+      this.files = null
       this.loudness = undefined
       this.legacyFormats = []
       this.captions = []
@@ -1061,6 +1064,7 @@ export default defineComponent({
 
               this.manifestSrc = manifest
               this.manifestMimeType = MANIFEST_TYPE_DASH
+              this.files = markRaw(getFiles(result))
             } else {
               this.manifestSrc = null
               this.noteLegacyOnly()
@@ -1640,7 +1644,7 @@ export default defineComponent({
     },
 
     /**
-     * A new session with YouTube, at the same place of the video. Not more than one in 5 minutes, one more with the account when
+     * A new session with YouTube, at the same place of the video. Not more than one in 5 minutes, one more without the account when
      * YouTube refuses the pieces, or three when nothing answered: 360p would not come either then
      * @param {import('shaka-player/dist/shaka-player.ui').default.util.Error} [error]
      * @returns {boolean} whether the video is opened again
@@ -1650,7 +1654,7 @@ export default defineComponent({
       this.reopenings = this.reopenings.filter(({ id, at }) => id === this.videoId && Date.now() - at < 300_000)
       const tried = this.reopenings.length
       const again = isForbidden(error)
-        ? notePieceRefused({ fromAccount: this.isFromAccount, tried, canAsk: this.$store.getters.getPlayWithAccount && this.$store.getters.getSignedIn })
+        ? notePieceRefused({ fromAccount: this.isFromAccount, tried })
         : tried < (isLost ? 3 : 1)
       noteFailure({
         video: this.videoId,
