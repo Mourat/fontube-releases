@@ -57,38 +57,6 @@ test('a place that YouTube does not know any more gives a new feed', async () =>
   await assert.rejects((await startApp()).getNearShort(undefined, 1, {}), /Shorts: 400/)
 })
 
-test('the first short is ready before the user opens the page, and is asked for once', async () => {
-  const app = await startApp()
-  const loaded = []
-  const load = async id => { loaded.push(id); return { info: { playability_status: { status: 'OK' } } } }
-  app.prepareFirstShort({}, load)
-  app.prepareFirstShort({}, load)
-  assert.equal(await app.getNearShort(undefined, 1, {}), 'a')
-  assert.deepEqual([loaded, asked], [['a'], ['new']])
-  assert.ok(app.getPreloadedShort('a'))
-
-  // Back on the page later: the one after the last that was seen
-  assert.equal(await app.getNearShort('a', 1, {}), 'b')
-  assert.equal(await app.getNearShort('b', 1, {}), 'c')
-  assert.equal(await app.getNearShort(undefined, 1, {}), 'c')
-})
-
-test('a short from another page is followed by the one that is ready', async () => {
-  const app = await startApp()
-  app.prepareFirstShort({}, async () => ({ info: {} }))
-  await new Promise(resolve => setTimeout(resolve))
-  assert.equal(await app.getNearShort('x', 1, {}), 'a')
-})
-
-test('without an answer at the start the page asks again', async () => {
-  delete feed.new
-  const app = await startApp()
-  app.prepareFirstShort({}, async () => {})
-  feed.new = [['a'], 'one']
-  await new Promise(resolve => setTimeout(resolve))
-  assert.equal(await app.getNearShort(undefined, 1, {}), 'a')
-})
-
 test('shorts of a hidden channel are left out in both directions, except those that the user opens', async () => {
   const app = await startApp()
   const hidden = new Set(['bad'])
@@ -97,7 +65,7 @@ test('shorts of a hidden channel are left out in both directions, except those t
   assert.equal(await app.getNearShort('a', 1, {}, hidden), 'b')
 
   // The channel is known only after the short has loaded
-  await app.preloadShort('b', load)
+  app.setShortChannel('b', 'bad')
   assert.equal(await app.getNearShort('a', 1, {}, hidden), 'c')
   assert.equal(await app.getNearShort('c', -1, {}, hidden), 'a')
   app.setShortChannel('d', 'bad')

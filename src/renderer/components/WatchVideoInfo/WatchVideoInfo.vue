@@ -95,7 +95,7 @@
               class="optionIcon"
               :icon="['fas', likeIcon]"
             />
-            <span>{{ parsedLikeCount }}</span>
+            <span :class="{ shimmer: countsPending && !likeCount }">{{ parsedLikeCount }}</span>
           </button>
           <button
             v-if="!isShort"
@@ -124,7 +124,7 @@
             class="optionIcon"
             :icon="['fas', 'comment']"
           />
-          <span>{{ commentCountText }}</span>
+          <span :class="{ shimmer: countsPending && !commentCountText }">{{ commentCountText }}</span>
         </button>
         <VoiceOver
           v-if="canTranslate"
@@ -212,7 +212,7 @@ import OfflineButton from '../../../android/offline/OfflineButton.vue'
 import store from '../../store'
 
 import { blockChannel, canBlockChannel, getLikeStatus, markNotInterested, setLikeStatus } from '../../helpers/api/account'
-import { forgetLikeStatuses, getKnownLikeStatus } from '../../helpers/api/like-status'
+import { getKnownLikeStatus } from '../../helpers/api/like-status'
 import { getWatchedShare } from '../../helpers/player/watched-share'
 import { formatNumber, showToast } from '../../helpers/utils'
 
@@ -253,9 +253,15 @@ const props = defineProps({
     type: String,
     required: true
   },
+  /** 0: YouTube has not told it */
   likeCount: {
     type: Number,
     default: 0
+  },
+  /** The numbers that are missing are still asked for */
+  countsPending: {
+    type: Boolean,
+    default: false
   },
   dislikeCount: {
     type: Number,
@@ -367,12 +373,17 @@ const hideUploader = computed(() => store.getters.getHideUploader)
 /** @type {import('vue').ComputedRef<boolean>} */
 const hideVideoLikesAndDislikes = computed(() => store.getters.getHideVideoLikesAndDislikes)
 
+/** What the user has changed since the number came */
+const likeStep = ref(0)
+
 const parsedLikeCount = computed(() => {
   if (hideVideoLikesAndDislikes.value || props.likeCount === null) {
     return null
   }
 
-  return formatNumber(props.likeCount, props.isShort ? { notation: 'compact' } : undefined)
+  // A word when there is no number, as on youtube.com
+  if (!props.likeCount) { return props.countsPending ? '' : t('App.Like') }
+  return formatNumber(props.likeCount + likeStep.value, props.isShort ? { notation: 'compact' } : undefined)
 })
 
 const hideComments = computed(() => store.getters.getHideComments)
@@ -533,7 +544,7 @@ onBeforeUnmount(() => clearInterval(likeTimer))
 watch([signedIn, () => props.id], async ([isSignedIn, id], _before, onCleanup) => {
   let isGone = false
   onCleanup(() => { isGone = true })
-  if (!isSignedIn) { forgetLikeStatuses() }
+  likeStep.value = 0
   const known = getKnownLikeStatus(id)
   likeStatus.value = known ?? 'INDIFFERENT'
   canLikeItself = known === 'INDIFFERENT'
@@ -548,7 +559,7 @@ watch([signedIn, () => props.id], async ([isSignedIn, id], _before, onCleanup) =
   }
 
   try {
-    const status = await getLikeStatus(id)
+    const status = await getLikeStatus(id, props.isShort)
     if (!isGone) {
       likeStatus.value = status
       canLikeItself = status === 'INDIFFERENT'
@@ -570,12 +581,17 @@ async function rate(status) {
   const from = likeStatus.value
   const to = from === status ? 'INDIFFERENT' : status
   likeStatus.value = to
+  const step = (to === 'LIKE') - (from === 'LIKE')
+  likeStep.value += step
 
   try {
     await setLikeStatus(id, to)
   } catch (error) {
     console.error(error)
-    if (props.id === id) { likeStatus.value = from }
+    if (props.id === id) {
+      likeStatus.value = from
+      likeStep.value -= step
+    }
     showToast(t('App.Account error'))
   }
 }

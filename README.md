@@ -25,7 +25,6 @@
 - A small window over other apps. You can switch it off and keep only the sound.
 - Double tap to seek, with a step you choose. Swipe along the bar for a fine search.
 - SponsorBlock skips the sponsor parts inside videos. Other viewers have marked them.
-- A long press on a video prepares it in the background. It then starts at once.
 - Links to YouTube can open in the app.
 
 ### Music

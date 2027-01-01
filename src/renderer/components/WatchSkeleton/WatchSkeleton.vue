@@ -8,13 +8,13 @@
       v-for="i in 2"
       :key="i"
     >
-      <span class="grey picture" />
+      <span class="shimmer picture" />
       <div class="row">
-        <span class="grey round avatar" />
+        <span class="shimmer round avatar" />
         <div class="lines">
-          <span class="grey line" />
-          <span class="grey line short" />
-          <span class="grey line shorter" />
+          <span class="shimmer line" />
+          <span class="shimmer line short" />
+          <span class="shimmer line shorter" />
         </div>
       </div>
     </div>
@@ -33,28 +33,28 @@
     </h1>
     <span
       v-else
-      class="grey line"
+      class="shimmer line"
     />
     <p class="views">
       {{ views }}
     </p>
     <div class="row channel">
-      <span class="grey round avatar" />
+      <span class="shimmer round avatar" />
       <div class="lines">
-        <span class="grey line short" />
-        <span class="grey line shorter" />
+        <span class="shimmer line short" />
+        <span class="shimmer line shorter" />
       </div>
-      <span class="grey pill subscribe" />
+      <span class="shimmer pill subscribe" />
     </div>
     <div class="row options">
       <span
         v-for="width in [104, 114, 111, 40, 40]"
         :key="width"
-        class="grey pill"
+        class="shimmer pill"
         :style="{ inlineSize: `${width}px` }"
       />
     </div>
-    <span class="grey comments" />
+    <span class="shimmer comments" />
   </div>
 </template>
 

@@ -39,7 +39,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, wa
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
-import { connectToShort, getPreloadedShort, getShortPicture, isOpenedByUser, replaceGreyPicture, setShortChannel } from '../../helpers/api/shorts'
+import { getShortPicture, isOpenedByUser, replaceGreyPicture, setShortChannel } from '../../helpers/api/shorts'
 import { findShort } from '../../helpers/api/shorts-feed'
 import { showToast } from '../../helpers/utils'
 import store from '../../store/index'
@@ -65,8 +65,6 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['preload'])
-
 const { t } = useI18n()
 const router = useRouter()
 
@@ -90,10 +88,7 @@ watch(() => props.id, async (id) => {
 
   try {
     const nextId = await findShort(id, 1)
-    if (id === props.id) {
-      next.value = nextId
-      preloadNext()
-    }
+    if (id === props.id) { next.value = nextId }
   } catch (error) {
     console.error(error)
   }
@@ -103,25 +98,6 @@ function removeCover() {
   // The old video can get its first frame after the user has turned to the next short
   if (cover.value !== props.id) { return }
   cover.value = null
-  preloadNext()
-}
-
-/** Not before the current short plays, so that it does not slow it down */
-async function preloadNext() {
-  const id = next.value
-  if (!id || cover.value) { return }
-  emit('preload', id)
-
-  try {
-    // Now its channel is known, and it can be a hidden one
-    await getPreloadedShort(id)
-    const nextId = await findShort(props.id, 1)
-    if (next.value !== id || nextId === id || isMoving) { return }
-    next.value = nextId
-    preloadNext()
-  } catch (error) {
-    console.error(error)
-  }
 }
 
 const MOVING_PARTS = '.shortPicture, .videoArea, .profileRow, .titleBlock, .videoOptions'
@@ -175,7 +151,6 @@ async function move(step, from) {
       return false
     }
 
-    connectToShort(id).catch(console.error)
     const place = step === 1 ? next : previous
     place.value = id
     await nextTick()

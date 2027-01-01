@@ -1,0 +1,62 @@
+.short {
+  display: contents;
+}
+
+.profileRow {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  grid-area: profile;
+  z-index: 1;
+}
+
+.avatar {
+  block-size: 32px;
+  border-radius: 50%;
+  inline-size: 32px;
+}
+
+.name {
+  block-size: 14px;
+  inline-size: 120px;
+}
+
+.titleBlock {
+  grid-area: title;
+  padding-block: 12px;
+  z-index: 1;
+}
+
+.title {
+  block-size: 20px;
+  inline-size: 220px;
+  max-inline-size: 100%;
+}
+
+.videoOptions {
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  grid-area: actions;
+  z-index: 2;
+}
+
+.option {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.round {
+  block-size: 48px;
+  border-radius: 50%;
+  inline-size: 48px;
+}
+
+.label {
+  block-size: 12px;
+  inline-size: 28px;
+  margin-block-end: 3px;
+}

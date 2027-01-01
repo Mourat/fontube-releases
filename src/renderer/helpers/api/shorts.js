@@ -33,9 +33,6 @@ const unseenKey = () => isAccountFeed ? 'shortsUnseenOfAccount' : 'shortsUnseen'
 /** The last short that the user has seen: the page without an address goes on after it */
 let last
 
-/** @type {Promise<string | undefined> | null} the short that waits for the user, see prepareFirstShort() */
-let first = null
-
 /** @returns {Promise<string[]>} */
 async function loadGeneralPage() {
   continuation ??= localStorage.getItem(PLACE)
@@ -102,7 +99,6 @@ function changeFeed(current) {
   isAccountFeed = !isAccountFeed
   isAccountRefused = false
   continuation = null
-  first = null
   queue.length = queue.indexOf(current) + 1
 }
 
@@ -117,21 +113,11 @@ function changeFeed(current) {
 export async function getNearShort(current, step, watched, hidden, askAccount) {
   if (Boolean(askAccount) !== isAccountFeed) { changeFeed(current) }
 
-  if (!current && first) {
-    const ready = first
-    first = null
-    try { return await ready } catch { /* the usual way then */ }
-  }
-
-  // A short from another page comes before the one that is ready
   if (current && !queue.includes(current)) {
     openedByUser.add(current)
-    first ? queue.unshift(current) : queue.push(current)
+    queue.push(current)
   }
-  if (current) {
-    first = null
-    last = current
-  }
+  if (current) { last = current }
 
   if (!current && queue.length === 0) {
     queue.push(...JSON.parse(localStorage.getItem(unseenKey()) ?? '[]').filter(id => !watched[id]))
@@ -158,19 +144,6 @@ export async function getNearShort(current, step, watched, hidden, askAccount) {
   return queue[index]
 }
 
-/**
- * Gets the first short ready while the user looks at another page
- * @param {Record<string, object>} watched
- * @param {(id: string) => Promise<object>} load
- * @param {Set<string>} [hidden]
- * @param {(continuation: string | null) => Promise<object>} [askAccount]
- */
-export function prepareFirstShort(watched, load, hidden, askAccount) {
-  if (first || queue.length > 0) { return }
-  first = getNearShort(undefined, 1, watched, hidden, askAccount)
-  first.then(id => { if (id) { preloadShort(id, load) } }, () => { first = null })
-}
-
 /** @param {string} videoId */
 export function getShortPicture(videoId) {
   return `https://i.ytimg.com/vi/${videoId}/oardefault.jpg`
@@ -184,75 +157,4 @@ export function getShortPicture(videoId) {
 export function replaceGreyPicture({ target }) {
   const url = target.src.replace('oardefault', 'hqdefault')
   if (target.naturalWidth <= 120 && target.src !== url) { target.src = url }
-}
-
-/** After this time the addresses of a video can be too old */
-const PRELOAD_LIFETIME = 60 * 60 * 1000
-
-/** @type {Map<string, { time: number, info: Promise<object> }>} */
-const preloaded = new Map()
-
-/**
- * Asks for the next short while the current one plays. Only one: many requests make YouTube block the address
- * @param {string} id
- * @param {(id: string) => Promise<object>} load
- */
-export async function preloadShort(id, load) {
-  if (preloaded.has(id)) { return }
-
-  // More than one is kept, so that a step back does not ask for the same one again
-  if (preloaded.size >= 4) { preloaded.delete(preloaded.keys().next().value) }
-  const info = load(id).then((video) => {
-    const channelId = video?.info?.basic_info?.channel_id
-    if (channelId) { setShortChannel(id, channelId) }
-    return video
-  })
-  const short = { time: Date.now(), info }
-  preloaded.set(id, short)
-
-  let failed
-  try {
-    // A refusal is an answer, not an error. Kept, it would still be shown when the block is gone
-    failed = (await short.info).info?.playability_status?.status === 'LOGIN_REQUIRED'
-  } catch {
-    failed = true
-  }
-  if (failed && preloaded.get(id) === short) { preloaded.delete(id) }
-}
-
-/**
- * Connects to the server of a short that is asked for already, while the page still moves. Sends no request
- * @param {string} id
- */
-export async function connectToShort(id) {
-  const { info } = await getPreloadedShort(id) ?? {}
-  const address = info?.streaming_data?.server_abr_streaming_url
-  if (!address) { return }
-
-  const link = document.createElement('link')
-  link.rel = 'preconnect'
-  link.crossOrigin = 'anonymous'
-  link.href = new URL(address).origin
-  document.head.append(link)
-  setTimeout(() => link.remove(), 10_000)
-}
-
-/**
- * @param {string} id
- * @returns {Promise<object> | undefined}
- */
-export function getPreloadedShort(id) {
-  const short = preloaded.get(id)
-  if (short && Date.now() - short.time < PRELOAD_LIFETIME) { return short.info }
-  preloaded.delete(id)
-}
-
-/**
- * @param {string} id
- * @returns {Promise<object> | undefined}
- */
-export function takePreloadedShort(id) {
-  const info = getPreloadedShort(id)
-  preloaded.delete(id)
-  return info
 }

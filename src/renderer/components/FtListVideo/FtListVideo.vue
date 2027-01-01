@@ -6,8 +6,7 @@
       watched: addWatchedStyle,
       notInterested: isNotInterested
     }"
-    @pointerdown="wasHeld = false"
-    @contextmenu.prevent="onContextMenu"
+    @contextmenu.prevent
   >
     <div
       ref="picture"
@@ -19,7 +18,6 @@
         class="thumbnailLink"
         tabindex="-1"
         :to="watchVideoRouterLink"
-        @click.capture="handleWatchPageLinkClick"
       >
         <img
           :src="thumbnail"
@@ -33,13 +31,6 @@
         :video-id="id"
         :silent="appearance !== 'result'"
       />
-      <div
-        v-if="prepared"
-        class="preparedMark"
-        role="status"
-      >
-        {{ prepared.isReady ? t('App.Ready') : t('App.Preparing') }}
-      </div>
       <div
         v-if="isLive || isUpcoming || isStation || (displayDuration !== '' && displayDuration !== '0:00')"
         class="videoDuration"
@@ -160,7 +151,6 @@
       <RouterLink
         class="title"
         :to="watchVideoRouterLink"
-        @click.capture="handleWatchPageLinkClick"
       >
         <h3
           class="h3Title"
@@ -330,9 +320,7 @@ import {
   debounce
 } from '../../helpers/utils.js'
 import { canMarkNotInterested, markNotInterested, setInPlaylist } from '../../helpers/api/account'
-import { loadVideo } from '../../helpers/api/load-video'
 import { rememberVideo } from '../../helpers/known-videos'
-import { preparedVideos, prepareVideo } from '../../helpers/prepare-video'
 import { deArrowData, deArrowThumbnail } from '../../helpers/sponsorblock.js'
 import thumbnailPlaceholder from '../../assets/img/thumbnail_placeholder.svg'
 
@@ -813,30 +801,6 @@ onBeforeUnmount(() => {
 // A page that is kept for the way back
 onDeactivated(() => { isPreviewOpen.value = false })
 
-const prepared = computed(() => preparedVideos.get(id.value))
-
-let wasHeld = false
-
-/** @param {Element} target */
-function canPrepare(target) {
-  return !isLive.value && !isUpcoming.value && !isStation.value && !target.closest('button, [role="button"], input')
-}
-
-async function prepare() {
-  wasHeld = true
-  try {
-    await prepareVideo(id.value, loadVideo)
-  } catch (error) {
-    console.warn('The video could not be prepared', error)
-    showToast(t('App.The video could not be prepared'))
-  }
-}
-
-/** A long press prepares the video in the background */
-function onContextMenu({ target }) {
-  if (canPrepare(target)) { prepare() }
-}
-
 const displayDuration = computed(() => {
   if (useDeArrowTitles.value && (duration.value === '' || duration.value === '0:00') && deArrowCache.value?.videoDuration) {
     return formatDurationAsTimestamp(deArrowCache.value.videoDuration)
@@ -952,17 +916,6 @@ const deArrowToggleTitle = computed(() => {
 const deArrowCache = computed(() => store.getters.getDeArrowCache[id.value])
 
 const disableChannelLinks = computed(() => store.getters.getDisableChannelLinks)
-
-/**
- * @param {PointerEvent} event
- */
-function handleWatchPageLinkClick(event) {
-  // The end of a long press
-  if (wasHeld) {
-    wasHeld = false
-    event.preventDefault()
-  }
-}
 
 async function fetchDeArrowThumbnail() {
   if (thumbnailPreference.value === 'hidden') { return }

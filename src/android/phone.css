@@ -1499,6 +1499,17 @@ body {
   padding: 6px !important;
 }
 
+/* While it loads: as large as the icons */
+#app .short .option {
+  gap: 4px;
+}
+
+#app .short .option .round {
+  block-size: 32px;
+  inline-size: 32px;
+  margin-block-start: 4px;
+}
+
 #app .short :is(.like, .comments) {
   color: #fff;
   gap: 0;

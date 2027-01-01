@@ -249,3 +249,9 @@
   background-color: var(--tonal-hover-color);
 }
 
+/* A number that is still asked for */
+.videoOptions .shimmer {
+  block-size: 12px;
+  inline-size: 28px;
+  margin-block: 3px;
+}

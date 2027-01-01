@@ -13,6 +13,7 @@ import WatchVideoLiveChat from '../../components/WatchVideoLiveChat/WatchVideoLi
 import WatchVideoPlaylist from '../../components/WatchVideoPlaylist/WatchVideoPlaylist.vue'
 import WatchVideoRecommendations from '../../components/WatchVideoRecommendations/WatchVideoRecommendations.vue'
 import WatchSkeleton from '../../components/WatchSkeleton/WatchSkeleton.vue'
+import ShortSkeleton from '../../components/ShortSkeleton/ShortSkeleton.vue'
 import ShortsPanel from '../../components/ShortsPanel/ShortsPanel.vue'
 import ShortsNavigation from '../../components/ShortsNavigation/ShortsNavigation.vue'
 import FtAgeRestricted from '../../components/FtAgeRestricted/FtAgeRestricted.vue'
@@ -36,11 +37,9 @@ import {
   parseLocalWatchNextVideo
 } from '../../helpers/api/local'
 import { subscribersOf } from '../../helpers/api/owner'
-import { preloadShort, takePreloadedShort } from '../../helpers/api/shorts'
+import { takeAskedVideo } from '../../helpers/api/asked-videos'
 import { getTvRecommendations } from '../../helpers/api/account'
 import { getKnownVideo } from '../../helpers/known-videos'
-import { takePreparedVideo } from '../../helpers/prepare-video'
-import { loadShort } from '../../helpers/api/load-short'
 import { getSabrData, getSabrFormats, hasSabr, loadSabrStart } from '../../helpers/player/sabr-start'
 import { isConnectionLost, networkIsBack, noteFailure } from '../../helpers/player/connection-loss'
 import { sortCaptions } from '../../helpers/player/utils'
@@ -90,6 +89,7 @@ export default defineComponent({
     ShortsNavigation,
     ShortsPanel,
     WatchSkeleton,
+    ShortSkeleton,
     'ft-age-restricted': FtAgeRestricted
   },
   beforeRouteLeave: async function (to, from, next) {
@@ -137,6 +137,7 @@ export default defineComponent({
       license: '',
       videoViewCount: 0,
       videoLikeCount: 0,
+      countsPending: false,
       /** @type {number | 'off' | null} */
       commentCount: null,
       /** @type {'comments' | 'description' | null} */
@@ -298,7 +299,7 @@ export default defineComponent({
       const number = value => formatNumber(value, { notation: 'compact' })
 
       return [
-        !this.hideVideoLikesAndDislikes && this.videoLikeCount !== null && { value: number(this.videoLikeCount), label: this.t('App.Likes') },
+        !this.hideVideoLikesAndDislikes && this.videoLikeCount > 0 && { value: number(this.videoLikeCount), label: this.t('App.Likes') },
         !this.hideVideoViews && this.videoViewCount !== null && { value: number(this.videoViewCount), label: this.t('App.Views') },
         this.videoPublished && { value: date({ day: 'numeric', month: 'short' }), label: date({ year: 'numeric' }) }
       ].filter(Boolean)
@@ -500,6 +501,8 @@ export default defineComponent({
       this.contentDisclosures = null
       this.videoViewCount = 0
       this.videoLikeCount = 0
+      this.countsPending = false
+      clearTimeout(this.countsTimeout)
       this.commentCount = null
       // Open comments stay open for the next short
       if (!this.isShort || this.shortsPanel !== 'comments') { this.shortsPanel = null }
@@ -623,7 +626,7 @@ export default defineComponent({
 
       const run = this.loadRun
       try {
-        const videoInfo = await (takePreparedVideo(this.videoId) ?? takePreloadedShort(this.videoId) ?? getLocalVideoInfo(this.videoId))
+        const videoInfo = await (takeAskedVideo(this.videoId) ?? getLocalVideoInfo(this.videoId))
         if (run !== this.loadRun) { return }
 
         const { info: result, poToken, clientInfo, adEndTimeUnixMs, contentDisclosures } = videoInfo
@@ -655,7 +658,8 @@ export default defineComponent({
 
         this.contentDisclosures = contentDisclosures || null
         this.commentCount = getLocalCommentCount(result)
-        if (!this.commentCount) { this.loadCommentCount(videoInfo) }
+        const hasLikes = result.basic_info.like_count > 0 || this.hideVideoLikesAndDislikes || !this.isShort
+        if (!(this.commentCount && hasLikes)) { this.loadCounts(videoInfo) }
 
         this.adEndTimeUnixMs = adEndTimeUnixMs
 
@@ -740,7 +744,7 @@ export default defineComponent({
           this.videoLikeCount = null
           this.videoDislikeCount = null
         } else {
-          this.videoLikeCount = isNaN(result.basic_info.like_count) ? 0 : result.basic_info.like_count
+          this.videoLikeCount = result.basic_info.like_count || 0
 
           // YouTube doesn't return dislikes anymore
           this.videoDislikeCount = 0
@@ -1415,26 +1419,24 @@ export default defineComponent({
       this.activeFormat = 'audio'
     },
 
-    /** @param {string} id */
-    preloadShort: function (id) {
-      preloadShort(id, loadShort)
-    },
-
     /** One more request to YouTube, so only for a short that the user really watches */
-    loadCommentCount: function ({ loadCommentCount }) {
+    loadCounts: function ({ loadCounts }) {
       const id = this.videoId
-      this.commentCount = null
-      clearTimeout(this.commentCountTimeout)
-      if (!loadCommentCount || this.hideComments) { return }
+      this.commentCount ||= null
+      if (!loadCounts || this.hideComments) { return }
 
-      this.commentCountTimeout = setTimeout(async () => {
+      this.countsPending = true
+      this.countsTimeout = setTimeout(async () => {
         try {
-          const count = this.videoId === id ? await loadCommentCount() : null
-          // Opened comments can bring the number earlier
-          if (this.videoId === id) { this.commentCount ??= count }
+          const counts = await loadCounts()
+          if (this.videoId !== id) { return }
+          // Opened comments can bring their number earlier
+          this.commentCount ??= counts.comments
+          this.videoLikeCount ||= counts.likes
         } catch (error) {
-          console.error('No number of comments', error)
+          console.error('No numbers of likes and comments', error)
         }
+        if (this.videoId === id) { this.countsPending = false }
       // A request of its own, so not for a short that is only passed by
       }, this.isShort ? 5000 : 1500)
     },
@@ -1571,7 +1573,7 @@ export default defineComponent({
     },
 
     handleRouteChange: function () {
-      clearTimeout(this.commentCountTimeout)
+      clearTimeout(this.countsTimeout)
       this.abortAutoplayCountdown(true)
       this.handleWatchProgressAutoSave()
     },

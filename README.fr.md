@@ -25,7 +25,6 @@
 - Une petite fenêtre par-dessus les autres applications. Vous pouvez la désactiver et ne garder que le son.
 - Double appui pour avancer ou reculer, avec le pas de votre choix. Glissez le doigt le long de la barre pour plus de précision.
 - SponsorBlock saute les passages sponsorisés dans les vidéos. D’autres spectateurs les ont signalés.
-- Un appui long sur une vidéo la prépare en arrière-plan. Elle démarre ensuite aussitôt.
 - Les liens YouTube peuvent s’ouvrir dans l’application.
 
 ### Musique

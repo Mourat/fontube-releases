@@ -1,10 +1,6 @@
 /** What the pages need on a phone, for App.vue */
 
 import { watchEffect } from 'vue'
-import { loadShort } from '../renderer/helpers/api/load-short'
-import { prepareFirstShort } from '../renderer/helpers/api/shorts'
-import { getAccountFeed } from '../renderer/helpers/api/shorts-feed'
-import store from '../renderer/store/index'
 import { listen, send } from './bridge'
 import { isVideoOpen, pageRoute } from './navigation'
 import { checkPlaylists } from './music/playlists'
@@ -19,22 +15,10 @@ export { default as CastSheet } from './CastSheet.vue'
 export { default as HardNetworkOffer } from './HardNetworkOffer.vue'
 export { default as MusicPlayer } from './music/MusicPlayer.vue'
 
-/** The first page comes first */
-const SHORTS_DELAY = 3000
-
 /** After the settings and the account are there */
 export async function startSaving() {
   await startOffline()
   await checkPlaylists()
-}
-
-/** One request more at each start, and the Shorts open at once */
-export function prepareShorts() {
-  setTimeout(async () => {
-    const askAccount = await getAccountFeed()
-    const isBusy = isVideoOpen.value || pageRoute.path.startsWith('/shorts')
-    if (!isBusy) { prepareFirstShort(store.getters.getHistoryCacheById, loadShort, store.getters.getChannelsHiddenIdSet, askAccount) }
-  }, SHORTS_DELAY)
 }
 
 // For the round handle of a short, see phone.css

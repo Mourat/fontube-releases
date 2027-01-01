@@ -874,10 +874,13 @@ async function requestVideoInfo(id, session, withAccount) {
     adEndTimeUnixMs,
     contentDisclosures: extractLocalContentDisclosures(info),
     signatureTimestamp: player.signature_timestamp,
-    // The page of a video does not always hold the number of comments, this answer does
-    loadCommentCount: async () => {
+    // The page of a video does not always hold these numbers, this answer does
+    loadCounts: async () => {
       const next = await htmlExtracts.session.actions.execute('/next', { ...createWatchNextRequestBody(id), parse: true })
-      return getLocalCommentCount({ page: [undefined, next] })
+      return {
+        comments: getLocalCommentCount({ page: [undefined, next] }),
+        likes: next.contents_memo?.getType(YTNodes.SegmentedLikeDislikeButtonView)[0]?.like_count || 0
+      }
     },
   }
 }

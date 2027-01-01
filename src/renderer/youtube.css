@@ -87,3 +87,21 @@ h3 {
 .headingIcon.headingIcon {
   display: none;
 }
+
+/* In the place of something that still loads */
+.shimmer {
+  animation: shimmer 1.6s linear infinite;
+  background: linear-gradient(100deg, var(--tonal-color) 35%, var(--tonal-hover-color) 50%, var(--tonal-color) 65%) 100% 0 / 300% 100%;
+  border-radius: 6px;
+  display: block;
+}
+
+@keyframes shimmer {
+  to { background-position-x: 0%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+  }
+}
