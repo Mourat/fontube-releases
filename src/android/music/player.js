@@ -4,13 +4,15 @@ import { computed, shallowReactive, watch } from 'vue'
 
 import store from '../../renderer/store/index'
 import i18n from '../../renderer/i18n/index'
+import { notePieceRefused } from '../../renderer/helpers/api/account-video'
+import { isForbidden } from '../../renderer/helpers/player/connection-loss'
 import { showToast } from '../../renderer/helpers/utils'
 import { setMusic } from '../media'
 import { hasVideo, isMusicPage, pageRoute } from '../navigation'
 import { getMix, getMoreSongs, getSongMix } from './api'
 import { nextIndex, shuffleAfter, unshuffle, withoutKnown } from './queue'
 import {
-  closeSound, forgetSound, getDuration, getPosition, isSoundOpen, listenToSound, pauseSound, playSound, prepareSound, resumeSound, seekSound, SongError
+  closeSound, forgetSound, getDuration, getPosition, isFromAccount, isSoundOpen, listenToSound, pauseSound, playSound, prepareSound, resumeSound, seekSound, SongError
 } from './sound'
 
 /** Then the next song is asked for: not at once, because people turn to the next one quickly */
@@ -60,7 +62,7 @@ let original = []
 let rest = null
 let failures = 0
 /** The song that was loaded once more after an error */
-let retried = null
+let retried = { id: '', times: 0 }
 /** In a row. Only a song that plays ends a real block, so then each song is asked for once */
 let refusals = 0
 /** The next song that was asked for while the present one plays. Once only: this is looked at four times a second, and a refused song would be asked for each time */
@@ -101,8 +103,11 @@ function handleError(error) {
 
   const { videoId } = song.value
   forgetSound(videoId)
-  if (!(error instanceof SongError) && retried !== videoId) {
-    retried = videoId
+  const tried = retried.id === videoId ? retried.times : 0
+  const canAsk = store.getters.getPlayWithAccount && store.getters.getSignedIn
+  const again = isForbidden(error) ? notePieceRefused({ fromAccount: isFromAccount(), tried, canAsk }) : tried === 0
+  if (!(error instanceof SongError) && again) {
+    retried = { id: videoId, times: tried + 1 }
     open(music.index, music.position)
     return
   }
@@ -115,7 +120,7 @@ function handleError(error) {
 
   closeSound()
   music.isLoading = music.isPlaying = false
-  if (error.isBlocked) {
+  if (error.isBlocked || isForbidden(error)) {
     showToast(store.getters.getSignedIn ? t('App.Music blocked') : t('App.Sign in to watch'))
   } else if (error instanceof SongError && ++failures < FAILURES && music.index + 1 < music.songs.length) {
     open(music.index + 1)
@@ -126,7 +131,7 @@ function handleError(error) {
 
 /** A song that the user chooses has all its tries again */
 function resetTries() {
-  retried = null
+  retried = { id: '', times: 0 }
   if (refusals < REFUSED_WAITS.length) { refusals = 0 }
 }
 

@@ -3,7 +3,7 @@ import Autolinker from 'autolinker'
 import { parseLooseJSON } from 'bgutils-js/utils'
 
 import store from '../../store/index'
-import { loadWithAccount, unlockAddresses } from './account-video'
+import { isAccountFirst, loadWithAccount, unlockAddresses } from './account-video'
 import { askWithSession, isRefused, keepSession } from './kept-session'
 import { watchAnswer } from '../../../android/hard-network'
 import { SEARCH_CHAR_LIMIT } from '../../../constants'
@@ -719,7 +719,7 @@ async function requestVideoInfo(id, session, withAccount) {
   }
 
   let isFromAccount = false
-  if (withAccount && store.getters.getPlayWithAccount && isRefused(playerResponse.data.playabilityStatus ?? {})) {
+  if (store.getters.getPlayWithAccount && (isAccountFirst() || (withAccount && isRefused(playerResponse.data.playabilityStatus ?? {})))) {
     const answer = await loadWithAccount(id, player.signature_timestamp)
     if (answer) {
       isFromAccount = true
