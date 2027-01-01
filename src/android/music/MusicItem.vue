@@ -22,13 +22,12 @@
         v-else
         class="picture"
       >
-        <img
+        <MusicCover
           class="cover"
           :class="{ round: item.isArtist }"
-          :src="resizePicture(item.picture, isCard ? 480 : 168)"
-          loading="lazy"
-          alt=""
-        >
+          :pictures="item.pictures ?? [item.picture]"
+          :size="isCard ? 480 : 168"
+        />
         <span
           v-if="isActive"
           class="playState"
@@ -74,9 +73,9 @@ import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 
 import ClipMark from './ClipMark.vue'
+import MusicCover from './MusicCover.vue'
 
 import { pageAddress, songOfMenu } from './addresses'
-import { resizePicture } from './parse'
 import { isGoing, song, togglePlay } from './player'
 import { getSaved } from '../offline/offline'
 
