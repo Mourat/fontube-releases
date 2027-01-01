@@ -1,0 +1,124 @@
+.grey {
+  animation: shimmer 1.6s linear infinite;
+  background: linear-gradient(100deg, var(--tonal-color) 35%, var(--tonal-hover-color) 50%, var(--tonal-color) 65%) 100% 0 / 300% 100%;
+  border-radius: 6px;
+  display: block;
+}
+
+@keyframes shimmer {
+  to { background-position-x: 0%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grey {
+    animation: none;
+  }
+}
+
+.round {
+  border-radius: 50%;
+  flex: none;
+}
+
+.pill {
+  border-radius: 18px;
+  flex: none;
+}
+
+.information {
+  padding-inline: 12px;
+}
+
+.title {
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  font-size: 18px;
+  font-weight: 700;
+  -webkit-line-clamp: 2;
+  line-height: 24px;
+  margin: 0;
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+
+.views {
+  color: var(--secondary-text-color);
+  font-size: 12px;
+  line-height: 18px;
+  margin-block: 4px 12px;
+  min-block-size: 18px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.avatar {
+  block-size: 40px;
+  inline-size: 40px;
+}
+
+.lines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.line {
+  block-size: 16px;
+}
+
+.short {
+  inline-size: 60%;
+}
+
+.shorter {
+  inline-size: 35%;
+}
+
+.channel {
+  align-items: center;
+  block-size: 40px;
+}
+
+.channel .avatar {
+  block-size: 32px;
+  inline-size: 32px;
+}
+
+.channel .line {
+  block-size: 12px;
+}
+
+.subscribe {
+  block-size: 36px;
+  inline-size: 118px;
+}
+
+.options {
+  gap: 8px;
+  margin-block: 12px;
+  overflow: hidden;
+}
+
+.options .pill {
+  block-size: 36px;
+}
+
+.comments {
+  block-size: 44px;
+  border-radius: 12px;
+  margin-block-end: 16px;
+}
+
+.picture {
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+}
+
+.picture + .row {
+  padding-block: 12px 20px;
+  padding-inline: 12px;
+}

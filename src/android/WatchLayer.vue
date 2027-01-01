@@ -225,6 +225,9 @@ async function finishFlight(end) {
   if (end === 1) { shrinkVideo() } else { current.cancel() }
 }
 
+// A video from the list below another one: what is known about it stands at the top
+watchChange(() => videoRoute.params.id, () => { if (layer.value) { layer.value.scrollTop = 0 } })
+
 /** The place of the picture before the video changes its size */
 let oldPlace = null
 watchChange(isVideoOpen, () => {

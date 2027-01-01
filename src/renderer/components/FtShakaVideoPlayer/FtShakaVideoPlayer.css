@@ -12,7 +12,7 @@
     For vertical videos the background is visible,
     so we want to make it black as it defaults to transparent
    */
-  background-color: #000;
+  background: #000 var(--known-picture, none) center / contain no-repeat;
 
   /*
     Fixes the seek bar thumbnails causing a horizontal scroll bar

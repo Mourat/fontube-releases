@@ -185,22 +185,22 @@
           {{ channelName }}
         </bdi>
         <span
-          v-if="!isLive && !isUpcoming && !isPremium && !isStation && !hideViews && viewCount != null"
+          v-if="viewText && !isLive && !isStation"
           class="viewCount"
         >
           <template v-if="(channelId !== null || channelName !== null) && appearance === 'watchPlaylistItem'"> • </template>
-          {{ t('Global.Counts.View Count', { count: formattedViewCount }, viewCount) }}
+          {{ viewText }}
         </span>
         <span
           v-if="uploadedTime !== '' && !isLive && !isStation"
           class="uploadedTime"
         > • {{ uploadedTime }}</span>
         <span
-          v-if="(isLive || isStation) && !hideViews"
+          v-if="viewText && (isLive || isStation)"
           class="viewCount"
         >
           <template v-if="appearance === 'watchPlaylistItem'"> • </template>
-          {{ t('Global.Counts.Watching Count', { count: parsedViewCount }, viewCount) }}
+          {{ viewText }}
         </span>
       </div>
       <div
@@ -305,7 +305,7 @@
 
 <script setup>
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { computed, onBeforeUnmount, onDeactivated, onMounted, ref, useTemplateRef } from 'vue'
+import { computed, onBeforeUnmount, onDeactivated, onMounted, ref, useTemplateRef, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 
@@ -331,6 +331,7 @@ import {
 } from '../../helpers/utils.js'
 import { canMarkNotInterested, markNotInterested, setInPlaylist } from '../../helpers/api/account'
 import { loadVideo } from '../../helpers/api/load-video'
+import { rememberVideo } from '../../helpers/known-videos'
 import { preparedVideos, prepareVideo } from '../../helpers/prepare-video'
 import { deArrowData, deArrowThumbnail } from '../../helpers/sponsorblock.js'
 import thumbnailPlaceholder from '../../assets/img/thumbnail_placeholder.svg'
@@ -1103,6 +1104,16 @@ const formattedViewCount = computed(() => {
     return parsedViewCount.value
   }
 })
+
+const viewText = computed(() => {
+  if (hideViews.value) { return '' }
+  if (isLive.value || isStation.value) { return t('Global.Counts.Watching Count', { count: parsedViewCount.value }, viewCount.value) }
+  return isUpcoming.value || isPremium.value || viewCount.value == null
+    ? ''
+    : t('Global.Counts.View Count', { count: formattedViewCount.value }, viewCount.value)
+})
+
+watchEffect(() => rememberVideo(id.value, { title: displayTitle.value, views: viewText.value, picture: thumbnail.value }))
 
 function markAsWatched() {
   const videoData = {

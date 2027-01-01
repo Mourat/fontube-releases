@@ -17,7 +17,7 @@
       @preload="preloadShort"
     />
     <ft-loader
-      v-if="isLoading"
+      v-if="isLoading && isShort"
       :fullscreen="true"
     />
     <div
@@ -25,6 +25,11 @@
       class="videoArea"
     >
       <div class="videoAreaMargin">
+        <div
+          v-if="isLoading && !isShort"
+          class="videoPlayer knownPicture"
+          :style="knownPictureStyle"
+        />
         <CastPlayer
           v-if="isCasting && !isLoading && !isUpcoming && !errorMessage"
           ref="player"
@@ -70,6 +75,7 @@
           :current-playback-rate="currentPlaybackRate"
           :delay-load-until-unix="adEndTimeUnixMs"
           class="videoPlayer"
+          :style="knownPictureStyle"
           @error="handlePlayerError"
           @loaded="handleVideoLoaded"
           @timeupdate="updateCurrentChapter"
@@ -154,6 +160,11 @@
       v-if="!thumbnailOnly && (isFamilyFriendly || !showFamilyFriendlyOnly)"
       class="infoArea"
     >
+      <WatchSkeleton
+        v-if="isLoading && !isShort"
+        :title="knownVideo.title"
+        :views="knownVideo.views"
+      />
       <watch-video-info
         v-if="!isLoading"
         :id="videoId"
@@ -299,7 +310,6 @@
       />
       <watch-video-playlist
         v-if="watchingPlaylist"
-        v-show="!isLoading"
         ref="watchVideoPlaylist"
         :watch-view-loading="isLoading"
         :playlist-id="playlistId"
@@ -307,6 +317,10 @@
         :video-id="videoId"
         :playlist-item-id="playlistItemId"
         class="watchVideoSideBar watchVideoPlaylist"
+      />
+      <WatchSkeleton
+        v-if="(isLoading || !(videoPlayerLoaded || isUpcoming || errorMessage)) && !thumbnailOnly && !hideRecommendedVideos"
+        is-list
       />
       <watch-video-recommendations
         v-if="!isLoading && !thumbnailOnly && !hideRecommendedVideos && (videoPlayerLoaded || isUpcoming || errorMessage)"

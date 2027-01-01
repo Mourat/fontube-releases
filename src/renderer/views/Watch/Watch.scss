@@ -103,7 +103,6 @@ $player-inline-size: calc((100vb - 216px) * 1.7778);
   padding-block: 12px 40px;
   padding-inline: 16px;
 
-  &.isLoading,
   &.noSidebar {
     @include single-column-template;
   }
@@ -122,6 +121,12 @@ $player-inline-size: calc((100vb - 216px) * 1.7778);
       margin-inline: auto;
       max-inline-size: max(#{$player-inline-size}, 640px);
       position: relative;
+
+      &.knownPicture {
+        aspect-ratio: 16 / 9;
+        background: #000 var(--known-picture) center / contain no-repeat;
+        border-radius: 12px;
+      }
 
       .videoThumbnail {
         inline-size: 100%;
