@@ -2,7 +2,9 @@ import { ClientType, Constants, Innertube, Misc, Parser, Platform, Player, Sessi
 import Autolinker from 'autolinker'
 import { parseLooseJSON } from 'bgutils-js/utils'
 
-import { askWithSession, keepSession } from './kept-session'
+import store from '../../store/index'
+import { loadWithAccount, unlockAddresses } from './account-video'
+import { askWithSession, isRefused, keepSession } from './kept-session'
 import { watchAnswer } from '../../../android/hard-network'
 import { SEARCH_CHAR_LIMIT } from '../../../constants'
 import { PlayerCache } from './PlayerCache'
@@ -573,15 +575,16 @@ function createWatchNextRequestBody(videoId) {
  * }>}
  */
 export async function getLocalVideoInfo(id) {
-  return await askWithSession(session => requestVideoInfo(id, session))
+  return await askWithSession((session, withAccount) => requestVideoInfo(id, session, withAccount))
 }
 
 /**
  * @param {string} id
  * @param {object | null} [session] from `kept-session.js`
+ * @param {boolean} [withAccount]
  * @returns {ReturnType<typeof getLocalVideoInfo>}
  */
-async function requestVideoInfo(id, session) {
+async function requestVideoInfo(id, session, withAccount) {
   let responseTime
   let totalAdTimeMilliseconds = 0
 
@@ -701,6 +704,19 @@ async function requestVideoInfo(id, session) {
     Object.assign(playerResponse.data, mwebPlayerResponse.data)
   }
 
+  let isFromAccount = false
+  if (withAccount && store.getters.getPlayWithAccount && isRefused(playerResponse.data.playabilityStatus ?? {})) {
+    const answer = await loadWithAccount(id, player.signature_timestamp)
+    if (answer) {
+      isFromAccount = true
+      playerResponse = { data: answer }
+      responseTime = Date.now()
+      totalAdTimeMilliseconds = extractTotalAdTimeMilliseconds(answer)
+      // It belongs to the session without the account
+      contentPoToken = player.po_token = undefined
+    }
+  }
+
   const cpn = Utils.generateRandomString(16)
 
   const info = new YT.VideoInfo([playerResponse, nextResponse], htmlExtracts.session.actions, cpn)
@@ -793,7 +809,7 @@ async function requestVideoInfo(id, session) {
   }
 
   if (info.streaming_data) {
-    await decipherFormats(info.streaming_data.formats, player)
+    await (isFromAccount ? unlockAddresses(info.streaming_data, player) : decipherFormats(info.streaming_data.formats, player))
 
     if (info.streaming_data.server_abr_streaming_url) {
       info.streaming_data.server_abr_streaming_url = await player.decipher(info.streaming_data.server_abr_streaming_url)
@@ -822,9 +838,11 @@ async function requestVideoInfo(id, session) {
     for (const captionTrack of info.captions.caption_tracks) {
       const url = new URL(captionTrack.base_url)
 
-      url.searchParams.set('potc', '1')
-      url.searchParams.set('pot', contentPoToken)
-      url.searchParams.set('c', clientName)
+      if (!isFromAccount) {
+        url.searchParams.set('potc', '1')
+        url.searchParams.set('pot', contentPoToken)
+        url.searchParams.set('c', clientName)
+      }
 
       // Remove &xosf=1 as it adds `position:63% line:0%` to the subtitle lines
       // placing them in the top right corner
@@ -836,6 +854,7 @@ async function requestVideoInfo(id, session) {
 
   return {
     info,
+    isFromAccount,
     poToken: contentPoToken,
     clientInfo,
     adEndTimeUnixMs,
@@ -964,7 +983,7 @@ async function decipherManifestUrl(url, player, poToken, isDash) {
   const urlObject = new URL(url)
 
   if (urlObject.searchParams.size > 0) {
-    urlObject.searchParams.set('pot', poToken)
+    if (poToken) { urlObject.searchParams.set('pot', poToken) }
 
     if (isDash) {
       urlObject.searchParams.set('mpd_version', '7')
@@ -998,7 +1017,7 @@ async function decipherManifestUrl(url, player, poToken, isDash) {
   }
 
   decipheredUrlObject.search = ''
-  decipheredUrlObject.pathname += `/pot/${encodeURIComponent(poToken)}`
+  if (poToken) { decipheredUrlObject.pathname += `/pot/${encodeURIComponent(poToken)}` }
 
   if (isDash) {
     decipheredUrlObject.pathname += '/mpd_version/7'

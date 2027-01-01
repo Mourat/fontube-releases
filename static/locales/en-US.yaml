@@ -1105,6 +1105,8 @@ App:
   Play: "Play"
   Pause: "Pause"
   Video previews in the lists: "Video previews in the lists"
+  Play with account: "Use the account when YouTube refuses a video"
+  Play with account hint: "Sometimes YouTube gives no videos to an address and wants a proof that you are not a robot. The app then asks once more with your YouTube account. YouTube can limit an account that is used this way. Works after you sign in to YouTube."
   Auto like: "Like videos automatically"
   Auto like hint: "When you have watched the chosen part of a video, it gets a like in your YouTube account. Skipped parts do not count. A video that you have rated yourself is not changed. Works after you sign in to YouTube."
   Auto like percent: "Like a video after this part of it"

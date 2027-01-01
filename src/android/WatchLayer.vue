@@ -80,6 +80,9 @@ watchChange(hasVideo, async (isWanted) => {
   isShown.value = hasVideo.value
 })
 
+// A small video that only shows an error is of no use, and it would show the same error when it is opened again
+watchChange(isVideoOpen, (isOpen) => { if (!isOpen && watch.value?.errorMessage) { hasVideo.value = false } })
+
 const getVideo = () => layer.value?.querySelector('video.player')
 
 function togglePlay() {

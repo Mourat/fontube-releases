@@ -153,6 +153,7 @@ const state = {
   autoplayPlaylists: true,
   autoLike: false,
   autoLikePercent: 70,
+  playWithAccount: false,
   autoplayShorts: false,
   autoplayVideos: true,
   // Off: each one is a full request, and many of them make YouTube block the address

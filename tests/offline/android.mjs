@@ -9,7 +9,8 @@
  * Needs `openssl` and `adb`.
  *
  * OFFLINE_SPEED=<file with a number> sends the video as YouTube does, at so many kbit/s, see sabr.mjs.
- * OFFLINE_SLOW=<part of an address> answers there only after 15 s. OFFLINE_REFUSED=1 refuses every video.
+ * OFFLINE_SLOW=<part of an address> answers there only after 15 s. OFFLINE_REFUSED=1 refuses every video
+ * that is asked for without the account.
  * OFFLINE_FILTER=1 also plays a provider that lets no connection with a readable name of YouTube pass, for the mode for difficult networks:
  * port 8443, `adb shell setprop debug.fontube.net 10.0.2.2:8443`. Only the sets of options that split the TLS record help, because the
  * emulator joins split packets. OFFLINE_FILTER=all: nothing helps.

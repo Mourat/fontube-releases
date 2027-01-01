@@ -267,7 +267,7 @@ export default defineComponent({
     /** The line above the description, for example "1.2M views  Dec 25, 2026" */
     videoMetrics: function () {
       const locales = getLocalesWithFallback(this.currentLocale)
-      const date = new Intl.DateTimeFormat(locales, { dateStyle: 'medium' }).format(this.videoPublished)
+      const date = this.videoPublished ? new Intl.DateTimeFormat(locales, { dateStyle: 'medium' }).format(this.videoPublished) : ''
 
       return [
         this.hideVideoViews || this.videoViewCount == null
@@ -290,7 +290,7 @@ export default defineComponent({
       return [
         !this.hideVideoLikesAndDislikes && this.videoLikeCount !== null && { value: number(this.videoLikeCount), label: this.t('App.Likes') },
         !this.hideVideoViews && this.videoViewCount !== null && { value: number(this.videoViewCount), label: this.t('App.Views') },
-        { value: date({ day: 'numeric', month: 'short' }), label: date({ year: 'numeric' }) }
+        this.videoPublished && { value: date({ day: 'numeric', month: 'short' }), label: date({ year: 'numeric' }) }
       ].filter(Boolean)
     },
     hideVideoViews: function () {
@@ -696,7 +696,7 @@ export default defineComponent({
           this.videoPublished = Date.parse(result.page[0].microformat.publish_date)
         } else {
           // text date Jan 1, 2000, not as accurate but better than nothing
-          this.videoPublished = Date.parse(result.primary_info.published)
+          this.videoPublished = Date.parse(result.primary_info?.published) || 0
         }
 
         if (result.secondary_info?.description.runs && !(isTranslated && result.basic_info.short_description)) {
