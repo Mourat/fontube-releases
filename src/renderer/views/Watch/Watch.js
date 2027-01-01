@@ -636,10 +636,11 @@ export default defineComponent({
 
         // The apostrophe is intentionally that one (char code 8217), because that is the one YouTube uses
         const BOT_MESSAGE = 'Sign in to confirm you’re not a bot'
+        const blockText = this.$store.getters.getSignedIn ? this.t('Video.IP block') : this.t('App.Sign in to watch')
 
         if (playabilityStatus.status === 'LOGIN_REQUIRED' && !result.primary_info && playabilityStatus.reason === BOT_MESSAGE) {
           // Full captcha page, nothing usable was returned
-          throw new Error(this.t('Video.IP block'))
+          throw new Error(blockText)
         }
 
         this.contentDisclosures = contentDisclosures || null
@@ -838,7 +839,7 @@ export default defineComponent({
           let errorText
 
           if (playabilityStatus.reason === BOT_MESSAGE || playabilityStatus.reason === 'Please sign in') {
-            errorText = this.t('Video.IP block')
+            errorText = blockText
           } else {
             errorText = `[${playabilityStatus.status}] ${playabilityStatus.reason}`
 
