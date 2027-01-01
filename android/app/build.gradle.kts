@@ -23,7 +23,12 @@ android {
         versionName = appVersion
         // 0.1.0 -> 100, 1.2.3 -> 10203
         versionCode = appVersion.split(".").fold(0) { n, part -> n * 100 + part.toInt() }
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
+    ndkVersion = "29.0.14206865"
+    externalNativeBuild { cmake { path = file("src/main/cpp/CMakeLists.txt"); version = "3.31.6" } }
+    // As files: the program among them is started, see HardNetwork.kt
+    packaging { jniLibs { useLegacyPackaging = true } }
     signingConfigs {
         if (signing.isNotEmpty()) create("release") {
             storeFile = rootProject.file(signing.getProperty("file"))

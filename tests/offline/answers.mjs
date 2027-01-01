@@ -135,6 +135,7 @@ export function answer(url, body, range) {
     if (pathname.includes('/comment/')) { return json(writtenComment(pathname, JSON.parse(body))) }
   }
 
+  if (pathname.endsWith('/network-sets.json')) { return { body: readFileSync(new URL('../../network-sets.json', import.meta.url)) } }
   if (hostname === 'api.github.com') { return json(release()) }
   if (hostname === 'github.com' && updateFile) { return { body: readFileSync(updateFile) } }
 

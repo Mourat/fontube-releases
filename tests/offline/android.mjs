@@ -10,6 +10,9 @@
  *
  * OFFLINE_SPEED=<file with a number> sends the video as YouTube does, at so many kbit/s, see sabr.mjs.
  * OFFLINE_SLOW=<part of an address> answers there only after 15 s. OFFLINE_REFUSED=1 refuses every video.
+ * OFFLINE_FILTER=1 also plays a provider that lets no connection with a readable name of YouTube pass, for the mode for difficult networks:
+ * port 8443, `adb shell setprop debug.fontube.net 10.0.2.2:8443`. Only the sets of options that split the TLS record help, because the
+ * emulator joins split packets. OFFLINE_FILTER=all: nothing helps.
  * OFFLINE_UPDATE=<package file, named as on the download page> offers it as version 99.0.0.
  */
 import { execFileSync } from 'node:child_process'
@@ -18,6 +21,7 @@ import { createServer } from 'node:http'
 import { connect } from 'node:net'
 import { fileURLToPath } from 'node:url'
 
+import { filter } from './filter.mjs'
 import { offlineServer } from './server.mjs'
 
 const PROXY_PORT = 8899
@@ -41,11 +45,12 @@ if (process.argv[2] === 'certificate') {
   const adb = (...parameters) => execFileSync('adb', ['-s', process.argv[2], 'shell', ...parameters])
 
   const server = offlineServer({ key: readFileSync(`${folder}key.pem`), cert: readFileSync(`${folder}cert.pem`) })
+  const provider = process.env.OFFLINE_FILTER ? filter(() => server.address().port).listen(8443, '127.0.0.1') : server
   const proxy = createServer((_, response) => response.writeHead(404).end())
   proxy.on('connect', ({ url }, client) => {
     // OFFLINE_YANDEX=real: only the voice-over goes to its real server
     const isReal = process.env.OFFLINE_YANDEX === 'real' && url === 'api.browser.yandex.ru:443'
-    const upstream = connect(isReal ? 443 : server.address().port, isReal ? 'api.browser.yandex.ru' : '127.0.0.1', () => client.write('HTTP/1.1 200 OK\r\n\r\n'))
+    const upstream = connect(isReal ? 443 : provider.address().port, isReal ? 'api.browser.yandex.ru' : '127.0.0.1', () => client.write('HTTP/1.1 200 OK\r\n\r\n'))
     client.pipe(upstream).pipe(client)
     client.on('error', () => upstream.destroy())
     upstream.on('error', () => client.destroy())

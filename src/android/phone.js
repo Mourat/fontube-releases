@@ -16,6 +16,7 @@ import './sheets'
 export { pageLocation, pageRoute } from './navigation'
 export { default as WatchLayer } from './WatchLayer.vue'
 export { default as CastSheet } from './CastSheet.vue'
+export { default as HardNetworkOffer } from './HardNetworkOffer.vue'
 export { default as MusicPlayer } from './music/MusicPlayer.vue'
 
 /** The first page comes first */

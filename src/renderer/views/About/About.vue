@@ -75,7 +75,8 @@ const PROJECTS = [
   ['FreeTube', 'https://github.com/FreeTubeApp/FreeTube', 'AGPL-3.0'],
   ['SponsorBlock', 'https://sponsor.ajay.app', 'CC BY-NC-SA 4.0'],
   ['DeArrow', 'https://dearrow.ajay.app', 'CC BY-NC-SA 4.0'],
-  ['vot.js', 'https://github.com/FOSWLY/vot.js', 'MIT']
+  ['vot.js', 'https://github.com/FOSWLY/vot.js', 'MIT'],
+  ['ByeDPI', 'https://github.com/hufrea/byedpi', 'MIT']
 ]
 </script>
 

@@ -403,7 +403,9 @@ class Cast(private val context: Context, private val tell: (String, Any) -> Unit
 
     private fun ids(s: Session) = "VER=8&CVER=1&SID=${encode(s.sid)}&gsessionid=${encode(s.gsession)}&loungeIdToken=${encode(s.tv.token)}"
 
-    private fun open(path: String) = (URL("https://www.youtube.com/api/lounge/$path").openConnection() as HttpURLConnection).apply {
+    private fun open(path: String) = URL("https://www.youtube.com/api/lounge/$path").let { url ->
+        (HardNetwork.wayTo(url)?.let(url::openConnection) ?: url.openConnection()) as HttpURLConnection
+    }.apply {
         connectTimeout = 10_000
         readTimeout = 15_000
         useCaches = false

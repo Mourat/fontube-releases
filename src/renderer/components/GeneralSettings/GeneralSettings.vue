@@ -27,6 +27,7 @@
         @click="openLinkSettings"
       />
     </FtFlexBox>
+    <HardNetworkSettings />
     <div class="switchGrid">
       <FtSelect
         :placeholder="t('Settings.General Settings.Default Landing Page')"
@@ -77,6 +78,8 @@ import FtSelect from '../FtSelect/FtSelect.vue'
 import FtToggleSwitch from '../FtToggleSwitch/FtToggleSwitch.vue'
 import FtFlexBox from '../ft-flex-box/ft-flex-box.vue'
 import FtButton from '../FtButton/FtButton.vue'
+
+import HardNetworkSettings from '../../../android/HardNetworkSettings.vue'
 
 import store from '../../store/index'
 

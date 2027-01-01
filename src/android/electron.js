@@ -1,6 +1,7 @@
 /** The few parts of Electron that src/main/account.js and src/main/yandex.js use */
 
 import { ask, send } from './bridge'
+import { watchAnswer } from './hard-network'
 
 export const app = {
   getPath: () => '',
@@ -25,12 +26,13 @@ async function nativeFetch(url, options = {}) {
   const type = options.body === undefined ? null : request.headers.get('Content-Type')
   const body = options.body === undefined ? undefined : toBase64(new Uint8Array(await request.arrayBuffer()))
 
-  const answer = await ask('fetch', {
+  const asked = ask('fetch', {
     method: options.method ?? 'GET',
     url,
     headers: { 'User-Agent': navigator.userAgent, ...type && { 'Content-Type': type }, ...options.headers },
     body
   })
+  const answer = await (new URL(url).hostname.endsWith('.youtube.com') ? watchAnswer(asked) : asked)
   const isEmpty = [204, 205, 304].includes(answer.status)
   return new Response(isEmpty ? null : fromBase64(answer.body), { status: answer.status, headers: { 'Content-Type': answer.type } })
 }

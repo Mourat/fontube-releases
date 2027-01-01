@@ -7,12 +7,13 @@ import java.net.URL
 object Net {
     class Answer(val status: Int, val type: String, val body: ByteArray)
 
-    fun fetch(method: String, url: String, headers: Map<String, String>, body: ByteArray?): Answer {
+    fun fetch(method: String, url: String, headers: Map<String, String>, body: ByteArray?, patience: Int = 30_000): Answer {
         require(url.startsWith("https://"))
-        val c = URL(url).openConnection() as HttpURLConnection
+        val address = URL(url)
+        val c = (HardNetwork.wayTo(address)?.let(address::openConnection) ?: address.openConnection()) as HttpURLConnection
         c.requestMethod = method
-        c.connectTimeout = 15_000
-        c.readTimeout = 30_000
+        c.connectTimeout = minOf(patience, 15_000)
+        c.readTimeout = patience
         c.useCaches = false
         headers.forEach(c::setRequestProperty)
         try {

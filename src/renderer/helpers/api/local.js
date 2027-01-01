@@ -3,6 +3,7 @@ import Autolinker from 'autolinker'
 import { parseLooseJSON } from 'bgutils-js/utils'
 
 import { askWithSession, keepSession } from './kept-session'
+import { watchAnswer } from '../../../android/hard-network'
 import { SEARCH_CHAR_LIMIT } from '../../../constants'
 import { PlayerCache } from './PlayerCache'
 import {
@@ -98,7 +99,7 @@ async function createSession({ withPlayer = false, location = undefined, safetyM
     client_type: clientType,
 
     // use browser fetch
-    fetch: (fetchFunc ?? ((input, init) => fetch(input, init))),
+    fetch: (fetchFunc ?? ((input, init) => watchAnswer(fetch(input, init)))),
     cache,
     generate_session_locally: !!generateSessionLocally
   })

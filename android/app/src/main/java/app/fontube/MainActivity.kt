@@ -70,6 +70,8 @@ class MainActivity : Activity() {
         super.onCreate(state)
         CookieManager.getInstance().setAcceptCookie(false)
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG)
+        HardNetwork.tell = { runOnUiThread { tell("hardNetwork", it) } }
+        HardNetwork.begin(this)
 
         root = FrameLayout(this)
         page = PageView(this)
@@ -127,6 +129,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        HardNetwork.tell = {}
         PlaybackService.onAction = null
         PlaybackService.show(this, null)
         googleCast.stop()
@@ -194,6 +197,9 @@ class MainActivity : Activity() {
             "heard" -> inBackground(id) { microphone.read(message.getInt("seconds")) }
             "listenEnd" -> microphone.stop()
             "linkSettings" -> openLinkSettings()
+            "hardNetwork" -> if (message.has("on")) HardNetwork.switch(message.getBoolean("on")) else HardNetwork.show()
+            "hardNetworkAgain" -> HardNetwork.tuneAgain()
+            "hardNetworkWhy" -> HardNetwork.lookWhy()
             "castFind" -> findTvs(id)
             "castLink" -> inBackground(id) { cast.link(message.getString("code")) }
             "castConnect" -> inBackground(id) {

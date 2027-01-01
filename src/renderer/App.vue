@@ -46,6 +46,7 @@
       :option-values="EXTERNAL_LINK_OPENING_PROMPT_VALUES"
       @click="handleExternalLinkOpeningPromptAnswer"
     />
+    <HardNetworkOffer />
     <FtSearchFilters
       v-if="showSearchFilters"
     />
@@ -85,7 +86,7 @@ import { openExternalLink, openInternalPath, showToast } from './helpers/utils'
 import { translateWindowTitle } from './helpers/strings'
 import { loadLocale } from './i18n/index'
 import { getLocalClip } from './helpers/api/local.js'
-import { CastSheet, MusicPlayer, pageLocation, pageRoute, prepareShorts, startSaving, WatchLayer } from '../android/phone'
+import { CastSheet, HardNetworkOffer, MusicPlayer, pageLocation, pageRoute, prepareShorts, startSaving, WatchLayer } from '../android/phone'
 
 const route = useRoute()
 const router = useRouter()
