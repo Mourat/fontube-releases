@@ -788,6 +788,12 @@
   inline-size: 0.66em;
 }
 
+/* The pause sign fills its box, the play sign does not */
+.clipMark svg[data-icon] {
+  block-size: 0.4em;
+  inline-size: 0.4em;
+}
+
 @keyframes music-wait {
   to { rotate: 1turn; }
 }

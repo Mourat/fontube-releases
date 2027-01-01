@@ -116,11 +116,7 @@
             :aria-label="clip.isWanted ? $t('App.Show cover') : $t('App.Show clip')"
             @click="clip.isWanted ? stopClip() : wantClip()"
           >
-            <FontAwesomeIcon
-              v-if="clip.isShown"
-              :icon="['fas', 'images']"
-            />
-            <ClipMark v-else />
+            <ClipMark :is-pause="clip.isShown" />
           </button>
         </div>
       </div>
