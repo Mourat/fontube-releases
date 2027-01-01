@@ -1,6 +1,6 @@
 <template>
   <FtPrompt
-    v-if="hardNetwork.offered"
+    v-if="hardNetwork.offered && (wasAccepted || !hardNetwork.on)"
     :label="wasAccepted ? stateText : t('App.YouTube does not answer')"
     :option-names="wasAccepted ? [t('Close')] : [t('Yes'), t('No')]"
     :option-values="wasAccepted ? ['close'] : ['yes', 'close']"

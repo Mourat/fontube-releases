@@ -13,7 +13,7 @@
  * that is asked for without the account.
  * OFFLINE_FILTER=1 also plays a provider that lets no connection with a readable name of YouTube pass, for the mode for difficult networks:
  * port 8443, `adb shell setprop debug.fontube.net 10.0.2.2:8443`. Only the sets of options that split the TLS record help, because the
- * emulator joins split packets. OFFLINE_FILTER=all: nothing helps.
+ * emulator joins split packets. OFFLINE_FILTER=all: nothing helps. OFFLINE_FILTER=parts: the videos need other options than the rest.
  * OFFLINE_UPDATE=<package file, named as on the download page> offers it as version 99.0.0.
  */
 import { execFileSync } from 'node:child_process'

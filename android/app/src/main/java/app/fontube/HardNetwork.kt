@@ -5,6 +5,7 @@ import android.net.ConnectivityManager
 import android.net.LinkProperties
 import android.net.Network
 import android.net.NetworkCapabilities
+import android.os.Build
 import android.telephony.TelephonyManager
 import android.util.Log
 import androidx.webkit.ProxyConfig
@@ -12,6 +13,7 @@ import androidx.webkit.ProxyController
 import androidx.webkit.WebViewFeature
 import org.json.JSONObject
 import java.io.IOException
+import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.Proxy
 import java.net.Socket
@@ -26,23 +28,33 @@ import javax.net.ssl.SSLSocket
 /**
  * The mode for networks that disturb the connections to YouTube, off by default. The connections to YouTube, and only these, go
  * through ByeDPI. Which of its options help depends on the provider: they are tried one after the other, and the ones that work are
- * kept for this network. The sets of options come from the repository of the releases, so they can change without a new version.
+ * kept for this network, for the site, the pictures and the videos apart. The sets of options are in the app, and a newer
+ * list comes from the repository of the releases, so they can change without a new version.
  */
 object HardNetwork {
-    /** GitHub itself answers at both */
+    /** GitHub itself answers at the first two */
     private val LISTS = listOf(
         "https://raw.githubusercontent.com/Mourat/fontube-releases/main/network-sets.json",
-        "https://api.github.com/repos/Mourat/fontube-releases/contents/network-sets.json"
+        "https://api.github.com/repos/Mourat/fontube-releases/contents/network-sets.json",
+        "https://cdn.jsdelivr.net/gh/Mourat/fontube-releases@main/network-sets.json"
     )
-    private val YOUTUBE_HOSTS = listOf("youtube.com", "youtu.be", "googlevideo.com", "ytimg.com", "ggpht.com", "googleusercontent.com",
-        "youtubei.googleapis.com", "jnn-pa.googleapis.com")
+
+    /** @param tests the servers that have to answer */
+    private enum class Part(val hosts: List<String>, val tests: List<String>) {
+        SITE(listOf("youtube.com", "youtu.be", "youtubei.googleapis.com", "jnn-pa.googleapis.com"), listOf("www.youtube.com")),
+        PICTURES(listOf("ytimg.com", "ggpht.com", "googleusercontent.com"), listOf("i.ytimg.com", "yt3.ggpht.com")),
+        VIDEOS(listOf("googlevideo.com"), listOf("redirector.googlevideo.com", "manifest.googlevideo.com"));
+        companion object { fun of(host: String) = values().find { part -> part.hosts.any { host == it || host.endsWith(".$it") } } }
+    }
     /** Letters of ByeDPI that name no file and no address of its own */
     private val OPTION = Regex("""-(?:[SFY]|[sdoqfrtnQAaMmOeRTL][\w.:,+*?#-]*)|[\w.:,+*?#][\w.:,+*?#-]*""")
     private const val AT_ONCE = 6
+    private const val QUESTIONS = 30
 
-    /** What the list on GitHub holds */
+    /** network-sets.json */
     private class Sets(text: String) {
         private val json = JSONObject(text)
+        val version = json.optInt("version")
         val dns = strings("dns").filter { it.startsWith("https://") }
         val sets = strings("sets").map { it.replace("{sni}", json.getString("name")) }.filter { set -> set.split(' ').all(OPTION::matches) }
         init { require(sets.isNotEmpty()) }
@@ -53,19 +65,21 @@ object HardNetwork {
     private val kept by lazy { context.getSharedPreferences("network", Context.MODE_PRIVATE) }
     private val connectivity by lazy { context.getSystemService(ConnectivityManager::class.java) }
     private val work = Executors.newSingleThreadExecutor()
-    private val tests = Executors.newCachedThreadPool()
+    private val pool = Executors.newCachedThreadPool()
 
     private var proxy: NetworkProxy? = null
     @Volatile private var names = Names(emptyList())
     /** Done when it is known which options work here */
-    @Volatile private var engine = CompletableFuture<Engine>()
+    @Volatile private var engines = CompletableFuture<Map<Part, Engine>>()
     /** The network of the current options */
     @Volatile private var network: String? = null
     private val failures = AtomicInteger()
+    /** The last connections, for the report */
+    private val ends = mutableListOf<String>()
     @Volatile private var lastTuning = 0L
     private var offered = false
 
-    /** For the page: `on`, `state` ("tuning", "ready", "failed", "noList" or none), `done` and `total` sets, and `offer` */
+    /** For the page: `on`, `state` ("tuning", "ready", "partly", "failed" or none), `done` and `total` sets, and `offer` */
     var tell: (JSONObject) -> Unit = {}
     @Volatile private var state = JSONObject()
 
@@ -94,9 +108,7 @@ object HardNetwork {
     fun show() = tell(JSONObject(state.toString()).put("on", isOn).put("possible", WebViewFeature.isFeatureSupported(WebViewFeature.PROXY_OVERRIDE)))
 
     /** The way for a request that does not come from a page */
-    fun wayTo(url: URL): Proxy? = proxy?.takeIf { isYouTube(url.host) }?.let { Proxy(Proxy.Type.HTTP, InetSocketAddress("127.0.0.1", it.port)) }
-
-    private fun isYouTube(host: String) = YOUTUBE_HOSTS.any { host == it || host.endsWith(".$it") }
+    fun wayTo(url: URL): Proxy? = proxy?.takeIf { Part.of(url.host) != null }?.let { Proxy(Proxy.Type.HTTP, InetSocketAddress("127.0.0.1", it.port)) }
 
     private fun setState(name: String, done: Int = 0, total: Int = 0) {
         state = JSONObject().put("state", name).put("done", done).put("total", total)
@@ -138,8 +150,8 @@ object HardNetwork {
         proxy?.close()
         proxy = null
         work.execute {
-            engine.getNow(null)?.stop()
-            engine = CompletableFuture()
+            engines.getNow(null)?.values?.forEach { it.stop() }
+            engines = CompletableFuture()
             network = null
             setState("")
         }
@@ -152,26 +164,26 @@ object HardNetwork {
         if (!isOn) return
         network = now
         failures.set(0)
-        val known = kept.getString("set $now", null)
+        val known = kept.getString("sets $now", null)?.let(::JSONObject)
         if (known == null) return tune(null)
-        // The list may be gone or old, the options that worked here are tried first
-        names = Names(runCatching { sets(TimeUnit.DAYS.toMillis(1)).dns }.getOrDefault(emptyList()))
-        use(Engine(context, known))
+        names = Names(sets().dns)
+        val all = Part.values().map { known.getString(it.name) }.distinct().associateWith { Engine(context, it) }
+        use(Part.values().associateWith { all.getValue(known.getString(it.name)) })
         setState("ready")
     }
 
-    private fun use(next: Engine) {
-        val before = engine.getNow(null)
-        if (before == null) engine.complete(next) else engine = CompletableFuture.completedFuture(next)
-        before?.stop()
+    private fun use(next: Map<Part, Engine>) {
+        val before = engines.getNow(null)
+        if (before == null) engines.complete(next) else engines = CompletableFuture.completedFuture(next)
+        before?.values?.filter { it !in next.values }?.forEach { it.stop() }
     }
 
     // #endregion
     // #region Connections
 
     private fun open(host: String): Socket {
-        if (!isYouTube(host)) return Socket().apply { tcpNoDelay = true; connect(testTarget ?: InetSocketAddress(host, 443), 10_000) }
-        return open(engine.get(25, TimeUnit.SECONDS), host)
+        val part = Part.of(host) ?: return Socket().apply { tcpNoDelay = true; connect(testTarget ?: InetSocketAddress(host, 443), 10_000) }
+        return open(engines.get(25, TimeUnit.SECONDS).getValue(part), host)
     }
 
     private fun open(engine: Engine, host: String): Socket {
@@ -184,100 +196,159 @@ object HardNetwork {
     }
 
     /** Providers change their filters: when nothing comes any more, the options are looked for again */
-    private fun onEnd(host: String, answered: Boolean) {
-        if (!isYouTube(host)) return
-        if (answered) return failures.set(0)
-        if (failures.incrementAndGet() < 3 || state.optString("state") !in listOf("ready", "failed") || System.currentTimeMillis() - lastTuning < TimeUnit.MINUTES.toMillis(10)) return
+    private fun onEnd(host: String, received: Long, seconds: Long) {
+        if (Part.of(host) == null) return
+        synchronized(ends) {
+            ends.add("$host ${received / 1000} KB in $seconds s")
+            if (ends.size > 40) ends.removeAt(0)
+        }
+        if (received > 0) return failures.set(0)
+        if (failures.incrementAndGet() < 3 || state.optString("state") !in listOf("ready", "partly", "failed") || System.currentTimeMillis() - lastTuning < TimeUnit.MINUTES.toMillis(10)) return
         // Whether Android calls the network a good one says nothing: it asks Google, which may be out of reach too
         if (connectivity.activeNetwork == null) return
         lastTuning = System.currentTimeMillis()
-        work.execute { tune(engine.getNow(null)?.set) }
+        work.execute { tune(engines.getNow(null)) }
     }
 
     // #endregion
     // #region Which options work
 
-    fun tuneAgain() = work.execute { if (isOn && network != null) tune(engine.getNow(null)?.set) }
+    fun tuneAgain() = work.execute { if (isOn && network != null) tune(engines.getNow(null)) }
 
     /** @param old options that do not help any more, they get their turn at the end */
-    private fun tune(old: String?) {
+    private fun tune(old: Map<Part, Engine>?) {
         lastTuning = System.currentTimeMillis()
         setState("tuning")
-        val list = try { sets(TimeUnit.HOURS.toMillis(1)) } catch (error: Exception) {
-            Log.w("FonTube", "No list of the options", error)
-            return setState("noList")
-        }
+        // GitHub may be out of reach too, so nothing waits for it
+        pool.execute { loadSets() }
+        val list = sets()
         names = Names(list.dns)
+        val before = old?.values?.map { it.set }.orEmpty().toSet()
         // Without options first: perhaps only the names are not known here
-        val all = (listOf("") + list.sets).distinct().let { sets -> if (old == null) sets else sets - old + old }
+        val all = (listOf("") + list.sets).distinct().let { sets -> sets - before + sets.filter { it in before } }
         setState("tuning", 0, all.size)
 
-        var best: Pair<Engine, Int>? = null
-        var done = 0
-        for (some in all.chunked(AT_ONCE)) {
+        // A filter may treat the site, the pictures and the videos in different ways, so each of them gets the options that suit it
+        val found = mutableMapOf<Part, Engine>()
+        /** What happened, and the numbers of the sets with which it did */
+        val tests = mutableMapOf<String, MutableList<Int>>()
+        for ((number, some) in all.chunked(AT_ONCE).withIndex()) {
             if (!isOn) return
-            val tried = some.map { set -> CompletableFuture.supplyAsync({ attempt(set) }, tests) }.map { it.join() }
-            val good = tried.filter { it.second > 0 }.maxByOrNull { it.second }
-            tried.filter { it !== good }.forEach { it.first.stop() }
-            done += some.size
-            setState("tuning", done, all.size)
-            if (good != null) {
-                best = good
-                break
-            }
+            val open = Part.values().filter { it !in found }
+            val tried = some.map { set -> CompletableFuture.supplyAsync({ Attempt(Engine(context, set), open) }, pool) }.map { it.join() }
+            for (part in open) tried.filter { part in it.times }.minByOrNull { it.times.getValue(part) }?.let { found[part] = it.engine }
+            tried.filter { it.engine !in found.values }.forEach { it.engine.stop() }
+            tried.forEach { tests.getOrPut(it.text) { mutableListOf() }.add(list.sets.indexOf(it.engine.set) + 1) }
+            setState("tuning", minOf((number + 1) * AT_ONCE, all.size), all.size)
+            if (found.size == Part.values().size) break
         }
         failures.set(0)
-        if (best == null) {
-            // Perhaps the whole network was down for a while
-            if (old == null) use(Engine(context, ""))
-            return setState("failed")
-        }
-        use(best.first)
-        network?.let { kept.edit().putString("set $it", best.first.set).apply() }
+        kept.edit().putString("tests", (tests.map { (text, numbers) -> "${numbers.joinToString(",")}: $text" } + found.map { (part, engine) -> "$part: ${engine.set.ifEmpty { "no options" }}" }).joinToString("\n")).apply()
+        // Perhaps the whole network was down for a while
+        if (found.isNotEmpty() || old == null) use(Part.values().associateWith { found[it] ?: old?.get(it) ?: Engine(context, "") })
+        if (found.size < Part.values().size && sets().version > list.version) return tune(engines.getNow(null))
+        if (found.isEmpty()) return setState("failed")
+        if (found.size < Part.values().size) return setState("partly")
+        network?.let { kept.edit().putString("sets $it", JSONObject(found.map { (part, engine) -> part.name to engine.set }.toMap()).toString()).apply() }
         setState("ready")
     }
 
-    /** @return how good the options are, 0 when a server does not answer. A second look, because a filter may let the first connection pass */
-    private fun attempt(set: String): Pair<Engine, Int> {
-        val engine = Engine(context, set)
-        val start = System.nanoTime()
-        val works = List(2) { listOf("www.youtube.com", "i.ytimg.com", "redirector.googlevideo.com") }.all { hosts ->
-            hosts.map { host -> CompletableFuture.supplyAsync({ runCatching { greet(engine, host) }.isSuccess }, tests) }.map { it.join() }.all { it }
+    /** One set of options, tried with the servers of some parts */
+    private class Attempt(val engine: Engine, parts: List<Part>) {
+        /** In milliseconds, only the parts whose servers answer */
+        val times = mutableMapOf<Part, Long>()
+        /** For the report */
+        val text: String
+
+        init {
+            val results = parts.map { part ->
+                part to CompletableFuture.supplyAsync({
+                    val start = System.nanoTime()
+                    // A second look, because a filter may let the first connection pass
+                    val problem = part.tests.firstNotNullOfOrNull { greet(engine, it, 1, false) ?: greet(engine, it, QUESTIONS, true) }
+                    problem to (System.nanoTime() - start) / 1_000_000
+                }, pool)
+            }.map { (part, result) -> part to result.join() }
+            for ((part, result) in results) if (result.first == null) times[part] = result.second
+            text = results.joinToString { (part, result) -> "$part ${result.first ?: "ok ${result.second} ms"}" }
         }
-        return engine to if (works) (Int.MAX_VALUE - (System.nanoTime() - start) / 1_000_000).toInt() else 0
     }
 
-    // shortcut: the greeting of Android's own TLS, a page greets with a longer one. When that one does not pass, onEnd() looks for other options
-    private fun greet(engine: Engine, host: String) = open(engine, host).use { plain ->
-        plain.soTimeout = 4000
-        val socket = HttpsURLConnection.getDefaultSSLSocketFactory().createSocket(plain, host, 443, true) as SSLSocket
-        socket.startHandshake()
-        if (!HttpsURLConnection.getDefaultHostnameVerifier().verify(host, socket.session)) throw IOException("Another server answers")
-        socket.outputStream.write("GET /generate_204 HTTP/1.1\r\nHost: $host\r\nConnection: close\r\n\r\n".toByteArray())
-        if (socket.inputStream.read() < 0) throw IOException("No answer")
+    /**
+     * @param questions a filter may also stop a connection after about 25 packets, so the second look goes on for longer
+     * @param isLong the page greets with more than one packet, unlike Android: names that nobody knows fill the greeting up
+     * @return what went wrong
+     */
+    private fun greet(engine: Engine, host: String, questions: Int, isLong: Boolean): String? {
+        var stage = "connection"
+        return try {
+            open(engine, host).use { plain ->
+                plain.soTimeout = 4000
+                stage = "greeting"
+                val socket = HttpsURLConnection.getDefaultSSLSocketFactory().createSocket(plain, host, 443, true) as SSLSocket
+                if (isLong && Build.VERSION.SDK_INT >= 29) {
+                    socket.sslParameters = socket.sslParameters.apply { applicationProtocols = arrayOf("http/1.1") + List(6) { "$it".repeat(200) } }
+                }
+                socket.startHandshake()
+                if (!HttpsURLConnection.getDefaultHostnameVerifier().verify(host, socket.session)) throw IOException("another server")
+                val answers = socket.inputStream.bufferedReader(Charsets.ISO_8859_1)
+                repeat(questions) { number ->
+                    stage = "answer ${number + 1}"
+                    socket.outputStream.write("HEAD /generate_204 HTTP/1.1\r\nHost: $host\r\n\r\n".toByteArray())
+                    val lines = generateSequence { answers.readLine() ?: throw IOException("the end") }.takeWhile { it.isNotEmpty() }.toList()
+                    if (lines.any { it.equals("connection: close", true) }) return null
+                }
+                null
+            }
+        } catch (error: Exception) {
+            "$stage ${if (error.javaClass == IOException::class.java) error.message else error.javaClass.simpleName}"
+        }
     }
 
-    private fun sets(maxAge: Long): Sets {
-        val old = kept.getString("list", null)
-        if (old != null && System.currentTimeMillis() - kept.getLong("listTime", 0) < maxAge) return Sets(old)
+    /** The newer one of the list in the app and the last one from GitHub */
+    private fun sets() = listOfNotNull(Sets(BuildConfig.NETWORK_SETS), kept.getString("list", null)?.let { runCatching { Sets(it) }.getOrNull() }).maxByOrNull { it.version }!!
+
+    /** @return whether GitHub answers */
+    private fun loadSets(): Boolean {
         for (address in LISTS) {
             val text = runCatching {
-                Net.fetch("GET", address, mapOf("Accept" to "application/vnd.github.raw+json"), null).also { check(it.status == 200) { "Answer ${it.status}" } }.body.decodeToString()
+                Net.fetch("GET", address, mapOf("Accept" to "application/vnd.github.raw+json"), null).also { check(it.status == 200) { "Answer ${it.status}" } }.body.decodeToString().also(::Sets)
             }.onFailure { Log.w("FonTube", "No list from $address", it) }.getOrNull() ?: continue
-            val list = runCatching { Sets(text) }.getOrNull() ?: continue
             kept.edit().putString("list", text).putLong("listTime", System.currentTimeMillis()).apply()
-            return list
+            return true
         }
-        return Sets(old ?: throw IOException("GitHub does not answer"))
+        return false
     }
 
     // #endregion
+
+    /** What a user can send to us when the mode does not help. It names no address and no account. */
+    fun report(then: (String) -> Unit) = pool.execute {
+        val own = Part.values().flatMap { it.tests }.map { host ->
+            CompletableFuture.supplyAsync({
+                val usual = runCatching { InetAddress.getAllByName(host).size }.getOrDefault(0)
+                "$host: $usual addresses, encrypted ${names.askDirectly(host)?.size ?: 0}"
+            }, pool)
+        }.joinToString("\n") { it.join() }
+        val operator = context.getSystemService(TelephonyManager::class.java).networkOperatorName
+        then("""
+            |FonTube ${BuildConfig.VERSION_NAME}, Android ${Build.VERSION.RELEASE}, ${Build.MANUFACTURER} ${Build.MODEL}
+            |${network?.substringBefore(' ')}, mobile operator: $operator, on: $isOn, state: ${state.optString("state")}
+            |List: ${sets().version}, from GitHub: ${if (kept.contains("list")) "${(System.currentTimeMillis() - kept.getLong("listTime", 0)) / 3_600_000} h ago" else "never"}
+            |
+            |$own
+            |
+            |${kept.getString("tests", "No tests yet")}
+            |
+            |${synchronized(ends) { ends.joinToString("\n") }}
+        """.trimMargin())
+    }
 
     /** YouTube did not answer the page. If it is only YouTube, the page may offer this mode, once for each start of the app */
     fun lookWhy() = work.execute {
         if (isOn || offered) return@execute
         if (runCatching { Net.fetch("GET", "https://www.youtube.com/generate_204", emptyMap(), null, 5000) }.isSuccess) return@execute
-        if (runCatching { sets(0) }.isFailure) return@execute
+        if (!loadSets()) return@execute
         offered = true
         tell(JSONObject().put("on", false).put("offer", true))
     }

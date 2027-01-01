@@ -26,6 +26,8 @@ class Names(private val servers: List<String>) {
         return found
     }
 
+    fun askDirectly(host: String) = ask(host, Proxy.NO_PROXY)
+
     private fun ask(host: String, way: Proxy): List<InetAddress>? = runCatching {
         POOL.invokeAny(servers.map { Callable { ask(it, host, way) } }, 5, TimeUnit.SECONDS)
     }.getOrNull()

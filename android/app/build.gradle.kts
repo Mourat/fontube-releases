@@ -21,6 +21,7 @@ android {
         minSdk = 26
         targetSdk = 37
         versionName = appVersion
+        buildConfigField("String", "NETWORK_SETS", groovy.json.JsonOutput.toJson(rootProject.file("../network-sets.json").readText()))
         // 0.1.0 -> 100, 1.2.3 -> 10203
         versionCode = appVersion.split(".").fold(0) { n, part -> n * 100 + part.toInt() }
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }

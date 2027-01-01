@@ -7,7 +7,7 @@ export const hardNetwork = reactive({
   on: false,
   /** Not with a very old WebView */
   possible: false,
-  /** @type {'' | 'tuning' | 'ready' | 'failed' | 'noList'} */
+  /** @type {'' | 'tuning' | 'ready' | 'partly' | 'failed'} */
   state: '',
   done: 0,
   total: 0,
@@ -25,6 +25,9 @@ send('hardNetwork')
 export const switchHardNetwork = (on) => send('hardNetwork', { on })
 
 export const tuneAgain = () => send('hardNetworkAgain')
+
+/** Opens Android's window for sending a text */
+export const sendReport = () => send('hardNetworkReport')
 
 const PATIENCE = 6000
 

@@ -1,5 +1,6 @@
 {
-  "about": "Options of ByeDPI (https://github.com/hufrea/byedpi) that FonTube tries one after the other. The sets come from ByeByeDPI (https://github.com/romanvht/ByeByeDPI, GPL-3.0). {sni} becomes the name.",
+  "version": 2,
+  "about": "Options of ByeDPI (https://github.com/hufrea/byedpi) that FonTube tries one after the other. The first seven sets are from reports of users (https://ntc.party/t/9057, October to December 2026), the others from ByeByeDPI (https://github.com/romanvht/ByeByeDPI, GPL-3.0). {sni} becomes the name.",
   "name": "google.com",
   "dns": [
     "https://8.8.8.8/dns-query",
@@ -9,6 +10,13 @@
     "https://185.222.222.222/dns-query"
   ],
   "sets": [
+    "-o1 -s1+s -s3+s -s6+s -s9+s -s12+s -s15+s -s20+s -s30+s",
+    "-o1 -s1+s -d1+s -s3+s -d6+s -s12+s -d14+s -s20+s -d24+s -s30+s",
+    "-r-1+s -o20+sm -s3:7+sm -d5:3+sm -f300+s -Qr -f-1 -At,r,s -s50 -r5+s -s50+s",
+    "-d1 -s1+s -r1+s -e1 -m1 -o1+s -f-1 -t2",
+    "-d1 -s1+s -d1+s -s3+s -d6+s -s9+s -d12+s -s15+s -d20+s -s30+s",
+    "-r5+s -s25+s -a1 -At,r,s -s50 -r5+s -s50+s",
+    "-o1 -r-5+se -a1 -At,r,s -d1 -n {sni} -Qr -f-1 -r2 -a1",
     "-s3:5:2+sm -f-200 -Qr -a1 -At,r,s,c -d1 -s4+sm -s8+sm -d10:3:4+sm -a1 -At,r,s,c -o2 -f-30 -At,r,s,c -Mh -r6+s -s2:7:2+sm -s16:6:3+sm -f-250 -a1 -At,r,s,c -s3+sm -s6+sm -s7+sm -q30+sm -a1",
     "-d1 -d3:5:3+s -r1+s -a1",
     "-q2 -s4 -s3+s -r3+s -s5+s -s6+s -s7+s -s9+s -Mh,d,r -a1 -At,r,s,c -s2+s -r2+s -d4+s -d5+s -s6+s -s7+s -d8+s -a1",

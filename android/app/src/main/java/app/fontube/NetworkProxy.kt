@@ -54,9 +54,9 @@ class Engine(context: Context, val set: String) {
 /**
  * The proxy inside of the phone through which the pages and [Net] go.
  * @param open the connection to a server
- * @param onEnd whether the server said anything
+ * @param onEnd how many bytes the server sent and after how many seconds the connection ended
  */
-class NetworkProxy(private val open: (String) -> Socket, private val onEnd: (String, Boolean) -> Unit) {
+class NetworkProxy(private val open: (String) -> Socket, private val onEnd: (String, Long, Long) -> Unit) {
     private val server = ServerSocket(0, 50, LOCAL)
     private val threads = Executors.newCachedThreadPool()
 
@@ -80,32 +80,37 @@ class NetworkProxy(private val open: (String) -> Socket, private val onEnd: (Str
         val host = target.substringBeforeLast(':')
         if (method != "CONNECT" || !target.endsWith(":443")) return client.getOutputStream().write("HTTP/1.1 403 Forbidden\r\n\r\n".toByteArray())
 
+        val start = System.nanoTime()
         val upstream = try { open(host) } catch (error: Exception) {
-            onEnd(host, false)
+            onEnd(host, 0, seconds(start))
             return client.getOutputStream().write("HTTP/1.1 503 No connection\r\n\r\n".toByteArray())
         }
         upstream.use {
             client.getOutputStream().write("HTTP/1.1 200 OK\r\n\r\n".toByteArray())
             var asked = false
             threads.execute {
-                runCatching { copy(client, upstream) { asked = true } }
+                runCatching { copy(client, upstream) { _ -> asked = true } }
                 upstream.close()
             }
-            var answered = false
+            var received = 0L
             // A filter keeps silent instead of closing the connection
             upstream.soTimeout = PATIENCE
-            runCatching { copy(upstream, client) { answered = true; upstream.soTimeout = 0 } }
-            if (asked) onEnd(host, answered)
+            runCatching { copy(upstream, client) { size ->
+                if (received == 0L) upstream.soTimeout = 0
+                received += size
+            } }
+            if (asked) onEnd(host, received, seconds(start))
         }
     }
 
-    private fun copy(from: Socket, to: Socket, onFirst: () -> Unit) {
+    private fun seconds(start: Long) = (System.nanoTime() - start) / 1_000_000_000
+
+    private fun copy(from: Socket, to: Socket, onPiece: (Int) -> Unit) {
         val buffer = ByteArray(65536)
-        var isFirst = true
         while (true) {
             val size = from.getInputStream().read(buffer)
             if (size < 0) return
-            if (isFirst) { isFirst = false; onFirst() }
+            onPiece(size)
             to.getOutputStream().write(buffer, 0, size)
         }
     }

@@ -166,7 +166,7 @@ class MainActivity : Activity() {
             "token" -> tokens.make(message.getString("script")) { answer(id, it) }
             "mint" -> tokens.mint(message.getString("video")) { answer(id, it) }
             "open" -> openOutside(Uri.parse(message.getString("url")))
-            "share" -> startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, message.getString("text")), null))
+            "share" -> share(message.getString("text"))
             "awake" -> if (message.getBoolean("on")) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             "pinned" -> { pinned = (message.getInt("size") * resources.displayMetrics.density).toInt(); placeScrollBar() }
             "bars" -> showBarIcons(dark = message.getBoolean("darkIcons"))
@@ -200,6 +200,7 @@ class MainActivity : Activity() {
             "hardNetwork" -> if (message.has("on")) HardNetwork.switch(message.getBoolean("on")) else HardNetwork.show()
             "hardNetworkAgain" -> HardNetwork.tuneAgain()
             "hardNetworkWhy" -> HardNetwork.lookWhy()
+            "hardNetworkReport" -> HardNetwork.report { runOnUiThread { share(it) } }
             "castFind" -> findTvs(id)
             "castLink" -> inBackground(id) { cast.link(message.getString("code")) }
             "castConnect" -> inBackground(id) {
@@ -251,6 +252,9 @@ class MainActivity : Activity() {
         result.fold({ message.put("result", if (it == null || it == Unit) JSONObject.NULL else it) }, { message.put("error", it.message ?: it.javaClass.simpleName) })
         toPage?.postMessage(message.toString())
     }
+
+    private fun share(text: String) =
+        startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null))
 
     private fun tell(event: String, data: Any) {
         toPage?.postMessage(JSONObject().put("event", event).put("data", data).toString())
