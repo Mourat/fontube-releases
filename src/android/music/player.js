@@ -62,6 +62,8 @@ let failures = 0
 let retried = null
 /** In a row. Only a song that plays ends a real block, so then each song is asked for once */
 let refusals = 0
+/** The next song that was asked for while the present one plays. Once only: this is looked at four times a second, and a refused song would be asked for each time */
+let prepared = ''
 /** Belongs to one list: the answers for an earlier one are dropped */
 let list = 0
 
@@ -69,6 +71,7 @@ const { t } = i18n.global
 
 /** @param {number} index @param {number} [position] @param {number} [wait] */
 async function open(index, position = 0, wait = 0) {
+  prepared = ''
   music.index = index
   music.position = position
   music.duration = 0
@@ -104,6 +107,7 @@ function handleError(error) {
   }
 
   if (error.isBlocked && refusals < REFUSED_WAITS.length) {
+    if (refusals === 0) { showToast(t('App.Music refused')) }
     open(music.index, music.position, REFUSED_WAITS[refusals++])
     return
   }
@@ -267,7 +271,11 @@ listenToSound({
     music.position = getPosition()
     const next = music.songs[nextIndex(music.index, music.songs.length, music.repeat, true)]
     // A failure says so when its turn comes
-    if (next && next !== song.value && music.position > PREPARE_AFTER) { prepareSound(next.videoId).catch(() => {}) }
+    if (!next || next === song.value || music.position <= PREPARE_AFTER) { return }
+    const key = next.videoId
+    if (key === prepared) { return }
+    prepared = key
+    prepareSound(next.videoId).catch(() => {})
   },
   ended: () => {
     const index = nextIndex(music.index, music.songs.length, music.repeat, true)

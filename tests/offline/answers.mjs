@@ -318,6 +318,7 @@ function playerAnswer(id) {
   if (process.env.OFFLINE_REFUSED) { return { playabilityStatus: { status: 'LOGIN_REQUIRED', reason: 'Sign in to confirm you’re not a bot' } } }
 
   const number = Number(id.slice(7))
+  if (id === process.env.OFFLINE_REFUSED_ID) { return { playabilityStatus: { status: 'LOGIN_REQUIRED', reason: 'Sign in to confirm you’re not a bot' } } }
   const paragraphs = Array.from({ length: 12 }, (_, index) => `Line ${index + 1} of the description.`)
   const file = isUpright(id) ? 'upright.mp4' : 'wide.mp4'
   const range = places => { const [start, end] = places.split('-'); return { start, end } }
