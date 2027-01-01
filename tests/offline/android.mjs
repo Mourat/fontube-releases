@@ -9,6 +9,7 @@
  * Needs `openssl` and `adb`.
  *
  * OFFLINE_SPEED=<file with a number> sends the video as YouTube does, at so many kbit/s, see sabr.mjs.
+ * OFFLINE_FORBIDDEN=<file with a number> refuses so many pieces of the next videos with 403.
  * OFFLINE_SLOW=<part of an address> answers there only after 15 s. OFFLINE_REFUSED=1 refuses every video
  * that is asked for without the account.
  * OFFLINE_FILTER=1 also plays a provider that lets no connection with a readable name of YouTube pass, for the mode for difficult networks:
