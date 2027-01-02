@@ -52,7 +52,7 @@ test('a made-up video has the form that YouTube.js reads', async () => {
 
   assert.equal(video.basic_info.title, video.primary_info.title.text)
   assert.equal(video.basic_info.duration, 60)
-  assert.equal(video.streaming_data.adaptive_formats.length, 6)
+  assert.equal(video.streaming_data.adaptive_formats.length, 7)
   assert.equal(video.watch_next_feed.length, 30)
   assert.equal(subscribersOf(video.secondary_info.owner), '1.2M subscribers')
   assert.match(video.secondary_info.owner.author.best_thumbnail.url, /testvid0102/)

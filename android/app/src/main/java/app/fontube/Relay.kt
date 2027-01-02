@@ -19,7 +19,7 @@ import kotlin.concurrent.thread
  * @param ask the page for a piece: the number of the question and the path
  */
 class Relay(private val ask: (Int, String) -> Unit) {
-    private class Request(val method: String, val path: String)
+    private class Request(val method: String, val path: String, val range: String?)
 
     /** Nobody else in the Wi-Fi knows the address */
     private val key = ByteArray(16).also(SecureRandom()::nextBytes).joinToString("") { "%02x".format(it) }
@@ -64,7 +64,10 @@ class Relay(private val ask: (Int, String) -> Unit) {
         while (true) {
             val request = read(input) ?: return
             open.incrementAndGet()
-            try { serve(request, socket) } finally { lastUse = System.nanoTime(); open.decrementAndGet() }
+            try {
+                if (request.path.endsWith(".mp4")) return serveFile(request, socket)
+                serve(request, socket)
+            } finally { lastUse = System.nanoTime(); open.decrementAndGet() }
         }
     }
 
@@ -87,6 +90,47 @@ class Relay(private val ask: (Int, String) -> Unit) {
         }
     }
 
+    /**
+     * A file that is nowhere as a whole. The page names its start and the exact size of each part behind it, and gives the parts one by one:
+     * the TV takes them about as fast as it plays
+     */
+    private fun serveFile(request: Request, socket: Socket) {
+        val path = request.path.removePrefix("/$key/")
+        val output = socket.getOutputStream()
+        val file = if (request.path.startsWith("/$key/") && request.method in listOf("GET", "HEAD")) piece(path) else JSONObject().put("status", 404)
+        if (!file.has("parts")) return output.write("HTTP/1.1 ${file.optInt("status", 404)} Error\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+
+        val head = Base64.decode(file.getString("body"), Base64.NO_WRAP)
+        val sizes = file.getJSONArray("parts").let { list -> LongArray(list.length(), list::getLong) }
+        val size = head.size + sizes.sum()
+        val wanted = Regex("bytes=(\\d+)-(\\d*)").find(request.range.orEmpty())?.groupValues
+        val from = wanted?.get(1)?.toLongOrNull() ?: 0L
+        val last = minOf(wanted?.get(2)?.toLongOrNull() ?: size, size - 1)
+        val status = when {
+            from > last -> "416 Range Not Satisfiable"
+            wanted == null -> "200 OK"
+            else -> "206 Partial Content"
+        }
+        output.write(("HTTP/1.1 $status\r\nContent-Type: video/mp4\r\nContent-Length: ${(last - from + 1).coerceAtLeast(0)}\r\nAccept-Ranges: bytes\r\n" +
+            (if (wanted != null) "Content-Range: bytes ${if (from > last) "*" else "$from-$last"}/$size\r\n" else "") +
+            "transferMode.dlna.org: Streaming\r\ncontentFeatures.dlna.org: $FILE_FEATURES\r\nConnection: close\r\n\r\n").toByteArray())
+        if (request.method == "HEAD") return
+
+        var start = 0L
+        for (number in -1 until sizes.size) {
+            val end = start + if (number < 0) head.size.toLong() else sizes[number]
+            if (start > last) break
+            if (end > from) {
+                val data = if (number < 0) head else Base64.decode(piece("$path/$number").optString("body"), Base64.NO_WRAP)
+                // A wrong size would move everything behind it. So the TV rather loses the connection, and asks again
+                if (data.size.toLong() != end - start) return
+                val first = (from - start).coerceAtLeast(0).toInt()
+                output.write(data, first, (minOf(last + 1, end) - start).toInt() - first)
+            }
+            start = end
+        }
+    }
+
     private fun piece(path: String): JSONObject {
         val id = lastId.incrementAndGet()
         val answer = CompletableFuture<JSONObject>()
@@ -102,8 +146,13 @@ class Relay(private val ask: (Int, String) -> Unit) {
     /** @return null at the end of the connection */
     private fun read(input: InputStream): Request? {
         val first = line(input)?.split(' ') ?: return null
-        while (true) if ((line(input) ?: return null).isEmpty()) break
-        return if (first.size == 3) Request(first[0], first[1].substringBefore('?')) else null
+        var range: String? = null
+        while (true) {
+            val line = line(input) ?: return null
+            if (line.isEmpty()) break
+            if (line.startsWith("range:", ignoreCase = true)) range = line.substringAfter(':').trim()
+        }
+        return if (first.size == 3) Request(first[0], first[1].substringBefore('?'), range) else null
     }
 
     private fun line(input: InputStream): String? {

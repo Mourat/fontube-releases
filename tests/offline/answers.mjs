@@ -17,7 +17,7 @@ const AUTHORS = ['Test Channel', 'A channel with quite a long name', 'Тесто
 const channelId = number => `UCtesttesttesttesttest${String(number % 12).padStart(2, '0')}`
 const TEXTS = ['Nice!', 'A comment that is long enough to take a second line in the panel of a short.', 'First line<br>Second line<br><br>After an empty line', 'Комментарий на русском']
 
-export const files = Object.fromEntries(['wide.mp4', 'upright.mp4', 'sound.m4a', 'four-k.webm'].map(name => {
+export const files = Object.fromEntries(['wide.mp4', 'upright.mp4', 'sound.m4a', 'four-k.webm', 'four-k.mp4'].map(name => {
   return [name, readFileSync(new URL(`media/${name}`, import.meta.url))]
 }))
 
@@ -392,7 +392,9 @@ function playerAnswer({ videoId: id, params, context }) {
           const bitrate = process.env.OFFLINE_SPEED ? heavy : rate(light)
           return format(itag, file, { mimeType: 'video/mp4; codecs="avc1.64001f"', bitrate, averageBitrate: bitrate, fps: 12, qualityLabel: `${short}p`, ...size(short, long) })
         }),
-        ...isUpright(id) || process.env.OFFLINE_SPEED ? [] : [format(313, 'four-k.webm', { mimeType: 'video/webm; codecs="vp9"', bitrate: 900_000, averageBitrate: 900_000, fps: 4, qualityLabel: '2160p', width: 3840, height: 2160 })],
+        ...isUpright(id) || process.env.OFFLINE_SPEED ? [] : [format(313, 'four-k.webm', { mimeType: 'video/webm; codecs="vp9"', bitrate: 900_000, averageBitrate: 900_000, fps: 4, qualityLabel: '2160p', width: 3840, height: 2160 }),
+          // For the file of a TV
+          format(401, 'four-k.mp4', { mimeType: 'video/mp4; codecs="av01.0.12M.08"', bitrate: 800_000, averageBitrate: 800_000, fps: 4, qualityLabel: '2160p', width: 3840, height: 2160 })],
         format(140, 'sound.m4a', { mimeType: 'audio/mp4; codecs="mp4a.40.2"', bitrate: 32_000, averageBitrate: 32_000, audioQuality: 'AUDIO_QUALITY_MEDIUM', audioSampleRate: '44100', audioChannels: 2 })
       ]
     }

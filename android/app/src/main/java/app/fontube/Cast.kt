@@ -8,14 +8,8 @@ import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import java.io.IOException
-import java.net.DatagramPacket
-import java.net.DatagramSocket
 import java.net.HttpURLConnection
-import java.net.InetAddress
-import java.net.InetSocketAddress
-import java.net.Socket
 import java.net.SocketTimeoutException
-import java.net.URI
 import java.net.URL
 import java.net.URLEncoder
 import java.util.UUID
@@ -39,7 +33,7 @@ fun wifiOf(context: Context): Network? = context.getSystemService(ConnectivityMa
  * carries the commands of the phone and the answers of the TV.
  * @param tell events for the page: "tvs" while searching, "cast" with the state of the TV, null when it is gone
  */
-class Cast(private val context: Context, private val tell: (String, Any) -> Unit) {
+class Cast(context: Context, private val tell: (String, Any) -> Unit) {
     private class Tv(val id: String, val name: String, @Volatile var screenId: String?, @Volatile var apps: String? = null) {
         var token = ""
         var tokenEnd = 0L
@@ -64,6 +58,7 @@ class Cast(private val context: Context, private val tell: (String, Any) -> Unit
         var volume = -1
     }
 
+    private val lan = Lan(context)
     private val saved = context.getSharedPreferences("cast", Context.MODE_PRIVATE)
     private val me = saved.getString("me", null) ?: UUID.randomUUID().toString().also { saved.edit().putString("me", it).apply() }
     private val tvs = ConcurrentHashMap<String, Tv>()
@@ -83,46 +78,19 @@ class Cast(private val context: Context, private val tell: (String, Any) -> Unit
     fun find() {
         tvs.values.forEach { it.apps = null }
         tellTvs()
-        val seen = HashSet<String>()
-        val text = "M-SEARCH * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\nMAN: \"ssdp:discover\"\r\nMX: 2\r\nST: urn:dial-multiscreen-org:service:dial:1\r\n\r\n".toByteArray()
-        val question = DatagramPacket(text, text.size, InetAddress.getByName("239.255.255.250"), 1900)
-        // A VPN can forbid the way round it. Then the question goes where the VPN lets it
-        val sockets = listOfNotNull(wifi()?.let { wifi -> DatagramSocket().takeIf { runCatching { wifi.bindSocket(it) }.isSuccess } }, DatagramSocket())
-        try {
-            sockets.forEach { it.soTimeout = 250 }
-            val end = System.nanoTime() + 4_000_000_000
-            var next = 0L
-            while (System.nanoTime() < end) {
-                if (System.nanoTime() > next) {
-                    sockets.forEach { runCatching { it.send(question) } }
-                    next = System.nanoTime() + 1_000_000_000
-                }
-                for (socket in sockets) {
-                    val packet = DatagramPacket(ByteArray(2048), 2048)
-                    try { socket.receive(packet) } catch (_: IOException) { continue }
-                    val address = Regex("(?im)^location:\\s*(\\S+)").find(String(packet.data, 0, packet.length))?.groupValues?.get(1) ?: continue
-                    // Only the device that answered may be asked
-                    if (URI(address).host == packet.address.hostAddress && seen.add(address)) thread { runCatching { describe(address) } }
-                }
-            }
-        } finally {
-            sockets.forEach { it.close() }
-        }
+        lan.find("urn:dial-multiscreen-org:service:dial:1", ::describe)
     }
 
     private fun describe(address: String) {
-        val answer = lan("GET", address)
+        val answer = lan.ask("GET", address)
         val apps = answer.headers["application-url"] ?: return
-        if (lan("GET", "${apps.trimEnd('/')}/YouTube").status != 200) return
+        if (lan.ask("GET", "${apps.trimEnd('/')}/YouTube").status != 200) return
 
-        val id = tag(answer.body, "UDN") ?: address
-        val name = tag(answer.body, "friendlyName") ?: "TV"
+        val id = tagOf(answer.body, "UDN") ?: address
+        val name = tagOf(answer.body, "friendlyName") ?: "TV"
         tvs[id] = Tv(id, name, tvs[id]?.screenId, "${apps.trimEnd('/')}/YouTube")
         tellTvs()
     }
-
-    private fun tag(xml: String, name: String) = Regex("<$name>(.*?)</$name>", RegexOption.DOT_MATCHES_ALL).find(xml)?.groupValues?.get(1)?.trim()
-        ?.replace("&lt;", "<")?.replace("&gt;", ">")?.replace("&quot;", "\"")?.replace("&apos;", "'")?.replace("&amp;", "&")?.ifEmpty { null }
 
     private fun tellTvs() = tell("tvs", JSONArray(tvs.values.sortedBy { it.name }.map { JSONObject().put("id", it.id).put("name", it.name).put("near", it.apps != null) }))
 
@@ -140,41 +108,6 @@ class Cast(private val context: Context, private val tell: (String, Any) -> Unit
     private fun save() = saved.edit().putString("tvs", JSONArray(tvs.values.filter { it.screenId != null }.map {
         JSONObject().put("id", it.id).put("name", it.name).put("screen", it.screenId)
     }).toString()).apply()
-
-    private fun wifi() = wifiOf(context)
-
-    private class LanAnswer(val status: Int, val headers: Map<String, String>, val body: String)
-
-    /** TVs speak plain HTTP, which the app forbids for everything else: so this goes over a socket */
-    private fun lan(method: String, address: String, body: String = ""): LanAnswer {
-        val uri = URI(address)
-        val target = InetSocketAddress(uri.host, if (uri.port > 0) uri.port else 80)
-        val socket = runCatching { wifi()!!.socketFactory.createSocket().apply { connect(target, 3000) } }.getOrElse { Socket().apply { connect(target, 3000) } }
-        socket.use {
-            it.soTimeout = 5000
-            val data = body.toByteArray()
-            it.getOutputStream().write(("$method ${uri.rawPath.ifEmpty { "/" }} HTTP/1.1\r\nHost: ${uri.host}:${target.port}\r\nConnection: close\r\n" +
-                (if (method == "POST") "Content-Type: text/plain; charset=utf-8\r\nContent-Length: ${data.size}\r\n" else "") + "\r\n").toByteArray() + data)
-            val input = it.getInputStream()
-            val bytes = java.io.ByteArrayOutputStream()
-            // Some TVs keep the connection open: the length says where the answer ends
-            fun parts() = bytes.toString("UTF-8").split("\r\n\r\n", limit = 2)
-            fun headers() = parts()[0].lines().drop(1).associate { line -> line.substringBefore(':').trim().lowercase() to line.substringAfter(':').trim() }
-            val buffer = ByteArray(4096)
-            try {
-                while (bytes.size() < 200_000) {
-                    val count = input.read(buffer)
-                    if (count < 0) break
-                    bytes.write(buffer, 0, count)
-                    val length = if (parts().size == 2) headers()["content-length"]?.toIntOrNull() else null
-                    if (length != null && parts()[1].toByteArray().size >= length) break
-                }
-            } catch (e: SocketTimeoutException) {
-                if (parts().size < 2) throw e
-            }
-            return LanAnswer(parts()[0].split(' ').getOrNull(1)?.toIntOrNull() ?: 0, headers(), parts().getOrElse(1) { "" })
-        }
-    }
 
     // #endregion
     // #region The TV that plays
@@ -288,7 +221,7 @@ class Cast(private val context: Context, private val tell: (String, Any) -> Unit
     /** The TV opens its app and brings the code of the phone to YouTube, which then knows both */
     private fun openApp(tv: Tv) {
         val code = UUID.randomUUID().toString()
-        val status = lan("POST", tv.apps!!, "pairingCode=$code&theme=cl").status
+        val status = lan.ask("POST", tv.apps!!, "pairingCode=$code&theme=cl").status
         if (status !in 200..299) throw IOException("The TV answered $status")
         repeat(25) {
             screenOf(code)?.let { screen ->

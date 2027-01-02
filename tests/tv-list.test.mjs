@@ -18,9 +18,15 @@ test('a TV gets H.264 up to 1080p and the original sound', () => {
 test('4K comes in VP9, and only for a TV that may get it', () => {
   const vp9 = (itag, width, height, codec) => ({ itag, width, height, bitrate: 18e6, mimeType: `video/webm; codecs="${codec}"` })
   const more = [...formats, vp9(248, 1920, 1080, 'vp9'), vp9(271, 2560, 1440, 'vp9'), vp9(313, 3840, 2160, 'vp9'), vp9(337, 3840, 2160, 'vp09.02.51.10.01.09.16.09.00'), vp9(272, 7680, 4320, 'vp9')]
-  assert.equal(chooseForTv(more, true)[1].itag, 313)
+  assert.equal(chooseForTv(more, 'vp9')[1].itag, 313)
   assert.equal(chooseForTv(more)[1].itag, 137)
-  assert.equal(chooseForTv([...formats, vp9(248, 1920, 1080, 'vp9')], true)[1].itag, 137)
+  assert.equal(chooseForTv([...formats, vp9(248, 1920, 1080, 'vp9')], 'vp9')[1].itag, 137)
+})
+
+test('a file for LG gets 4K in AV1, without HDR', () => {
+  const hdr = picture(701, 3840, 2160, 'av01.0.13M.10.0.110.09.16.09.0', 20e6)
+  assert.equal(chooseForTv([...formats, hdr], 'av1')[1].itag, 401)
+  assert.equal(chooseForTv([...formats.slice(1), hdr], 'av1')[1].itag, 137)
 })
 
 test('the list names each piece without a gap', () => {

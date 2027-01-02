@@ -57,6 +57,7 @@ class MainActivity : Activity() {
     private lateinit var turning: Turning
     private lateinit var cast: Cast
     private lateinit var googleCast: GoogleCast
+    private lateinit var dlna: Dlna
     private lateinit var offline: Offline
     /** The search for TVs that waits for the answer to Android's question */
     private var search: Int? = null
@@ -79,9 +80,10 @@ class MainActivity : Activity() {
         updater = Updater(this)
         turning = Turning(this)
         cast = Cast(this) { event, data -> runOnUiThread { tell(event, data) } }
-        googleCast = GoogleCast(this, { event, data -> runOnUiThread { tell(event, data) } }) { id, path ->
-            runOnUiThread { tell("piece", JSONObject().put("id", id).put("path", path)) }
-        }
+        val tellPage = { event: String, data: Any -> runOnUiThread { tell(event, data) } }
+        val askPage = { id: Int, path: String -> runOnUiThread { tell("piece", JSONObject().put("id", id).put("path", path)) } }
+        googleCast = GoogleCast(this, tellPage, askPage)
+        dlna = Dlna(this, tellPage, askPage)
         offline = Offline(this) { runOnUiThread { tell("network", it) } }
         root.addView(page)
         setContentView(root)
@@ -133,6 +135,7 @@ class MainActivity : Activity() {
         PlaybackService.onAction = null
         PlaybackService.show(this, null)
         googleCast.stop()
+        dlna.stop()
         tvVoice?.close()
         listOf("translating", "saving").forEach { WorkService.show(this, it, JSONObject()) }
         offline.stop()
@@ -206,11 +209,14 @@ class MainActivity : Activity() {
             "castConnect" -> inBackground(id) {
                 val tv = message.getString("tv")
                 val isGoogle = googleCast.knows(tv)
+                val isLan = dlna.knows(tv)
                 cast.stop()
                 googleCast.stop()
-                JSONObject().put("name", if (isGoogle) googleCast.connectTo(tv) else cast.connectTo(tv)).put("relay", isGoogle)
+                dlna.stop()
+                JSONObject().put("name", when { isGoogle -> googleCast.connectTo(tv); isLan -> dlna.connectTo(tv); else -> cast.connectTo(tv) }).put("relay", isGoogle || isLan)
             }
-            "castLoad" -> googleCast.load(message)
+            "castLoad" -> if (dlna.isConnected) dlna.load(message) else googleCast.load(message)
+            "castScreen" -> castScreen()
             "castVoice" -> inBackground(id) {
                 val file = File.createTempFile("fortv", ".mp3", cacheDir)
                 if (message.has("data")) file.writeBytes(Base64.decode(message.getString("data"), Base64.NO_WRAP)) else Net.fetch("GET", message.getString("url"), emptyMap(), null).let {
@@ -230,13 +236,14 @@ class MainActivity : Activity() {
                     piece.delete()
                 }
             }
-            "piece" -> googleCast.answer(message)
+            "piece" -> if (dlna.isConnected) dlna.answer(message) else googleCast.answer(message)
             "castPlay" -> cast.play(message.getString("video"), message.optDouble("position", 0.0))
             "castCommand" -> message.getJSONObject("values").let { values ->
                 if (googleCast.isConnected) googleCast.command(message.getString("command"), values)
+                else if (dlna.isConnected) dlna.command(message.getString("command"), values)
                 else cast.command(message.getString("command"), values.keys().asSequence().associateWith(values::getString))
             }
-            "castStop" -> { cast.stop(); googleCast.stop() }
+            "castStop" -> { cast.stop(); googleCast.stop(); dlna.stop() }
             "turn" -> turning.videoOpen = message.getBoolean("on")
             "update" -> inBackground(id) { updater.install(message.getString("url")) }
         }
@@ -269,8 +276,16 @@ class MainActivity : Activity() {
     }
 
     private fun findBoth() {
-        val other = thread { runCatching { googleCast.find() } }
-        try { cast.find() } finally { other.join() }
+        val others = listOf(thread { runCatching { googleCast.find() } }, thread { runCatching { dlna.find() } })
+        try { cast.find() } finally { others.forEach(Thread::join) }
+    }
+
+    /**
+     * A TV in no network takes the screen of the phone over a Wi-Fi connection of their own (Miracast). Only Android itself can begin
+     * that, so this opens its list: the one of Samsung, for which there is no documentation, or else the ordinary one
+     */
+    private fun castScreen() {
+        listOf(Intent("com.samsung.wfd.LAUNCH_WFD_PICKER_DLG"), Intent(Settings.ACTION_CAST_SETTINGS)).any { runCatching { startActivity(it) }.isSuccess }
     }
 
     override fun onRequestPermissionsResult(code: Int, names: Array<out String>, results: IntArray) {

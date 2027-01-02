@@ -1,6 +1,6 @@
 /**
- * A TV with nothing but Google Cast cannot load a video of YouTube: only this app gets the pieces. So the TV asks the phone (Relay.kt),
- * and the questions are answered here.
+ * A TV without an app of YouTube cannot load its videos: only this app gets the pieces. So the TV asks the phone (Relay.kt), and the
+ * questions are answered here. One with Google Cast takes single pieces by a list, one of LG or Samsung a whole file (tv-file.js).
  */
 
 import { getLocalVideoInfo } from '../renderer/helpers/api/local'
@@ -9,6 +9,7 @@ import { buildFormatId, createMediaSegmentIndex } from '../renderer/helpers/play
 import { createSabrSession, requestForTv } from '../renderer/helpers/player/SabrSchemePlugin'
 import { qualityOf } from '../renderer/helpers/player/shown-quality'
 import { ask, listen, send, toBase64 } from './bridge'
+import { makePart, planFile } from './tv-file'
 import { chooseForTv, dashList } from './tv-list'
 
 /** Pieces of a track that are kept: a TV asks again when its connection breaks */
@@ -26,7 +27,8 @@ let video = null
 let opening = null
 /** The video that has the voice-over. The voice itself is in TvVoice.kt */
 let voiceOf = ''
-let is4k = false
+/** @type {'vp9' | 'av1' | null} */
+let tallKind = null
 let count = 0
 
 /**
@@ -40,9 +42,10 @@ export const getOffered = (id) => offered?.id === id ? offered.source : null
 
 /**
  * @param {string} id
- * @returns {Promise<{ path: string, duration: number, title?: string, artist?: string, quality: number }>} what the TV has to load. Takes as long as YouTube lets the start wait
+ * @param {number | null} [position] in seconds, for a TV that takes a file, which begins there
+ * @returns {Promise<{ path: string, start: number, duration: number, title?: string, artist?: string, quality: number }>} what the TV has to load. Takes as long as YouTube lets the start wait
  */
-export async function openForTv(id) {
+export async function openForTv(id, position = null) {
   if (video?.id !== id) {
     // Asked again while it loads: one session with YouTube is enough
     if (opening?.id !== id) { opening = { id, video: open(id) } }
@@ -60,19 +63,22 @@ export async function openForTv(id) {
   // The voice changes the sound, and the TV has to load it anew
   video.folder = String(++count)
   video.tracks = [voiceOf === id ? { ...sound, original: sound, kept: new Map() } : sound, picture]
-  video.list = dashList(video.folder, video.duration, video.tracks.map(({ format, pieces }) => ({
-    format, times: [...pieces.map(piece => piece.startTime), pieces.at(-1).endTime]
-  })))
-  return { path: `${video.folder}.mpd`, duration: video.duration, title: video.title, artist: video.author, quality: qualityOf(picture.format.width, picture.format.height) }
+  video.file = position === null ? null : planFile(...video.tracks, position)
+  video.list = video.file
+    ? ''
+    : dashList(video.folder, video.duration, video.tracks.map(({ format, pieces }) => ({
+        format, times: [...pieces.map(piece => piece.startTime), pieces.at(-1).endTime]
+      })))
+  return { path: `${video.folder}.${video.file ? 'mp4' : 'mpd'}`, start: video.file?.start ?? 0, duration: video.duration, title: video.title, artist: video.author, quality: qualityOf(picture.format.width, picture.format.height) }
 }
 
 /** The TV could not play it: the next try begins with a new session */
 export function forgetVideo() { video = opening = null }
 
-/** Whether the TV may get more than 1080p @param {boolean} value */
+/** In what the TV may get more than 1080p @param {'vp9' | 'av1' | null} value */
 export function allow4k(value) {
-  if (is4k !== value) { forgetVideo() }
-  is4k = value
+  if (tallKind !== value) { forgetVideo() }
+  tallKind = value
 }
 
 /** Whether the TV got everything that it asked for. So it did not play for a reason of its own */
@@ -104,7 +110,7 @@ export function forgetVoice() { voiceOf = '' }
 async function open(id) {
   const source = offered?.id === id ? offered.source : await getLocalVideoInfo(id, false)
   const { duration, formats } = getSabrFormats(source.info)
-  const chosen = source.info.basic_info?.is_live ? null : chooseForTv(formats, is4k)
+  const chosen = source.info.basic_info?.is_live ? null : chooseForTv(formats, tallKind)
   if (!chosen) { throw new Error('Nothing that every TV plays') }
 
   const { title, author } = source.info.basic_info ?? {}
@@ -204,11 +210,32 @@ function getPiece(video, track, number) {
   return kept.get(number)
 }
 
-/** @param {string} path as `dashList()` names it */
+/**
+ * @param {object} current the video on the TV
+ * @param {number} place among the parts of the file
+ */
+async function answerPart(current, place) {
+  const { file, tracks } = current
+  const part = file.parts[place]
+  if (!part) { return null }
+
+  const data = await getPiece(current, tracks[part.track], part.number)
+  const next = file.parts[place + 1]
+  if (next) { getPiece(current, tracks[next.track], next.number).catch(() => {}) }
+  const bytes = typeof data === 'string' ? Uint8Array.from(atob(data), char => char.charCodeAt(0)) : new Uint8Array(data)
+  return { body: await toBase64([makePart(bytes, part, file.start)]) }
+}
+
+/** @param {string} path as `dashList()` names it, or the file and its part */
 async function answer(path) {
   const current = video
   const [folder, trackNumber, number] = path.split('/')
-  if (!current || current.folder !== folder.replace('.mpd', '')) { return null }
+  if (!current || current.folder !== folder.replace(/\.mp[d4]$/, '')) { return null }
+  if (folder.endsWith('.mp4')) {
+    if (!current.file) { return null }
+    if (trackNumber !== undefined) { return answerPart(current, Number(trackNumber)) }
+    return { body: await toBase64([current.file.head]), parts: current.file.parts.map(({ size }) => size) }
+  }
   if (folder.endsWith('.mpd')) { return { type: 'application/dash+xml', body: await toBase64([current.list]) } }
 
   const track = current.tracks[trackNumber]

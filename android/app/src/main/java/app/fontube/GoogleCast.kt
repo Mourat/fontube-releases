@@ -74,7 +74,8 @@ class GoogleCast(private val context: Context, private val tell: (String, Any) -
     fun find() {
         tvs.clear()
         // The emulator is in no Wi-Fi: tests/offline/google-tv.mjs on its computer
-        if (BuildConfig.DEBUG) tvs["test"] = Tv("Test TV", InetAddress.getByName("10.0.2.2"), 8009)
+        // Only while it runs: the one of LG has the same address
+        if (BuildConfig.DEBUG && runCatching { Socket().use { it.connect(InetSocketAddress("10.0.2.2", 8009), 500) } }.isSuccess) tvs["test"] = Tv("Test TV", InetAddress.getByName("10.0.2.2"), 8009)
         tellTvs()
         val manager = context.getSystemService(NsdManager::class.java)
         val found = LinkedBlockingQueue<NsdServiceInfo>()
@@ -119,7 +120,7 @@ class GoogleCast(private val context: Context, private val tell: (String, Any) -
         tellTvs()
     }
 
-    private fun tellTvs() = tell("castTvs", JSONArray(tvs.entries.sortedBy { it.value.name }.map { JSONObject().put("id", it.key).put("name", it.value.name) }))
+    private fun tellTvs() = tell("castTvs", JSONArray(tvs.entries.sortedBy { it.value.name }.map { JSONObject().put("id", it.key).put("name", it.value.name).put("host", it.value.address.hostAddress) }))
 
     // #endregion
     // #region The TV that plays

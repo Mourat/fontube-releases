@@ -162,6 +162,8 @@ const status = computed(() => {
       return t('App.Voice-over waiting')
     case 'failed':
       return t('App.Translation failed')
+    case 'noSound':
+      return t('App.Voice-over no sound', { refusal: state.refusal })
     case 'silent':
       return t('App.Voice-over no answer', { refusal: state.refusal && ` (${state.refusal})` })
     case 'same':

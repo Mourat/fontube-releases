@@ -1102,6 +1102,7 @@ App:
   Music refused: "YouTube refuses this song. Trying again in a few seconds."
   Voice-over account refused: "Yandex: ordinary voice. The live voices need an account, and Yandex did not accept yours. Sign out and sign in again."
   Voice-over no answer: "Yandex did not answer{refusal}. The translation may be ready. Check your internet connection. If a VPN is on, try without it or choose another country."
+  Voice-over no sound: "YouTube did not give the sound that Yandex needs for a new translation{refusal}. Open the video again and choose the voice once more."
   Quality now: "now {quality}"
   Open video: "Open the video"
   Play: "Play"
@@ -1169,6 +1170,9 @@ App:
   TV with Google Cast does not answer: 'The TV does not answer. Check that it is on and in the same network'
   TV cannot play: 'The TV cannot play this video'
   Through the phone: 'Google Cast, through the phone'
+  File through the phone: 'Player of the TV, through the phone'
+  Cast the screen: 'Screen of the phone'
+  Cast the screen note: 'For a TV without internet. The phone has to stay on'
   Through the phone note: 'The TV takes the video from the phone. Stay in the Wi-Fi and do not close the app.'
   TV without 4K: 'The TV did not take 4K, so it gets HD'
   TV volume: 'Volume of the TV'

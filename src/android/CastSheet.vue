@@ -39,7 +39,7 @@
           <FontAwesomeIcon :icon="['fas', 'yt-tv']" />
           <span>
             {{ tv.name }}
-            <small v-if="connecting === tv.name || tv.isGoogle">{{ connecting === tv.name ? $t('App.TV connecting') : $t('App.Through the phone') }}</small>
+            <small v-if="connecting === tv.name || tv.isGoogle || tv.isLan">{{ connecting === tv.name ? $t('App.TV connecting') : tv.isLan ? $t('App.File through the phone') : $t('App.Through the phone') }}</small>
           </span>
         </button>
         <p
@@ -48,6 +48,17 @@
         >
           {{ isSearching ? $t('App.Searching TVs') : $t('App.No TVs') }}
         </p>
+        <button
+          class="castTv"
+          type="button"
+          @click="openScreenList"
+        >
+          <FontAwesomeIcon :icon="['fas', 'display']" />
+          <span>
+            {{ $t('App.Cast the screen') }}
+            <small>{{ $t('App.Cast the screen note') }}</small>
+          </span>
+        </button>
         <form @submit.prevent="link">
           <input
             v-model="code"
@@ -86,7 +97,7 @@ import { useI18n } from 'vue-i18n'
 import FtPrompt from '../renderer/components/FtPrompt/FtPrompt.vue'
 
 import { ask } from './bridge'
-import { cast, connectTv, disconnectTv, isCastOpen, setTvVolume, tvs } from './cast'
+import { cast, castScreen, connectTv, disconnectTv, isCastOpen, setTvVolume, tvs } from './cast'
 
 const { t } = useI18n()
 const isSearching = ref(false)
@@ -110,8 +121,8 @@ watch(isCastOpen, async (isOpen) => {
   }
 })
 
-/** @param {{ id: string, name?: string, isGoogle?: boolean, is4k?: boolean }} tv */
-async function connect({ id, name, isGoogle, is4k }) {
+/** @param {{ id: string, name?: string, isGoogle?: boolean, isLan?: boolean, is4k?: boolean }} tv */
+async function connect({ id, name, isGoogle, isLan, is4k }) {
   error.value = ''
   connecting.value = name ?? 'code'
   try {
@@ -119,7 +130,7 @@ async function connect({ id, name, isGoogle, is4k }) {
     isCastOpen.value = false
   } catch (reason) {
     console.error('The TV did not connect', reason)
-    error.value = isGoogle ? t('App.TV with Google Cast does not answer') : t('App.TV does not answer')
+    error.value = isGoogle || isLan ? t('App.TV with Google Cast does not answer') : t('App.TV does not answer')
   } finally {
     connecting.value = null
   }
@@ -138,6 +149,11 @@ async function link() {
     return
   }
   await connect({ id })
+}
+
+function openScreenList() {
+  castScreen()
+  isCastOpen.value = false
 }
 
 function stop() {

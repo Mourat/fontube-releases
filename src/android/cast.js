@@ -1,6 +1,6 @@
 /**
  * The phone is the remote of a TV. One with a YouTube app plays the video from YouTube itself (Cast.kt). One with nothing but
- * Google Cast takes it from the phone (GoogleCast.kt, relay.js).
+ * Google Cast (GoogleCast.kt), and one of LG or Samsung (Dlna.kt), takes it from the phone (relay.js).
  */
 
 import { computed, reactive, ref } from 'vue'
@@ -27,18 +27,26 @@ export const cast = reactive({
   volume: -1
 })
 
-const lists = ref({ tvs: [], castTvs: [] })
-/** Ids of TVs that did not play VP9. None of them tells it before */
+const lists = ref({ tvs: [], castTvs: [], lanTvs: [] })
+/** Ids of TVs that did not play more than HD. None of them tells it before */
 const HD_ONLY = 'tvsWithout4k'
 const hdOnly = ref(JSON.parse(localStorage.getItem(HD_ONLY)) ?? [])
 /**
- * `isGoogle`: found by Google Cast. Such a TV is there twice, so that the person can choose less for a slow Wi-Fi
- * @type {import('vue').ComputedRef<{ id: string, name: string, isGoogle?: boolean, is4k?: boolean }[]>}
+ * `isGoogle`: found by Google Cast, `isLan`: of LG or Samsung. A new one has both, and Google Cast can do more.
+ * Each is there twice, so that the person can choose less for a slow Wi-Fi
+ * @type {import('vue').ComputedRef<{ id: string, name: string, isGoogle?: boolean, isLan?: boolean, is4k?: boolean }[]>}
  */
-export const tvs = computed(() => [...lists.value.tvs, ...lists.value.castTvs.flatMap(tv => [
-  ...hdOnly.value.includes(tv.id) ? [] : [{ ...tv, name: `${tv.name} (4K)`, isGoogle: true, is4k: true }],
-  { ...tv, name: `${tv.name} (HD)`, isGoogle: true, is4k: false }
-])])
+export const tvs = computed(() => {
+  const { tvs, castTvs, lanTvs } = lists.value
+  const relayed = [
+    ...castTvs.map(tv => ({ ...tv, isGoogle: true })),
+    ...lanTvs.filter(({ host }) => !castTvs.some(tv => tv.host === host)).map(tv => ({ ...tv, isLan: true }))
+  ]
+  return [...tvs, ...relayed.flatMap(tv => [
+    ...hdOnly.value.includes(tv.id) ? [] : [{ ...tv, name: `${tv.name} (4K)`, is4k: true }],
+    { ...tv, name: `${tv.name} (HD)`, is4k: false }
+  ])]
+})
 export const isCastOpen = ref(false)
 /** The video that the TV was asked for. What it played before is still on its way */
 let wanted = ''
@@ -50,6 +58,8 @@ let heard = { position: 0, time: 0 }
 let isOver = false
 /** Id of the TV while it may get 4K, and how far it came with the video */
 let tv4k = ''
+/** The TV takes a file. For another place it gets another one */
+let takesFile = false
 let start = 0
 let hasPlayed = false
 /** @type {(() => void) | null} */
@@ -65,6 +75,7 @@ function hear(state) {
 
 listen('tvs', (list) => { lists.value.tvs = list })
 listen('castTvs', (list) => { lists.value.castTvs = list })
+listen('lanTvs', (list) => { lists.value.lanTvs = list })
 listen('cast', (answer) => {
   const { event, ...state } = answer ?? {}
   if (cast.tv === null) {
@@ -106,7 +117,7 @@ function leave4k() {
     localStorage.setItem(HD_ONLY, JSON.stringify(hdOnly.value))
   }
   tv4k = ''
-  allow4k(false)
+  allow4k(null)
   showToast(i18n.global.t('App.TV without 4K'))
   playOnTv(cast.video, hasPlayed ? cast.position : start)
 }
@@ -118,7 +129,8 @@ function leave4k() {
 export async function connectTv(id, is4k = false) {
   cast.volume = -1
   forgetVoice()
-  allow4k(is4k)
+  takesFile = lists.value.lanTvs.some(tv => tv.id === id)
+  allow4k(!is4k ? null : takesFile ? 'av1' : 'vp9')
   tv4k = is4k ? id : ''
   const { name, relay } = await ask('castConnect', { tv: id })
   hear({ tv: name, relay, quality: 0, video: '', playing: false, loading: true, position: 0, duration: 0 })
@@ -147,10 +159,11 @@ async function playThroughPhone(video, position) {
   // The one before, while the new one is on its way
   command('pause')
   try {
-    let media = await openForTv(video)
+    const place = takesFile ? position : null
+    let media = await openForTv(video, place)
     if (voiceComes) {
       await voiceComes
-      if (mine === loads) { media = await openForTv(video) }
+      if (mine === loads) { media = await openForTv(video, place) }
     }
     // The voice can come while the video opens, and asks for it again
     if (cast.tv === null || mine !== loads) { return }
@@ -194,13 +207,16 @@ export function togglePlayOnTv() {
 
 /** @param {number} position */
 export function seekOnTv(position) {
-  if (isOver) {
+  if (isOver || takesFile) {
     playOnTv(cast.video, position)
     return
   }
   command('seekTo', { newTime: String(Math.round(position)) })
   hear({ position })
 }
+
+/** Android shows the TVs that take the screen of the phone without any network */
+export function castScreen() { send('castScreen') }
 
 /** @param {number} volume */
 export function setTvVolume(volume) {
