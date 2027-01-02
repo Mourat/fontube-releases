@@ -429,3 +429,22 @@
 }
 
 /* stylelint-enable liberty/use-logical-spec */
+
+:deep(.captions-button) {
+  position: relative;
+}
+
+:deep(.captions-button:disabled .shaka-ui-icon) {
+  opacity: 0.4;
+}
+
+/* The red line of youtube.com: the subtitles are on */
+:deep(.captions-button[aria-pressed='true']::before) {
+  content: '';
+  position: absolute;
+  inset-inline: calc(50% - 11px);
+  inset-block-end: 7px;
+  block-size: 3px;
+  border-radius: 2px;
+  background-color: #f03;
+}
