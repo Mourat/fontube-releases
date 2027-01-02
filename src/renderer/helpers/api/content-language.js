@@ -1,4 +1,3 @@
-import i18n from '../../i18n/index'
 import store from '../../store/index'
 import { getSystemLocale } from '../utils'
 import { CONTENT_LANGUAGES, languageOf, toEnglish } from './to-english'
@@ -16,7 +15,9 @@ export async function getContentLanguage() {
     if (language) { return language }
   }
 
-  const locale = source === 'app' ? i18n.global.locale.value : await getSystemLocale()
+  // The texts of the app are loaded a moment later than the first page is asked for, so the setting tells its language
+  const { getCurrentLocale: ofApp } = store.getters
+  const locale = source === 'app' && ofApp !== 'system' ? ofApp : await getSystemLocale()
   const [language] = locale.split(/[-_]/)
   return CONTENT_LANGUAGES.includes(language) ? language : 'en'
 }
