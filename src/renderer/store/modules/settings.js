@@ -287,6 +287,8 @@ const state = {
 
   // The settings below have side effects
   currentLocale: 'system',
+  // Where it comes from: 'system', 'account' or 'app'
+  contentLanguage: 'system',
   userPlaylistsSortBy: 'latest_played_first',
   userHistorySortBy: 'latest_played_first',
 }

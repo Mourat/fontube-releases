@@ -535,7 +535,7 @@ watch(() => props.id, () => { lastVideo = props.getVideo() }, { flush: 'sync' })
 
 const likeTimer = setInterval(() => {
   const video = props.getVideo()
-  if (!canLikeItself || !store.getters.getAutoLike || props.isLive || !video || video === lastVideo) { return }
+  if (!canLikeItself || !store.getters.getAutoLike || props.isShort || props.isLive || !video || video === lastVideo) { return }
   if (getWatchedShare(props.id, video) * 100 >= store.getters.getAutoLikePercent) { rate('LIKE') }
 }, 1000)
 

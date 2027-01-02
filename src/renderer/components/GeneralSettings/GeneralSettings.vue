@@ -56,6 +56,15 @@
         @change="updateCurrentLocale"
       />
       <FtSelect
+        :placeholder="t('App.Content language')"
+        :value="contentLanguage"
+        :select-names="contentLanguageNames"
+        :select-values="CONTENT_LANGUAGE_VALUES"
+        :icon="['fas', 'language']"
+        :tooltip="t('App.Content language hint')"
+        @change="updateContentLanguage"
+      />
+      <FtSelect
         :placeholder="t('Settings.General Settings.External Link Handling.External Link Handling')"
         :value="externalLinkHandling"
         :select-names="externalLinkHandlingNames"
@@ -186,6 +195,21 @@ const localeNames = computed(() => [
   t('Settings.General Settings.System Default'),
   ...process.env.LOCALE_NAMES
 ])
+
+const CONTENT_LANGUAGE_VALUES = ['system', 'account', 'app']
+const contentLanguageNames = computed(() => [
+  t('App.As in the system'),
+  t('App.As in the account'),
+  t('App.As in the app')
+])
+
+/** @type {import('vue').ComputedRef<string>} */
+const contentLanguage = computed(() => store.getters.getContentLanguage)
+
+/** @param {string} value */
+function updateContentLanguage(value) {
+  store.dispatch('updateContentLanguage', value)
+}
 
 /** @type {import('vue').ComputedRef<string>} */
 const currentLocale = computed(() => store.getters.getCurrentLocale)
