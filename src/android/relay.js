@@ -102,7 +102,7 @@ export async function setVoice(id, url, volumes) {
 export function forgetVoice() { voiceOf = '' }
 
 async function open(id) {
-  const source = offered?.id === id ? offered.source : await getLocalVideoInfo(id)
+  const source = offered?.id === id ? offered.source : await getLocalVideoInfo(id, false)
   const { duration, formats } = getSabrFormats(source.info)
   const chosen = source.info.basic_info?.is_live ? null : chooseForTv(formats, is4k)
   if (!chosen) { throw new Error('Nothing that every TV plays') }
@@ -174,7 +174,7 @@ async function load(video, uri, start, end) {
 async function renew(video) {
   try {
     if (video.left-- === 0) { throw new Error('YouTube does not give this video to the TV') }
-    video.request = getRequest(await getLocalVideoInfo(video.id), video.ids)
+    video.request = getRequest(await getLocalVideoInfo(video.id, false), video.ids)
   } finally {
     video.renewing = null
   }

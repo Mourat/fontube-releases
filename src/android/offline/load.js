@@ -26,7 +26,7 @@ export class SourceError extends Error {
 
 /** @param {string} id @returns {Promise<import('../relay').Source>} */
 export async function getSource(id) {
-  const source = await getLocalVideoInfo(id)
+  const source = await getLocalVideoInfo(id, false)
   const { playability_status: playability, basic_info: basic } = source.info
   if (playability.status !== 'OK' || !(hasSabr(source.info) || hasAddresses(source.info))) { throw new SourceError(playability.reason ?? playability.status, isRefused(playability)) }
   if (basic.is_live) { throw new SourceError('A live stream has no end') }

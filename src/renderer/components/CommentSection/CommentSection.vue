@@ -143,8 +143,9 @@ import FtLoader from '../FtLoader/FtLoader.vue'
 
 import store from '../../store/index'
 
-import { copyToClipboard, showToast } from '../../helpers/utils'
-import { getLocalCommunityPostComments, getLocalComments, parseLocalComment, parseLocalSubscriberCount } from '../../helpers/api/local'
+import { copyToClipboard, getRelativeTimeFromDate, showToast } from '../../helpers/utils'
+import { getAccountComments, getLocalCommunityPostComments, getLocalComments, parseLocalComment, parseLocalSubscriberCount } from '../../helpers/api/local'
+import { getOwnComments, isOwnComment, keepOwnComment } from '../../helpers/api/own-comments'
 
 const { t } = useI18n()
 
@@ -256,14 +257,82 @@ const sortOptions = computed(() => [
 
 const canWrite = computed(() => showComments.value && !areCommentsDisabled.value && !props.isPostComments)
 
+/** The user's own comments stand first, as on the site (owner's wish) @type {import('../FtComment/FtComment.vue').Comment[]} */
+let ownComments = []
+
+/** shortcut: more own comments under one video stay where YouTube puts them, raise it when somebody writes that many */
+const MOST_OWN = 3
+
+async function loadWithOwn() {
+  const kept = getOwnComments(props.id).slice(0, MOST_OWN)
+  const { comments, own } = await getLocalComments(props.id, kept.map(({ id }) => id))
+
+  ownComments = kept.map((comment, index) => withAnswer(comment, own[index].comment, own[index].isHidden))
+  return comments
+}
+
+/**
+ * @param {import('../../helpers/api/own-comments').OwnComment} kept
+ * @param {import('../FtComment/FtComment.vue').Comment | undefined} loaded the same one as YouTube gives it now
+ * @param {boolean} isHidden
+ */
+function withAnswer(kept, loaded, isHidden) {
+  return loaded
+    ? { ...loaded, editParams: kept.editParams, isOwn: true }
+    : { ...kept, dataType: 'local', isOwn: true, isHidden, time: getRelativeTimeFromDate(kept.sentAt), likes: 0, numReplies: 0 }
+}
+
+/**
+ * All comments go through the account (owner). Without a sign-in, and when YouTube does not answer the account, as the site does
+ * @returns {Promise<import('../../helpers/api/local').CommentPage | null>}
+ */
+async function loadFromAccount() {
+  if (!store.getters.getSignedIn || props.isPostComments || localCommentsInstance) { return null }
+
+  const kept = getOwnComments(props.id).slice(0, MOST_OWN)
+  const page = await getAccountComments(props.id, { isNewest: sortNewest.value, commentId: kept[0]?.id })
+  if (page && !sortNewest.value) {
+    ownComments = kept.map((comment, index) => withAnswer(comment, page.comments.find(({ id }) => id === comment.id), index === 0))
+  }
+  return page
+}
+
+/**
+ * @param {import('../FtComment/FtComment.vue').Comment[]} comments
+ * @param {any} next
+ * @param {boolean} more
+ */
+function showPage(comments, next, more) {
+  findOwn(comments)
+  const isOther = ({ id }) => !ownComments.some(own => own.id === id)
+  commentData.value = [...ownComments, ...(more ? commentData.value : []).concat(comments).filter(isOther)]
+  nextPageToken.value = next
+  isLoading.value = false
+  showComments.value = true
+}
+
+/**
+ * Those that were written in another place are known only when they come in the list
+ * @param {import('../FtComment/FtComment.vue').Comment[]} comments
+ */
+function findOwn(comments) {
+  if (props.isPostComments) { return }
+
+  const found = comments.filter(comment => isOwnComment(comment, store.getters.getAccount) && !ownComments.some(({ id }) => id === comment.id))
+  found.forEach(comment => keepOwnComment(props.id, comment))
+  ownComments = ownComments.concat(found)
+}
+
 /** @param {import('../FtComment/FtComment.vue').Comment} comment */
 function addComment(comment) {
+  ownComments = [comment, ...ownComments]
   commentData.value = [comment, ...commentData.value]
   emit('count-change', 1)
 }
 
 /** @param {import('../FtComment/FtComment.vue').Comment} comment */
 function removeComment(comment) {
+  ownComments = ownComments.filter(({ id }) => id !== comment.id)
   commentData.value = commentData.value.filter(({ id }) => id !== comment.id)
   emit('count-change', -1)
 }
@@ -303,6 +372,14 @@ async function getMoreComments() {
  */
 async function getCommentDataLocal(more = false) {
   try {
+    const page = more
+      ? typeof nextPageToken.value === 'function' ? await nextPageToken.value() : null
+      : await loadFromAccount()
+    if (page) {
+      showPage(page.comments, page.more, more)
+      return
+    }
+
     /** @type {import('youtubei.js').YT.Comments} */
     let comments
     if (more) {
@@ -316,7 +393,7 @@ async function getCommentDataLocal(more = false) {
         sortNewest.value = comments.header?.sort_menu?.sub_menu_items?.[1].selected ?? false
         localCommentsInstance = comments
       } else {
-        comments = await getLocalComments(props.id)
+        comments = await loadWithOwn()
         const count = comments.header?.count?.toString()
         if (count) { emit('count-loaded', parseLocalSubscriberCount(count)) }
         sortNewest.value = comments.header?.sort_menu?.sub_menu_items?.[1].selected ?? false
@@ -327,15 +404,7 @@ async function getCommentDataLocal(more = false) {
     const parsedComments = comments.contents
       .map(commentThread => parseLocalComment(commentThread.comment, commentThread))
 
-    if (more) {
-      commentData.value = commentData.value.concat(parsedComments)
-    } else {
-      commentData.value = parsedComments
-    }
-
-    nextPageToken.value = comments.has_continuation ? comments : null
-    isLoading.value = false
-    showComments.value = true
+    showPage(parsedComments, comments.has_continuation ? comments : null, more)
   } catch (err) {
     // region No comment detection
     // No comment related info when video info requested earlier in parent component

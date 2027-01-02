@@ -123,6 +123,8 @@ export function answer(url, body, range) {
     if (pathname === '/' || pathname === '/watch') { return { headers: { 'Content-Type': 'text/html' }, body: watchPage(searchParams.get('v')) } }
     if (pathname === '/vm.js') { return { body: KEY_MAKER } }
     if (pathname.endsWith('/base.js')) { return { body: PLAYER } }
+    // Tells which player YouTube uses now
+    if (pathname === '/iframe_api') { return { body: "var scriptUrl = 'https:\\/\\/www.youtube.com\\/s\\/player\\/0ff11ne0\\/www-widgetapi.vflset\\/www-widgetapi.js'" } }
     if (pathname.endsWith('/GenerateIT')) { return json(['b2ZmbGluZQ']) }
     if (pathname.endsWith('/player')) { return json(playerAnswer(JSON.parse(body))) }
     // The next videos of a session, in one request
@@ -134,10 +136,13 @@ export function answer(url, body, range) {
       ])
     }
     if (pathname === '/api/timedtext') { return { headers: { 'Content-Type': 'text/vtt' }, body: captions(searchParams.get('lang')) } }
-    if (pathname.endsWith('/search')) { return json(searchAnswer(JSON.parse(body).continuation)) }
+    if (pathname.endsWith('/search')) {
+      const { context, continuation } = JSON.parse(body)
+      return json(context.client.clientName === 'WEB' ? searchAnswer(continuation) : tvSearch(continuation))
+    }
     if (pathname.endsWith('/next')) {
       const { context, continuation, videoId } = JSON.parse(body)
-      if (context.client.clientName !== 'WEB') { return json(tvPage({})) }
+      if (context.client.clientName !== 'WEB') { return json(continuation ? tvComments(continuation) : tvWatch(videoId)) }
       return json(continuation ? comments(continuation) : nextAnswer(videoId))
     }
     if (pathname.includes('/comment/')) { return json(writtenComment(pathname, JSON.parse(body))) }
@@ -482,29 +487,70 @@ function searchAnswer(continuation = '1') {
     : { header: { searchHeaderRenderer: {} }, onResponseReceivedCommands: [{ appendContinuationItemsAction: { continuationItems: contents, targetId: 'search-feed' } }] }
 }
 
+/** The form of a real answer. The second row does not belong to the results */
+function tvSearch(continuation = 'found1') {
+  const page = Number(continuation.slice(5))
+  const channel = { tileRenderer: {
+    contentType: 'TILE_CONTENT_TYPE_CHANNEL',
+    header: { tileHeaderRenderer: { thumbnail: { thumbnails: [{ url: '//yt3.ggpht.com/found' }] } } },
+    metadata: { tileMetadataRenderer: { title: text('Found channel'), lines: ['@found', '19.9K subscribers'].map(words => ({ lineRenderer: { items: [{ lineItemRenderer: { text: text(words) } }] } })) } },
+    onSelectCommand: { browseEndpoint: { browseId: channelId(1) } }
+  } }
+  const row = { items: [...page === 1 ? [channel] : [], ...numbers(page).map(number => tile(200 + number, false))], continuations: [{ nextContinuationData: { continuation: `found${page + 1}` } }] }
+  const shelf = list => ({ shelfRenderer: { content: { horizontalListRenderer: list } } })
+  return page === 1
+    ? { contents: { sectionListRenderer: { contents: [shelf(row), shelf({ items: [tile(900, false)], continuations: [{ nextContinuationData: { continuation: 'other' } }] })] } } }
+    : { continuationContents: { horizontalListContinuation: row } }
+}
+
+/** What stands beside a video, as the TV app gets it */
+function tvWatch(id) {
+  const number = Number(id.slice(7))
+  const likeButton = { likeButtonRenderer: { likeStatus: number % 10 === 5 ? 'LIKE' : 'INDIFFERENT', likeCount: number * 7 } }
+  const panel = (panelIdentifier, header) => ({ engagementPanelSectionListRenderer: { panelIdentifier, header: { engagementPanelTitleHeaderRenderer: header }, content: {} } })
+  return {
+    contents: { singleColumnWatchNextResults: {
+      results: { results: { contents: [{ itemSectionRenderer: { contents: [{ videoMetadataRenderer: {
+        videoId: id,
+        title: { runs: [{ text: `${number}. ${pick(TITLES, number)}` }] },
+        description: { runs: [{ text: 'A description <b>of the TV</b>\nhttps://example.com/page\n0:20 Middle' }] },
+        dateText: text(`${number}d ago`),
+        publishedTimeText: text('Published on Jan 1, 2026'),
+        viewCount: { videoViewCountRenderer: { viewCount: text(views(number)), originalViewCount: String(number * 1234) } },
+        owner: { videoOwnerRenderer: owner(id) },
+        likeButton
+      } }] } }] } },
+      pivot: { sectionListRenderer: { contents: [{ shelfRenderer: { content: { horizontalListRenderer: { items: [tile(number, false), tile(7, true), ...numbers(2).map(other => tile(other, false))] } } } }] } }
+    } },
+    engagementPanels: [panel('video-description-ep-identifier', {}), panel('comment-item-section', { title: text('Comments'), contextualInfo: { runs: [{ text: '506' }] } })]
+  }
+}
+
 const more = (token, kind) => ({ continuationItemRenderer: {
   trigger: 'CONTINUATION_TRIGGER_ON_ITEM_SHOWN', continuationEndpoint: { continuationCommand: { token, request: `CONTINUATION_REQUEST_TYPE_${kind}` } }
 } })
 
 function comments(continuation) {
   const isReply = continuation.startsWith('reply')
-  // The first question of the app is a token of its own
+  // The first question of the app is a token of its own. It can name a comment, which then stands first
   const page = Number(continuation) || 1
-  const shown = numbers(page).slice(0, isReply ? 3 : 20)
-  const key = number => `${isReply ? continuation : page}-${number}`
+  const asked = Buffer.from(decodeURIComponent(continuation), 'base64').toString('latin1').match(/written\d+/)?.[0]
+  const isShown = WRITTEN.has(asked) && !WRITTEN.get(asked).includes('hidden')
+  const shown = [...isShown ? [asked] : [], ...numbers(page).slice(0, isReply ? 3 : 20)]
+  const key = number => number === asked ? asked : `${isReply ? continuation : page}-${number}`
 
   const threads = shown.map(number => ({ commentThreadRenderer: {
     commentViewModel: { commentViewModel: { commentId: key(number), commentKey: key(number), toolbarStateKey: `state${key(number)}`, ...number === 1 && !isReply && { pinnedText: 'Pinned' } } },
-    ...!isReply && number % 2 && { replies: { commentRepliesRenderer: {
+    ...!isReply && (number === asked || number % 2) && { replies: { commentRepliesRenderer: {
       subThreads: [more(`reply${number}`, 'WATCH_NEXT')], viewReplies: { buttonRenderer: { text: { runs: [{ text: '3 replies' }] } } }
     } } }
   } }))
   const mutations = shown.flatMap(number => [
     { payload: { commentEntityPayload: {
       key: key(number),
-      properties: { commentId: key(number), content: { content: pick(TEXTS, number).replaceAll('<br>', '\n') }, publishedTime: `${number} days ago`, replyLevel: isReply ? 1 : 0 },
-      author: { channelId: `UCuser${number}`, displayName: `@user-${number}`, avatarThumbnailUrl: `https://yt3.ggpht.com/user${number}`, isCreator: number === 3 },
-      toolbar: { likeCountNotliked: String(number * 7), replyCount: number % 2 ? '3' : '' }
+      properties: { commentId: key(number), content: { content: WRITTEN.get(number) ?? pick(TEXTS, number).replaceAll('<br>', '\n') }, publishedTime: `${Number(number) || 1} days ago`, replyLevel: isReply ? 1 : 0 },
+      author: { channelId: `UCuser${number}`, displayName: number === asked ? '@owner' : `@user-${number}`, avatarThumbnailUrl: `https://yt3.ggpht.com/user${number}`, isCreator: number === 3 },
+      toolbar: { likeCountNotliked: String(number * 7 || 5), replyCount: number === asked || number % 2 ? '3' : '' }
     } } },
     { payload: { engagementToolbarStateEntityPayload: { key: `state${key(number)}`, heartState: number === 2 ? 'TOOLBAR_HEART_STATE_HEARTED' : 'TOOLBAR_HEART_STATE_UNHEARTED' } } }
   ])
@@ -543,23 +589,66 @@ export function source(name) {
   }
 }
 
+/**
+ * As the TV app gets them, the form is that of a real answer. The user wrote "Old one" long before the app kept any comments
+ */
+function tvComments(continuation) {
+  const [, answered] = continuation.match(/^reply-(.+)/) ?? []
+  const plain = Buffer.from(decodeURIComponent(continuation), 'base64').toString('latin1')
+  const isFirst = plain.includes('comments-section')
+  const page = isFirst || answered ? 1 : Number(continuation.match(/\d+$/)[0])
+  const comment = (commentId, name, content, hasReplies) => ({ commentRenderer: {
+    commentId,
+    authorText: { simpleText: name },
+    authorThumbnail: { thumbnails: [{ url: `https://yt3.ggpht.com/${name.slice(1)}` }] },
+    contentText: { runs: content.split('<br>').flatMap((line, index) => index ? [{ text: '\n' }, { text: line }] : [{ text: line }]) },
+    publishedTimeText: { simpleText: '11 days ago (edited)' },
+    voteCount: { simpleText: '1.2K' },
+    ...hasReplies && { replyCount: 3, detailViewEndpoint: { showEngagementPanelEndpoint: { engagementPanel: { engagementPanelSectionListRenderer: {
+      content: { sectionListRenderer: { contents: [{ itemSectionRenderer: { continuations: [{ reloadContinuationData: { continuation: `reply-${commentId}` } }] } }] } }
+    } } } } }
+  } })
+  const thread = (...fields) => ({ commentThreadRenderer: { comment: comment(...fields) } })
+
+  const own = [...WRITTEN].filter(([id, content]) => !id.includes('.') && !content.includes('hidden')).map(([id, content]) => thread(id, '@owner', content))
+  const contents = answered
+    ? [comment(answered, '@user-9', 'The answered one'), ...numbers(1).slice(0, 3).map(number => comment(`${answered}.${number}`, `@user-${number}`, pick(TEXTS, number)))]
+    : [
+        { handoffInstructionRenderer: {} },
+        ...isFirst ? [thread('tv1-pinned', '@user-0', 'Pinned'), ...own, thread('tv1-old', '@owner', 'Old one', true)] : [],
+        ...numbers(page).slice(0, 20).map(number => thread(`tv${page}-${number}`, `@user-${number}`, pick(TEXTS, number), number % 2))
+      ]
+  return { continuationContents: { itemSectionContinuation: { contents, continuations: answered ? [] : [{ nextContinuationData: { continuation: `tvpage${page + 1}` } }] } } }
+}
+
 const address = (name) => `https://media.test/${name}?dur=60&expire=${Math.floor(Date.now() / 1000) + 21600}`
 
 let written = 0
+/** The texts of the comments that were sent */
+const WRITTEN = new Map()
 
-/** A text with "refuse" is not taken */
-function writtenComment(path, { commentText = '' }) {
-  const actionResult = commentText.includes('refuse')
+/** A text with "refuse" is not taken, one with "hidden" is taken and then shown to nobody */
+function writtenComment(path, { commentText = '', replyText = commentText, updateCommentParams, updateReplyParams }) {
+  const actionResult = replyText.includes('refuse')
     ? { status: 'STATUS_FAILED', feedbackText: { runs: [{ text: 'Comment failed to post' }] } }
     : { status: 'STATUS_SUCCEEDED' }
   if (path.endsWith('/perform_comment_action')) { return { actions: [{ removeCommentAction: { actionResult } }] } }
 
+  if (path.includes('/update_comment')) {
+    const id = Buffer.from(decodeURIComponent(updateCommentParams ?? updateReplyParams), 'base64').toString('latin1').slice(2)
+    if (!WRITTEN.has(id)) { throw new Error(`No comment ${id}`) }
+    if (actionResult.status === 'STATUS_SUCCEEDED') { WRITTEN.set(id, replyText) }
+    return { actions: [{ updateCommentAction: { actionResult } }] }
+  }
+
   const isReply = path.endsWith('/create_comment_reply')
+  const commentId = `written${++written}${isReply ? '.reply' : ''}`
+  WRITTEN.set(commentId, commentText)
   return {
     actionResult,
     actions: [{
       commentRenderer: {
-        commentId: `written${++written}${isReply ? '.reply' : ''}`,
+        commentId,
         authorText: { simpleText: '@owner' },
         authorThumbnail: { thumbnails: [{ url: 'https://yt3.ggpht.com/owner' }] }
       }

@@ -3,6 +3,8 @@
  * The TV app itself only reads comments, so the parameters are built here as YouTube's web page sends them.
  */
 
+import { bytes, encode, number, string } from './protobuf.js'
+
 const SUCCEEDED = 'STATUS_SUCCEEDED'
 
 /**
@@ -34,8 +36,23 @@ export function deleteRequest(videoId, commentId) {
 }
 
 /**
+ * Of the parameters only the id of the comment is known from open programs. When YouTube gave them with the
+ * comment, those are sent back.
+ * @param {{id: string, editParams?: string}} comment
+ * @param {string} text
+ */
+export function editRequest({ id, editParams = encode(string(1, id)) }, text) {
+  return isReply(id)
+    ? ['comment/update_comment_reply', { replyText: text, updateReplyParams: editParams }]
+    : ['comment/update_comment', { commentText: text, updateCommentParams: editParams }]
+}
+
+/** The id of a reply is "comment.reply" */
+const isReply = (id) => id.includes('.')
+
+/**
  * @param {object} data the answer to a new comment or reply
- * @returns {{id: string, author: string, authorId: string, authorThumb: string} | null} null when YouTube took the
+ * @returns {{id: string, author: string, authorId: string, authorThumb: string, editParams: string | undefined} | null} null when YouTube took the
  * comment but does not describe it: this must not look like an error, or people send it twice
  */
 export function parseCreated(data) {
@@ -52,12 +69,13 @@ export function parseCreated(data) {
     id: comment.commentId,
     author: getText(comment.authorText),
     authorId: comment.authorEndpoint?.browseEndpoint?.browseId ?? '',
-    authorThumb: comment.authorThumbnail?.thumbnails?.at(-1)?.url ?? ''
+    authorThumb: comment.authorThumbnail?.thumbnails?.at(-1)?.url ?? '',
+    editParams: findFirst(comment, isReply(comment.commentId) ? 'updateReplyParams' : 'updateCommentParams')
   }
 }
 
-/** @param {object} data the answer to a deletion */
-export function checkDeleted(data) {
+/** @param {object} data the answer to a deletion or a change */
+export function checkDone(data) {
   const result = (findFirst(data, 'removeCommentAction') ?? data).actionResult ?? findFirst(data, 'actionResult')
   if (result?.status !== SUCCEEDED) { throw result ? refusal(result) : new Error('No result in the answer') }
 }
@@ -79,14 +97,4 @@ function findFirst(node, key, isRight = () => true) {
     const found = findFirst(value, key, isRight)
     if (found) { return found }
   }
-}
-
-// Protobuf. shortcut: values and lengths up to 127, enough for ids of videos and comments
-
-const number = (field, value) => [field << 3, value]
-const bytes = (field, content) => [field << 3 | 2, content.length, ...content]
-const string = (field, text) => bytes(field, [...new TextEncoder().encode(text)])
-
-function encode(...fields) {
-  return encodeURIComponent(btoa(String.fromCharCode(...fields.flat())))
 }

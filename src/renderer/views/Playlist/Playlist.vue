@@ -203,7 +203,7 @@ import {
   deepCopy,
   throttle,
 } from '../../helpers/utils'
-import { getAccountPlaylist, getTvPage, PRIVATE_PLAYLISTS } from '../../helpers/api/account'
+import { getAccountPlaylist, getTvPage } from '../../helpers/api/account'
 import { getSortedPlaylistItems, videoDurationPresent, videoDurationWithFallback, SORT_BY_VALUES } from '../../helpers/playlists'
 
 const { locale, t } = useI18n()
@@ -430,7 +430,7 @@ async function getPlaylistInfo() {
     } else {
       showToast(t('User Playlists.SinglePlaylistView.Toast.This playlist does not exist'))
     }
-  } else if (!(playlistId.value in PRIVATE_PLAYLISTS && await getPlaylistOfAccount())) {
+  } else if (!await getPlaylistOfAccount()) {
     getPlaylistLocal()
   }
 }
@@ -536,8 +536,6 @@ async function getPlaylistLocal() {
 
     isLoading.value = false
   } catch (err) {
-    if (await getPlaylistOfAccount()) { return }
-
     if (err.message.includes('This playlist type is unviewable') ||
         err.message.includes('The playlist does not exist')) {
       isUnviewable.value = true

@@ -200,7 +200,7 @@ import {
   parseLocalPlaylistVideos,
   untilEndOfLocalPlayList,
 } from '../../helpers/api/local'
-import { getAccountPlaylist, getTvPage, PRIVATE_PLAYLISTS } from '../../helpers/api/account'
+import { getAccountPlaylist, getTvPage } from '../../helpers/api/account'
 import { getSortedPlaylistItems, SORT_BY_VALUES } from '../../helpers/playlists'
 
 const props = defineProps({
@@ -464,8 +464,7 @@ function getPlaylistInfoWithDelay() {
 async function getPlaylistInformation() {
   isLoading.value = true
 
-  const isPrivate = props.playlistType === 'account' || props.playlistId in PRIVATE_PLAYLISTS
-  if (isPrivate && await getPlaylistInformationOfAccount()) { return }
+  if (await getPlaylistInformationOfAccount()) { return }
 
   getPlaylistInformationLocal()
 }
@@ -652,9 +651,10 @@ async function loadCachedPlaylistInformation(cachedPlaylist) {
  * @param {string | null} continuation
  */
 async function addPagesOfAccount(videos, continuation) {
-  // shortcut: 10 more pages of 15 videos, load the rest near the end of the list when somebody misses it
+  // shortcut: 10 pages of 15 videos after the open one, load the rest near the end of the list when somebody misses it
   try {
-    for (let page = 0; continuation && page < 10; page++) {
+    for (let page = 0, after = 0; continuation && after < 10 && page < 100; page++) {
+      if (findIndexOfCurrentVideoInPlaylist(videos) !== -1) { after++ }
       const next = await getTvPage('', continuation)
       videos.push(...next.videos)
       continuation = next.videos.length > 0 ? next.continuation : null
@@ -669,14 +669,24 @@ async function getPlaylistInformationOfAccount() {
   if (!store.getters.getSignedIn) { return false }
 
   try {
-    const { title, videos, continuation } = await getAccountPlaylist(props.playlistId)
-    await addPagesOfAccount(videos, continuation)
-
+    const { title, videos, videoCount, continuation } = await getAccountPlaylist(props.playlistId)
     playlistTitle.value = title
-    playlistTotalVideoCount.value = videos.length
+    playlistTotalVideoCount.value = videoCount ?? videos.length
     channelName.value = ''
     channelId.value = ''
     playlistItems.value = videos
+    // A long list takes a while, its first videos do not wait for the rest
+    if (findIndexOfCurrentVideoInPlaylist(videos) !== -1) { isLoading.value = false }
+
+    const { playlistId } = props
+    const all = [...videos]
+    await addPagesOfAccount(all, continuation)
+    if (props.playlistId !== playlistId) { return true }
+
+    playlistTotalVideoCount.value = videoCount ?? all.length
+    const rest = all.slice(videos.length)
+    playlistItems.value = reversePlaylist.value ? [...rest.toReversed(), ...playlistItems.value] : [...playlistItems.value, ...rest]
+    if (shuffleEnabled.value) { shufflePlaylistItems() }
     isLoading.value = false
     return true
   } catch (error) {
@@ -716,8 +726,6 @@ async function getPlaylistInformationLocal() {
 
     isLoading.value = false
   } catch (err) {
-    if (await getPlaylistInformationOfAccount()) { return }
-
     console.error(err)
     const errorMessage = t('Local API Error (Click to copy)')
     showToast(`${errorMessage}: ${err}`, 10000, () => {

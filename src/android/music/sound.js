@@ -51,7 +51,7 @@ async function loadSound(id) {
   const saved = getSaved('song', id)
   if (saved) { return { uri: manifestOf(saved), type: 'application/dash+xml', loudness: saved.loudness } }
 
-  const { info, poToken, clientInfo, isFromAccount } = await getLocalVideoInfo(id)
+  const { info, poToken, clientInfo, isFromAccount } = await getLocalVideoInfo(id, false)
   const { status, reason } = info.playability_status
   if (status === 'OK' && hasAddresses(info)) {
     const list = await info.toDash({ format_filter: format => format.has_video })

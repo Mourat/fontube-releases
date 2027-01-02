@@ -39,6 +39,22 @@ export function parseTvPage(data) {
   }
 }
 
+/**
+ * Videos, playlists and channels in the order of YouTube. Below the results stand rows that do not belong to them,
+ * so a row counts only until there are enough
+ * @returns {{results: object[], continuation: string | null}}
+ */
+export function parseTvSearch(data) {
+  const shelves = findAll(data, 'shelfRenderer')
+  const results = []
+  let row = data
+  for (row of shelves.length > 0 ? shelves : [data]) {
+    results.push(...findAll(row, 'tileRenderer').map(tile => parsePlaylist(tile) ?? parseChannel(tile) ?? parseVideo(tile)).filter(Boolean))
+    if (results.length >= 10) { break }
+  }
+  return { results: uniqueBy(results.map(result => ({ key: result.videoId ?? result.playlistId ?? result.id, result })), 'key').map(({ result }) => result), continuation: findToken(row, false) }
+}
+
 /** What stands beside the videos of a playlist */
 export function parsePlaylistInfo(data) {
   const info = findAll(data, 'entityMetadataRenderer')[0]
@@ -143,6 +159,21 @@ function parsePlaylist(tile) {
     thumbnail: header?.thumbnail?.thumbnails?.at(-1)?.url ?? '',
     channelName: texts.find(text => !/\d+ (?:video|song|episode)/.test(text)) ?? '',
     videoCount: count ? Number(count[1].replaceAll(',', '')) : undefined
+  }
+}
+
+function parseChannel(tile) {
+  const id = tile.onSelectCommand?.browseEndpoint?.browseId
+  if (!id?.startsWith('UC')) { return null }
+
+  const texts = findAll(tile.metadata?.tileMetadataRenderer?.lines, 'text').map(text => getText(text).trim())
+  return {
+    type: 'channel',
+    id,
+    name: getText(tile.metadata?.tileMetadataRenderer?.title),
+    thumbnail: (tile.header?.tileHeaderRenderer?.thumbnail?.thumbnails?.at(-1)?.url ?? '').replace(/^\/\//, 'https://'),
+    handle: texts.find(text => text.startsWith('@')) ?? null,
+    subscribers: parseCount(texts.find(text => / subscribers?$/.test(text))) ?? null
   }
 }
 

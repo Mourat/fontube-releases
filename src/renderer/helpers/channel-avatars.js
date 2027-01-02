@@ -33,12 +33,27 @@ export function getChannelAvatar(channelId) {
   return avatar
 }
 
+/** The account tells the pictures of all its subscriptions in one answer, so nobody is asked for a picture before it */
+const { promise: accountRead, resolve: noteAccountRead } = Promise.withResolvers()
+export { noteAccountRead }
+
+/** A picture that came with another answer @param {string} channelId @param {string | undefined} url */
+export function noteChannelAvatar(channelId, url) {
+  if (!channelId || !url || avatars.get(channelId)?.value) { return }
+
+  const shown = url.replace(/^\/\//, 'https://').replace(/=s\d+/, '=s88')
+  if (avatars.has(channelId)) { avatars.get(channelId).value = shown } else { avatars.set(channelId, ref(shown)) }
+  saveTimer ??= setTimeout(save, 2000)
+}
+
 async function work() {
   running++
+  await Promise.race([accountRead, new Promise(resolve => setTimeout(resolve, 5000))])
 
   while (queue.length > 0) {
     // The last ones are those that the user sees now
     const channelId = queue.pop()
+    if (avatars.get(channelId).value) { continue }
 
     try {
       const response = await fetch(URL, {
@@ -49,10 +64,7 @@ async function work() {
       const { metadata } = await response.json()
       const url = metadata?.channelMetadataRenderer?.avatar?.thumbnails?.[0]?.url
 
-      if (url) {
-        avatars.get(channelId).value = url.replace(/=s\d+/, '=s88')
-        saveTimer ??= setTimeout(save, 2000)
-      }
+      noteChannelAvatar(channelId, url)
     } catch (error) {
       console.error(`No picture of the channel ${channelId}`, error)
     }

@@ -3,11 +3,12 @@ import Autolinker from 'autolinker'
 import { parseLooseJSON } from 'bgutils-js/utils'
 
 import store from '../../store/index'
+import { getWatchPage, isSignedIn, search, searchMore } from './account'
 import { isAccountAllowed, loadWithAccount, unlockAddresses } from './account-video'
 import { askWithSession, keepSession } from './kept-session'
 import { watchAnswer } from '../../../android/hard-network'
 import { SEARCH_CHAR_LIMIT } from '../../../constants'
-import { getContentLanguage, readInEnglish } from './content-language'
+import { accountRequest, getContentLanguage, readInEnglish } from './content-language'
 import { PlayerCache } from './PlayerCache'
 import {
   CHANNEL_HANDLE_REGEX,
@@ -20,6 +21,7 @@ import {
 } from '../utils'
 import { parseVideoClipsParams } from './shared'
 import { toEnglish } from './to-english'
+import { commentsToken, readComments, repliesToken } from './tv-comments'
 
 const TRACKING_PARAM_NAMES = [
   'utm_source',
@@ -239,6 +241,8 @@ export function extractLocalCacheablePlaylistContinuation(playlist) {
  * @returns {SerializedContinuation}
  */
 export function extractLocalCacheableSearchContinuation(search) {
+  if (typeof search === 'string') { return search }
+
   const continuationItem = extractFeedContinuation(search, [YTNodes.ContinuationItem])
 
   return serializeContinuation(continuationItem, search.actions)
@@ -329,6 +333,16 @@ export async function untilEndOfLocalPlayList(playlist, callback, options = { ru
  * @param {boolean} safetyMode
  */
 export async function getLocalSearchResults(query, filters, safetyMode) {
+  // YouTube's TV app knows no search for children
+  if (!safetyMode && await isSignedIn()) {
+    try {
+      const found = await search(query, filters)
+      if (found.results.length > 0) { return found }
+    } catch (error) {
+      console.warn('The account gets no search results', error)
+    }
+  }
+
   const innertube = await createInnertube({ safetyMode })
   const response = await innertube.search(query, convertSearchFilters(filters))
 
@@ -336,9 +350,11 @@ export async function getLocalSearchResults(query, filters, safetyMode) {
 }
 
 /**
- * @param {YT.Search | SerializedContinuation} continuationData
+ * @param {YT.Search | SerializedContinuation | string} continuationData a string: of a search with the account
  */
 export async function getLocalSearchContinuation(continuationData) {
+  if (typeof continuationData === 'string') { return searchMore(continuationData) }
+
   let response
 
   if (continuationData instanceof YT.Search) {
@@ -576,6 +592,7 @@ function createWatchNextRequestBody(videoId) {
 
 /**
  * @param {string} id
+ * @param {boolean} [withPage] false: only the files are wanted, nothing that stands beside the video
  * @returns {Promise<{
  *   info: import('youtubei.js').YT.VideoInfo,
  *   poToken: string | undefined,
@@ -586,19 +603,22 @@ function createWatchNextRequestBody(videoId) {
  *     osVersion: string
  *   },
  *   adEndTimeUnixMs: number,
- *   signatureTimestamp: number
- * }>}
+ *   signatureTimestamp: number,
+ *   recommendedVideos?: object[],
+ *   likeStatus?: string
+ * }>} the last two only with the account
  */
-export async function getLocalVideoInfo(id) {
-  return await askWithSession((session) => requestVideoInfo(id, session))
+export async function getLocalVideoInfo(id, withPage = true) {
+  return await askWithSession((kept) => requestVideoInfo(id, withPage, kept))
 }
 
 /**
  * @param {string} id
- * @param {object | null} [session] from `kept-session.js`
+ * @param {boolean} withPage
+ * @param {object | null} [kept] from `kept-session.js`
  * @returns {ReturnType<typeof getLocalVideoInfo>}
  */
-async function requestVideoInfo(id, session) {
+async function requestVideoInfo(id, withPage, kept) {
   let responseTime
   let totalAdTimeMilliseconds = 0
 
@@ -624,40 +644,40 @@ async function requestVideoInfo(id, session) {
     })
   }
 
-  const htmlExtracts = session
-    ? { session: await buildSessionFromYtConfig(session.ytConfig, fetchFunc), playerId: session.playerId }
-    : await getWatchHTMLWatchPage(id, fetchFunc, false)
+  // Who is signed in gets the video with the account: YouTube often takes the others for robots
+  const account = store.getters.getPlayWithAccount && isAccountAllowed() && await isSignedIn()
+    ? await askAccount(id, withPage).catch(error => console.warn('The account gets no video', error))
+    : null
+  const answer = account?.answer
+  const isFromAccount = !!answer
+
+  // The page of the site is asked for without the account, so only when there is no other way
+  const htmlExtracts = isFromAccount && (account.page || !withPage)
+    ? null
+    : kept
+      ? { session: await buildSessionFromYtConfig(kept.ytConfig, fetchFunc), playerId: kept.playerId }
+      : await getWatchHTMLWatchPage(id, fetchFunc, false)
   responseTime = Date.now()
 
-  const player = await Player.create(
-    new PlayerCache(),
-    (input, init) => fetch(input, init),
-    undefined,
-    // If we found the player ID in the HTML we can pass it in to save one request inside Player.create()
-    htmlExtracts.playerId
-  )
-
-  // Who is signed in gets the video with the account: YouTube often takes the others for robots
-  const answer = store.getters.getPlayWithAccount && isAccountAllowed()
-    ? await loadWithAccount(id, player.signature_timestamp, noAdsParams)
-    : null
-  const isFromAccount = !!answer
+  // If we found the player ID in the HTML we can pass it in to save one request inside Player.create()
+  const player = account?.player ?? await createPlayer(htmlExtracts.playerId)
+  const session = htmlExtracts?.session ?? await createSession()
 
   // based on the videoId, and only for the session without the account
   let contentPoToken
 
   // A session that only the account has used so far has no proof of the browser yet
-  const attestation = session ? session.attestation : htmlExtracts.initialAttestationData
+  const attestation = kept ? kept.attestation : htmlExtracts?.initialAttestationData
   if (!isFromAccount) {
     try {
       if (attestation) {
         contentPoToken = player.po_token = await window.ftElectron.generatePoToken(
           id,
-          JSON.stringify(htmlExtracts.session.context),
+          JSON.stringify(session.context),
           JSON.stringify(attestation),
-          JSON.stringify(session?.ytConfig ?? htmlExtracts.ytConfig)
+          JSON.stringify(kept?.ytConfig ?? htmlExtracts.ytConfig)
         )
-        if (session) { session.attestation = undefined }
+        if (kept) { kept.attestation = undefined }
       } else {
         contentPoToken = player.po_token = await window.ftElectron.mintPoToken(id)
       }
@@ -667,23 +687,26 @@ async function requestVideoInfo(id, session) {
     }
   }
 
-  if (!session) {
+  if (!kept && htmlExtracts) {
     keepSession({ ytConfig: htmlExtracts.ytConfig, playerId: htmlExtracts.playerId, attestation: isFromAccount ? attestation : undefined })
   }
 
   let playerResponse
   let nextResponse
-  const context = htmlExtracts.session.context
+  const context = session.context
 
   if (isFromAccount) {
     playerResponse = { data: answer }
     responseTime = Date.now()
     totalAdTimeMilliseconds = extractTotalAdTimeMilliseconds(answer)
-    nextResponse = htmlExtracts.nextResponse
-      ? { data: htmlExtracts.nextResponse }
-      : await htmlExtracts.session.actions.execute('/next', createWatchNextRequestBody(id))
+    const page = account.page?.page ?? htmlExtracts?.nextResponse
+    if (page) {
+      nextResponse = { data: page }
+    } else if (withPage) {
+      nextResponse = await session.actions.execute('/next', createWatchNextRequestBody(id))
+    }
   } else if (!htmlExtracts.playerResponse && !htmlExtracts.nextResponse) {
-    const combinedResponse = await htmlExtracts.session.actions.execute('/get_watch', {
+    const combinedResponse = await session.actions.execute('/get_watch', {
       playerRequest: createPlayerRequestBody(id, player.signature_timestamp, contentPoToken),
       watchNextRequest: createWatchNextRequestBody(id)
     })
@@ -708,21 +731,21 @@ async function requestVideoInfo(id, session) {
       playerResponse = { data: htmlExtracts.playerResponse }
     } else {
       const requestBody = createPlayerRequestBody(id, player.signature_timestamp, contentPoToken)
-      playerResponse = await htmlExtracts.session.actions.execute('/player', requestBody)
+      playerResponse = await session.actions.execute('/player', requestBody)
     }
 
     if (htmlExtracts.nextResponse) {
       nextResponse = { data: htmlExtracts.nextResponse }
     } else {
       const requestBody = createWatchNextRequestBody(id)
-      nextResponse = await htmlExtracts.session.actions.execute('/next', requestBody)
+      nextResponse = await session.actions.execute('/next', requestBody)
     }
   }
 
   if (!isFromAccount && noAdsParams && ['UNPLAYABLE', 'ERROR'].includes(playerResponse.data.playabilityStatus?.status)) {
     const params = noAdsParams
     noAdsParams = undefined
-    const usual = await htmlExtracts.session.actions.execute('/player', createPlayerRequestBody(id, player.signature_timestamp, contentPoToken))
+    const usual = await session.actions.execute('/player', createPlayerRequestBody(id, player.signature_timestamp, contentPoToken))
     if (usual.data.playabilityStatus?.status === 'OK') { playerResponse = usual } else { noAdsParams = params }
   }
 
@@ -737,14 +760,15 @@ async function requestVideoInfo(id, session) {
     const mwebRequestBody = createPlayerRequestBody(id, player.signature_timestamp, contentPoToken, 'MWEB')
 
     const fields = 'streamingData,playabilityStatus,adSlots'
-    const mwebPlayerResponse = await htmlExtracts.session.actions.execute(`/player?$fields=${fields}`, mwebRequestBody)
+    const mwebPlayerResponse = await session.actions.execute(`/player?$fields=${fields}`, mwebRequestBody)
 
     Object.assign(playerResponse.data, mwebPlayerResponse.data)
   }
 
   const cpn = Utils.generateRandomString(16)
 
-  const info = new YT.VideoInfo([playerResponse, nextResponse], htmlExtracts.session.actions, cpn)
+  const info = new YT.VideoInfo([playerResponse, nextResponse], session.actions, cpn)
+  if (account?.page?.likes) { info.basic_info.like_count = account.page.likes }
 
   // Some time would be used for parsing and maybe additional requests so end time should be calculated sooner to reduce actual waiting time
   // Legacy format requires this
@@ -885,15 +909,44 @@ async function requestVideoInfo(id, session) {
     adEndTimeUnixMs,
     contentDisclosures: extractLocalContentDisclosures(info),
     signatureTimestamp: player.signature_timestamp,
+    recommendedVideos: account?.page?.recommendedVideos,
+    likeStatus: account?.page?.likeStatus,
     // The page of a video does not always hold these numbers, this answer does
-    loadCounts: async () => {
+    loadCounts: htmlExtracts && (async () => {
       const next = await htmlExtracts.session.actions.execute('/next', { ...createWatchNextRequestBody(id), parse: true })
       return {
         comments: getLocalCommentCount({ page: [undefined, next] }),
         likes: next.contents_memo?.getType(YTNodes.SegmentedLikeDislikeButtonView)[0]?.like_count || 0
       }
-    },
+    }),
   }
+}
+
+/** @param {string} [playerId] of YouTube's player, which unlocks the addresses of the files */
+function createPlayer(playerId) {
+  return Player.create(new PlayerCache(), (input, init) => fetch(input, init), undefined, playerId)
+}
+
+const PLAYER_ID = 'playerId'
+const HOUR = 60 * 60 * 1000
+
+/**
+ * @param {string} id
+ * @param {boolean} withPage
+ * @returns {Promise<{player: Player, answer: object, page: Awaited<ReturnType<typeof getWatchPage>> | null} | null>}
+ */
+async function askAccount(id, withPage) {
+  // Without the page of the site it takes a request of its own to learn which player YouTube uses now
+  const known = JSON.parse(localStorage.getItem(PLAYER_ID) ?? 'null')
+  const player = await createPlayer(known && Date.now() - known.at < HOUR ? known.id : undefined)
+  if (player.player_id !== known?.id || Date.now() - known.at >= HOUR) { localStorage.setItem(PLAYER_ID, JSON.stringify({ id: player.player_id, at: Date.now() })) }
+
+  const [answer, page] = await Promise.all([
+    loadWithAccount(id, player.signature_timestamp, noAdsParams),
+    withPage && getWatchPage(id).catch(error => console.warn('The account gets no page of the video', error))
+  ])
+  // The chat of a live stream comes only with the page of the site
+  return answer && { player, answer, page: (!answer.videoDetails?.isLive && page) || null }
 }
 
 /**
@@ -975,10 +1028,83 @@ function extractTotalAdTimeMilliseconds(json) {
 /**
  * @param {string} id
  */
-export async function getLocalComments(id) {
+/**
+ * @param {string} id
+ * @param {string[]} [ownIds] comments to read as they are now. YouTube puts the one that is asked for before the
+ * others, so the first of them needs no request of its own
+ */
+export async function getLocalComments(id, ownIds = []) {
   const innertube = await createInnertube({ generateSessionLocally: false })
-  return innertube.getComments(id)
+  const pages = await Promise.all(ownIds.map(ownId => innertube.getComments(id, 'TOP_COMMENTS', ownId).catch(() => null)))
+
+  return {
+    comments: pages[0] ?? await innertube.getComments(id),
+    own: ownIds.map((ownId, index) => {
+      const thread = pages[index]?.contents.find(({ comment }) => comment?.comment_id === ownId)
+      // No answer does not tell that nobody sees the comment
+      return { comment: thread && parseLocalComment(thread.comment, thread), isHidden: !!pages[index] && !thread }
+    })
+  }
 }
+
+/** @typedef {{comments: LocalComment[], more: (() => Promise<CommentPage>) | null}} CommentPage */
+
+/**
+ * @param {string} id of a video
+ * @param {{isNewest: boolean, commentId?: string}} options
+ * @returns {Promise<CommentPage | null>} null when the account gets no comments: none are there, they are off, or YouTube refused
+ */
+export async function getAccountComments(id, options) {
+  try {
+    const page = await readAccountComments(commentsToken(id, options))
+    return page.comments.length > 0 ? page : null
+  } catch (error) {
+    console.warn('The account gets no comments', error)
+    return null
+  }
+}
+
+/**
+ * @param {string} continuation
+ * @param {string} [answeredId] the comment above its replies
+ * @returns {Promise<CommentPage>}
+ */
+async function readAccountComments(continuation, answeredId) {
+  const { comments, next } = readComments(await accountRequest('next', { continuation }))
+  return {
+    comments: comments.filter(({ commentId }) => commentId !== answeredId).map(parseAccountComment),
+    more: next ? () => readAccountComments(next, answeredId) : null
+  }
+}
+
+/** @param {object} comment @returns {LocalComment} */
+function parseAccountComment(comment) {
+  const replies = repliesToken(comment)
+  const numReplies = comment.replyCount ?? 0
+  return {
+    id: comment.commentId,
+    dataType: 'local',
+    author: comment.authorText?.simpleText ?? '',
+    authorId: comment.authorEndpoint?.browseEndpoint?.browseId ?? '',
+    authorThumb: comment.authorThumbnail?.thumbnails.at(-1)?.url ?? '',
+    isPinned: !!comment.pinnedCommentBadge,
+    isOwner: !!comment.authorIsChannelOwner,
+    isMember: false,
+    text: toCommentText(new Misc.Text(comment.contentText).runs ?? []),
+    isHearted: false,
+    hasOwnerReplied: false,
+    hasReplyToken: numReplies > 0 && !!replies,
+    replyToken: numReplies > 0 && replies ? () => readAccountComments(replies, comment.commentId) : null,
+    replyLevel: comment.commentId.includes('.') ? 1 : 0,
+    memberIconUrl: '',
+    time: toCommentTime(comment.publishedTimeText?.simpleText ?? comment.publishedTimeText?.runs?.[0].text),
+    likes: parseLocalSubscriberCount(comment.voteCount?.simpleText || '0'),
+    numReplies
+  }
+}
+
+const toCommentText = (runs) => Autolinker.link(parseLocalTextRuns(runs, 16, { looseChannelNameDetection: true }))
+const toCommentTime = (text = '') => getRelativeTimeFromDate(calculatePublishedDate(text.replace('(edited)', '').trim()) ?? 0, false)
 
 // I know `type & type` is typescript syntax and not valid jsdoc but I couldn't get @extends or @augments to work
 
@@ -2617,7 +2743,7 @@ export function mapLocalLegacyFormat(format) {
  * @property {boolean} isPinned
  * @property {boolean} hasOwnerReplied
  * @property {boolean} hasReplyToken
- * @property {(YTNodes.CommentThread | Misc.CommentsContinuation)?} replyToken
+ * @property {(YTNodes.CommentThread | Misc.CommentsContinuation | (() => Promise<CommentPage>))?} replyToken a function: read with the account
  * @property {number} replyLevel
  * @property {string} memberIconUrl
  * @property {number | null} numReplies
@@ -2654,14 +2780,14 @@ export function parseLocalComment(comment, commentThread = undefined) {
     isPinned: comment.is_pinned,
     isOwner: !!comment.author_is_channel_owner,
     isMember: !!comment.is_member,
-    text: Autolinker.link(parseLocalTextRuns(commentTextRuns, 16, { looseChannelNameDetection: true })),
+    text: toCommentText(commentTextRuns),
     isHearted: !!comment.is_hearted,
     hasOwnerReplied,
     hasReplyToken,
     replyToken,
     replyLevel: comment.reply_level ?? 0,
     memberIconUrl: comment.member_badge?.url ?? '',
-    time: getRelativeTimeFromDate(calculatePublishedDate((comment.published_time ?? '').replace('(edited)', '').trim()) ?? 0, false),
+    time: toCommentTime(comment.published_time),
     likes: parseLocalSubscriberCount(comment.like_count?.trim() || '0'),
     numReplies
   }

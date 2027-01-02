@@ -1,10 +1,14 @@
 import i18n from '../../i18n/index'
 import { calculatePublishedDate, escapeHTML } from '../utils'
 import { isMusicTitle } from '../../../android/offline/rules'
-import { checkDeleted, commentRequest, deleteRequest, parseCreated, replyRequest } from './comment-writing'
+import { checkDone, commentRequest, deleteRequest, editRequest, parseCreated, replyRequest } from './comment-writing'
 import { accountRequest } from './content-language'
 import { changeLikeStatus, readLikeStatus } from './like-status'
-import { findAll, parseAddToPlaylist, parseFeedbackTokens, parseLikeStatus, parseNotInterested, parsePlaylistInfo, parseTvPage } from './tv-parser'
+import { changeOwnComment, dropOwnComment, keepOwnComment } from './own-comments'
+import { noteChannelAvatar } from '../channel-avatars'
+import { searchParams } from './search-params'
+import { findAll, parseAddToPlaylist, parseFeedbackTokens, parseLikeStatus, parseNotInterested, parsePlaylistInfo, parseTvPage, parseTvSearch } from './tv-parser'
+import { toWatchPage } from './tv-watch'
 
 /** The pages of YouTube's TV app. Those above the line need an account. */
 export const TV_PAGES = {
@@ -48,6 +52,40 @@ export async function getAccountPlaylist(playlistId) {
   return { ...page, ...info, title }
 }
 
+/** The store learns it a moment after the start, a restored video is faster */
+export const isSignedIn = async () => (await window.ftElectron.getAccount()).signedIn
+
+/**
+ * Everything that stands beside a video, in one request
+ * @param {string} videoId
+ */
+export async function getWatchPage(videoId) {
+  const data = await accountRequest('next', { videoId })
+  const page = toWatchPage(data)
+  if (!page) { throw new Error('YouTube tells nothing about the video') }
+
+  const recommendedVideos = convert(data).videos.filter(video => !video.isShort && video.videoId !== videoId)
+  return { ...page, recommendedVideos, likeStatus: parseLikeStatus(data) }
+}
+
+/**
+ * @param {string} query
+ * @param {Parameters<typeof searchParams>[0]} filters
+ */
+export const search = async (query, filters) => convertSearch(await accountRequest('search', { query, params: searchParams(filters) }))
+
+/** @param {string} continuation */
+export const searchMore = async (continuation) => convertSearch(await accountRequest('search', { continuation }))
+
+function convertSearch(data) {
+  const { results, continuation } = parseTvSearch(data)
+  results.forEach((result) => {
+    if (result.type === 'video') { addDate(result) } else { result.dataSource = 'local' }
+    if (result.type === 'channel') { noteChannelAvatar(result.id, result.thumbnail) }
+  })
+  return { results, continuationData: results.length > 0 ? continuation : null, validResultsCount: results.length }
+}
+
 /** @param {string} videoId */
 export async function getTvRecommendations(videoId) {
   return convert(await accountRequest('next', { videoId })).videos
@@ -72,16 +110,18 @@ export async function getLikeStatus(videoId, isShort) {
 /** The videos of the pages so far, by id: with these YouTube takes "Not interested" and "Don't recommend channel" for the account */
 const feedbackTokens = new Map()
 
+function addDate(video) {
+  video.published = calculatePublishedDate(video.publishedText, video.liveNow, video.isUpcoming)
+}
+
 function convert(data) {
   parseFeedbackTokens(data).forEach(tokens => feedbackTokens.set(tokens.videoId, tokens))
   const page = parseTvPage(data)
 
-  page.videos.forEach(video => {
-    video.published = calculatePublishedDate(video.publishedText, video.liveNow, video.isUpcoming)
-  })
-  page.playlists.forEach(playlist => { playlist.dataSource = 'local' })
+  page.videos.forEach(addDate)
   // They have their place in the music
   page.playlists = page.playlists.filter(({ title }) => !isMusicTitle(title))
+  page.playlists.forEach(playlist => { playlist.dataSource = 'local' })
 
   return page
 }
@@ -191,7 +231,9 @@ export async function createComment(videoId, text, replyTo) {
     ? await accountRequest('comment/create_comment_reply', replyRequest(videoId, replyTo.split('.')[0], text))
     : await accountRequest('comment/create_comment', commentRequest(videoId, text)))
 
-  return created && {
+  if (!created) { return null }
+
+  const comment = {
     ...created,
     dataType: 'local',
     isOwn: true,
@@ -200,12 +242,32 @@ export async function createComment(videoId, text, replyTo) {
     likes: 0,
     numReplies: 0
   }
+  keepOwnComment(videoId, comment, Date.now())
+  return comment
+}
+
+/**
+ * @param {import('../../components/FtComment/FtComment.vue').Comment} comment
+ * @param {string} text
+ * @returns {Promise<string>} the new text as HTML
+ */
+export async function editComment(comment, text) {
+  checkDone(await accountRequest(...editRequest(comment, text)))
+  const html = escapeHTML(text)
+  changeOwnComment(comment.id, html)
+  return html
 }
 
 /**
  * @param {string} videoId
- * @param {string} commentId
+ * @param {import('../../components/FtComment/FtComment.vue').Comment} comment
  */
-export async function deleteComment(videoId, commentId) {
-  checkDeleted(await accountRequest('comment/perform_comment_action', deleteRequest(videoId, commentId)))
+export async function deleteComment(videoId, { id, isHidden }) {
+  try {
+    checkDone(await accountRequest('comment/perform_comment_action', deleteRequest(videoId, id)))
+  } catch (error) {
+    // One that nobody sees may be gone already
+    if (!isHidden || error.cause !== 'youtube') { throw error }
+  }
+  dropOwnComment(id)
 }

@@ -14,6 +14,16 @@
       :padding="8"
       @click="showDeletePrompt = true"
     />
+    <FtIconButton
+      v-if="isOwn && videoId && comment.id && !isEditing"
+      class="commentMenu"
+      :title="$t('App.Edit')"
+      :icon="['fas', 'edit']"
+      theme="base-no-default"
+      :size="18"
+      :padding="8"
+      @click="isEditing = true"
+    />
     <FtPrompt
       v-if="showDeletePrompt"
       :label="$t('App.Delete comment question')"
@@ -25,7 +35,7 @@
     />
     <component
       :is="enableChannelLinks ? 'router-link' : 'div'"
-      :to="`/channel/${comment.authorId}`"
+      :to="authorLink"
       tabindex="-1"
     >
       <!-- Hide comment photo only if it isn't the video uploader -->
@@ -62,7 +72,7 @@
         :class="{
           commentOwner: comment.isOwner
         }"
-        :to="`/channel/${comment.authorId}`"
+        :to="authorLink"
       >
         {{ comment.author }}
       </component>
@@ -84,10 +94,26 @@
       <span class="commentDate">
         {{ comment.time }}
       </span>
+      <span
+        v-if="comment.isHidden"
+        class="commentDate"
+        :title="$t('App.Comment hidden hint')"
+      >
+        • {{ $t('App.Comment hidden') }}
+      </span>
     </p>
+    <CommentComposer
+      v-if="isEditing"
+      class="replyComposer"
+      :video-id="videoId"
+      :editing="{ ...comment, text }"
+      @edited="(newText) => editedText = newText"
+      @close="isEditing = false"
+    />
     <FtTimestampCatcher
+      v-else
       class="commentText"
-      :input-html="comment.text"
+      :input-html="text"
       @timestamp-event="onTimestamp"
     />
     <p class="commentLikeCount">
@@ -220,6 +246,7 @@ import store from '../../store/index'
 
 import { copyToClipboard, formatNumber, isNumberRounded, showToast } from '../../helpers/utils'
 import { deleteComment } from '../../helpers/api/account'
+import { isOwnComment } from '../../helpers/api/own-comments'
 import { parseLocalComment } from '../../helpers/api/local'
 
 const { t } = useI18n()
@@ -291,6 +318,11 @@ const hideCommentPhotos = computed(() => {
 })
 
 const enableChannelLinks = computed(() => !store.getters.getDisableChannelLinks)
+/** With the account YouTube tells only the name of an author */
+const authorLink = computed(() => {
+  const { author, authorId } = props.comment
+  return authorId ? `/channel/${authorId}` : { path: `/channel/${author}`, query: { url: `https://www.youtube.com/${author}` } }
+})
 
 /** @type {ComputedRef<Set<string>>} */
 const subscribedChannelIds = computed(() => {
@@ -337,10 +369,11 @@ function removeReply(reply) {
 
 const otherReplies = computed(() => replies.value.filter(({ id }) => !ownReplies.value.some(own => own.id === id)))
 
-const isOwn = computed(() => {
-  const { signedIn, handle } = store.getters.getAccount
-  return signedIn && (props.comment.isOwn || (!!handle && props.comment.author.toLowerCase() === handle.toLowerCase()))
-})
+const isOwn = computed(() => isOwnComment(props.comment, store.getters.getAccount))
+
+const isEditing = ref(false)
+const editedText = ref('')
+const text = computed(() => editedText.value || props.comment.text)
 
 const showDeletePrompt = ref(false)
 
@@ -350,7 +383,7 @@ async function handleDeletePrompt(option) {
   if (option !== 'delete') { return }
 
   try {
-    await deleteComment(props.videoId, props.comment.id)
+    await deleteComment(props.videoId, props.comment)
     showToast(t('App.Comment deleted'))
     emit('delete')
   } catch (error) {
@@ -390,6 +423,14 @@ async function getCommentRepliesLocal() {
   try {
     let commentThread = /** @type {LocalComment['replyToken']} */ (replyToken.value)
     if (commentThread == null) return
+
+    if (typeof commentThread === 'function') {
+      const { comments, more } = await commentThread()
+      replies.value = replies.value.concat(comments)
+      replyToken.value = more
+      showReplies.value = true
+      return
+    }
 
     /**
      * @typedef {Awaited<ReturnType<

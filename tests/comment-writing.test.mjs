@@ -1,9 +1,7 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 
-const source = readFileSync(new URL('../src/renderer/helpers/api/comment-writing.js', import.meta.url), 'utf8')
-const { checkDeleted, commentRequest, deleteRequest, parseCreated, replyRequest } = await import(`data:text/javascript,${encodeURIComponent(source)}`)
+import { checkDone, commentRequest, deleteRequest, editRequest, parseCreated, replyRequest } from '../src/renderer/helpers/api/comment-writing.js'
 
 const VIDEO = 'dQw4w9WgXcQ'
 const COMMENT = 'UgzABCDEFGHIJKLMNOPQ4AaABAg'
@@ -22,7 +20,7 @@ test('the new comment is found next to empty ones', () => {
       b: { commentRenderer: { commentId: COMMENT, authorText: { simpleText: '@me' }, authorThumbnail: { thumbnails: [{ url: 's' }, { url: 'l' }] } } }
     }]
   }
-  assert.deepEqual(parseCreated(answer), { id: COMMENT, author: '@me', authorId: '', authorThumb: 'l' })
+  assert.deepEqual(parseCreated(answer), { id: COMMENT, author: '@me', authorId: '', authorThumb: 'l', editParams: undefined })
   assert.equal(parseCreated({ actionResult: { status: 'STATUS_SUCCEEDED' } }), null)
 })
 
@@ -30,7 +28,13 @@ test('a refusal gives the reason of YouTube', () => {
   const refused = { actionResult: { status: 'STATUS_FAILED', feedbackText: { runs: [{ text: 'Comment ' }, { text: 'failed' }] } } }
   assert.throws(() => parseCreated(refused), /^Error: Comment failed$/)
   assert.throws(() => parseCreated({}), /No comment/)
-  assert.throws(() => checkDeleted(refused), /Comment failed/)
-  assert.throws(() => checkDeleted({}), /No result/)
-  checkDeleted({ actions: [{ removeCommentAction: { actionResult: { status: 'STATUS_SUCCEEDED' }, commentId: COMMENT } }] })
+  assert.throws(() => checkDone(refused), /Comment failed/)
+  assert.throws(() => checkDone({}), /No result/)
+  checkDone({ actions: [{ removeCommentAction: { actionResult: { status: 'STATUS_SUCCEEDED' }, commentId: COMMENT } }] })
+})
+
+test('a changed comment and a changed reply have addresses of their own', () => {
+  const [path, body] = editRequest({ id: COMMENT }, 'new')
+  assert.deepEqual([path, body.commentText, decode(body.updateCommentParams)], ['comment/update_comment', 'new', `\x0a\x1b${COMMENT}`])
+  assert.deepEqual(editRequest({ id: `${COMMENT}.reply`, editParams: 'given' }, 'new'), ['comment/update_comment_reply', { replyText: 'new', updateReplyParams: 'given' }])
 })
